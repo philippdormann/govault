@@ -821,6 +821,14 @@ vaultItems: Tresoreinträge
 healthDuplicates: Duplikate
 bulkMoveStopped: Verschieben nicht abgeschlossen
 bulkMoveMaybePartial: "{reason} Einige Einträge befinden sich möglicherweise bereits im Ordner."
+mergeDuplicates: Zusammenführen…
+mergeDuplicatesConfirm: Zusammenführen
+mergeDuplicatesTitle: Duplikate zu einem Eintrag zusammenführen?
+mergeDuplicatesMessage: „{name}“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder {count, plural, one {des anderen Eintrags} other {der anderen Einträge}} werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.
+mergeDuplicatesDone: "{count, plural, one {# Eintrag in einen zusammengeführt} other {# Einträge in einen zusammengeführt}}"
+mergeDuplicatesFailed: Zusammenführen fehlgeschlagen
+mergeDuplicatesPartial: "{count, plural, one {# Eintrag konnte nicht in den Papierkorb verschoben werden} other {# Einträge konnten nicht in den Papierkorb verschoben werden}}"
+mergedAuthenticatorKey: Zusammengeführter Authenticator-Schlüssel
 
 # NSGo catalogs
 

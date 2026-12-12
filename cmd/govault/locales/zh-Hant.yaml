@@ -821,6 +821,14 @@ vaultItems: 密碼庫項目
 healthDuplicates: 重複項目
 bulkMoveStopped: 移動未完成
 bulkMoveMaybePartial: "{reason} 部分項目可能已在資料夾中。"
+mergeDuplicates: 合併…
+mergeDuplicatesConfirm: 合併
+mergeDuplicatesTitle: 將重複項目合併為一項？
+mergeDuplicatesMessage: 「{name}」將被保留，連同其密碼。其他{count, plural, other {# 項}}的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。
+mergeDuplicatesDone: "{count, plural, other {# 個登入項目已合併為一項}}"
+mergeDuplicatesFailed: 合併失敗
+mergeDuplicatesPartial: "{count, plural, other {# 項無法移至垃圾桶}}"
+mergedAuthenticatorKey: 合併的驗證器金鑰
 
 # NSGo catalogs
 
