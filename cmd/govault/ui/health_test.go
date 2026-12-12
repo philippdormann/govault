@@ -29,7 +29,7 @@ func TestHealthViewCountsAndOpensFlaggedItem(t *testing.T) {
 		return MainWindowView(cx, model)
 	}, nsgotest.Size(1100, 900))
 
-	app.WaitFor("id:sidebar-health >> text:5", 2*time.Second)
+	app.WaitFor("id:sidebar-health >> text:8", 2*time.Second)
 	app.Press("id:sidebar-health")
 	app.WaitFor("id:health-view", 2*time.Second)
 	for id, want := range map[string]string{"reused": "2", "weak": "1", "cards": "1", "unsecured": "1"} {
@@ -49,8 +49,11 @@ func TestHealthViewCountsAndOpensFlaggedItem(t *testing.T) {
 
 	app.Post(func() {
 		svc.ciphers["c-router"].Login.Password = "x7#Kq9!vLm2@Pz4w&Rt8"
-		svc.ciphers["c-router"].Login.URIs = nil
+		svc.ciphers["c-router"].Login.TOTP = "JBSWY3DPEHPK3PXP"
+		svc.ciphers["c-router"].Login.URIs = []state.LoginURI{{URI: "https://router.example.net"}}
 		svc.ciphers["c-gitlab"].Login.Password = "Unique-Strong-Pass-123!"
+		svc.ciphers["c-gitlab"].Login.TOTP = "JBSWY3DPEHPK3PXP"
+		svc.ciphers["c-gitlab"].Login.URIs = []state.LoginURI{{URI: "https://gitlab.example.com"}}
 		svc.ciphers["c-old-card"].DeletedDate = &time.Time{}
 		model.RefreshVaultData()
 		model.Route.Set(RouteHealth)
@@ -143,4 +146,66 @@ func TestHealthMergeDuplicates(t *testing.T) {
 	app.WaitUntil(2*time.Second, func() bool {
 		return !app.Exists("id:health-view >> text:Example (old)")
 	})
+}
+
+func TestHealthFixActions(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{ID: "weak-one", Type: api.CipherTypeLogin, Name: "Weak One",
+		Login: &state.Login{Username: "bob@example.com", Password: "admin123", URIs: []state.LoginURI{{URI: "https://weak.example.com"}}}})
+	add(&state.Cipher{ID: "plain-one", Type: api.CipherTypeLogin, Name: "Plain One",
+		Login: &state.Login{Username: "carol@example.com", Password: "Plain-Strong-Pass-99!", URIs: []state.LoginURI{{URI: "http://plain.example.com/login"}}}})
+	add(&state.Cipher{ID: "card-old", Type: api.CipherTypeCard, Name: "Old Card",
+		Card: &state.Card{ExpMonth: "1", ExpYear: "2020"}})
+
+	app, model, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.OnAlert = func(core.AlertConfig) int { return 1 }
+
+	app.Press("id:sidebar-health")
+	app.WaitFor("id:health-view", 2*time.Second)
+	app.WaitFor("id:health-action-switch-https >> nth=0", 2*time.Second)
+	app.WaitFor("id:health-action-archive >> nth=0", 2*time.Second)
+	app.WaitFor("id:health-action-new-password >> nth=0", 2*time.Second)
+
+	// Switch to HTTPS rewrites the URI and clears the finding.
+	app.Press("id:health-action-switch-https >> nth=0")
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("plain-one")
+		return err == nil && len(c.Login.URIs) == 1 && c.Login.URIs[0].URI == "https://plain.example.com/login"
+	})
+
+	// Archiving the expired card settles its finding.
+	app.Press("id:health-action-archive >> nth=0")
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("card-old")
+		return err == nil && c.ArchivedDate != nil
+	})
+
+	// New password opens the editor with a generated password filled in.
+	app.Press("id:health-action-new-password >> nth=0")
+	app.WaitUntil(2*time.Second, func() bool {
+		d := model.EditDraft.Get()
+		return model.EditMode.Get() && d != nil && d.ID == "weak-one" && d.Password != "" && d.Password != "admin123"
+	})
+	if model.Route.Get() != RouteVault {
+		t.Fatalf("route = %v, want the editor on the vault route", model.Route.Get())
+	}
+}
+
+func TestTrashExpiringSoonNotice(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	old := time.Now().Add(-26 * 24 * time.Hour)
+	recent := time.Now().Add(-24 * time.Hour)
+	for id, when := range map[string]time.Time{"gone-soon": old, "gone-recent": recent} {
+		svc.ciphers[id] = &state.Cipher{ID: id, Type: api.CipherTypeLogin, Name: id, DeletedDate: &when,
+			Login: &state.Login{Username: "u", Password: "x"}}
+		svc.order = append(svc.order, id)
+	}
+	app, _, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.Press("id:sidebar-trash")
+	app.WaitFor("id:trash-expiring-soon", 2*time.Second)
+	app.Find("id:trash-expiring-soon >> text:will be deleted permanently soon")
 }

@@ -945,6 +945,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 			listSortBar(cx, m),
 			searchScope(cx, m),
 			trashBar(cx, m),
+			trashExpiringNotice(cx, m),
 			core.View{Ref: &m.listRef, Class: "flex-1", Children: []core.Node{trackListScroll(base.List{
 				TestID:            "vault-item-list",
 				Ref:               &m.itemListRef,
@@ -1135,6 +1136,27 @@ func trashBar(cx *core.Scope, m *AppModel) core.Node {
 						Disabled: func() bool { return m.SyncState.Get() == SyncOffline },
 						OnPress:  func() { m.EmptyTrash(cx) },
 					},
+				},
+			}
+		},
+	}
+}
+
+// trashExpiringNotice warns in Trash when items are about to be deleted
+// permanently by the server.
+func trashExpiringNotice(cx *core.Scope, m *AppModel) core.Node {
+	return core.Show{
+		When: func() bool {
+			m.AllCounts.Get()
+			return m.SidebarFilter.Get().Category == state.FilterTrash && m.ExpiringTrashCount() > 0
+		},
+		Then: func(cx *core.Scope) core.Node {
+			return core.View{
+				TestID: "trash-expiring-soon",
+				Class:  "flex-row items-center gap-2 mx-3 mt-1.5 pl-2.5 pr-2 py-1 min-h-[30px] rounded-[8px] bg-gv-fill",
+				Children: []core.Node{
+					icon(lucide.CircleAlert(), 12, "text-gv-fg2"),
+					core.Text{Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.TrashExpiringSoon(cx, m.ExpiringTrashCount())},
 				},
 			}
 		},
