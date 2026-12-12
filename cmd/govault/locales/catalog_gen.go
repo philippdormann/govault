@@ -1662,6 +1662,9 @@ var Parameters = map[string][]string{
 	"BulkDeletedCount":           {"count"},
 	"BulkMovedCount":             {"count"},
 	"BulkMoveMaybePartial":       {"reason"},
+	"MergeDuplicatesMessage":     {"name", "count"},
+	"MergeDuplicatesDone":        {"count"},
+	"MergeDuplicatesPartial":     {"count"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -1788,6 +1791,9 @@ type Translation struct {
 	BulkDeletedCount           func(count int) string
 	BulkMovedCount             func(count int) string
 	BulkMoveMaybePartial       func(reason string) string
+	MergeDuplicatesMessage     func(name string, count int) string
+	MergeDuplicatesDone        func(count int) string
+	MergeDuplicatesPartial     func(count int) string
 }
 
 var supplied = map[string]Translation{}
@@ -2429,6 +2435,11 @@ const (
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
+	textMergeDuplicates
+	textMergeDuplicatesConfirm
+	textMergeDuplicatesTitle
+	textMergeDuplicatesFailed
+	textMergedAuthenticatorKey
 	numTexts
 )
 
@@ -3070,6 +3081,11 @@ var keyOfText = [numTexts]string{
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
+	"mergeDuplicates",
+	"mergeDuplicatesConfirm",
+	"mergeDuplicatesTitle",
+	"mergeDuplicatesFailed",
+	"mergedAuthenticatorKey",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3708,7 +3724,12 @@ var textsEn = i18n.NewTexts(""+
 	"Offline. Reconnect to change these items."+
 	"Vault items"+
 	"Duplicates"+
-	"The move did not finish",
+	"The move did not finish"+
+	"Merge…"+
+	"Merge"+
+	"Merge duplicates into one?"+
+	"Merge failed"+
+	"Merged authenticator key",
 	[]uint16{
 		25,
 		15,
@@ -4345,6 +4366,11 @@ var textsEn = i18n.NewTexts(""+
 		11,
 		10,
 		23,
+		8,
+		5,
+		26,
+		12,
+		24,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -4983,7 +5009,12 @@ var textsDe = i18n.NewTexts(""+
 	"Offline. Verbinde dich erneut, um diese Einträge zu ändern."+
 	"Tresoreinträge"+
 	"Duplikate"+
-	"Verschieben nicht abgeschlossen",
+	"Verschieben nicht abgeschlossen"+
+	"Zusammenführen…"+
+	"Zusammenführen"+
+	"Duplikate zu einem Eintrag zusammenführen?"+
+	"Zusammenführen fehlgeschlagen"+
+	"Zusammengeführter Authenticator-Schlüssel",
 	[]uint16{
 		42,
 		23,
@@ -5620,6 +5651,11 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		9,
 		31,
+		18,
+		15,
+		43,
+		30,
+		43,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6258,7 +6294,12 @@ var textsEs = i18n.NewTexts(""+
 	"Sin conexión. Vuelve a conectarte para cambiar estos elementos."+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
-	"El traslado no finalizó",
+	"El traslado no finalizó"+
+	"Combinar…"+
+	"Combinar"+
+	"¿Combinar duplicados en uno solo?"+
+	"No se pudo combinar"+
+	"Clave de autenticación combinada",
 	[]uint16{
 		35,
 		12,
@@ -6895,6 +6936,11 @@ var textsEs = i18n.NewTexts(""+
 		27,
 		10,
 		24,
+		11,
+		8,
+		34,
+		19,
+		33,
 	})
 
 // textsFr are the messages without arguments in fr.
@@ -7533,7 +7579,12 @@ var textsFr = i18n.NewTexts(""+
 	"Hors ligne. Reconnectez-vous pour modifier ces éléments."+
 	"Éléments du coffre"+
 	"Doublons"+
-	"Le déplacement ne s’est pas terminé",
+	"Le déplacement ne s’est pas terminé"+
+	"Fusionner…"+
+	"Fusionner"+
+	"Fusionner les doublons en un seul ?"+
+	"Échec de la fusion"+
+	"Clé d’authentification fusionnée",
 	[]uint16{
 		41,
 		24,
@@ -8170,6 +8221,11 @@ var textsFr = i18n.NewTexts(""+
 		20,
 		8,
 		39,
+		12,
+		9,
+		35,
+		19,
+		36,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -8808,7 +8864,12 @@ var textsJa = i18n.NewTexts(""+
 	"オフラインです。アイテムを変更するには再接続してください。"+
 	"保管庫のアイテム"+
 	"重複"+
-	"移動が完了しませんでした",
+	"移動が完了しませんでした"+
+	"統合…"+
+	"統合"+
+	"重複を1つに統合しますか？"+
+	"統合に失敗しました"+
+	"統合された認証キー",
 	[]uint16{
 		57,
 		30,
@@ -9445,6 +9506,11 @@ var textsJa = i18n.NewTexts(""+
 		24,
 		6,
 		36,
+		9,
+		6,
+		37,
+		27,
+		27,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -10083,7 +10149,12 @@ var textsKo = i18n.NewTexts(""+
 	"오프라인 상태입니다. 항목을 변경하려면 다시 연결하세요."+
 	"보관함 항목"+
 	"중복"+
-	"이동이 완료되지 않음",
+	"이동이 완료되지 않음"+
+	"병합…"+
+	"병합"+
+	"중복 항목을 하나로 병합할까요?"+
+	"병합 실패"+
+	"병합된 인증기",
 	[]uint16{
 		37,
 		16,
@@ -10720,6 +10791,11 @@ var textsKo = i18n.NewTexts(""+
 		16,
 		6,
 		29,
+		9,
+		6,
+		43,
+		13,
+		19,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -11358,7 +11434,12 @@ var textsPtBR = i18n.NewTexts(""+
 	"Offline. Reconecte-se para alterar estes itens."+
 	"Itens do cofre"+
 	"Duplicados"+
-	"A movimentação não terminou",
+	"A movimentação não terminou"+
+	"Mesclar…"+
+	"Mesclar"+
+	"Mesclar duplicados em um só?"+
+	"A mesclagem falhou"+
+	"Chave de autenticação mesclada",
 	[]uint16{
 		37,
 		13,
@@ -11995,6 +12076,11 @@ var textsPtBR = i18n.NewTexts(""+
 		14,
 		10,
 		30,
+		10,
+		7,
+		29,
+		18,
+		32,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -12633,7 +12719,12 @@ var textsRu = i18n.NewTexts(""+
 	"Офлайн. Подключитесь снова, чтобы изменить эти элементы."+
 	"Элементы хранилища"+
 	"Дубликаты"+
-	"Перемещение не завершено",
+	"Перемещение не завершено"+
+	"Объединить…"+
+	"Объединить"+
+	"Объединить дубликаты в одну запись?"+
+	"Не удалось объединить"+
+	"Объединённый ключ аутентификатора",
 	[]uint16{
 		86,
 		35,
@@ -13270,6 +13361,11 @@ var textsRu = i18n.NewTexts(""+
 		35,
 		18,
 		46,
+		23,
+		20,
+		65,
+		40,
+		64,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -13908,7 +14004,12 @@ var textsZhHans = i18n.NewTexts(""+
 	"离线。请重新连接以更改这些项目。"+
 	"密码库项目"+
 	"重复项"+
-	"移动未完成",
+	"移动未完成"+
+	"合并…"+
+	"合并"+
+	"将重复项合并为一项？"+
+	"合并失败"+
+	"合并的验证器密钥",
 	[]uint16{
 		39,
 		15,
@@ -14545,6 +14646,11 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		9,
 		15,
+		9,
+		6,
+		30,
+		12,
+		24,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
@@ -15183,7 +15289,12 @@ var textsZhHant = i18n.NewTexts(""+
 	"離線。請重新連線以變更這些項目。"+
 	"密碼庫項目"+
 	"重複項目"+
-	"移動未完成",
+	"移動未完成"+
+	"合併…"+
+	"合併"+
+	"將重複項目合併為一項？"+
+	"合併失敗"+
+	"合併的驗證器金鑰",
 	[]uint16{
 		39,
 		15,
@@ -15820,6 +15931,11 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		12,
 		15,
+		9,
+		6,
+		33,
+		12,
+		24,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -16245,6 +16361,15 @@ func Supply(lang string, t Translation) {
 	}
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
+	}
+	if t.MergeDuplicatesMessage != nil {
+		s.MergeDuplicatesMessage = t.MergeDuplicatesMessage
+	}
+	if t.MergeDuplicatesDone != nil {
+		s.MergeDuplicatesDone = t.MergeDuplicatesDone
+	}
+	if t.MergeDuplicatesPartial != nil {
+		s.MergeDuplicatesPartial = t.MergeDuplicatesPartial
 	}
 	supplied[lang] = s
 	Catalog.Add(lang)
@@ -31345,6 +31470,455 @@ func (msgs Messages) BulkMoveMaybePartial(reason string) string {
 		}
 	}
 }
+
+// MergeDuplicates says "Merge…"
+// in the language the app shows under cx.
+//
+// Button in a Vault Health duplicate group that opens a confirmation to merge the group's logins into its newest one.
+func MergeDuplicates(cx *core.Scope) string { return For(cx).MergeDuplicates() }
+
+// MergeDuplicates is the package's MergeDuplicates in the language of msgs.
+func (msgs Messages) MergeDuplicates() string { return msgs.text(textMergeDuplicates) }
+
+// MergeDuplicatesConfirm says "Merge"
+// in the language the app shows under cx.
+//
+// Button that confirms merging a Vault Health duplicate group into one login.
+func MergeDuplicatesConfirm(cx *core.Scope) string { return For(cx).MergeDuplicatesConfirm() }
+
+// MergeDuplicatesConfirm is the package's MergeDuplicatesConfirm in the language of msgs.
+func (msgs Messages) MergeDuplicatesConfirm() string { return msgs.text(textMergeDuplicatesConfirm) }
+
+// MergeDuplicatesTitle says "Merge duplicates into one?"
+// in the language the app shows under cx.
+//
+// Title of the confirmation before merging a group of duplicate logins into one.
+func MergeDuplicatesTitle(cx *core.Scope) string { return For(cx).MergeDuplicatesTitle() }
+
+// MergeDuplicatesTitle is the package's MergeDuplicatesTitle in the language of msgs.
+func (msgs Messages) MergeDuplicatesTitle() string { return msgs.text(textMergeDuplicatesTitle) }
+
+// MergeDuplicatesMessage says "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
+// in the language the app shows under cx.
+//
+// Confirmation before merging duplicate logins. name is the kept item's name; count is how many other items merge into it and move to Trash.
+func MergeDuplicatesMessage(cx *core.Scope, name string, count int) string {
+	return For(cx).MergeDuplicatesMessage(name, count)
+}
+
+// MergeDuplicatesMessage is the package's MergeDuplicatesMessage in the language of msgs.
+func (msgs Messages) MergeDuplicatesMessage(name string, count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesMessage(name, count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].MergeDuplicatesMessage; f != nil {
+			return f(name, count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(msgs.arg(name))
+			b.WriteString("” is kept, with its password. Websites, notes and custom fields from the other ")
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString("item")
+			default:
+				b.WriteString("items")
+			}
+			b.WriteString(" are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied.")
+			return b.String()
+		case "de":
+			var b strings.Builder
+			b.WriteString("„")
+			b.WriteString(name)
+			b.WriteString("“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder ")
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString("des anderen Eintrags")
+			default:
+				b.WriteString("der anderen Einträge")
+			}
+			b.WriteString(" werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.")
+			return b.String()
+		case "es":
+			var b strings.Builder
+			b.WriteString("«")
+			b.WriteString(name)
+			b.WriteString("» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de ")
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString("la otra entrada")
+			default:
+				b.WriteString("las demás entradas")
+			}
+			b.WriteString(" se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.")
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			b.WriteString("« ")
+			b.WriteString(name)
+			b.WriteString(" » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de ")
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString("l’autre élément")
+			default:
+				b.WriteString("les autres éléments")
+			}
+			b.WriteString(" lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.")
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			b.WriteString("「")
+			b.WriteString(name)
+			b.WriteString("」がパスワードとともに保持されます。他の")
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件")
+			}
+			b.WriteString("のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。")
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("”은(는) 비밀번호와 함께 유지됩니다. 다른 ")
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개")
+			}
+			b.WriteString(" 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.")
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("” é mantido, com sua senha. Os sites, notas e campos personalizados de ")
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString("o outro item")
+			default:
+				b.WriteString("os outros itens")
+			}
+			b.WriteString(" são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.")
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			b.WriteString("«")
+			b.WriteString(name)
+			b.WriteString("» останется, со своим паролем. Сайты, заметки и пользовательские поля из ")
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString("другой записи")
+			case i18n.Few:
+				b.WriteString("других записей")
+			case i18n.Many:
+				b.WriteString("других записей")
+			default:
+				b.WriteString("других записей")
+			}
+			b.WriteString(" будут добавлены к нему, их пароли попадут в его историю паролей, а сами записи переместятся в корзину, откуда их можно восстановить. Вложения и Passkey не копируются.")
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("”将被保留，连同其密码。其他")
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 项")
+			}
+			b.WriteString("的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。")
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			b.WriteString("「")
+			b.WriteString(name)
+			b.WriteString("」將被保留，連同其密碼。其他")
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 項")
+			}
+			b.WriteString("的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。")
+			return b.String()
+		}
+	}
+}
+
+// MergeDuplicatesDone says "{count, plural, one {# login merged into one} other {# logins merged into one}}"
+// in the language the app shows under cx.
+//
+// Result of merging a group of duplicate logins into one. count is how many logins the group had.
+func MergeDuplicatesDone(cx *core.Scope, count int) string { return For(cx).MergeDuplicatesDone(count) }
+
+// MergeDuplicatesDone is the package's MergeDuplicatesDone in the language of msgs.
+func (msgs Messages) MergeDuplicatesDone(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesDone(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].MergeDuplicatesDone; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" login merged into one")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" logins merged into one")
+			}
+			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Eintrag in einen zusammengeführt")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Einträge in einen zusammengeführt")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" inicio de sesión combinado en uno")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" inicios de sesión combinados en uno")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" identifiant fusionné en un seul")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" identifiants fusionnés en un seul")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件のログインを1つに統合")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString("로그인 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개를 하나로 병합")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" login mesclado em um só")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" logins mesclados em um só")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" запись объединена в одну")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записи объединены в одну")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записей объединено в одну")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записи объединены в одну")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 个登录项已合并为一项")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 個登入項目已合併為一項")
+			}
+			return b.String()
+		}
+	}
+}
+
+// MergeDuplicatesFailed says "Merge failed"
+// in the language the app shows under cx.
+//
+// Title of the result when merging duplicate logins could not save the kept item, so nothing changed.
+func MergeDuplicatesFailed(cx *core.Scope) string { return For(cx).MergeDuplicatesFailed() }
+
+// MergeDuplicatesFailed is the package's MergeDuplicatesFailed in the language of msgs.
+func (msgs Messages) MergeDuplicatesFailed() string { return msgs.text(textMergeDuplicatesFailed) }
+
+// MergeDuplicatesPartial says "{count, plural, one {# item} other {# items}} could not move to Trash"
+// in the language the app shows under cx.
+//
+// Title of the result when merging duplicate logins saved the kept item but some other items could not move to Trash.
+func MergeDuplicatesPartial(cx *core.Scope, count int) string {
+	return For(cx).MergeDuplicatesPartial(count)
+}
+
+// MergeDuplicatesPartial is the package's MergeDuplicatesPartial in the language of msgs.
+func (msgs Messages) MergeDuplicatesPartial(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesPartial(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].MergeDuplicatesPartial; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" item")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" items")
+			}
+			b.WriteString(" could not move to Trash")
+			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Eintrag konnte nicht in den Papierkorb verschoben werden")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Einträge konnten nicht in den Papierkorb verschoben werden")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" elemento no pudo moverse a la papelera")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" elementos no pudieron moverse a la papelera")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" élément n’a pas pu passer à la corbeille")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" éléments n’ont pas pu passer à la corbeille")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件をゴミ箱に移動できませんでした")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개를 휴지통으로 이동하지 못했습니다")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" item não pôde ir para a lixeira")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" itens não puderam ir para a lixeira")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" запись не удалось переместить в корзину")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записи не удалось переместить в корзину")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записей не удалось переместить в корзину")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" записи не удалось переместить в корзину")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 项无法移到回收站")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 項無法移至垃圾桶")
+			}
+			return b.String()
+		}
+	}
+}
+
+// MergedAuthenticatorKey says "Merged authenticator key"
+// in the language the app shows under cx.
+//
+// Name of the hidden custom field that holds the authenticator key of a duplicate login merged into another item that already had a different one. It becomes part of the item's text in the vault.
+func MergedAuthenticatorKey(cx *core.Scope) string { return For(cx).MergedAuthenticatorKey() }
+
+// MergedAuthenticatorKey is the package's MergedAuthenticatorKey in the language of msgs.
+func (msgs Messages) MergedAuthenticatorKey() string { return msgs.text(textMergedAuthenticatorKey) }
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {

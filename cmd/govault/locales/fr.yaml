@@ -821,6 +821,14 @@ vaultItems: Éléments du coffre
 healthDuplicates: Doublons
 bulkMoveStopped: Le déplacement ne s’est pas terminé
 bulkMoveMaybePartial: "{reason} Certains éléments se trouvent peut-être déjà dans le dossier."
+mergeDuplicates: Fusionner…
+mergeDuplicatesConfirm: Fusionner
+mergeDuplicatesTitle: Fusionner les doublons en un seul ?
+mergeDuplicatesMessage: « {name} » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de {count, plural, one {l’autre élément} other {les autres éléments}} lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.
+mergeDuplicatesDone: "{count, plural, one {# identifiant fusionné en un seul} other {# identifiants fusionnés en un seul}}"
+mergeDuplicatesFailed: Échec de la fusion
+mergeDuplicatesPartial: "{count, plural, one {# élément n’a pas pu passer à la corbeille} other {# éléments n’ont pas pu passer à la corbeille}}"
+mergedAuthenticatorKey: Clé d’authentification fusionnée
 
 # NSGo catalogs
 

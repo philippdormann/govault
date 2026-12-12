@@ -821,6 +821,14 @@ vaultItems: Itens do cofre
 healthDuplicates: Duplicados
 bulkMoveStopped: A movimentação não terminou
 bulkMoveMaybePartial: "{reason} Alguns itens podem já estar na pasta."
+mergeDuplicates: Mesclar…
+mergeDuplicatesConfirm: Mesclar
+mergeDuplicatesTitle: Mesclar duplicados em um só?
+mergeDuplicatesMessage: “{name}” é mantido, com sua senha. Os sites, notas e campos personalizados de {count, plural, one {o outro item} other {os outros itens}} são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.
+mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# logins mesclados em um só}}"
+mergeDuplicatesFailed: A mesclagem falhou
+mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
+mergedAuthenticatorKey: Chave de autenticação mesclada
 
 # NSGo catalogs
 

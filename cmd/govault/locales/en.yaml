@@ -1314,3 +1314,27 @@ bulkMoveStopped:
 bulkMoveMaybePartial:
   message: "{reason} Some items may already be in the folder."
   description: Detail of a move of selected items that failed partway; reason is the error.
+mergeDuplicates:
+  message: Merge…
+  description: Button in a Vault Health duplicate group that opens a confirmation to merge the group's logins into its newest one.
+mergeDuplicatesConfirm:
+  message: Merge
+  description: Button that confirms merging a Vault Health duplicate group into one login.
+mergeDuplicatesTitle:
+  message: Merge duplicates into one?
+  description: Title of the confirmation before merging a group of duplicate logins into one.
+mergeDuplicatesMessage:
+  message: "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
+  description: Confirmation before merging duplicate logins. name is the kept item's name; count is how many other items merge into it and move to Trash.
+mergeDuplicatesDone:
+  message: "{count, plural, one {# login merged into one} other {# logins merged into one}}"
+  description: Result of merging a group of duplicate logins into one. count is how many logins the group had.
+mergeDuplicatesFailed:
+  message: Merge failed
+  description: Title of the result when merging duplicate logins could not save the kept item, so nothing changed.
+mergeDuplicatesPartial:
+  message: "{count, plural, one {# item} other {# items}} could not move to Trash"
+  description: Title of the result when merging duplicate logins saved the kept item but some other items could not move to Trash.
+mergedAuthenticatorKey:
+  message: Merged authenticator key
+  description: Name of the hidden custom field that holds the authenticator key of a duplicate login merged into another item that already had a different one. It becomes part of the item's text in the vault.

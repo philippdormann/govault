@@ -821,6 +821,14 @@ vaultItems: Elementos de la caja fuerte
 healthDuplicates: Duplicados
 bulkMoveStopped: El traslado no finalizó
 bulkMoveMaybePartial: "{reason} Algunos elementos pueden estar ya en la carpeta."
+mergeDuplicates: Combinar…
+mergeDuplicatesConfirm: Combinar
+mergeDuplicatesTitle: ¿Combinar duplicados en uno solo?
+mergeDuplicatesMessage: «{name}» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de {count, plural, one {la otra entrada} other {las demás entradas}} se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.
+mergeDuplicatesDone: "{count, plural, one {# inicio de sesión combinado en uno} other {# inicios de sesión combinados en uno}}"
+mergeDuplicatesFailed: No se pudo combinar
+mergeDuplicatesPartial: "{count, plural, one {# elemento no pudo moverse a la papelera} other {# elementos no pudieron moverse a la papelera}}"
+mergedAuthenticatorKey: Clave de autenticación combinada
 
 # NSGo catalogs
 
