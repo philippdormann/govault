@@ -1668,6 +1668,7 @@ var Parameters = map[string][]string{
 	"StaleSince":                 {"year"},
 	"SwitchHTTPSMessage":         {"name", "new_", "old"},
 	"TrashExpiringSoon":          {"count"},
+	"WeakPasswordDetail":         {"reason"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -1800,6 +1801,7 @@ type Translation struct {
 	StaleSince                 func(year string) string
 	SwitchHTTPSMessage         func(name string, new_ string, old string) string
 	TrashExpiringSoon          func(count int) string
+	WeakPasswordDetail         func(reason string) string
 }
 
 var supplied = map[string]Translation{}
@@ -2458,6 +2460,7 @@ const (
 	textSwitchToHTTPSConfirm
 	textSwitchHTTPSTitle
 	textSwitchHTTPSDone
+	textExpiredCard
 	numTexts
 )
 
@@ -3116,6 +3119,7 @@ var keyOfText = [numTexts]string{
 	"switchToHTTPSConfirm",
 	"switchHTTPSTitle",
 	"switchHTTPSDone",
+	"expiredCard",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3771,7 +3775,8 @@ var textsEn = i18n.NewTexts(""+
 	"Switch to HTTPS…"+
 	"Switch to HTTPS"+
 	"Switch to HTTPS?"+
-	"Switched to HTTPS",
+	"Switched to HTTPS"+
+	"Expired card",
 	[]uint16{
 		25,
 		15,
@@ -4425,6 +4430,7 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		16,
 		17,
+		12,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -5080,7 +5086,8 @@ var textsDe = i18n.NewTexts(""+
 	"Auf HTTPS umstellen…"+
 	"Auf HTTPS umstellen"+
 	"Auf HTTPS umstellen?"+
-	"Auf HTTPS umgestellt",
+	"Auf HTTPS umgestellt"+
+	"Abgelaufene Karte",
 	[]uint16{
 		42,
 		23,
@@ -5734,6 +5741,7 @@ var textsDe = i18n.NewTexts(""+
 		19,
 		20,
 		20,
+		17,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6389,7 +6397,8 @@ var textsEs = i18n.NewTexts(""+
 	"Cambiar a HTTPS…"+
 	"Cambiar a HTTPS"+
 	"¿Cambiar a HTTPS?"+
-	"Cambiado a HTTPS",
+	"Cambiado a HTTPS"+
+	"Tarjeta caducada",
 	[]uint16{
 		35,
 		12,
@@ -7042,6 +7051,7 @@ var textsEs = i18n.NewTexts(""+
 		18,
 		15,
 		18,
+		16,
 		16,
 	})
 
@@ -7698,7 +7708,8 @@ var textsFr = i18n.NewTexts(""+
 	"Passer en HTTPS…"+
 	"Passer en HTTPS"+
 	"Passer en HTTPS ?"+
-	"Passage en HTTPS effectué",
+	"Passage en HTTPS effectué"+
+	"Carte expirée",
 	[]uint16{
 		41,
 		24,
@@ -8352,6 +8363,7 @@ var textsFr = i18n.NewTexts(""+
 		15,
 		17,
 		26,
+		14,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -9007,7 +9019,8 @@ var textsJa = i18n.NewTexts(""+
 	"HTTPSに切り替え…"+
 	"HTTPSに切り替え"+
 	"HTTPSに切り替えますか？"+
-	"HTTPSに切り替えました",
+	"HTTPSに切り替えました"+
+	"期限切れのカード",
 	[]uint16{
 		57,
 		30,
@@ -9661,6 +9674,7 @@ var textsJa = i18n.NewTexts(""+
 		20,
 		32,
 		29,
+		24,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -10316,7 +10330,8 @@ var textsKo = i18n.NewTexts(""+
 	"HTTPS로 전환…"+
 	"HTTPS로 전환"+
 	"HTTPS로 전환할까요?"+
-	"HTTPS로 전환했습니다",
+	"HTTPS로 전환했습니다"+
+	"만료된 카드",
 	[]uint16{
 		37,
 		16,
@@ -10970,6 +10985,7 @@ var textsKo = i18n.NewTexts(""+
 		15,
 		25,
 		27,
+		16,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -11625,7 +11641,8 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mudar para HTTPS…"+
 	"Mudar para HTTPS"+
 	"Mudar para HTTPS?"+
-	"Mudança para HTTPS concluída",
+	"Mudança para HTTPS concluída"+
+	"Cartão expirado",
 	[]uint16{
 		37,
 		13,
@@ -12279,6 +12296,7 @@ var textsPtBR = i18n.NewTexts(""+
 		16,
 		17,
 		30,
+		16,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -12934,7 +12952,8 @@ var textsRu = i18n.NewTexts(""+
 	"Переключить на HTTPS…"+
 	"Переключить на HTTPS"+
 	"Переключить на HTTPS?"+
-	"Переключено на HTTPS",
+	"Переключено на HTTPS"+
+	"Карта с истёкшим сроком",
 	[]uint16{
 		86,
 		35,
@@ -13588,6 +13607,7 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		34,
 		33,
+		43,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -14243,7 +14263,8 @@ var textsZhHans = i18n.NewTexts(""+
 	"切换到 HTTPS…"+
 	"切换到 HTTPS"+
 	"切换到 HTTPS？"+
-	"已切换到 HTTPS",
+	"已切换到 HTTPS"+
+	"已过期的卡片",
 	[]uint16{
 		39,
 		15,
@@ -14895,6 +14916,7 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		18,
 		15,
+		18,
 		18,
 		18,
 	})
@@ -15552,7 +15574,8 @@ var textsZhHant = i18n.NewTexts(""+
 	"切換到 HTTPS…"+
 	"切換到 HTTPS"+
 	"切換到 HTTPS？"+
-	"已切換到 HTTPS",
+	"已切換到 HTTPS"+
+	"已過期的卡片",
 	[]uint16{
 		39,
 		15,
@@ -16206,6 +16229,7 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		18,
 		18,
+		18,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -16649,6 +16673,9 @@ func Supply(lang string, t Translation) {
 	}
 	if t.TrashExpiringSoon != nil {
 		s.TrashExpiringSoon = t.TrashExpiringSoon
+	}
+	if t.WeakPasswordDetail != nil {
+		s.WeakPasswordDetail = t.WeakPasswordDetail
 	}
 	supplied[lang] = s
 	Catalog.Add(lang)
@@ -32520,6 +32547,57 @@ func (msgs Messages) TrashExpiringSoon(count int) string {
 		}
 	}
 }
+
+// WeakPasswordDetail says "Weak password: {reason}"
+// in the language the app shows under cx.
+//
+// Warning under a login's password in its detail pane when the password is weak. reason says why, such as a weakness reason from Vault Health; it never holds the password itself.
+func WeakPasswordDetail(cx *core.Scope, reason string) string {
+	return For(cx).WeakPasswordDetail(reason)
+}
+
+// WeakPasswordDetail is the package's WeakPasswordDetail in the language of msgs.
+func (msgs Messages) WeakPasswordDetail(reason string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.WeakPasswordDetail(reason))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].WeakPasswordDetail; f != nil {
+			return f(reason)
+		}
+		switch lang {
+		case "", "en":
+			return "Weak password: " + msgs.arg(reason)
+		case "de":
+			return "Schwaches Passwort: " + reason
+		case "es":
+			return "Contraseña débil: " + reason
+		case "fr":
+			return "Mot de passe faible : " + reason
+		case "ja":
+			return "弱いパスワード：" + reason
+		case "ko":
+			return "약한 비밀번호: " + reason
+		case "pt-BR":
+			return "Senha fraca: " + reason
+		case "ru":
+			return "Слабый пароль: " + reason
+		case "zh-Hans":
+			return "弱密码：" + reason
+		case "zh-Hant":
+			return "弱密碼：" + reason
+		}
+	}
+}
+
+// ExpiredCard says "Expired card"
+// in the language the app shows under cx.
+//
+// Accessibility name of the small calendar icon on a vault list row whose card has expired.
+func ExpiredCard(cx *core.Scope) string { return For(cx).ExpiredCard() }
+
+// ExpiredCard is the package's ExpiredCard in the language of msgs.
+func (msgs Messages) ExpiredCard() string { return msgs.text(textExpiredCard) }
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {

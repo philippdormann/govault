@@ -844,6 +844,8 @@ switchHTTPSTitle: Passer en HTTPS ?
 switchHTTPSMessage: « {name} » utilisera {new} au lieu de {old}. Si le site ne propose pas HTTPS, la connexion risque de ne plus fonctionner. Vous pourrez revenir en arrière dans l’éditeur à tout moment.
 switchHTTPSDone: Passage en HTTPS effectué
 trashExpiringSoon: "{count, plural, one {# élément dans la corbeille sera bientôt supprimé définitivement} other {# éléments dans la corbeille seront bientôt supprimés définitivement}}"
+weakPasswordDetail: "Mot de passe faible : {reason}"
+expiredCard: Carte expirée
 
 # NSGo catalogs
 

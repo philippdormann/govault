@@ -1383,3 +1383,9 @@ switchHTTPSDone:
 trashExpiringSoon:
   message: "{count, plural, one {# item in Trash will be deleted permanently soon} other {# items in Trash will be deleted permanently soon}}"
   description: Notice in the Trash list when items have sat in Trash long enough that the server will delete them permanently within days. count is how many items that covers.
+weakPasswordDetail:
+  message: "Weak password: {reason}"
+  description: Warning under a login's password in its detail pane when the password is weak. reason says why, such as a weakness reason from Vault Health; it never holds the password itself.
+expiredCard:
+  message: Expired card
+  description: Accessibility name of the small calendar icon on a vault list row whose card has expired.

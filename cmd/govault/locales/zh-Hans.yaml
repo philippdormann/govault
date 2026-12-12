@@ -844,3 +844,5 @@ switchHTTPSTitle: 切换到 HTTPS？
 switchHTTPSMessage: “{name}”将使用 {new} 而非 {old}。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。
 switchHTTPSDone: 已切换到 HTTPS
 trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永久删除}}"
+weakPasswordDetail: "弱密码：{reason}"
+expiredCard: 已过期的卡片
