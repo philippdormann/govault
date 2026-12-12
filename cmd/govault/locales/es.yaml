@@ -829,6 +829,21 @@ mergeDuplicatesDone: "{count, plural, one {# inicio de sesión combinado en uno}
 mergeDuplicatesFailed: No se pudo combinar
 mergeDuplicatesPartial: "{count, plural, one {# elemento no pudo moverse a la papelera} other {# elementos no pudieron moverse a la papelera}}"
 mergedAuthenticatorKey: Clave de autenticación combinada
+healthNoAuthenticator: Sin clave de autenticación
+healthIncomplete: Inicios de sesión incompletos
+healthStale: Contraseñas antiguas
+weaknessPersonal: Contiene el usuario o el sitio web
+incompleteNoPassword: Sin contraseña
+incompleteNoWebsite: Sin sitio web
+incompleteNoPasswordOrWebsite: Sin contraseña ni sitio web
+staleSince: "Sin cambios desde {year}"
+healthNewPassword: Nueva contraseña
+switchToHTTPS: Cambiar a HTTPS…
+switchToHTTPSConfirm: Cambiar a HTTPS
+switchHTTPSTitle: ¿Cambiar a HTTPS?
+switchHTTPSMessage: «{name}» usará {new} en lugar de {old}. Si el sitio no ofrece HTTPS, es posible que el inicio de sesión deje de funcionar. Puedes revertirlo en el editor cuando quieras.
+switchHTTPSDone: Cambiado a HTTPS
+trashExpiringSoon: "{count, plural, one {# elemento en la papelera se eliminará permanentemente pronto} other {# elementos en la papelera se eliminarán permanentemente pronto}}"
 
 # NSGo catalogs
 

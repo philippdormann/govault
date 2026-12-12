@@ -829,6 +829,21 @@ mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# 
 mergeDuplicatesFailed: A mesclagem falhou
 mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
 mergedAuthenticatorKey: Chave de autenticação mesclada
+healthNoAuthenticator: Sem chave de autenticação
+healthIncomplete: Logins incompletos
+healthStale: Senhas antigas
+weaknessPersonal: Contém o nome de usuário ou o site
+incompleteNoPassword: Sem senha
+incompleteNoWebsite: Sem site
+incompleteNoPasswordOrWebsite: Sem senha nem site
+staleSince: "Sem alterações desde {year}"
+healthNewPassword: Nova senha
+switchToHTTPS: Mudar para HTTPS…
+switchToHTTPSConfirm: Mudar para HTTPS
+switchHTTPSTitle: Mudar para HTTPS?
+switchHTTPSMessage: “{name}” usará {new} em vez de {old}. Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser.
+switchHTTPSDone: Mudança para HTTPS concluída
+trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
 
 # NSGo catalogs
 

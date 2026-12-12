@@ -829,6 +829,21 @@ mergeDuplicatesDone: "{count, plural, one {# запись объединена �
 mergeDuplicatesFailed: Не удалось объединить
 mergeDuplicatesPartial: "{count, plural, one {# запись не удалось переместить в корзину} few {# записи не удалось переместить в корзину} many {# записей не удалось переместить в корзину} other {# записи не удалось переместить в корзину}}"
 mergedAuthenticatorKey: Объединённый ключ аутентификатора
+healthNoAuthenticator: Нет ключа аутентификатора
+healthIncomplete: Неполные логины
+healthStale: Устаревшие пароли
+weaknessPersonal: Содержит имя пользователя или сайт
+incompleteNoPassword: Нет пароля
+incompleteNoWebsite: Нет сайта
+incompleteNoPasswordOrWebsite: Нет ни пароля, ни сайта
+staleSince: "Не менялся с {year} года"
+healthNewPassword: Новый пароль
+switchToHTTPS: Переключить на HTTPS…
+switchToHTTPSConfirm: Переключить на HTTPS
+switchHTTPSTitle: Переключить на HTTPS?
+switchHTTPSMessage: «{name}» будет использовать {new} вместо {old}. Если сайт не поддерживает HTTPS, вход на него может перестать работать. В любой момент можно вернуть как было в редакторе.
+switchHTTPSDone: Переключено на HTTPS
+trashExpiringSoon: "{count, plural, one {# элемент в корзине скоро будет удалён окончательно} few {# элемента в корзине скоро будут удалены окончательно} many {# элементов в корзине скоро будут удалены окончательно} other {# элемента в корзине скоро будут удалены окончательно}}"
 
 # NSGo catalogs
 
