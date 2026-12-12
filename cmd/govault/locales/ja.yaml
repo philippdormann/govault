@@ -829,6 +829,21 @@ mergeDuplicatesDone: "{count, plural, other {# 件のログインを1つに統�
 mergeDuplicatesFailed: 統合に失敗しました
 mergeDuplicatesPartial: "{count, plural, other {# 件をゴミ箱に移動できませんでした}}"
 mergedAuthenticatorKey: 統合された認証キー
+healthNoAuthenticator: 認証キーなし
+healthIncomplete: 不完全なログイン
+healthStale: 古いパスワード
+weaknessPersonal: ユーザー名またはウェブサイトを含む
+incompleteNoPassword: パスワードなし
+incompleteNoWebsite: ウェブサイトなし
+incompleteNoPasswordOrWebsite: パスワードもウェブサイトもなし
+staleSince: "{year}年から変更なし"
+healthNewPassword: 新しいパスワード
+switchToHTTPS: HTTPSに切り替え…
+switchToHTTPSConfirm: HTTPSに切り替え
+switchHTTPSTitle: HTTPSに切り替えますか？
+switchHTTPSMessage: 「{name}」は{old}の代わりに{new}を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。
+switchHTTPSDone: HTTPSに切り替えました
+trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全に削除されます}}"
 
 # NSGo catalogs
 

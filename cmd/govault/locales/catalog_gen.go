@@ -1665,6 +1665,9 @@ var Parameters = map[string][]string{
 	"MergeDuplicatesMessage":     {"name", "count"},
 	"MergeDuplicatesDone":        {"count"},
 	"MergeDuplicatesPartial":     {"count"},
+	"StaleSince":                 {"year"},
+	"SwitchHTTPSMessage":         {"name", "new_", "old"},
+	"TrashExpiringSoon":          {"count"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -1794,6 +1797,9 @@ type Translation struct {
 	MergeDuplicatesMessage     func(name string, count int) string
 	MergeDuplicatesDone        func(count int) string
 	MergeDuplicatesPartial     func(count int) string
+	StaleSince                 func(year string) string
+	SwitchHTTPSMessage         func(name string, new_ string, old string) string
+	TrashExpiringSoon          func(count int) string
 }
 
 var supplied = map[string]Translation{}
@@ -2440,6 +2446,18 @@ const (
 	textMergeDuplicatesTitle
 	textMergeDuplicatesFailed
 	textMergedAuthenticatorKey
+	textHealthNoAuthenticator
+	textHealthIncomplete
+	textHealthStale
+	textWeaknessPersonal
+	textIncompleteNoPassword
+	textIncompleteNoWebsite
+	textIncompleteNoPasswordOrWebsite
+	textHealthNewPassword
+	textSwitchToHTTPS
+	textSwitchToHTTPSConfirm
+	textSwitchHTTPSTitle
+	textSwitchHTTPSDone
 	numTexts
 )
 
@@ -3086,6 +3104,18 @@ var keyOfText = [numTexts]string{
 	"mergeDuplicatesTitle",
 	"mergeDuplicatesFailed",
 	"mergedAuthenticatorKey",
+	"healthNoAuthenticator",
+	"healthIncomplete",
+	"healthStale",
+	"weaknessPersonal",
+	"incompleteNoPassword",
+	"incompleteNoWebsite",
+	"incompleteNoPasswordOrWebsite",
+	"healthNewPassword",
+	"switchToHTTPS",
+	"switchToHTTPSConfirm",
+	"switchHTTPSTitle",
+	"switchHTTPSDone",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3729,7 +3759,19 @@ var textsEn = i18n.NewTexts(""+
 	"Merge"+
 	"Merge duplicates into one?"+
 	"Merge failed"+
-	"Merged authenticator key",
+	"Merged authenticator key"+
+	"No authenticator key"+
+	"Incomplete logins"+
+	"Stale passwords"+
+	"Contains the username or website"+
+	"No password"+
+	"No website"+
+	"No password or website"+
+	"New password"+
+	"Switch to HTTPS…"+
+	"Switch to HTTPS"+
+	"Switch to HTTPS?"+
+	"Switched to HTTPS",
 	[]uint16{
 		25,
 		15,
@@ -4371,6 +4413,18 @@ var textsEn = i18n.NewTexts(""+
 		26,
 		12,
 		24,
+		20,
+		17,
+		15,
+		32,
+		11,
+		10,
+		22,
+		12,
+		18,
+		15,
+		16,
+		17,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -5014,7 +5068,19 @@ var textsDe = i18n.NewTexts(""+
 	"Zusammenführen"+
 	"Duplikate zu einem Eintrag zusammenführen?"+
 	"Zusammenführen fehlgeschlagen"+
-	"Zusammengeführter Authenticator-Schlüssel",
+	"Zusammengeführter Authenticator-Schlüssel"+
+	"Kein Authenticator-Schlüssel"+
+	"Unvollständige Zugangsdaten"+
+	"Veraltete Passwörter"+
+	"Enthält den Nutzernamen oder die Website"+
+	"Kein Passwort"+
+	"Keine Website"+
+	"Kein Passwort und keine Website"+
+	"Neues Passwort"+
+	"Auf HTTPS umstellen…"+
+	"Auf HTTPS umstellen"+
+	"Auf HTTPS umstellen?"+
+	"Auf HTTPS umgestellt",
 	[]uint16{
 		42,
 		23,
@@ -5656,6 +5722,18 @@ var textsDe = i18n.NewTexts(""+
 		43,
 		30,
 		43,
+		29,
+		28,
+		21,
+		41,
+		13,
+		13,
+		31,
+		14,
+		22,
+		19,
+		20,
+		20,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6299,7 +6377,19 @@ var textsEs = i18n.NewTexts(""+
 	"Combinar"+
 	"¿Combinar duplicados en uno solo?"+
 	"No se pudo combinar"+
-	"Clave de autenticación combinada",
+	"Clave de autenticación combinada"+
+	"Sin clave de autenticación"+
+	"Inicios de sesión incompletos"+
+	"Contraseñas antiguas"+
+	"Contiene el usuario o el sitio web"+
+	"Sin contraseña"+
+	"Sin sitio web"+
+	"Sin contraseña ni sitio web"+
+	"Nueva contraseña"+
+	"Cambiar a HTTPS…"+
+	"Cambiar a HTTPS"+
+	"¿Cambiar a HTTPS?"+
+	"Cambiado a HTTPS",
 	[]uint16{
 		35,
 		12,
@@ -6941,6 +7031,18 @@ var textsEs = i18n.NewTexts(""+
 		34,
 		19,
 		33,
+		27,
+		30,
+		21,
+		34,
+		15,
+		13,
+		28,
+		17,
+		18,
+		15,
+		18,
+		16,
 	})
 
 // textsFr are the messages without arguments in fr.
@@ -7584,7 +7686,19 @@ var textsFr = i18n.NewTexts(""+
 	"Fusionner"+
 	"Fusionner les doublons en un seul ?"+
 	"Échec de la fusion"+
-	"Clé d’authentification fusionnée",
+	"Clé d’authentification fusionnée"+
+	"Aucune clé d’authentification"+
+	"Identifiants incomplets"+
+	"Mots de passe anciens"+
+	"Contient le nom d’utilisateur ou le site web"+
+	"Aucun mot de passe"+
+	"Aucun site web"+
+	"Ni mot de passe ni site web"+
+	"Nouveau mot de passe"+
+	"Passer en HTTPS…"+
+	"Passer en HTTPS"+
+	"Passer en HTTPS ?"+
+	"Passage en HTTPS effectué",
 	[]uint16{
 		41,
 		24,
@@ -8226,6 +8340,18 @@ var textsFr = i18n.NewTexts(""+
 		35,
 		19,
 		36,
+		32,
+		23,
+		21,
+		46,
+		18,
+		14,
+		27,
+		20,
+		18,
+		15,
+		17,
+		26,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -8869,7 +8995,19 @@ var textsJa = i18n.NewTexts(""+
 	"統合"+
 	"重複を1つに統合しますか？"+
 	"統合に失敗しました"+
-	"統合された認証キー",
+	"統合された認証キー"+
+	"認証キーなし"+
+	"不完全なログイン"+
+	"古いパスワード"+
+	"ユーザー名またはウェブサイトを含む"+
+	"パスワードなし"+
+	"ウェブサイトなし"+
+	"パスワードもウェブサイトもなし"+
+	"新しいパスワード"+
+	"HTTPSに切り替え…"+
+	"HTTPSに切り替え"+
+	"HTTPSに切り替えますか？"+
+	"HTTPSに切り替えました",
 	[]uint16{
 		57,
 		30,
@@ -9511,6 +9649,18 @@ var textsJa = i18n.NewTexts(""+
 		37,
 		27,
 		27,
+		18,
+		24,
+		21,
+		51,
+		21,
+		24,
+		45,
+		24,
+		23,
+		20,
+		32,
+		29,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -10154,7 +10304,19 @@ var textsKo = i18n.NewTexts(""+
 	"병합"+
 	"중복 항목을 하나로 병합할까요?"+
 	"병합 실패"+
-	"병합된 인증기",
+	"병합된 인증기"+
+	"인증기 없음"+
+	"불완전한 로그인"+
+	"오래된 비밀번호"+
+	"사용자 이름 또는 웹사이트 포함"+
+	"비밀번호 없음"+
+	"웹사이트 없음"+
+	"비밀번호도 웹사이트도 없음"+
+	"새 비밀번호"+
+	"HTTPS로 전환…"+
+	"HTTPS로 전환"+
+	"HTTPS로 전환할까요?"+
+	"HTTPS로 전환했습니다",
 	[]uint16{
 		37,
 		16,
@@ -10796,6 +10958,18 @@ var textsKo = i18n.NewTexts(""+
 		43,
 		13,
 		19,
+		16,
+		22,
+		22,
+		43,
+		19,
+		19,
+		38,
+		16,
+		18,
+		15,
+		25,
+		27,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -11439,7 +11613,19 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mesclar"+
 	"Mesclar duplicados em um só?"+
 	"A mesclagem falhou"+
-	"Chave de autenticação mesclada",
+	"Chave de autenticação mesclada"+
+	"Sem chave de autenticação"+
+	"Logins incompletos"+
+	"Senhas antigas"+
+	"Contém o nome de usuário ou o site"+
+	"Sem senha"+
+	"Sem site"+
+	"Sem senha nem site"+
+	"Nova senha"+
+	"Mudar para HTTPS…"+
+	"Mudar para HTTPS"+
+	"Mudar para HTTPS?"+
+	"Mudança para HTTPS concluída",
 	[]uint16{
 		37,
 		13,
@@ -12081,6 +12267,18 @@ var textsPtBR = i18n.NewTexts(""+
 		29,
 		18,
 		32,
+		27,
+		18,
+		14,
+		36,
+		9,
+		8,
+		18,
+		10,
+		19,
+		16,
+		17,
+		30,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -12724,7 +12922,19 @@ var textsRu = i18n.NewTexts(""+
 	"Объединить"+
 	"Объединить дубликаты в одну запись?"+
 	"Не удалось объединить"+
-	"Объединённый ключ аутентификатора",
+	"Объединённый ключ аутентификатора"+
+	"Нет ключа аутентификатора"+
+	"Неполные логины"+
+	"Устаревшие пароли"+
+	"Содержит имя пользователя или сайт"+
+	"Нет пароля"+
+	"Нет сайта"+
+	"Нет ни пароля, ни сайта"+
+	"Новый пароль"+
+	"Переключить на HTTPS…"+
+	"Переключить на HTTPS"+
+	"Переключить на HTTPS?"+
+	"Переключено на HTTPS",
 	[]uint16{
 		86,
 		35,
@@ -13366,6 +13576,18 @@ var textsRu = i18n.NewTexts(""+
 		65,
 		40,
 		64,
+		48,
+		29,
+		33,
+		64,
+		19,
+		17,
+		41,
+		23,
+		36,
+		33,
+		34,
+		33,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -14009,7 +14231,19 @@ var textsZhHans = i18n.NewTexts(""+
 	"合并"+
 	"将重复项合并为一项？"+
 	"合并失败"+
-	"合并的验证器密钥",
+	"合并的验证器密钥"+
+	"无验证器密钥"+
+	"不完整的登录"+
+	"陈旧密码"+
+	"包含用户名或网站"+
+	"无密码"+
+	"无网站"+
+	"无密码也无网站"+
+	"新密码"+
+	"切换到 HTTPS…"+
+	"切换到 HTTPS"+
+	"切换到 HTTPS？"+
+	"已切换到 HTTPS",
 	[]uint16{
 		39,
 		15,
@@ -14651,6 +14885,18 @@ var textsZhHans = i18n.NewTexts(""+
 		30,
 		12,
 		24,
+		18,
+		18,
+		12,
+		24,
+		9,
+		9,
+		21,
+		9,
+		18,
+		15,
+		18,
+		18,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
@@ -15294,7 +15540,19 @@ var textsZhHant = i18n.NewTexts(""+
 	"合併"+
 	"將重複項目合併為一項？"+
 	"合併失敗"+
-	"合併的驗證器金鑰",
+	"合併的驗證器金鑰"+
+	"無驗證器金鑰"+
+	"不完整的登入"+
+	"陳舊密碼"+
+	"包含使用者名稱或網站"+
+	"無密碼"+
+	"無網站"+
+	"無密碼也無網站"+
+	"新密碼"+
+	"切換到 HTTPS…"+
+	"切換到 HTTPS"+
+	"切換到 HTTPS？"+
+	"已切換到 HTTPS",
 	[]uint16{
 		39,
 		15,
@@ -15936,6 +16194,18 @@ var textsZhHant = i18n.NewTexts(""+
 		33,
 		12,
 		24,
+		18,
+		18,
+		12,
+		30,
+		9,
+		9,
+		21,
+		9,
+		18,
+		15,
+		18,
+		18,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -16370,6 +16640,15 @@ func Supply(lang string, t Translation) {
 	}
 	if t.MergeDuplicatesPartial != nil {
 		s.MergeDuplicatesPartial = t.MergeDuplicatesPartial
+	}
+	if t.StaleSince != nil {
+		s.StaleSince = t.StaleSince
+	}
+	if t.SwitchHTTPSMessage != nil {
+		s.SwitchHTTPSMessage = t.SwitchHTTPSMessage
+	}
+	if t.TrashExpiringSoon != nil {
+		s.TrashExpiringSoon = t.TrashExpiringSoon
 	}
 	supplied[lang] = s
 	Catalog.Add(lang)
@@ -31919,6 +32198,328 @@ func MergedAuthenticatorKey(cx *core.Scope) string { return For(cx).MergedAuthen
 
 // MergedAuthenticatorKey is the package's MergedAuthenticatorKey in the language of msgs.
 func (msgs Messages) MergedAuthenticatorKey() string { return msgs.text(textMergedAuthenticatorKey) }
+
+// HealthNoAuthenticator says "No authenticator key"
+// in the language the app shows under cx.
+//
+// Vault Health tile and section listing logins with neither an authenticator key (TOTP) nor a passkey; keep it short like the other tiles.
+func HealthNoAuthenticator(cx *core.Scope) string { return For(cx).HealthNoAuthenticator() }
+
+// HealthNoAuthenticator is the package's HealthNoAuthenticator in the language of msgs.
+func (msgs Messages) HealthNoAuthenticator() string { return msgs.text(textHealthNoAuthenticator) }
+
+// HealthIncomplete says "Incomplete logins"
+// in the language the app shows under cx.
+//
+// Vault Health tile and section listing logins with no password, no website, or neither.
+func HealthIncomplete(cx *core.Scope) string { return For(cx).HealthIncomplete() }
+
+// HealthIncomplete is the package's HealthIncomplete in the language of msgs.
+func (msgs Messages) HealthIncomplete() string { return msgs.text(textHealthIncomplete) }
+
+// HealthStale says "Stale passwords"
+// in the language the app shows under cx.
+//
+// Vault Health tile and section listing logins whose password has not changed for five or more years.
+func HealthStale(cx *core.Scope) string { return For(cx).HealthStale() }
+
+// HealthStale is the package's HealthStale in the language of msgs.
+func (msgs Messages) HealthStale() string { return msgs.text(textHealthStale) }
+
+// WeaknessPersonal says "Contains the username or website"
+// in the language the app shows under cx.
+//
+// Why a password is weak in Vault Health — it contains the login's username, part of it, or the site's name.
+func WeaknessPersonal(cx *core.Scope) string { return For(cx).WeaknessPersonal() }
+
+// WeaknessPersonal is the package's WeaknessPersonal in the language of msgs.
+func (msgs Messages) WeaknessPersonal() string { return msgs.text(textWeaknessPersonal) }
+
+// IncompleteNoPassword says "No password"
+// in the language the app shows under cx.
+//
+// Detail of an incomplete login in Vault Health that has a website but no password.
+func IncompleteNoPassword(cx *core.Scope) string { return For(cx).IncompleteNoPassword() }
+
+// IncompleteNoPassword is the package's IncompleteNoPassword in the language of msgs.
+func (msgs Messages) IncompleteNoPassword() string { return msgs.text(textIncompleteNoPassword) }
+
+// IncompleteNoWebsite says "No website"
+// in the language the app shows under cx.
+//
+// Detail of an incomplete login in Vault Health that has a password but no website.
+func IncompleteNoWebsite(cx *core.Scope) string { return For(cx).IncompleteNoWebsite() }
+
+// IncompleteNoWebsite is the package's IncompleteNoWebsite in the language of msgs.
+func (msgs Messages) IncompleteNoWebsite() string { return msgs.text(textIncompleteNoWebsite) }
+
+// IncompleteNoPasswordOrWebsite says "No password or website"
+// in the language the app shows under cx.
+//
+// Detail of an incomplete login in Vault Health that has neither a password nor a website.
+func IncompleteNoPasswordOrWebsite(cx *core.Scope) string {
+	return For(cx).IncompleteNoPasswordOrWebsite()
+}
+
+// IncompleteNoPasswordOrWebsite is the package's IncompleteNoPasswordOrWebsite in the language of msgs.
+func (msgs Messages) IncompleteNoPasswordOrWebsite() string {
+	return msgs.text(textIncompleteNoPasswordOrWebsite)
+}
+
+// StaleSince says "Unchanged since {year}"
+// in the language the app shows under cx.
+//
+// Detail of a stale password in Vault Health. year is the year the password was last set.
+func StaleSince(cx *core.Scope, year string) string { return For(cx).StaleSince(year) }
+
+// StaleSince is the package's StaleSince in the language of msgs.
+func (msgs Messages) StaleSince(year string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.StaleSince(year))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].StaleSince; f != nil {
+			return f(year)
+		}
+		switch lang {
+		case "", "en":
+			return "Unchanged since " + msgs.arg(year)
+		case "de":
+			return "Seit " + year + " unverändert"
+		case "es":
+			return "Sin cambios desde " + year
+		case "fr":
+			return "Inchangé depuis " + year
+		case "ja":
+			return year + "年から変更なし"
+		case "ko":
+			return year + "년 이후 변경 없음"
+		case "pt-BR":
+			return "Sem alterações desde " + year
+		case "ru":
+			return "Не менялся с " + year + " года"
+		case "zh-Hans":
+			return "自 " + year + " 年以来未更改"
+		case "zh-Hant":
+			return "自 " + year + " 年以來未變更"
+		}
+	}
+}
+
+// HealthNewPassword says "New password"
+// in the language the app shows under cx.
+//
+// Button on a Vault Health row for a weak, reused or stale login. It opens the editor with a newly generated password filled in.
+func HealthNewPassword(cx *core.Scope) string { return For(cx).HealthNewPassword() }
+
+// HealthNewPassword is the package's HealthNewPassword in the language of msgs.
+func (msgs Messages) HealthNewPassword() string { return msgs.text(textHealthNewPassword) }
+
+// SwitchToHTTPS says "Switch to HTTPS…"
+// in the language the app shows under cx.
+//
+// Button on an unsecured login in Vault Health. It opens a confirmation to change the login's websites from http to https.
+func SwitchToHTTPS(cx *core.Scope) string { return For(cx).SwitchToHTTPS() }
+
+// SwitchToHTTPS is the package's SwitchToHTTPS in the language of msgs.
+func (msgs Messages) SwitchToHTTPS() string { return msgs.text(textSwitchToHTTPS) }
+
+// SwitchToHTTPSConfirm says "Switch to HTTPS"
+// in the language the app shows under cx.
+//
+// Button that confirms changing an unsecured login's websites from http to https.
+func SwitchToHTTPSConfirm(cx *core.Scope) string { return For(cx).SwitchToHTTPSConfirm() }
+
+// SwitchToHTTPSConfirm is the package's SwitchToHTTPSConfirm in the language of msgs.
+func (msgs Messages) SwitchToHTTPSConfirm() string { return msgs.text(textSwitchToHTTPSConfirm) }
+
+// SwitchHTTPSTitle says "Switch to HTTPS?"
+// in the language the app shows under cx.
+//
+// Title of the confirmation before changing an unsecured login's websites to HTTPS.
+func SwitchHTTPSTitle(cx *core.Scope) string { return For(cx).SwitchHTTPSTitle() }
+
+// SwitchHTTPSTitle is the package's SwitchHTTPSTitle in the language of msgs.
+func (msgs Messages) SwitchHTTPSTitle() string { return msgs.text(textSwitchHTTPSTitle) }
+
+// SwitchHTTPSMessage says "“{name}” will use {new} instead of {old}. If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
+// in the language the app shows under cx.
+//
+// Confirmation before switching an unsecured login to HTTPS. name is the item's name; old and new are its insecure website and the HTTPS version.
+func SwitchHTTPSMessage(cx *core.Scope, name string, new_ string, old string) string {
+	return For(cx).SwitchHTTPSMessage(name, new_, old)
+}
+
+// SwitchHTTPSMessage is the package's SwitchHTTPSMessage in the language of msgs.
+func (msgs Messages) SwitchHTTPSMessage(name string, new_ string, old string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SwitchHTTPSMessage(name, new_, old))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].SwitchHTTPSMessage; f != nil {
+			return f(name, new_, old)
+		}
+		switch lang {
+		case "", "en":
+			return "“" + msgs.arg(name) + "” will use " + msgs.arg(new_) + " instead of " + msgs.arg(old) + ". If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
+		case "de":
+			return "„" + name + "“ wird " + new_ + " anstelle von " + old + " verwenden. Wenn die Website kein HTTPS anbietet, funktioniert die Anmeldung dort möglicherweise nicht mehr. Du kannst dies jederzeit im Editor zurückändern."
+		case "es":
+			return "«" + name + "» usará " + new_ + " en lugar de " + old + ". Si el sitio no ofrece HTTPS, es posible que el inicio de sesión deje de funcionar. Puedes revertirlo en el editor cuando quieras."
+		case "fr":
+			return "« " + name + " » utilisera " + new_ + " au lieu de " + old + ". Si le site ne propose pas HTTPS, la connexion risque de ne plus fonctionner. Vous pourrez revenir en arrière dans l’éditeur à tout moment."
+		case "ja":
+			return "「" + name + "」は" + old + "の代わりに" + new_ + "を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。"
+		case "ko":
+			return "“" + name + "”은(는) " + old + " 대신 " + new_ + "을(를) 사용합니다. 웹사이트가 HTTPS를 제공하지 않으면 로그인이 중단될 수 있습니다. 편집기에서 언제든 되돌릴 수 있습니다."
+		case "pt-BR":
+			return "“" + name + "” usará " + new_ + " em vez de " + old + ". Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser."
+		case "ru":
+			return "«" + name + "» будет использовать " + new_ + " вместо " + old + ". Если сайт не поддерживает HTTPS, вход на него может перестать работать. В любой момент можно вернуть как было в редакторе."
+		case "zh-Hans":
+			return "“" + name + "”将使用 " + new_ + " 而非 " + old + "。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。"
+		case "zh-Hant":
+			return "「" + name + "」將使用 " + new_ + " 而非 " + old + "。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。"
+		}
+	}
+}
+
+// SwitchHTTPSDone says "Switched to HTTPS"
+// in the language the app shows under cx.
+//
+// Result of switching an unsecured login's websites to HTTPS.
+func SwitchHTTPSDone(cx *core.Scope) string { return For(cx).SwitchHTTPSDone() }
+
+// SwitchHTTPSDone is the package's SwitchHTTPSDone in the language of msgs.
+func (msgs Messages) SwitchHTTPSDone() string { return msgs.text(textSwitchHTTPSDone) }
+
+// TrashExpiringSoon says "{count, plural, one {# item in Trash will be deleted permanently soon} other {# items in Trash will be deleted permanently soon}}"
+// in the language the app shows under cx.
+//
+// Notice in the Trash list when items have sat in Trash long enough that the server will delete them permanently within days. count is how many items that covers.
+func TrashExpiringSoon(cx *core.Scope, count int) string { return For(cx).TrashExpiringSoon(count) }
+
+// TrashExpiringSoon is the package's TrashExpiringSoon in the language of msgs.
+func (msgs Messages) TrashExpiringSoon(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TrashExpiringSoon(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].TrashExpiringSoon; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" item in Trash will be deleted permanently soon")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" items in Trash will be deleted permanently soon")
+			}
+			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Eintrag im Papierkorb wird bald endgültig gelöscht")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Einträge im Papierkorb werden bald endgültig gelöscht")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" elemento en la papelera se eliminará permanentemente pronto")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" elementos en la papelera se eliminarán permanentemente pronto")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" élément dans la corbeille sera bientôt supprimé définitivement")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" éléments dans la corbeille seront bientôt supprimés définitivement")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString("ゴミ箱の")
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString("件はまもなく完全に削除されます")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString("휴지통의 항목 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개가 곧 완전히 삭제됩니다")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" item na lixeira será excluído permanentemente em breve")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" itens na lixeira serão excluídos permanentemente em breve")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" элемент в корзине скоро будет удалён окончательно")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" элемента в корзине скоро будут удалены окончательно")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" элементов в корзине скоро будут удалены окончательно")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" элемента в корзине скоро будут удалены окончательно")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString("回收站中的 ")
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 项将很快被永久删除")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString("垃圾桶中的 ")
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 項將很快被永久刪除")
+			}
+			return b.String()
+		}
+	}
+}
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {
