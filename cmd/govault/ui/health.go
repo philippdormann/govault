@@ -5,6 +5,7 @@ import (
 
 	"github.com/nsgo-dev/nsgo/core"
 	"github.com/nsgo-dev/nsgo/icons/lucide"
+	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/health"
 )
@@ -85,6 +86,7 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					if !show(HealthDuplicates) {
 						break
 					}
+					group := g
 					title := ""
 					if i == 0 {
 						title = locales.DuplicateLogins(cx)
@@ -93,11 +95,28 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					if g.Username == "" {
 						header = locales.DuplicateGroupNoUsername(cx, g.Site, len(g.Items))
 					}
+					ids := make([]string, 0, len(g.Items))
+					for _, it := range g.Items {
+						ids = append(ids, it.CipherID)
+					}
 					blocks = append(blocks, section(title, core.View{
 						TestID: "health-duplicate-group",
 						Class:  "gap-1.5",
 						Children: []core.Node{
-							core.Text{MaxLines: 1, Class: "px-1 text-[12px] text-gv-fg2", Content: header},
+							core.View{
+								Class: "flex-row items-center gap-2 px-1",
+								Children: []core.Node{
+									core.Text{MaxLines: 1, Class: "flex-1 text-[12px] text-gv-fg2", Content: header},
+									ui.Button{
+										TestID:   "health-merge-duplicates",
+										Text:     locales.MergeDuplicates(cx),
+										Icon:     lucide.Merge,
+										Variant:  ui.ButtonSecondary,
+										Disabled: func() bool { return !m.canMergeDuplicates(ids) },
+										OnPress:  func() { m.MergeDuplicates(cx, group) },
+									},
+								},
+							},
 							healthList(cx, m, g.Items, func(int, health.Issue) string { return "" }),
 						},
 					}))

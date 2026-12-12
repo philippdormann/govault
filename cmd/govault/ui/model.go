@@ -498,6 +498,7 @@ type AppModel struct {
 	pendingListOffset               core.Point
 	shownIDs                        []string
 	BulkBusy                        *core.Signal[bool]
+	MergeBusy                       *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
 	BulkFolder                      *core.Signal[string]
 	ActiveCipher                    *core.Signal[*state.Cipher]
@@ -753,6 +754,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.LoginPreset = core.NewSignal(app, PresetSelfHosted)
 	m.ListSelection = base.NewSelection(app, true)
 	m.BulkBusy = core.NewSignal(app, false)
+	m.MergeBusy = core.NewSignal(app, false)
 	m.BulkDialog = core.NewSignal[*BulkDialog](app, nil)
 	m.BulkFolder = core.NewSignal(app, "")
 	// The list shows the item SelectedID opens, however it was opened; a
@@ -2282,6 +2284,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.RepromptError.Set("")
 	m.AttachmentBusy.Set("")
 	m.TrashBusy.Set(false)
+	m.MergeBusy.Set(false)
 	m.clearBackupState()
 	if m.Route.Get() == RouteImport {
 		m.Route.Set(RouteVault)
