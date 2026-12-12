@@ -844,6 +844,8 @@ switchHTTPSTitle: HTTPSに切り替えますか？
 switchHTTPSMessage: 「{name}」は{old}の代わりに{new}を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。
 switchHTTPSDone: HTTPSに切り替えました
 trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全に削除されます}}"
+weakPasswordDetail: "弱いパスワード：{reason}"
+expiredCard: 期限切れのカード
 
 # NSGo catalogs
 

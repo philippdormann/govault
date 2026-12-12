@@ -844,6 +844,8 @@ switchHTTPSTitle: Mudar para HTTPS?
 switchHTTPSMessage: “{name}” usará {new} em vez de {old}. Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser.
 switchHTTPSDone: Mudança para HTTPS concluída
 trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
+weakPasswordDetail: "Senha fraca: {reason}"
+expiredCard: Cartão expirado
 
 # NSGo catalogs
 

@@ -844,6 +844,8 @@ switchHTTPSTitle: ¿Cambiar a HTTPS?
 switchHTTPSMessage: «{name}» usará {new} en lugar de {old}. Si el sitio no ofrece HTTPS, es posible que el inicio de sesión deje de funcionar. Puedes revertirlo en el editor cuando quieras.
 switchHTTPSDone: Cambiado a HTTPS
 trashExpiringSoon: "{count, plural, one {# elemento en la papelera se eliminará permanentemente pronto} other {# elementos en la papelera se eliminarán permanentemente pronto}}"
+weakPasswordDetail: "Contraseña débil: {reason}"
+expiredCard: Tarjeta caducada
 
 # NSGo catalogs
 

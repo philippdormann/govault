@@ -844,6 +844,8 @@ switchHTTPSTitle: Auf HTTPS umstellen?
 switchHTTPSMessage: „{name}“ wird {new} anstelle von {old} verwenden. Wenn die Website kein HTTPS anbietet, funktioniert die Anmeldung dort möglicherweise nicht mehr. Du kannst dies jederzeit im Editor zurückändern.
 switchHTTPSDone: Auf HTTPS umgestellt
 trashExpiringSoon: "{count, plural, one {# Eintrag im Papierkorb wird bald endgültig gelöscht} other {# Einträge im Papierkorb werden bald endgültig gelöscht}}"
+weakPasswordDetail: "Schwaches Passwort: {reason}"
+expiredCard: Abgelaufene Karte
 
 # NSGo catalogs
 

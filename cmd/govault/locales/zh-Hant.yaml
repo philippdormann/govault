@@ -844,6 +844,8 @@ switchHTTPSTitle: 切換到 HTTPS？
 switchHTTPSMessage: 「{name}」將使用 {new} 而非 {old}。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。
 switchHTTPSDone: 已切換到 HTTPS
 trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永久刪除}}"
+weakPasswordDetail: "弱密碼：{reason}"
+expiredCard: 已過期的卡片
 
 # NSGo catalogs
 
