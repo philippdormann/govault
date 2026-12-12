@@ -118,6 +118,26 @@ func TestPersonalPassword(t *testing.T) {
 	}
 }
 
+func TestWeaknessOfCipher(t *testing.T) {
+	if got := WeaknessOfCipher(nil); got != NotWeak {
+		t.Fatalf("nil cipher weakness = %v", got)
+	}
+	cases := []struct {
+		cipher *state.Cipher
+		want   Weakness
+	}{
+		{strongLogin("empty", "u@example.com", ""), NotWeak},
+		{strongLogin("common", "u@example.com", "P@ssw0rd"), WeakCommon},
+		{strongLogin("personal", "alex.morgan@northwind.dev", "Morgan-Strong-Pass-99!"), WeakPersonal},
+		{strongLogin("clean", "alex@northwind.dev", "Unique-Strong-Pass-123!"), NotWeak},
+	}
+	for _, tc := range cases {
+		if got := WeaknessOfCipher(tc.cipher); got != tc.want {
+			t.Errorf("%s weakness = %v, want %v", tc.cipher.ID, got, tc.want)
+		}
+	}
+}
+
 // Archived items settle every finding: they are out of the report.
 func TestArchivedItemsSkipped(t *testing.T) {
 	now := time.Date(2026, 5, 15, 12, 0, 0, 0, time.UTC)
