@@ -195,6 +195,48 @@ func TestHealthFixActions(t *testing.T) {
 	}
 }
 
+func TestDetailShowsWeakPasswordHint(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{ID: "weak-one", Type: api.CipherTypeLogin, Name: "Weak One",
+		Login: &state.Login{Username: "bob@example.com", Password: "admin123", URIs: []state.LoginURI{{URI: "https://weak.example.com"}}}})
+	add(&state.Cipher{ID: "strong-one", Type: api.CipherTypeLogin, Name: "Strong One",
+		Login: &state.Login{Username: "bob@example.com", Password: "Unique-Strong-Pass-123!", URIs: []state.LoginURI{{URI: "https://strong.example.com"}}}})
+
+	app, m, root := startSecurityApp(t, svc, PlatformHooks{})
+	app.Post(func() { m.SelectCipher(root, "weak-one") })
+	app.WaitFor("id:detail-weak-password", 2*time.Second)
+	app.Find("id:detail-weak-password >> text:Weak password:")
+	if app.Exists("id:detail-view >> text:admin123") {
+		t.Fatal("detail pane shows the weak password itself")
+	}
+
+	app.Post(func() { m.SelectCipher(root, "strong-one") })
+	app.WaitForGone("id:detail-weak-password", 2*time.Second)
+}
+
+func TestListShowsExpiredCardIcon(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{ID: "card-expired", Type: api.CipherTypeCard, Name: "Old Card",
+		Card: &state.Card{Brand: "Visa", ExpMonth: "1", ExpYear: "2020"}})
+	add(&state.Cipher{ID: "card-valid", Type: api.CipherTypeCard, Name: "Good Card",
+		Card: &state.Card{Brand: "Visa", ExpMonth: "12", ExpYear: "2099"}})
+
+	app, _, _ := startSecurityApp(t, svc, PlatformHooks{})
+	// Both cards are in All Items; only the expired one carries the icon.
+	app.WaitFor("id:vault-row-card-expired", 2*time.Second)
+	if app.Exists("id:vault-row-card-expired >> nth=1") {
+		t.Fatal("more than one expired card icon in the list")
+	}
+}
+
 func TestTrashExpiringSoonNotice(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	old := time.Now().Add(-26 * 24 * time.Hour)
