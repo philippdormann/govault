@@ -30,7 +30,15 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 							tile(HealthWeak, lucide.ShieldAlert, 0xe5484d, len(r.Weak), locales.HealthWeak(cx)),
 							tile(HealthCards, lucide.CalendarClock, 0xa25ddc, len(r.Cards), locales.HealthExpiringCards(cx)),
 							tile(HealthUnsecured, lucide.LockOpen, 0x0a84ff, len(r.Unsecured), locales.HealthUnsecured(cx)),
+						},
+					},
+					core.View{
+						Class: "flex-row gap-3",
+						Children: []core.Node{
 							tile(HealthDuplicates, lucide.Files, 0x12a594, len(r.Duplicates), locales.HealthDuplicates(cx)),
+							tile(HealthNoAuthenticator, lucide.ShieldOff, 0x6366f1, len(r.NoAuthenticator), locales.HealthNoAuthenticator(cx)),
+							tile(HealthIncomplete, lucide.FileX, 0x8e8e93, len(r.Incomplete), locales.HealthIncomplete(cx)),
+							tile(HealthStale, lucide.Hourglass, 0xc4871b, len(r.Stale), locales.HealthStale(cx)),
 						},
 					},
 				}
@@ -57,6 +65,9 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 						},
 					}))
 				}
+				newPassword := func(_ int, it health.Issue) *healthRowAction {
+					return newPasswordRowAction(cx, m, it)
+				}
 				for i, g := range r.Reused {
 					if !show(HealthReused) {
 						break
@@ -65,10 +76,39 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					if i == 0 {
 						title = locales.ReusedPasswords(cx)
 					}
-					blocks = append(blocks, section(title, healthList(cx, m, g.Items, func(_ int, it health.Issue) string { return locales.UsedInItems(cx, it.ReusedCount) })))
+					blocks = append(blocks, section(title, healthList(cx, m, g.Items, func(_ int, it health.Issue) string { return locales.UsedInItems(cx, it.ReusedCount) }, newPassword)))
 				}
 				if len(r.Weak) > 0 && show(HealthWeak) {
-					blocks = append(blocks, section(locales.WeakPasswords(cx), healthList(cx, m, r.Weak, weaknessText(cx))))
+					blocks = append(blocks, section(locales.WeakPasswords(cx), healthList(cx, m, r.Weak, weaknessText(cx), newPassword)))
+				}
+				if len(r.NoAuthenticator) > 0 && show(HealthNoAuthenticator) {
+					blocks = append(blocks, section(locales.HealthNoAuthenticator(cx), healthList(cx, m, r.NoAuthenticator, func(int, health.Issue) string { return "" }, nil)))
+				}
+				if len(r.Incomplete) > 0 && show(HealthIncomplete) {
+					items := make([]health.Issue, len(r.Incomplete))
+					for i, inc := range r.Incomplete {
+						items[i] = inc.Issue
+					}
+					blocks = append(blocks, section(locales.HealthIncomplete(cx), healthList(cx, m, items, func(i int, it health.Issue) string {
+						inc := r.Incomplete[i]
+						switch {
+						case inc.NoPassword && inc.NoWebsite:
+							return locales.IncompleteNoPasswordOrWebsite(cx)
+						case inc.NoPassword:
+							return locales.IncompleteNoPassword(cx)
+						default:
+							return locales.IncompleteNoWebsite(cx)
+						}
+					}, nil)))
+				}
+				if len(r.Stale) > 0 && show(HealthStale) {
+					items := make([]health.Issue, len(r.Stale))
+					for i, s := range r.Stale {
+						items[i] = s.Issue
+					}
+					blocks = append(blocks, section(locales.HealthStale(cx), healthList(cx, m, items, func(i int, it health.Issue) string {
+						return locales.StaleSince(cx, fmt.Sprintf("%d", r.Stale[i].Since))
+					}, newPassword)))
 				}
 				if len(r.Cards) > 0 && show(HealthCards) {
 					items := make([]health.Issue, len(r.Cards))
@@ -77,10 +117,16 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					}
 					blocks = append(blocks, section(locales.HealthExpiringCards(cx), healthList(cx, m, items, func(i int, it health.Issue) string {
 						return cardExpiryText(cx, it, r.Cards[i].Expired)
+					}, func(i int, it health.Issue) *healthRowAction {
+						if !r.Cards[i].Expired {
+							return nil
+						}
+						return archiveRowAction(cx, m, it)
 					})))
 				}
 				if len(r.Unsecured) > 0 && show(HealthUnsecured) {
-					blocks = append(blocks, section(locales.UnsecuredWebsites(cx), healthList(cx, m, r.Unsecured, func(_ int, it health.Issue) string { return it.URI })))
+					blocks = append(blocks, section(locales.UnsecuredWebsites(cx), healthList(cx, m, r.Unsecured, func(_ int, it health.Issue) string { return it.URI },
+						func(_ int, it health.Issue) *healthRowAction { return switchHTTPSRowAction(cx, m, it) })))
 				}
 				for i, g := range r.Duplicates {
 					if !show(HealthDuplicates) {
@@ -117,7 +163,7 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 									},
 								},
 							},
-							healthList(cx, m, g.Items, func(int, health.Issue) string { return "" }),
+							healthList(cx, m, g.Items, func(int, health.Issue) string { return "" }, nil),
 						},
 					}))
 				}
@@ -146,6 +192,12 @@ func healthCount(r health.Report, c HealthCategory) int {
 		return len(r.Unsecured)
 	case HealthDuplicates:
 		return len(r.Duplicates)
+	case HealthNoAuthenticator:
+		return len(r.NoAuthenticator)
+	case HealthIncomplete:
+		return len(r.Incomplete)
+	case HealthStale:
+		return len(r.Stale)
 	}
 	return r.TotalIssues()
 }
@@ -210,6 +262,8 @@ func weaknessText(cx *core.Scope) func(int, health.Issue) string {
 			return locales.WeakOneClass(cx)
 		case health.WeakGuessable:
 			return locales.WeakGuessable(cx)
+		case health.WeakPersonal:
+			return locales.WeaknessPersonal(cx)
 		}
 		return ""
 	}
@@ -224,29 +278,86 @@ func cardExpiryText(cx *core.Scope, it health.Issue, expired bool) string {
 	return locales.CardExpires(cx, expiry)
 }
 
-// healthList lists flagged items, each with what detail says of it.
-func healthList(cx *core.Scope, m *AppModel, items []health.Issue, detail func(int, health.Issue) string) core.Node {
+// healthRowAction is a fix offered beside opening a flagged item.
+type healthRowAction struct {
+	testID   string
+	label    string
+	disabled func() bool
+	press    func()
+}
+
+func newPasswordRowAction(cx *core.Scope, m *AppModel, it health.Issue) *healthRowAction {
+	return &healthRowAction{
+		testID:   "health-action-new-password",
+		label:    locales.HealthNewPassword(cx),
+		disabled: func() bool { return !m.canHealthEdit(it.CipherID) },
+		press:    func() { m.OpenHealthItemWithNewPassword(cx, it.CipherID) },
+	}
+}
+
+func switchHTTPSRowAction(cx *core.Scope, m *AppModel, it health.Issue) *healthRowAction {
+	return &healthRowAction{
+		testID:   "health-action-switch-https",
+		label:    locales.SwitchToHTTPS(cx),
+		disabled: func() bool { return !m.canSwitchHTTPS(it.CipherID) },
+		press:    func() { m.SwitchToHTTPS(cx, it.CipherID) },
+	}
+}
+
+func archiveRowAction(cx *core.Scope, m *AppModel, it health.Issue) *healthRowAction {
+	return &healthRowAction{
+		testID: "health-action-archive",
+		label:  locales.ArchiveAction(cx),
+		disabled: func() bool {
+			c, err := m.Core.GetCipher(it.CipherID)
+			return err != nil || !m.CanArchiveItem(c)
+		},
+		press: func() { m.ArchiveHealthItem(cx, it.CipherID) },
+	}
+}
+
+// healthList lists flagged items, each with what detail says of it and,
+// when action returns one, a fix button beside the part that opens it.
+func healthList(cx *core.Scope, m *AppModel, items []health.Issue, detail func(int, health.Issue) string, action func(int, health.Issue) *healthRowAction) core.Node {
 	rows := make([]core.Node, 0, len(items))
 	for i, it := range items {
 		issue := it
-		rows = append(rows, core.View{
-			TestID:  "health-item",
-			Role:    core.RoleButton,
-			Label:   locales.OpenItem(cx, issue.Name),
-			Class:   "flex-row items-center gap-3 pl-3.5 pr-3 py-2 min-h-[48px] active:bg-gv-fill",
-			OnPress: func(core.PressEvent) { m.OpenHealthItem(cx, issue.CipherID) },
-			Children: []core.Node{
-				itemEmblem(issue.Name, issue.Type, "", 28),
-				core.View{
-					Class: "flex-1 gap-[2px] overflow-hidden",
-					Children: []core.Node{
-						core.Text{MaxLines: 1, Class: "text-[13.5px] text-gv-fg", Content: issue.Name},
-						core.Text{MaxLines: 1, Class: "text-[11.5px] text-gv-fg3", Content: issue.Subtitle},
+		children := []core.Node{
+			core.View{
+				Role:    core.RoleButton,
+				Label:   locales.OpenItem(cx, issue.Name),
+				Class:   "flex-1 flex-row items-center gap-3 active:bg-gv-fill rounded-[6px]",
+				OnPress: func(core.PressEvent) { m.OpenHealthItem(cx, issue.CipherID) },
+				Children: []core.Node{
+					itemEmblem(issue.Name, issue.Type, "", 28),
+					core.View{
+						Class: "flex-1 gap-[2px] overflow-hidden",
+						Children: []core.Node{
+							core.Text{MaxLines: 1, Class: "text-[13.5px] text-gv-fg", Content: issue.Name},
+							core.Text{MaxLines: 1, Class: "text-[11.5px] text-gv-fg3", Content: issue.Subtitle},
+						},
 					},
+					core.Text{MaxLines: 1, Class: "text-[12px] text-gv-fg2 text-right", Content: detail(i, issue)},
+					icon(lucide.ChevronRight(), 12, "text-gv-fg3"),
 				},
-				core.Text{MaxLines: 1, Class: "text-[12px] text-gv-fg2 text-right", Content: detail(i, issue)},
-				icon(lucide.ChevronRight(), 12, "text-gv-fg3"),
 			},
+		}
+		if action != nil {
+			if a := action(i, issue); a != nil {
+				children = append(children, ui.Button{
+					TestID:   a.testID,
+					Text:     a.label,
+					Variant:  ui.ButtonSecondary,
+					Size:     ui.SizeSmall,
+					Disabled: a.disabled,
+					OnPress:  a.press,
+				})
+			}
+		}
+		rows = append(rows, core.View{
+			TestID:   "health-item",
+			Class:    "flex-row items-center gap-3 pl-3.5 pr-3 py-2 min-h-[48px]",
+			Children: children,
 		})
 	}
 	return card(rows...)
