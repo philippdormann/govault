@@ -170,11 +170,7 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 				continue
 			}
 			byPassword[c.Login.Password] = append(byPassword[c.Login.Password], c)
-			w := WeaknessOf(c.Login.Password)
-			if w == NotWeak && passwordIsPersonal(c) {
-				w = WeakPersonal
-			}
-			if w != NotWeak {
+			if w := WeaknessOfCipher(c); w != NotWeak {
 				it := issue(c)
 				it.Weakness = w
 				r.Weak = append(r.Weak, it)
@@ -238,6 +234,22 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 		return compareIssue(a.Issue, b.Issue)
 	})
 	return r
+}
+
+// WeaknessOfCipher is WeaknessOf for a login, with the personal reason
+// added: a strong-looking password that contains the username or the
+// site's name is still weak.
+func WeaknessOfCipher(c *state.Cipher) Weakness {
+	if c == nil || c.Login == nil || c.Login.Password == "" {
+		return NotWeak
+	}
+	if w := WeaknessOf(c.Login.Password); w != NotWeak {
+		return w
+	}
+	if passwordIsPersonal(c) {
+		return WeakPersonal
+	}
+	return NotWeak
 }
 
 // passwordIsPersonal reports whether the password contains the item's
