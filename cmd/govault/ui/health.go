@@ -251,22 +251,28 @@ func healthTile(m *AppModel, c HealthCategory, glyph func() *core.SVG, tint uint
 // weaknessText says why a weak password is weak.
 func weaknessText(cx *core.Scope) func(int, health.Issue) string {
 	return func(_ int, it health.Issue) string {
-		switch it.Weakness {
-		case health.WeakCommon:
-			return locales.WeakCommon(cx)
-		case health.WeakShort:
-			return locales.WeakShort(cx, health.MinPasswordLength)
-		case health.WeakPattern:
-			return locales.WeakPattern(cx)
-		case health.WeakOneClass:
-			return locales.WeakOneClass(cx)
-		case health.WeakGuessable:
-			return locales.WeakGuessable(cx)
-		case health.WeakPersonal:
-			return locales.WeaknessPersonal(cx)
-		}
-		return ""
+		return weaknessReasonText(cx, it.Weakness)
 	}
+}
+
+// weaknessReasonText says why a password of this weakness is weak, or
+// "" when it is not weak.
+func weaknessReasonText(cx *core.Scope, w health.Weakness) string {
+	switch w {
+	case health.WeakCommon:
+		return locales.WeakCommon(cx)
+	case health.WeakShort:
+		return locales.WeakShort(cx, health.MinPasswordLength)
+	case health.WeakPattern:
+		return locales.WeakPattern(cx)
+	case health.WeakOneClass:
+		return locales.WeakOneClass(cx)
+	case health.WeakGuessable:
+		return locales.WeakGuessable(cx)
+	case health.WeakPersonal:
+		return locales.WeaknessPersonal(cx)
+	}
+	return ""
 }
 
 // cardExpiryText says when a card expired or expires, as MM/YYYY.
