@@ -446,6 +446,7 @@ addNote: 添加备注
 generatePassword: 生成密码
 authenticatorKey: 验证器
 authenticatorKeyPlaceholder: otpauth:// URI 或设置密钥
+editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 removeWebsite: 移除网站
 addWebsite: 添加网站
 cardholder: 持卡人
@@ -553,6 +554,7 @@ useUsername: 使用此用户名
 healthReused: 重复使用
 healthWeak: 弱密码
 healthExpiringCards: 即将过期的支付卡
+healthExpiringDocuments: 即将过期的文档
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此类别中没有问题。
 healthAllClear: 一切正常
@@ -570,6 +572,8 @@ weakOneClass: 仅使用一种字符类型
 weakGuessable: 容易被猜到
 cardExpired: "已于 {expiry} 过期"
 cardExpires: "将于 {expiry} 过期"
+documentExpired: "已于 {expiry} 过期"
+documentExpires: "将于 {expiry} 过期"
 
 # Backup and import
 
@@ -880,3 +884,4 @@ switchHTTPSDone: 已切换到 HTTPS
 trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永久删除}}"
 weakPasswordDetail: "弱密码：{reason}"
 expiredCard: 已过期的卡片
+expiredDocument: 已过期的文档

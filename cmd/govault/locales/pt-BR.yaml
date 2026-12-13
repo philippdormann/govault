@@ -446,6 +446,7 @@ addNote: Adicionar uma anotação
 generatePassword: Gerar senha
 authenticatorKey: Autenticador
 authenticatorKeyPlaceholder: URI otpauth:// ou chave de configuração
+editorTotpQRHint: Digite uma chave de autenticador válida para ver seu código QR e o código atual.
 removeWebsite: Remover site
 addWebsite: Adicionar site
 cardholder: Titular
@@ -553,6 +554,7 @@ useUsername: Usar nome de usuário
 healthReused: Reutilizadas
 healthWeak: Fracas
 healthExpiringCards: Cartões vencendo
+healthExpiringDocuments: Documentos vencendo
 healthUnsecured: HTTP inseguro
 healthFilterEmpty: Nenhum problema nesta categoria.
 healthAllClear: Tudo certo
@@ -570,6 +572,8 @@ weakOneClass: Usa apenas um tipo de caractere
 weakGuessable: Fácil de adivinhar
 cardExpired: "Vencido {expiry}"
 cardExpires: "Vence {expiry}"
+documentExpired: "Vencido {expiry}"
+documentExpires: "Vence {expiry}"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: Mudança para HTTPS concluída
 trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
 weakPasswordDetail: "Senha fraca: {reason}"
 expiredCard: Cartão expirado
+expiredDocument: Documento expirado
 
 # NSGo catalogs
 

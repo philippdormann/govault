@@ -446,6 +446,7 @@ addNote: メモを追加
 generatePassword: パスワードを生成
 authenticatorKey: 認証キー
 authenticatorKeyPlaceholder: otpauth:// URI またはセットアップキー
+editorTotpQRHint: 有効な認証キーを入力すると、QRコードと現在のコードが表示されます。
 removeWebsite: ウェブサイトを削除
 addWebsite: ウェブサイトを追加
 cardholder: 名義人
@@ -553,6 +554,7 @@ useUsername: このユーザー名を使用
 healthReused: 使い回し
 healthWeak: 弱いパスワード
 healthExpiringCards: 期限切れ間近のカード
+healthExpiringDocuments: 期限切れ間近の文書
 healthUnsecured: 安全でない HTTP
 healthFilterEmpty: このカテゴリーに問題はありません。
 healthAllClear: 問題ありません
@@ -570,6 +572,8 @@ weakOneClass: 1 種類の文字のみ使用
 weakGuessable: 推測されやすい
 cardExpired: "{expiry} に期限切れ"
 cardExpires: "{expiry} に期限切れ予定"
+documentExpired: "{expiry} に期限切れ"
+documentExpires: "{expiry} に期限切れ予定"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: HTTPSに切り替えました
 trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全に削除されます}}"
 weakPasswordDetail: "弱いパスワード：{reason}"
 expiredCard: 期限切れのカード
+expiredDocument: 期限切れの文書
 
 # NSGo catalogs
 

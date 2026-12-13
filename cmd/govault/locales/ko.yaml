@@ -446,6 +446,7 @@ addNote: 메모 추가
 generatePassword: 비밀번호 생성
 authenticatorKey: 인증기
 authenticatorKeyPlaceholder: otpauth:// URI 또는 설정 키
+editorTotpQRHint: 유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다.
 removeWebsite: 웹사이트 제거
 addWebsite: 웹사이트 추가
 cardholder: 카드 소유자
@@ -553,6 +554,7 @@ useUsername: 이 사용자 이름 사용
 healthReused: 중복 사용
 healthWeak: 취약한 비밀번호
 healthExpiringCards: 만료 예정 카드
+healthExpiringDocuments: 만료 예정 문서
 healthUnsecured: 안전하지 않은 HTTP
 healthFilterEmpty: 이 카테고리에 문제가 없습니다.
 healthAllClear: 모두 안전함
@@ -570,6 +572,8 @@ weakOneClass: 한 가지 문자 유형만 사용
 weakGuessable: 추측하기 쉬움
 cardExpired: "{expiry} 만료됨"
 cardExpires: "{expiry} 만료 예정"
+documentExpired: "{expiry} 만료됨"
+documentExpires: "{expiry} 만료 예정"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: HTTPS로 전환했습니다
 trashExpiringSoon: "{count, plural, other {휴지통의 항목 #개가 곧 완전히 삭제됩니다}}"
 weakPasswordDetail: "약한 비밀번호: {reason}"
 expiredCard: 만료된 카드
+expiredDocument: 만료된 문서
 
 # NSGo catalogs
 
