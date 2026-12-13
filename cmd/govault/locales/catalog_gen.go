@@ -1816,12 +1816,18 @@ const (
 	textTypeCard
 	textTypeIdentity
 	textTypeSSHKey
+	textTypeBankAccount
+	textTypeDriversLicense
+	textTypePassport
 	textTypeItem
 	textTypeLogins
 	textTypeCards
 	textTypeIdentities
 	textTypeSecureNotes
 	textTypeSSHKeys
+	textTypeBankAccounts
+	textTypeDriversLicenses
+	textTypePassports
 	textSignInTitle
 	textSignInSubtitle
 	textServerURL
@@ -2010,6 +2016,31 @@ const (
 	textPassportNumber
 	textCopyPassportNumber
 	textLicenseNumber
+	textBankName
+	textNameOnAccount
+	textAccountType
+	textAccountNumber
+	textRoutingNumber
+	textBranchNumber
+	textPin
+	textSwiftCode
+	textIban
+	textBankContactPhone
+	textMiddleName
+	textDateOfBirth
+	textIssuingCountry
+	textIssuingState
+	textIssueDate
+	textExpirationDate
+	textIssuingAuthority
+	textLicenseClass
+	textSurname
+	textGivenName
+	textSex
+	textBirthPlace
+	textNationality
+	textPassportType
+	textNationalIdentificationNumber
 	textCopyLicenseNumber
 	textDocuments
 	textCustomFields
@@ -2035,6 +2066,9 @@ const (
 	textPasswordCopied
 	textUsernameCopied
 	textVerificationCodeCopied
+	textShowTotpQR
+	textHideTotpQR
+	textTotpQRHint
 	textPublicKeyCopied
 	textWebsiteCopied
 	textCardholderNameCopied
@@ -2457,12 +2491,18 @@ var keyOfText = [numTexts]string{
 	"typeCard",
 	"typeIdentity",
 	"typeSSHKey",
+	"typeBankAccount",
+	"typeDriversLicense",
+	"typePassport",
 	"typeItem",
 	"typeLogins",
 	"typeCards",
 	"typeIdentities",
 	"typeSecureNotes",
 	"typeSSHKeys",
+	"typeBankAccounts",
+	"typeDriversLicenses",
+	"typePassports",
 	"signInTitle",
 	"signInSubtitle",
 	"serverURL",
@@ -2651,6 +2691,31 @@ var keyOfText = [numTexts]string{
 	"passportNumber",
 	"copyPassportNumber",
 	"licenseNumber",
+	"bankName",
+	"nameOnAccount",
+	"accountType",
+	"accountNumber",
+	"routingNumber",
+	"branchNumber",
+	"pin",
+	"swiftCode",
+	"iban",
+	"bankContactPhone",
+	"middleName",
+	"dateOfBirth",
+	"issuingCountry",
+	"issuingState",
+	"issueDate",
+	"expirationDate",
+	"issuingAuthority",
+	"licenseClass",
+	"surname",
+	"givenName",
+	"sex",
+	"birthPlace",
+	"nationality",
+	"passportType",
+	"nationalIdentificationNumber",
 	"copyLicenseNumber",
 	"documents",
 	"customFields",
@@ -2676,6 +2741,9 @@ var keyOfText = [numTexts]string{
 	"passwordCopied",
 	"usernameCopied",
 	"verificationCodeCopied",
+	"showTotpQR",
+	"hideTotpQR",
+	"totpQRHint",
 	"publicKeyCopied",
 	"websiteCopied",
 	"cardholderNameCopied",
@@ -3096,12 +3164,18 @@ var textsEn = i18n.NewTexts(""+
 	"Card"+
 	"Identity"+
 	"SSH Key"+
+	"Bank Account"+
+	"Driver’s License"+
+	"Passport"+
 	"Item"+
 	"Logins"+
 	"Cards"+
 	"Identities"+
 	"Secure Notes"+
 	"SSH Keys"+
+	"Bank Accounts"+
+	"Driver’s Licenses"+
+	"Passports"+
 	"Sign in to GoVault"+
 	"Connect to your Bitwarden or Vaultwarden server."+
 	"Server URL"+
@@ -3290,6 +3364,31 @@ var textsEn = i18n.NewTexts(""+
 	"Passport Number"+
 	"Copy passport number"+
 	"License Number"+
+	"Bank Name"+
+	"Name on Account"+
+	"Account Type"+
+	"Account Number"+
+	"Routing Number"+
+	"Branch Number"+
+	"PIN"+
+	"SWIFT Code"+
+	"IBAN"+
+	"Bank Contact Phone"+
+	"Middle"+
+	"Date of Birth"+
+	"Issuing Country"+
+	"Issuing State"+
+	"Issue Date"+
+	"Expiration Date"+
+	"Issuing Authority"+
+	"License Class"+
+	"Surname"+
+	"Given Name"+
+	"Sex"+
+	"Birth Place"+
+	"Nationality"+
+	"Passport Type"+
+	"National Identification Number"+
 	"Copy license number"+
 	"Documents"+
 	"Custom Fields"+
@@ -3315,6 +3414,9 @@ var textsEn = i18n.NewTexts(""+
 	"Password copied"+
 	"Username copied"+
 	"Verification code copied"+
+	"Show QR Code"+
+	"Hide QR Code"+
+	"Scan with your authenticator app to add this verification code."+
 	"Public key copied"+
 	"Website copied"+
 	"Cardholder name copied"+
@@ -3732,12 +3834,18 @@ var textsEn = i18n.NewTexts(""+
 		4,
 		8,
 		7,
+		12,
+		18,
+		8,
 		4,
 		6,
 		5,
 		10,
 		12,
 		8,
+		13,
+		19,
+		9,
 		18,
 		48,
 		10,
@@ -3926,6 +4034,31 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		20,
 		14,
+		9,
+		15,
+		12,
+		14,
+		14,
+		13,
+		3,
+		10,
+		4,
+		18,
+		6,
+		13,
+		15,
+		13,
+		10,
+		15,
+		17,
+		13,
+		7,
+		10,
+		3,
+		11,
+		11,
+		13,
+		30,
 		19,
 		9,
 		13,
@@ -3951,6 +4084,9 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		15,
 		24,
+		12,
+		12,
+		63,
 		17,
 		14,
 		22,
@@ -4371,12 +4507,18 @@ var textsDe = i18n.NewTexts(""+
 	"Karte"+
 	"Identität"+
 	"SSH-Schlüssel"+
+	"Bankkonto"+
+	"Führerschein"+
+	"Reisepass"+
 	"Eintrag"+
 	"Zugangsdaten"+
 	"Karten"+
 	"Identitäten"+
 	"Sichere Notizen"+
 	"SSH-Schlüssel"+
+	"Bankkonten"+
+	"Führerscheine"+
+	"Reisepässe"+
 	"Bei GoVault anmelden"+
 	"Mit deinem Bitwarden- oder Vaultwarden-Server verbinden."+
 	"Server-URL"+
@@ -4565,6 +4707,31 @@ var textsDe = i18n.NewTexts(""+
 	"Reisepassnummer"+
 	"Reisepassnummer kopieren"+
 	"Führerscheinnummer"+
+	"Name der Bank"+
+	"Name auf dem Konto"+
+	"Kontotyp"+
+	"Kontonummer"+
+	"Bankleitzahl"+
+	"Filialnummer"+
+	"PIN"+
+	"SWIFT-Code"+
+	"IBAN"+
+	"Telefonnummer der Bank"+
+	"Zweiter Vorname"+
+	"Geburtsdatum"+
+	"Ausstellendes Land"+
+	"Ausstellender Bundesstaat"+
+	"Ausstellungsdatum"+
+	"Ablaufdatum"+
+	"Ausstellende Behörde"+
+	"Führerscheinklasse"+
+	"Nachname"+
+	"Vorname"+
+	"Geschlecht"+
+	"Geburtsort"+
+	"Staatsangehörigkeit"+
+	"Passart"+
+	"Nationale Identifikationsnummer"+
 	"Führerscheinnummer kopieren"+
 	"Dokumente"+
 	"Benutzerdefinierte Felder"+
@@ -4590,6 +4757,9 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort kopiert"+
 	"Nutzername kopiert"+
 	"Verifizierungscode kopiert"+
+	"QR-Code anzeigen"+
+	"QR-Code ausblenden"+
+	"Scanne den Code mit deiner Authenticator-App, um diesen Verifizierungscode hinzuzufügen."+
 	"Öffentlicher Schlüssel kopiert"+
 	"Website kopiert"+
 	"Karteninhaber kopiert"+
@@ -5007,12 +5177,18 @@ var textsDe = i18n.NewTexts(""+
 		5,
 		10,
 		14,
+		9,
+		13,
+		9,
 		7,
 		12,
 		6,
 		12,
 		15,
 		14,
+		10,
+		14,
+		11,
 		20,
 		56,
 		10,
@@ -5201,6 +5377,31 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		24,
 		19,
+		13,
+		18,
+		8,
+		11,
+		12,
+		12,
+		3,
+		10,
+		4,
+		22,
+		15,
+		12,
+		18,
+		25,
+		17,
+		11,
+		21,
+		19,
+		8,
+		7,
+		10,
+		10,
+		20,
+		7,
+		31,
 		28,
 		9,
 		25,
@@ -5226,6 +5427,9 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		18,
 		26,
+		16,
+		18,
+		89,
 		32,
 		15,
 		21,
@@ -5646,12 +5850,18 @@ var textsEs = i18n.NewTexts(""+
 	"Tarjeta"+
 	"Identidad"+
 	"Clave SSH"+
+	"Cuenta bancaria"+
+	"Licencia de conducir"+
+	"Pasaporte"+
 	"Elemento"+
 	"Entradas"+
 	"Tarjetas"+
 	"Identidades"+
 	"Notas seguras"+
 	"Claves SSH"+
+	"Cuentas bancarias"+
+	"Licencias de conducir"+
+	"Pasaportes"+
 	"Iniciar sesión en GoVault"+
 	"Conéctate a tu servidor Bitwarden o Vaultwarden."+
 	"URL del servidor"+
@@ -5840,6 +6050,31 @@ var textsEs = i18n.NewTexts(""+
 	"Nº de pasaporte"+
 	"Copiar nº de pasaporte"+
 	"Número de licencia"+
+	"Nombre del banco"+
+	"Nombre en la cuenta"+
+	"Tipo de cuenta"+
+	"Número de cuenta"+
+	"Número de ruta"+
+	"Número de sucursal"+
+	"PIN"+
+	"Código SWIFT"+
+	"IBAN"+
+	"Teléfono del banco"+
+	"Segundo nombre"+
+	"Fecha de nacimiento"+
+	"País emisor"+
+	"Estado emisor"+
+	"Fecha de emisión"+
+	"Fecha de vencimiento"+
+	"Autoridad emisora"+
+	"Clase de licencia"+
+	"Apellido"+
+	"Nombre"+
+	"Sexo"+
+	"Lugar de nacimiento"+
+	"Nacionalidad"+
+	"Tipo de pasaporte"+
+	"Número de identificación nacional"+
 	"Copiar número de licencia"+
 	"Documentos"+
 	"Campos personalizados"+
@@ -5865,6 +6100,9 @@ var textsEs = i18n.NewTexts(""+
 	"Contraseña copiada"+
 	"Usuario copiado"+
 	"Código de verificación copiado"+
+	"Mostrar código QR"+
+	"Ocultar código QR"+
+	"Escanea con tu aplicación de autenticación para agregar este código de verificación."+
 	"Clave pública copiada"+
 	"Sitio web copiado"+
 	"Titular copiado"+
@@ -6282,11 +6520,17 @@ var textsEs = i18n.NewTexts(""+
 		7,
 		9,
 		9,
+		15,
+		20,
+		9,
 		8,
 		8,
 		8,
 		11,
 		13,
+		10,
+		17,
+		21,
 		10,
 		26,
 		49,
@@ -6476,6 +6720,31 @@ var textsEs = i18n.NewTexts(""+
 		16,
 		23,
 		19,
+		16,
+		19,
+		14,
+		17,
+		15,
+		19,
+		3,
+		13,
+		4,
+		19,
+		14,
+		19,
+		12,
+		13,
+		17,
+		20,
+		17,
+		17,
+		8,
+		6,
+		4,
+		19,
+		12,
+		17,
+		35,
 		26,
 		10,
 		21,
@@ -6501,6 +6770,9 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		15,
 		32,
+		18,
+		18,
+		88,
 		22,
 		17,
 		15,
@@ -6921,12 +7193,18 @@ var textsFr = i18n.NewTexts(""+
 	"Carte"+
 	"Identité"+
 	"Clé SSH"+
+	"Compte bancaire"+
+	"Permis de conduire"+
+	"Passeport"+
 	"Élément"+
 	"Identifiants"+
 	"Cartes"+
 	"Identités"+
 	"Notes sécurisées"+
 	"Clés SSH"+
+	"Comptes bancaires"+
+	"Permis de conduire"+
+	"Passeports"+
 	"Se connecter à GoVault"+
 	"Connectez-vous à votre serveur Bitwarden ou Vaultwarden."+
 	"URL du serveur"+
@@ -7115,6 +7393,31 @@ var textsFr = i18n.NewTexts(""+
 	"Numéro de passeport"+
 	"Copier le numéro de passeport"+
 	"Numéro de permis"+
+	"Nom de la banque"+
+	"Nom sur le compte"+
+	"Type de compte"+
+	"Numéro de compte"+
+	"Code d’acheminement"+
+	"Numéro d’agence"+
+	"PIN"+
+	"Code SWIFT"+
+	"IBAN"+
+	"Téléphone de la banque"+
+	"Deuxième prénom"+
+	"Date de naissance"+
+	"Pays émetteur"+
+	"État émetteur"+
+	"Date de délivrance"+
+	"Date d’expiration"+
+	"Autorité émettrice"+
+	"Catégorie du permis"+
+	"Nom de famille"+
+	"Prénom"+
+	"Sexe"+
+	"Lieu de naissance"+
+	"Nationalité"+
+	"Type de passeport"+
+	"Numéro d’identification national"+
 	"Copier le numéro de permis"+
 	"Documents"+
 	"Champs personnalisés"+
@@ -7140,6 +7443,9 @@ var textsFr = i18n.NewTexts(""+
 	"Mot de passe copié"+
 	"Nom d’utilisateur copié"+
 	"Code de vérification copié"+
+	"Afficher le QR code"+
+	"Masquer le QR code"+
+	"Scannez avec votre application d’authentification pour ajouter ce code de vérification."+
 	"Clé publique copiée"+
 	"Site web copié"+
 	"Titulaire copié"+
@@ -7557,12 +7863,18 @@ var textsFr = i18n.NewTexts(""+
 		5,
 		9,
 		8,
+		15,
+		18,
+		9,
 		9,
 		12,
 		6,
 		10,
 		18,
 		9,
+		17,
+		18,
+		10,
 		23,
 		57,
 		14,
@@ -7751,6 +8063,31 @@ var textsFr = i18n.NewTexts(""+
 		20,
 		30,
 		17,
+		16,
+		17,
+		14,
+		17,
+		21,
+		18,
+		3,
+		10,
+		4,
+		24,
+		17,
+		17,
+		14,
+		15,
+		19,
+		19,
+		20,
+		20,
+		14,
+		7,
+		4,
+		17,
+		12,
+		17,
+		35,
 		27,
 		9,
 		21,
@@ -7776,6 +8113,9 @@ var textsFr = i18n.NewTexts(""+
 		19,
 		26,
 		28,
+		19,
+		18,
+		90,
 		21,
 		15,
 		16,
@@ -8196,12 +8536,18 @@ var textsJa = i18n.NewTexts(""+
 	"カード"+
 	"ID"+
 	"SSH キー"+
+	"銀行口座"+
+	"運転免許証"+
+	"パスポート"+
 	"アイテム"+
 	"ログイン"+
 	"カード"+
 	"ID"+
 	"セキュアメモ"+
 	"SSH キー"+
+	"銀行口座"+
+	"運転免許証"+
+	"パスポート"+
 	"GoVault にログイン"+
 	"Bitwarden または Vaultwarden サーバーに接続します。"+
 	"サーバー URL"+
@@ -8390,6 +8736,31 @@ var textsJa = i18n.NewTexts(""+
 	"パスポート番号"+
 	"パスポート番号をコピー"+
 	"免許証番号"+
+	"銀行名"+
+	"口座名義人"+
+	"口座種別"+
+	"口座番号"+
+	"ルーティング番号"+
+	"支店番号"+
+	"PIN"+
+	"SWIFTコード"+
+	"IBAN"+
+	"銀行の電話番号"+
+	"ミドルネーム"+
+	"生年月日"+
+	"発行国"+
+	"発行州"+
+	"発行日"+
+	"有効期限"+
+	"発行機関"+
+	"免許区分"+
+	"姓"+
+	"名"+
+	"性別"+
+	"出生地"+
+	"国籍"+
+	"パスポートの種類"+
+	"国民識別番号"+
 	"免許証番号をコピー"+
 	"身分証明書"+
 	"カスタムフィールド"+
@@ -8415,6 +8786,9 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードをコピーしました"+
 	"ユーザー名をコピーしました"+
 	"認証コードをコピーしました"+
+	"QRコードを表示"+
+	"QRコードを非表示"+
+	"認証アプリでスキャンして、この確認コードを追加します。"+
 	"公開鍵をコピーしました"+
 	"ウェブサイトをコピーしました"+
 	"名義人名をコピーしました"+
@@ -8833,11 +9207,17 @@ var textsJa = i18n.NewTexts(""+
 		2,
 		10,
 		12,
+		15,
+		15,
+		12,
 		12,
 		9,
 		2,
 		18,
 		10,
+		12,
+		15,
+		15,
 		23,
 		65,
 		16,
@@ -9026,6 +9406,31 @@ var textsJa = i18n.NewTexts(""+
 		21,
 		33,
 		15,
+		9,
+		15,
+		12,
+		12,
+		24,
+		12,
+		3,
+		14,
+		4,
+		21,
+		18,
+		12,
+		9,
+		9,
+		9,
+		12,
+		12,
+		12,
+		3,
+		3,
+		6,
+		9,
+		6,
+		24,
+		18,
 		27,
 		15,
 		27,
@@ -9051,6 +9456,9 @@ var textsJa = i18n.NewTexts(""+
 		39,
 		39,
 		39,
+		20,
+		23,
+		81,
 		33,
 		42,
 		36,
@@ -9471,12 +9879,18 @@ var textsKo = i18n.NewTexts(""+
 	"카드"+
 	"신원"+
 	"SSH 키"+
+	"은행 계좌"+
+	"운전면허증"+
+	"여권"+
 	"항목"+
 	"로그인"+
 	"카드"+
 	"신원"+
 	"보안 메모"+
 	"SSH 키"+
+	"은행 계좌"+
+	"운전면허증"+
+	"여권"+
 	"GoVault 로그인"+
 	"Bitwarden 또는 Vaultwarden 서버에 연결합니다."+
 	"서버 URL"+
@@ -9665,6 +10079,31 @@ var textsKo = i18n.NewTexts(""+
 	"여권 번호"+
 	"여권 번호 복사"+
 	"면허 번호"+
+	"은행명"+
+	"계좌 명의자"+
+	"계좌 유형"+
+	"계좌 번호"+
+	"라우팅 번호"+
+	"지점 번호"+
+	"PIN"+
+	"SWIFT 코드"+
+	"IBAN"+
+	"은행 전화번호"+
+	"중간 이름"+
+	"생년월일"+
+	"발급 국가"+
+	"발급 주"+
+	"발급일"+
+	"만료일"+
+	"발급 기관"+
+	"면허 종류"+
+	"성"+
+	"이름"+
+	"성별"+
+	"출생지"+
+	"국적"+
+	"여권 유형"+
+	"국가 식별 번호"+
 	"면허 번호 복사"+
 	"신분증"+
 	"사용자 지정 필드"+
@@ -9690,6 +10129,9 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 복사됨"+
 	"사용자 이름 복사됨"+
 	"인증 코드 복사됨"+
+	"QR 코드 표시"+
+	"QR 코드 숨기기"+
+	"인증 앱으로 스캔하여 이 인증 코드를 추가하세요."+
 	"공개 키 복사됨"+
 	"웹사이트 복사됨"+
 	"카드 소유자 이름 복사됨"+
@@ -10107,12 +10549,18 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		7,
+		13,
+		15,
+		6,
 		6,
 		9,
 		6,
 		6,
 		13,
 		7,
+		13,
+		15,
+		6,
 		17,
 		55,
 		10,
@@ -10301,6 +10749,31 @@ var textsKo = i18n.NewTexts(""+
 		13,
 		20,
 		13,
+		9,
+		16,
+		13,
+		13,
+		16,
+		13,
+		3,
+		12,
+		4,
+		19,
+		13,
+		12,
+		13,
+		10,
+		9,
+		9,
+		13,
+		13,
+		3,
+		6,
+		6,
+		9,
+		6,
+		13,
+		20,
 		20,
 		9,
 		23,
@@ -10326,6 +10799,9 @@ var textsKo = i18n.NewTexts(""+
 		22,
 		26,
 		23,
+		16,
+		19,
+		67,
 		20,
 		22,
 		33,
@@ -10746,12 +11222,18 @@ var textsPtBR = i18n.NewTexts(""+
 	"Cartão"+
 	"Identidade"+
 	"Chave SSH"+
+	"Conta bancária"+
+	"Carteira de motorista"+
+	"Passaporte"+
 	"Item"+
 	"Credenciais"+
 	"Cartões"+
 	"Identidades"+
 	"Anotações seguras"+
 	"Chaves SSH"+
+	"Contas bancárias"+
+	"Carteiras de motorista"+
+	"Passaportes"+
 	"Entrar no GoVault"+
 	"Conecte-se ao seu servidor Bitwarden ou Vaultwarden."+
 	"URL do servidor"+
@@ -10940,6 +11422,31 @@ var textsPtBR = i18n.NewTexts(""+
 	"Número do passaporte"+
 	"Copiar número do passaporte"+
 	"Número da CNH"+
+	"Nome do banco"+
+	"Nome na conta"+
+	"Tipo de conta"+
+	"Número da conta"+
+	"Número de roteamento"+
+	"Número da agência"+
+	"PIN"+
+	"Código SWIFT"+
+	"IBAN"+
+	"Telefone do banco"+
+	"Nome do meio"+
+	"Data de nascimento"+
+	"País emissor"+
+	"Estado emissor"+
+	"Data de emissão"+
+	"Data de validade"+
+	"Autoridade emissora"+
+	"Categoria da carteira"+
+	"Sobrenome"+
+	"Nome"+
+	"Sexo"+
+	"Local de nascimento"+
+	"Nacionalidade"+
+	"Tipo de passaporte"+
+	"Número de identificação nacional"+
 	"Copiar número da CNH"+
 	"Documentos"+
 	"Campos personalizados"+
@@ -10965,6 +11472,9 @@ var textsPtBR = i18n.NewTexts(""+
 	"Senha copiada"+
 	"Nome de usuário copiado"+
 	"Código de verificação copiado"+
+	"Mostrar código QR"+
+	"Ocultar código QR"+
+	"Escaneie com seu aplicativo autenticador para adicionar este código de verificação."+
 	"Chave pública copiada"+
 	"Site copiado"+
 	"Titular copiado"+
@@ -11382,12 +11892,18 @@ var textsPtBR = i18n.NewTexts(""+
 		7,
 		10,
 		9,
+		15,
+		21,
+		10,
 		4,
 		11,
 		8,
 		11,
 		19,
 		10,
+		17,
+		22,
+		11,
 		17,
 		52,
 		15,
@@ -11576,6 +12092,31 @@ var textsPtBR = i18n.NewTexts(""+
 		21,
 		28,
 		14,
+		13,
+		13,
+		13,
+		16,
+		21,
+		19,
+		3,
+		13,
+		4,
+		17,
+		12,
+		18,
+		13,
+		14,
+		16,
+		16,
+		19,
+		21,
+		9,
+		4,
+		4,
+		19,
+		13,
+		18,
+		35,
 		21,
 		10,
 		21,
@@ -11601,6 +12142,9 @@ var textsPtBR = i18n.NewTexts(""+
 		13,
 		24,
 		32,
+		18,
+		18,
+		86,
 		22,
 		12,
 		15,
@@ -12021,12 +12565,18 @@ var textsRu = i18n.NewTexts(""+
 	"Карта"+
 	"Личные данные"+
 	"Ключ SSH"+
+	"Банковский счёт"+
+	"Водительское удостоверение"+
+	"Загранпаспорт"+
 	"Элемент"+
 	"Логины"+
 	"Карты"+
 	"Личные данные"+
 	"Заметки"+
 	"Ключи SSH"+
+	"Банковские счета"+
+	"Водительские удостоверения"+
+	"Загранпаспорта"+
 	"Вход в GoVault"+
 	"Подключитесь к серверу Bitwarden или Vaultwarden."+
 	"URL сервера"+
@@ -12215,6 +12765,31 @@ var textsRu = i18n.NewTexts(""+
 	"Номер паспорта"+
 	"Копировать номер паспорта"+
 	"Водительское удостоверение"+
+	"Название банка"+
+	"Имя на счёте"+
+	"Тип счёта"+
+	"Номер счёта"+
+	"Маршрутный номер"+
+	"Номер отделения"+
+	"PIN"+
+	"Код SWIFT"+
+	"IBAN"+
+	"Телефон банка"+
+	"Второе имя"+
+	"Дата рождения"+
+	"Страна выдачи"+
+	"Регион выдачи"+
+	"Дата выдачи"+
+	"Срок действия"+
+	"Орган, выдавший документ"+
+	"Категория прав"+
+	"Фамилия"+
+	"Имя"+
+	"Пол"+
+	"Место рождения"+
+	"Гражданство"+
+	"Тип паспорта"+
+	"Национальный идентификационный номер"+
 	"Копировать номер прав"+
 	"Документы"+
 	"Пользовательские поля"+
@@ -12240,6 +12815,9 @@ var textsRu = i18n.NewTexts(""+
 	"Пароль скопирован"+
 	"Имя пользователя скопировано"+
 	"Код подтверждения скопирован"+
+	"Показать QR-код"+
+	"Скрыть QR-код"+
+	"Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения."+
 	"Публичный ключ скопирован"+
 	"Веб-сайт скопирован"+
 	"Владелец скопирован"+
@@ -12657,12 +13235,18 @@ var textsRu = i18n.NewTexts(""+
 		10,
 		25,
 		12,
+		29,
+		51,
+		26,
 		14,
 		12,
 		10,
 		25,
 		14,
 		14,
+		31,
+		51,
+		28,
 		19,
 		72,
 		18,
@@ -12851,6 +13435,31 @@ var textsRu = i18n.NewTexts(""+
 		27,
 		48,
 		51,
+		27,
+		22,
+		17,
+		21,
+		31,
+		29,
+		3,
+		12,
+		4,
+		25,
+		19,
+		25,
+		25,
+		25,
+		21,
+		25,
+		45,
+		27,
+		14,
+		6,
+		6,
+		27,
+		22,
+		23,
+		70,
 		40,
 		18,
 		41,
@@ -12876,6 +13485,9 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		54,
 		54,
+		26,
+		22,
+		152,
 		48,
 		36,
 		37,
@@ -13296,12 +13908,18 @@ var textsZhHans = i18n.NewTexts(""+
 	"支付卡"+
 	"身份"+
 	"SSH 密钥"+
+	"银行账户"+
+	"驾驶执照"+
+	"护照"+
 	"项目"+
 	"登录"+
 	"支付卡"+
 	"身份"+
 	"安全笔记"+
 	"SSH 密钥"+
+	"银行账户"+
+	"驾驶执照"+
+	"护照"+
 	"登录 GoVault"+
 	"连接到你的 Bitwarden 或 Vaultwarden 服务器。"+
 	"服务器 URL"+
@@ -13490,6 +14108,31 @@ var textsZhHans = i18n.NewTexts(""+
 	"护照号码"+
 	"复制护照号码"+
 	"驾驶证号码"+
+	"银行名称"+
+	"账户持有人姓名"+
+	"账户类型"+
+	"账号"+
+	"路由号码"+
+	"支行号"+
+	"PIN"+
+	"SWIFT 代码"+
+	"IBAN"+
+	"银行联系电话"+
+	"中间名"+
+	"出生日期"+
+	"签发国家"+
+	"签发州"+
+	"签发日期"+
+	"到期日期"+
+	"签发机构"+
+	"执照类别"+
+	"姓"+
+	"名"+
+	"性别"+
+	"出生地"+
+	"国籍"+
+	"护照类型"+
+	"国家身份证号"+
 	"复制驾驶证号码"+
 	"证件"+
 	"自定义字段"+
@@ -13515,6 +14158,9 @@ var textsZhHans = i18n.NewTexts(""+
 	"已复制密码"+
 	"已复制用户名"+
 	"已复制验证码"+
+	"显示 QR 码"+
+	"隐藏 QR 码"+
+	"使用你的验证器应用扫描以添加此验证码。"+
 	"已复制公钥"+
 	"已复制网站"+
 	"已复制持卡人姓名"+
@@ -13932,12 +14578,18 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		6,
 		10,
+		12,
+		12,
+		6,
 		6,
 		6,
 		9,
 		6,
 		12,
 		10,
+		12,
+		12,
+		6,
 		14,
 		54,
 		13,
@@ -14126,6 +14778,31 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		18,
 		15,
+		12,
+		21,
+		12,
+		6,
+		12,
+		9,
+		3,
+		12,
+		4,
+		18,
+		9,
+		12,
+		12,
+		9,
+		12,
+		12,
+		12,
+		12,
+		3,
+		3,
+		6,
+		9,
+		6,
+		12,
+		18,
 		21,
 		6,
 		15,
@@ -14151,6 +14828,9 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		18,
 		18,
+		13,
+		13,
+		57,
 		15,
 		15,
 		24,
@@ -14571,12 +15251,18 @@ var textsZhHant = i18n.NewTexts(""+
 	"付款卡"+
 	"身分"+
 	"SSH 金鑰"+
+	"銀行帳戶"+
+	"駕駛執照"+
+	"護照"+
 	"項目"+
 	"登入"+
 	"付款卡"+
 	"身分"+
 	"安全筆記"+
 	"SSH 金鑰"+
+	"銀行帳戶"+
+	"駕駛執照"+
+	"護照"+
 	"登入 GoVault"+
 	"連線至您的 Bitwarden 或 Vaultwarden 伺服器。"+
 	"伺服器 URL"+
@@ -14765,6 +15451,31 @@ var textsZhHant = i18n.NewTexts(""+
 	"護照號碼"+
 	"複製護照號碼"+
 	"駕照號碼"+
+	"銀行名稱"+
+	"帳戶持有人姓名"+
+	"帳戶類型"+
+	"帳號"+
+	"路由號碼"+
+	"分行號"+
+	"PIN"+
+	"SWIFT 代碼"+
+	"IBAN"+
+	"銀行聯絡電話"+
+	"中間名"+
+	"出生日期"+
+	"簽發國家"+
+	"簽發州"+
+	"簽發日期"+
+	"到期日期"+
+	"簽發機構"+
+	"執照類別"+
+	"姓"+
+	"名"+
+	"性別"+
+	"出生地"+
+	"國籍"+
+	"護照類型"+
+	"國家身分證號"+
 	"複製駕照號碼"+
 	"證件"+
 	"自訂欄位"+
@@ -14790,6 +15501,9 @@ var textsZhHant = i18n.NewTexts(""+
 	"已複製密碼"+
 	"已複製使用者名稱"+
 	"已複製驗證碼"+
+	"顯示 QR 碼"+
+	"隱藏 QR 碼"+
+	"使用你的驗證器應用程式掃描以新增此驗證碼。"+
 	"已複製公開金鑰"+
 	"已複製網站"+
 	"已複製持卡人姓名"+
@@ -15207,12 +15921,18 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		6,
 		10,
+		12,
+		12,
+		6,
 		6,
 		6,
 		9,
 		6,
 		12,
 		10,
+		12,
+		12,
+		6,
 		14,
 		54,
 		13,
@@ -15401,6 +16121,31 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		18,
 		12,
+		12,
+		21,
+		12,
+		6,
+		12,
+		9,
+		3,
+		12,
+		4,
+		18,
+		9,
+		12,
+		12,
+		9,
+		12,
+		12,
+		12,
+		12,
+		3,
+		3,
+		6,
+		9,
+		6,
+		12,
+		18,
 		18,
 		6,
 		12,
@@ -15426,6 +16171,9 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		24,
 		18,
+		13,
+		13,
+		63,
 		21,
 		15,
 		24,
@@ -16427,6 +17175,27 @@ func TypeSSHKey(cx *core.Scope) string { return For(cx).TypeSSHKey() }
 // TypeSSHKey is the package's TypeSSHKey in the language of msgs.
 func (msgs Messages) TypeSSHKey() string { return msgs.text(textTypeSSHKey) }
 
+// TypeBankAccount says "Bank Account"
+// in the language the app shows under cx.
+func TypeBankAccount(cx *core.Scope) string { return For(cx).TypeBankAccount() }
+
+// TypeBankAccount is the package's TypeBankAccount in the language of msgs.
+func (msgs Messages) TypeBankAccount() string { return msgs.text(textTypeBankAccount) }
+
+// TypeDriversLicense says "Driver’s License"
+// in the language the app shows under cx.
+func TypeDriversLicense(cx *core.Scope) string { return For(cx).TypeDriversLicense() }
+
+// TypeDriversLicense is the package's TypeDriversLicense in the language of msgs.
+func (msgs Messages) TypeDriversLicense() string { return msgs.text(textTypeDriversLicense) }
+
+// TypePassport says "Passport"
+// in the language the app shows under cx.
+func TypePassport(cx *core.Scope) string { return For(cx).TypePassport() }
+
+// TypePassport is the package's TypePassport in the language of msgs.
+func (msgs Messages) TypePassport() string { return msgs.text(textTypePassport) }
+
 // TypeItem says "Item"
 // in the language the app shows under cx.
 //
@@ -16480,6 +17249,33 @@ func TypeSSHKeys(cx *core.Scope) string { return For(cx).TypeSSHKeys() }
 
 // TypeSSHKeys is the package's TypeSSHKeys in the language of msgs.
 func (msgs Messages) TypeSSHKeys() string { return msgs.text(textTypeSSHKeys) }
+
+// TypeBankAccounts says "Bank Accounts"
+// in the language the app shows under cx.
+//
+// The sidebar category listing every bank account.
+func TypeBankAccounts(cx *core.Scope) string { return For(cx).TypeBankAccounts() }
+
+// TypeBankAccounts is the package's TypeBankAccounts in the language of msgs.
+func (msgs Messages) TypeBankAccounts() string { return msgs.text(textTypeBankAccounts) }
+
+// TypeDriversLicenses says "Driver’s Licenses"
+// in the language the app shows under cx.
+//
+// The sidebar category listing every driver's license.
+func TypeDriversLicenses(cx *core.Scope) string { return For(cx).TypeDriversLicenses() }
+
+// TypeDriversLicenses is the package's TypeDriversLicenses in the language of msgs.
+func (msgs Messages) TypeDriversLicenses() string { return msgs.text(textTypeDriversLicenses) }
+
+// TypePassports says "Passports"
+// in the language the app shows under cx.
+//
+// The sidebar category listing every passport.
+func TypePassports(cx *core.Scope) string { return For(cx).TypePassports() }
+
+// TypePassports is the package's TypePassports in the language of msgs.
+func (msgs Messages) TypePassports() string { return msgs.text(textTypePassports) }
 
 // SignInTitle says "Sign in to GoVault"
 // in the language the app shows under cx.
@@ -19231,6 +20027,187 @@ func LicenseNumber(cx *core.Scope) string { return For(cx).LicenseNumber() }
 // LicenseNumber is the package's LicenseNumber in the language of msgs.
 func (msgs Messages) LicenseNumber() string { return msgs.text(textLicenseNumber) }
 
+// BankName says "Bank Name"
+// in the language the app shows under cx.
+func BankName(cx *core.Scope) string { return For(cx).BankName() }
+
+// BankName is the package's BankName in the language of msgs.
+func (msgs Messages) BankName() string { return msgs.text(textBankName) }
+
+// NameOnAccount says "Name on Account"
+// in the language the app shows under cx.
+func NameOnAccount(cx *core.Scope) string { return For(cx).NameOnAccount() }
+
+// NameOnAccount is the package's NameOnAccount in the language of msgs.
+func (msgs Messages) NameOnAccount() string { return msgs.text(textNameOnAccount) }
+
+// AccountType says "Account Type"
+// in the language the app shows under cx.
+func AccountType(cx *core.Scope) string { return For(cx).AccountType() }
+
+// AccountType is the package's AccountType in the language of msgs.
+func (msgs Messages) AccountType() string { return msgs.text(textAccountType) }
+
+// AccountNumber says "Account Number"
+// in the language the app shows under cx.
+func AccountNumber(cx *core.Scope) string { return For(cx).AccountNumber() }
+
+// AccountNumber is the package's AccountNumber in the language of msgs.
+func (msgs Messages) AccountNumber() string { return msgs.text(textAccountNumber) }
+
+// RoutingNumber says "Routing Number"
+// in the language the app shows under cx.
+func RoutingNumber(cx *core.Scope) string { return For(cx).RoutingNumber() }
+
+// RoutingNumber is the package's RoutingNumber in the language of msgs.
+func (msgs Messages) RoutingNumber() string { return msgs.text(textRoutingNumber) }
+
+// BranchNumber says "Branch Number"
+// in the language the app shows under cx.
+func BranchNumber(cx *core.Scope) string { return For(cx).BranchNumber() }
+
+// BranchNumber is the package's BranchNumber in the language of msgs.
+func (msgs Messages) BranchNumber() string { return msgs.text(textBranchNumber) }
+
+// Pin says "PIN"
+// in the language the app shows under cx.
+//
+// A bank account's PIN.
+func Pin(cx *core.Scope) string { return For(cx).Pin() }
+
+// Pin is the package's Pin in the language of msgs.
+func (msgs Messages) Pin() string { return msgs.text(textPin) }
+
+// SwiftCode says "SWIFT Code"
+// in the language the app shows under cx.
+func SwiftCode(cx *core.Scope) string { return For(cx).SwiftCode() }
+
+// SwiftCode is the package's SwiftCode in the language of msgs.
+func (msgs Messages) SwiftCode() string { return msgs.text(textSwiftCode) }
+
+// Iban says "IBAN"
+// in the language the app shows under cx.
+func Iban(cx *core.Scope) string { return For(cx).Iban() }
+
+// Iban is the package's Iban in the language of msgs.
+func (msgs Messages) Iban() string { return msgs.text(textIban) }
+
+// BankContactPhone says "Bank Contact Phone"
+// in the language the app shows under cx.
+func BankContactPhone(cx *core.Scope) string { return For(cx).BankContactPhone() }
+
+// BankContactPhone is the package's BankContactPhone in the language of msgs.
+func (msgs Messages) BankContactPhone() string { return msgs.text(textBankContactPhone) }
+
+// MiddleName says "Middle"
+// in the language the app shows under cx.
+func MiddleName(cx *core.Scope) string { return For(cx).MiddleName() }
+
+// MiddleName is the package's MiddleName in the language of msgs.
+func (msgs Messages) MiddleName() string { return msgs.text(textMiddleName) }
+
+// DateOfBirth says "Date of Birth"
+// in the language the app shows under cx.
+func DateOfBirth(cx *core.Scope) string { return For(cx).DateOfBirth() }
+
+// DateOfBirth is the package's DateOfBirth in the language of msgs.
+func (msgs Messages) DateOfBirth() string { return msgs.text(textDateOfBirth) }
+
+// IssuingCountry says "Issuing Country"
+// in the language the app shows under cx.
+func IssuingCountry(cx *core.Scope) string { return For(cx).IssuingCountry() }
+
+// IssuingCountry is the package's IssuingCountry in the language of msgs.
+func (msgs Messages) IssuingCountry() string { return msgs.text(textIssuingCountry) }
+
+// IssuingState says "Issuing State"
+// in the language the app shows under cx.
+func IssuingState(cx *core.Scope) string { return For(cx).IssuingState() }
+
+// IssuingState is the package's IssuingState in the language of msgs.
+func (msgs Messages) IssuingState() string { return msgs.text(textIssuingState) }
+
+// IssueDate says "Issue Date"
+// in the language the app shows under cx.
+func IssueDate(cx *core.Scope) string { return For(cx).IssueDate() }
+
+// IssueDate is the package's IssueDate in the language of msgs.
+func (msgs Messages) IssueDate() string { return msgs.text(textIssueDate) }
+
+// ExpirationDate says "Expiration Date"
+// in the language the app shows under cx.
+func ExpirationDate(cx *core.Scope) string { return For(cx).ExpirationDate() }
+
+// ExpirationDate is the package's ExpirationDate in the language of msgs.
+func (msgs Messages) ExpirationDate() string { return msgs.text(textExpirationDate) }
+
+// IssuingAuthority says "Issuing Authority"
+// in the language the app shows under cx.
+func IssuingAuthority(cx *core.Scope) string { return For(cx).IssuingAuthority() }
+
+// IssuingAuthority is the package's IssuingAuthority in the language of msgs.
+func (msgs Messages) IssuingAuthority() string { return msgs.text(textIssuingAuthority) }
+
+// LicenseClass says "License Class"
+// in the language the app shows under cx.
+func LicenseClass(cx *core.Scope) string { return For(cx).LicenseClass() }
+
+// LicenseClass is the package's LicenseClass in the language of msgs.
+func (msgs Messages) LicenseClass() string { return msgs.text(textLicenseClass) }
+
+// Surname says "Surname"
+// in the language the app shows under cx.
+func Surname(cx *core.Scope) string { return For(cx).Surname() }
+
+// Surname is the package's Surname in the language of msgs.
+func (msgs Messages) Surname() string { return msgs.text(textSurname) }
+
+// GivenName says "Given Name"
+// in the language the app shows under cx.
+func GivenName(cx *core.Scope) string { return For(cx).GivenName() }
+
+// GivenName is the package's GivenName in the language of msgs.
+func (msgs Messages) GivenName() string { return msgs.text(textGivenName) }
+
+// Sex says "Sex"
+// in the language the app shows under cx.
+func Sex(cx *core.Scope) string { return For(cx).Sex() }
+
+// Sex is the package's Sex in the language of msgs.
+func (msgs Messages) Sex() string { return msgs.text(textSex) }
+
+// BirthPlace says "Birth Place"
+// in the language the app shows under cx.
+func BirthPlace(cx *core.Scope) string { return For(cx).BirthPlace() }
+
+// BirthPlace is the package's BirthPlace in the language of msgs.
+func (msgs Messages) BirthPlace() string { return msgs.text(textBirthPlace) }
+
+// Nationality says "Nationality"
+// in the language the app shows under cx.
+func Nationality(cx *core.Scope) string { return For(cx).Nationality() }
+
+// Nationality is the package's Nationality in the language of msgs.
+func (msgs Messages) Nationality() string { return msgs.text(textNationality) }
+
+// PassportType says "Passport Type"
+// in the language the app shows under cx.
+func PassportType(cx *core.Scope) string { return For(cx).PassportType() }
+
+// PassportType is the package's PassportType in the language of msgs.
+func (msgs Messages) PassportType() string { return msgs.text(textPassportType) }
+
+// NationalIdentificationNumber says "National Identification Number"
+// in the language the app shows under cx.
+func NationalIdentificationNumber(cx *core.Scope) string {
+	return For(cx).NationalIdentificationNumber()
+}
+
+// NationalIdentificationNumber is the package's NationalIdentificationNumber in the language of msgs.
+func (msgs Messages) NationalIdentificationNumber() string {
+	return msgs.text(textNationalIdentificationNumber)
+}
+
 // CopyLicenseNumber says "Copy license number"
 // in the language the app shows under cx.
 func CopyLicenseNumber(cx *core.Scope) string { return For(cx).CopyLicenseNumber() }
@@ -19862,6 +20839,27 @@ func VerificationCodeCopied(cx *core.Scope) string { return For(cx).Verification
 // VerificationCodeCopied is the package's VerificationCodeCopied in the language of msgs.
 func (msgs Messages) VerificationCodeCopied() string { return msgs.text(textVerificationCodeCopied) }
 
+// ShowTotpQR says "Show QR Code"
+// in the language the app shows under cx.
+func ShowTotpQR(cx *core.Scope) string { return For(cx).ShowTotpQR() }
+
+// ShowTotpQR is the package's ShowTotpQR in the language of msgs.
+func (msgs Messages) ShowTotpQR() string { return msgs.text(textShowTotpQR) }
+
+// HideTotpQR says "Hide QR Code"
+// in the language the app shows under cx.
+func HideTotpQR(cx *core.Scope) string { return For(cx).HideTotpQR() }
+
+// HideTotpQR is the package's HideTotpQR in the language of msgs.
+func (msgs Messages) HideTotpQR() string { return msgs.text(textHideTotpQR) }
+
+// TotpQRHint says "Scan with your authenticator app to add this verification code."
+// in the language the app shows under cx.
+func TotpQRHint(cx *core.Scope) string { return For(cx).TotpQRHint() }
+
+// TotpQRHint is the package's TotpQRHint in the language of msgs.
+func (msgs Messages) TotpQRHint() string { return msgs.text(textTotpQRHint) }
+
 // PublicKeyCopied says "Public key copied"
 // in the language the app shows under cx.
 func PublicKeyCopied(cx *core.Scope) string { return For(cx).PublicKeyCopied() }
@@ -20273,7 +21271,7 @@ func RepromptTitle(cx *core.Scope) string { return For(cx).RepromptTitle() }
 // RepromptTitle is the package's RepromptTitle in the language of msgs.
 func (msgs Messages) RepromptTitle() string { return msgs.text(textRepromptTitle) }
 
-// RepromptPrompt says "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} other {Enter your master password to continue.}}"
+// RepromptPrompt says "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} revealAccountNumber {Enter your master password to reveal the account number.} copyAccountNumber {Enter your master password to copy the account number.} revealBankPin {Enter your master password to reveal the PIN.} copyBankPin {Enter your master password to copy the PIN.} revealTotpQR {Enter your master password to show the verification code QR code.} other {Enter your master password to continue.}}"
 // in the language the app shows under cx.
 //
 // The master password dialog's text, by what the user is about to do. Translate each sentence; keep the words before the braces (copyPassword, other) as they are.
@@ -20338,6 +21336,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Enter your master password to export your vault.")
 			case "updateProtectedItem":
 				b.WriteString("Enter your master password to update a protected item.")
+			case "revealAccountNumber":
+				b.WriteString("Enter your master password to reveal the account number.")
+			case "copyAccountNumber":
+				b.WriteString("Enter your master password to copy the account number.")
+			case "revealBankPin":
+				b.WriteString("Enter your master password to reveal the PIN.")
+			case "copyBankPin":
+				b.WriteString("Enter your master password to copy the PIN.")
+			case "revealTotpQR":
+				b.WriteString("Enter your master password to show the verification code QR code.")
 			default:
 				b.WriteString("Enter your master password to continue.")
 			}
@@ -20391,6 +21399,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Gib dein Master-Passwort ein, um deinen Tresor zu exportieren.")
 			case "updateProtectedItem":
 				b.WriteString("Gib dein Master-Passwort ein, um einen geschützten Eintrag zu aktualisieren.")
+			case "revealAccountNumber":
+				b.WriteString("Gib dein Master-Passwort ein, um die Kontonummer anzuzeigen.")
+			case "copyAccountNumber":
+				b.WriteString("Gib dein Master-Passwort ein, um die Kontonummer zu kopieren.")
+			case "revealBankPin":
+				b.WriteString("Gib dein Master-Passwort ein, um die PIN anzuzeigen.")
+			case "copyBankPin":
+				b.WriteString("Gib dein Master-Passwort ein, um die PIN zu kopieren.")
+			case "revealTotpQR":
+				b.WriteString("Gib dein Master-Passwort ein, um den QR-Code des Verifizierungscodes anzuzeigen.")
 			default:
 				b.WriteString("Gib dein Master-Passwort ein, um fortzufahren.")
 			}
@@ -20444,6 +21462,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Introduce tu contraseña maestra para exportar tu caja fuerte.")
 			case "updateProtectedItem":
 				b.WriteString("Introduce tu contraseña maestra para actualizar un elemento protegido.")
+			case "revealAccountNumber":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el número de cuenta.")
+			case "copyAccountNumber":
+				b.WriteString("Introduce tu contraseña maestra para copiar el número de cuenta.")
+			case "revealBankPin":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el PIN.")
+			case "copyBankPin":
+				b.WriteString("Introduce tu contraseña maestra para copiar el PIN.")
+			case "revealTotpQR":
+				b.WriteString("Introduce tu contraseña maestra para mostrar el código QR del código de verificación.")
 			default:
 				b.WriteString("Introduce tu contraseña maestra para continuar.")
 			}
@@ -20497,6 +21525,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Saisissez votre mot de passe principal pour exporter votre coffre.")
 			case "updateProtectedItem":
 				b.WriteString("Saisissez votre mot de passe principal pour mettre à jour un élément protégé.")
+			case "revealAccountNumber":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le numéro de compte.")
+			case "copyAccountNumber":
+				b.WriteString("Saisissez votre mot de passe principal pour copier le numéro de compte.")
+			case "revealBankPin":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le PIN.")
+			case "copyBankPin":
+				b.WriteString("Saisissez votre mot de passe principal pour copier le PIN.")
+			case "revealTotpQR":
+				b.WriteString("Saisissez votre mot de passe principal pour afficher le QR code du code de vérification.")
 			default:
 				b.WriteString("Saisissez votre mot de passe principal pour continuer.")
 			}
@@ -20550,6 +21588,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("保管庫をエクスポートするにはマスターパスワードを入力してください。")
 			case "updateProtectedItem":
 				b.WriteString("保護されたアイテムを更新するにはマスターパスワードを入力してください。")
+			case "revealAccountNumber":
+				b.WriteString("口座番号を表示するにはマスターパスワードを入力してください。")
+			case "copyAccountNumber":
+				b.WriteString("口座番号をコピーするにはマスターパスワードを入力してください。")
+			case "revealBankPin":
+				b.WriteString("PINを表示するにはマスターパスワードを入力してください。")
+			case "copyBankPin":
+				b.WriteString("PINをコピーするにはマスターパスワードを入力してください。")
+			case "revealTotpQR":
+				b.WriteString("認証コードのQRコードを表示するにはマスターパスワードを入力してください。")
 			default:
 				b.WriteString("続行するにはマスターパスワードを入力してください。")
 			}
@@ -20603,6 +21651,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("보관함을 내보내려면 마스터 비밀번호를 입력하세요.")
 			case "updateProtectedItem":
 				b.WriteString("보호된 항목을 업데이트하려면 마스터 비밀번호를 입력하세요.")
+			case "revealAccountNumber":
+				b.WriteString("계좌 번호를 표시하려면 마스터 비밀번호를 입력하세요.")
+			case "copyAccountNumber":
+				b.WriteString("계좌 번호를 복사하려면 마스터 비밀번호를 입력하세요.")
+			case "revealBankPin":
+				b.WriteString("PIN을 표시하려면 마스터 비밀번호를 입력하세요.")
+			case "copyBankPin":
+				b.WriteString("PIN을 복사하려면 마스터 비밀번호를 입력하세요.")
+			case "revealTotpQR":
+				b.WriteString("인증 코드 QR 코드를 표시하려면 마스터 비밀번호를 입력하세요.")
 			default:
 				b.WriteString("계속하려면 마스터 비밀번호를 입력하세요.")
 			}
@@ -20656,6 +21714,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Digite sua senha principal para exportar seu cofre.")
 			case "updateProtectedItem":
 				b.WriteString("Digite sua senha principal para atualizar um item protegido.")
+			case "revealAccountNumber":
+				b.WriteString("Digite sua senha principal para mostrar o número da conta.")
+			case "copyAccountNumber":
+				b.WriteString("Digite sua senha principal para copiar o número da conta.")
+			case "revealBankPin":
+				b.WriteString("Digite sua senha principal para mostrar o PIN.")
+			case "copyBankPin":
+				b.WriteString("Digite sua senha principal para copiar o PIN.")
+			case "revealTotpQR":
+				b.WriteString("Digite sua senha principal para mostrar o código QR do código de verificação.")
 			default:
 				b.WriteString("Digite sua senha principal para continuar.")
 			}
@@ -20709,6 +21777,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Введите мастер-пароль, чтобы экспортировать хранилище.")
 			case "updateProtectedItem":
 				b.WriteString("Введите мастер-пароль, чтобы обновить защищённый элемент.")
+			case "revealAccountNumber":
+				b.WriteString("Введите мастер-пароль, чтобы показать номер счёта.")
+			case "copyAccountNumber":
+				b.WriteString("Введите мастер-пароль, чтобы скопировать номер счёта.")
+			case "revealBankPin":
+				b.WriteString("Введите мастер-пароль, чтобы показать PIN.")
+			case "copyBankPin":
+				b.WriteString("Введите мастер-пароль, чтобы скопировать PIN.")
+			case "revealTotpQR":
+				b.WriteString("Введите мастер-пароль, чтобы показать QR-код кода подтверждения.")
 			default:
 				b.WriteString("Введите мастер-пароль, чтобы продолжить.")
 			}
@@ -20762,6 +21840,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("请输入主密码以导出密码库。")
 			case "updateProtectedItem":
 				b.WriteString("请输入主密码以更新受保护的项目。")
+			case "revealAccountNumber":
+				b.WriteString("请输入主密码以显示账号。")
+			case "copyAccountNumber":
+				b.WriteString("请输入主密码以复制账号。")
+			case "revealBankPin":
+				b.WriteString("请输入主密码以显示 PIN。")
+			case "copyBankPin":
+				b.WriteString("请输入主密码以复制 PIN。")
+			case "revealTotpQR":
+				b.WriteString("请输入主密码以显示验证码二维码。")
 			default:
 				b.WriteString("请输入主密码以继续。")
 			}
@@ -20815,6 +21903,16 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("請輸入主密碼以匯出密碼庫。")
 			case "updateProtectedItem":
 				b.WriteString("請輸入主密碼以更新受保護的項目。")
+			case "revealAccountNumber":
+				b.WriteString("請輸入主密碼以顯示帳號。")
+			case "copyAccountNumber":
+				b.WriteString("請輸入主密碼以複製帳號。")
+			case "revealBankPin":
+				b.WriteString("請輸入主密碼以顯示 PIN。")
+			case "copyBankPin":
+				b.WriteString("請輸入主密碼以複製 PIN。")
+			case "revealTotpQR":
+				b.WriteString("請輸入主密碼以顯示驗證碼 QR 碼。")
 			default:
 				b.WriteString("請輸入主密碼以繼續。")
 			}
@@ -20823,7 +21921,7 @@ func (msgs Messages) RepromptPrompt(action string) string {
 	}
 }
 
-// RepromptBiometricReason says "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} other {Verify to continue}}"
+// RepromptBiometricReason says "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} revealAccountNumber {Verify to reveal the account number} copyAccountNumber {Verify to copy the account number} revealBankPin {Verify to reveal the PIN} copyBankPin {Verify to copy the PIN} revealTotpQR {Verify to show the verification code QR code} other {Verify to continue}}"
 // in the language the app shows under cx.
 //
 // Why the system's Touch ID or Windows Hello prompt asks, by what the user is about to do. Translate each phrase; keep the words before the braces as they are.
@@ -20890,6 +21988,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verify to export your vault")
 			case "updateProtectedItem":
 				b.WriteString("Verify to update a protected item")
+			case "revealAccountNumber":
+				b.WriteString("Verify to reveal the account number")
+			case "copyAccountNumber":
+				b.WriteString("Verify to copy the account number")
+			case "revealBankPin":
+				b.WriteString("Verify to reveal the PIN")
+			case "copyBankPin":
+				b.WriteString("Verify to copy the PIN")
+			case "revealTotpQR":
+				b.WriteString("Verify to show the verification code QR code")
 			default:
 				b.WriteString("Verify to continue")
 			}
@@ -20943,6 +22051,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Zum Exportieren des Tresors bestätigen")
 			case "updateProtectedItem":
 				b.WriteString("Zum Aktualisieren eines geschützten Eintrags bestätigen")
+			case "revealAccountNumber":
+				b.WriteString("Zum Anzeigen der Kontonummer bestätigen")
+			case "copyAccountNumber":
+				b.WriteString("Zum Kopieren der Kontonummer bestätigen")
+			case "revealBankPin":
+				b.WriteString("Zum Anzeigen der PIN bestätigen")
+			case "copyBankPin":
+				b.WriteString("Zum Kopieren der PIN bestätigen")
+			case "revealTotpQR":
+				b.WriteString("Zum Anzeigen des QR-Codes des Verifizierungscodes bestätigen")
 			default:
 				b.WriteString("Zum Fortfahren bestätigen")
 			}
@@ -20996,6 +22114,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verificar para exportar tu caja fuerte")
 			case "updateProtectedItem":
 				b.WriteString("Verificar para actualizar un elemento protegido")
+			case "revealAccountNumber":
+				b.WriteString("Verificar para mostrar el número de cuenta")
+			case "copyAccountNumber":
+				b.WriteString("Verificar para copiar el número de cuenta")
+			case "revealBankPin":
+				b.WriteString("Verificar para mostrar el PIN")
+			case "copyBankPin":
+				b.WriteString("Verificar para copiar el PIN")
+			case "revealTotpQR":
+				b.WriteString("Verificar para mostrar el código QR del código de verificación")
 			default:
 				b.WriteString("Verificar para continuar")
 			}
@@ -21049,6 +22177,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Vérifier pour exporter votre coffre")
 			case "updateProtectedItem":
 				b.WriteString("Vérifier pour mettre à jour un élément protégé")
+			case "revealAccountNumber":
+				b.WriteString("Vérifier pour afficher le numéro de compte")
+			case "copyAccountNumber":
+				b.WriteString("Vérifier pour copier le numéro de compte")
+			case "revealBankPin":
+				b.WriteString("Vérifier pour afficher le PIN")
+			case "copyBankPin":
+				b.WriteString("Vérifier pour copier le PIN")
+			case "revealTotpQR":
+				b.WriteString("Vérifier pour afficher le QR code du code de vérification")
 			default:
 				b.WriteString("Vérifier pour continuer")
 			}
@@ -21102,6 +22240,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("保管庫をエクスポートするために認証")
 			case "updateProtectedItem":
 				b.WriteString("保護されたアイテムを更新するために認証")
+			case "revealAccountNumber":
+				b.WriteString("口座番号を表示するために認証")
+			case "copyAccountNumber":
+				b.WriteString("口座番号をコピーするために認証")
+			case "revealBankPin":
+				b.WriteString("PINを表示するために認証")
+			case "copyBankPin":
+				b.WriteString("PINをコピーするために認証")
+			case "revealTotpQR":
+				b.WriteString("認証コードのQRコードを表示するために認証")
 			default:
 				b.WriteString("続行するために認証")
 			}
@@ -21155,6 +22303,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("보관함 내보내기를 위해 인증")
 			case "updateProtectedItem":
 				b.WriteString("보호된 항목 업데이트를 위해 인증")
+			case "revealAccountNumber":
+				b.WriteString("계좌 번호 표시를 위해 인증")
+			case "copyAccountNumber":
+				b.WriteString("계좌 번호 복사를 위해 인증")
+			case "revealBankPin":
+				b.WriteString("PIN 표시를 위해 인증")
+			case "copyBankPin":
+				b.WriteString("PIN 복사를 위해 인증")
+			case "revealTotpQR":
+				b.WriteString("인증 코드 QR 코드 표시를 위해 인증")
 			default:
 				b.WriteString("계속하려면 인증")
 			}
@@ -21208,6 +22366,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verificar para exportar seu cofre")
 			case "updateProtectedItem":
 				b.WriteString("Verificar para atualizar um item protegido")
+			case "revealAccountNumber":
+				b.WriteString("Verificar para mostrar o número da conta")
+			case "copyAccountNumber":
+				b.WriteString("Verificar para copiar o número da conta")
+			case "revealBankPin":
+				b.WriteString("Verificar para mostrar o PIN")
+			case "copyBankPin":
+				b.WriteString("Verificar para copiar o PIN")
+			case "revealTotpQR":
+				b.WriteString("Verificar para mostrar o código QR do código de verificação")
 			default:
 				b.WriteString("Verificar para continuar")
 			}
@@ -21261,6 +22429,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Подтвердите для экспорта хранилища")
 			case "updateProtectedItem":
 				b.WriteString("Подтвердите для обновления защищённого элемента")
+			case "revealAccountNumber":
+				b.WriteString("Подтвердите для показа номера счёта")
+			case "copyAccountNumber":
+				b.WriteString("Подтвердите для копирования номера счёта")
+			case "revealBankPin":
+				b.WriteString("Подтвердите для показа PIN")
+			case "copyBankPin":
+				b.WriteString("Подтвердите для копирования PIN")
+			case "revealTotpQR":
+				b.WriteString("Подтвердите для показа QR-кода кода подтверждения")
 			default:
 				b.WriteString("Подтвердите, чтобы продолжить")
 			}
@@ -21314,6 +22492,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("验证以导出密码库")
 			case "updateProtectedItem":
 				b.WriteString("验证以更新受保护的项目")
+			case "revealAccountNumber":
+				b.WriteString("验证以显示账号")
+			case "copyAccountNumber":
+				b.WriteString("验证以复制账号")
+			case "revealBankPin":
+				b.WriteString("验证以显示 PIN")
+			case "copyBankPin":
+				b.WriteString("验证以复制 PIN")
+			case "revealTotpQR":
+				b.WriteString("验证以显示验证码二维码")
 			default:
 				b.WriteString("验证以继续")
 			}
@@ -21367,6 +22555,16 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("驗證以匯出密碼庫")
 			case "updateProtectedItem":
 				b.WriteString("驗證以更新受保護的項目")
+			case "revealAccountNumber":
+				b.WriteString("驗證以顯示帳號")
+			case "copyAccountNumber":
+				b.WriteString("驗證以複製帳號")
+			case "revealBankPin":
+				b.WriteString("驗證以顯示 PIN")
+			case "copyBankPin":
+				b.WriteString("驗證以複製 PIN")
+			case "revealTotpQR":
+				b.WriteString("驗證以顯示驗證碼 QR 碼")
 			default:
 				b.WriteString("驗證以繼續")
 			}
@@ -22365,7 +23563,7 @@ func VaultSynced(cx *core.Scope) string { return For(cx).VaultSynced() }
 // VaultSynced is the package's VaultSynced in the language of msgs.
 func (msgs Messages) VaultSynced() string { return msgs.text(textVaultSynced) }
 
-// NewItemOfType says "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} other {New Item}}"
+// NewItemOfType says "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} bankAccount {New Bank Account} driversLicense {New Driver’s License} passport {New Passport} other {New Item}}"
 // in the language the app shows under cx.
 //
 // The editor's title for a new item, by its type.
@@ -22394,6 +23592,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("New Identity")
 			case "sshKey":
 				b.WriteString("New SSH Key")
+			case "bankAccount":
+				b.WriteString("New Bank Account")
+			case "driversLicense":
+				b.WriteString("New Driver’s License")
+			case "passport":
+				b.WriteString("New Passport")
 			default:
 				b.WriteString("New Item")
 			}
@@ -22411,6 +23615,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Neue Identität")
 			case "sshKey":
 				b.WriteString("Neuer SSH-Schlüssel")
+			case "bankAccount":
+				b.WriteString("Neues Bankkonto")
+			case "driversLicense":
+				b.WriteString("Neuer Führerschein")
+			case "passport":
+				b.WriteString("Neuer Reisepass")
 			default:
 				b.WriteString("Neuer Eintrag")
 			}
@@ -22428,6 +23638,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nueva identidad")
 			case "sshKey":
 				b.WriteString("Nueva clave SSH")
+			case "bankAccount":
+				b.WriteString("Nueva cuenta bancaria")
+			case "driversLicense":
+				b.WriteString("Nueva licencia de conducir")
+			case "passport":
+				b.WriteString("Nuevo pasaporte")
 			default:
 				b.WriteString("Nuevo elemento")
 			}
@@ -22445,6 +23661,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nouvelle identité")
 			case "sshKey":
 				b.WriteString("Nouvelle clé SSH")
+			case "bankAccount":
+				b.WriteString("Nouveau compte bancaire")
+			case "driversLicense":
+				b.WriteString("Nouveau permis de conduire")
+			case "passport":
+				b.WriteString("Nouveau passeport")
 			default:
 				b.WriteString("Nouvel élément")
 			}
@@ -22462,6 +23684,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新規 ID")
 			case "sshKey":
 				b.WriteString("新規 SSH キー")
+			case "bankAccount":
+				b.WriteString("新しい銀行口座")
+			case "driversLicense":
+				b.WriteString("新しい運転免許証")
+			case "passport":
+				b.WriteString("新しいパスポート")
 			default:
 				b.WriteString("新規アイテム")
 			}
@@ -22479,6 +23707,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("새 신원")
 			case "sshKey":
 				b.WriteString("새 SSH 키")
+			case "bankAccount":
+				b.WriteString("새 은행 계좌")
+			case "driversLicense":
+				b.WriteString("새 운전면허증")
+			case "passport":
+				b.WriteString("새 여권")
 			default:
 				b.WriteString("새 항목")
 			}
@@ -22496,6 +23730,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nova identidade")
 			case "sshKey":
 				b.WriteString("Nova chave SSH")
+			case "bankAccount":
+				b.WriteString("Nova conta bancária")
+			case "driversLicense":
+				b.WriteString("Nova carteira de motorista")
+			case "passport":
+				b.WriteString("Novo passaporte")
 			default:
 				b.WriteString("Novo item")
 			}
@@ -22513,6 +23753,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Новые личные данные")
 			case "sshKey":
 				b.WriteString("Новый ключ SSH")
+			case "bankAccount":
+				b.WriteString("Новый банковский счёт")
+			case "driversLicense":
+				b.WriteString("Новое водительское удостоверение")
+			case "passport":
+				b.WriteString("Новый загранпаспорт")
 			default:
 				b.WriteString("Новый элемент")
 			}
@@ -22530,6 +23776,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新建身份")
 			case "sshKey":
 				b.WriteString("新建 SSH 密钥")
+			case "bankAccount":
+				b.WriteString("新建银行账户")
+			case "driversLicense":
+				b.WriteString("新建驾驶执照")
+			case "passport":
+				b.WriteString("新建护照")
 			default:
 				b.WriteString("新建项目")
 			}
@@ -22547,6 +23799,12 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新增身分")
 			case "sshKey":
 				b.WriteString("新增 SSH 金鑰")
+			case "bankAccount":
+				b.WriteString("新增銀行帳戶")
+			case "driversLicense":
+				b.WriteString("新增駕駛執照")
+			case "passport":
+				b.WriteString("新增護照")
 			default:
 				b.WriteString("新增項目")
 			}
@@ -22555,7 +23813,7 @@ func (msgs Messages) NewItemOfType(kind string) string {
 	}
 }
 
-// EditItemOfType says "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} other {Edit Item}}"
+// EditItemOfType says "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} bankAccount {Edit Bank Account} driversLicense {Edit Driver’s License} passport {Edit Passport} other {Edit Item}}"
 // in the language the app shows under cx.
 //
 // The editor's title for an existing item, by its type.
@@ -22584,6 +23842,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Edit Identity")
 			case "sshKey":
 				b.WriteString("Edit SSH Key")
+			case "bankAccount":
+				b.WriteString("Edit Bank Account")
+			case "driversLicense":
+				b.WriteString("Edit Driver’s License")
+			case "passport":
+				b.WriteString("Edit Passport")
 			default:
 				b.WriteString("Edit Item")
 			}
@@ -22601,6 +23865,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Identität bearbeiten")
 			case "sshKey":
 				b.WriteString("SSH-Schlüssel bearbeiten")
+			case "bankAccount":
+				b.WriteString("Bankkonto bearbeiten")
+			case "driversLicense":
+				b.WriteString("Führerschein bearbeiten")
+			case "passport":
+				b.WriteString("Reisepass bearbeiten")
 			default:
 				b.WriteString("Eintrag bearbeiten")
 			}
@@ -22618,6 +23888,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Editar identidad")
 			case "sshKey":
 				b.WriteString("Editar clave SSH")
+			case "bankAccount":
+				b.WriteString("Editar cuenta bancaria")
+			case "driversLicense":
+				b.WriteString("Editar licencia de conducir")
+			case "passport":
+				b.WriteString("Editar pasaporte")
 			default:
 				b.WriteString("Editar elemento")
 			}
@@ -22635,6 +23911,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Modifier l’identité")
 			case "sshKey":
 				b.WriteString("Modifier la clé SSH")
+			case "bankAccount":
+				b.WriteString("Modifier le compte bancaire")
+			case "driversLicense":
+				b.WriteString("Modifier le permis de conduire")
+			case "passport":
+				b.WriteString("Modifier le passeport")
 			default:
 				b.WriteString("Modifier l’élément")
 			}
@@ -22652,6 +23934,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("ID を編集")
 			case "sshKey":
 				b.WriteString("SSH キーを編集")
+			case "bankAccount":
+				b.WriteString("銀行口座を編集")
+			case "driversLicense":
+				b.WriteString("運転免許証を編集")
+			case "passport":
+				b.WriteString("パスポートを編集")
 			default:
 				b.WriteString("アイテムを編集")
 			}
@@ -22669,6 +23957,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("신원 편집")
 			case "sshKey":
 				b.WriteString("SSH 키 편집")
+			case "bankAccount":
+				b.WriteString("은행 계좌 편집")
+			case "driversLicense":
+				b.WriteString("운전면허증 편집")
+			case "passport":
+				b.WriteString("여권 편집")
 			default:
 				b.WriteString("항목 편집")
 			}
@@ -22686,6 +23980,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Editar identidade")
 			case "sshKey":
 				b.WriteString("Editar chave SSH")
+			case "bankAccount":
+				b.WriteString("Editar conta bancária")
+			case "driversLicense":
+				b.WriteString("Editar carteira de motorista")
+			case "passport":
+				b.WriteString("Editar passaporte")
 			default:
 				b.WriteString("Editar item")
 			}
@@ -22703,6 +24003,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Изменить личные данные")
 			case "sshKey":
 				b.WriteString("Изменить ключ SSH")
+			case "bankAccount":
+				b.WriteString("Изменить банковский счёт")
+			case "driversLicense":
+				b.WriteString("Изменить водительское удостоверение")
+			case "passport":
+				b.WriteString("Изменить загранпаспорт")
 			default:
 				b.WriteString("Изменить элемент")
 			}
@@ -22720,6 +24026,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("编辑身份")
 			case "sshKey":
 				b.WriteString("编辑 SSH 密钥")
+			case "bankAccount":
+				b.WriteString("编辑银行账户")
+			case "driversLicense":
+				b.WriteString("编辑驾驶执照")
+			case "passport":
+				b.WriteString("编辑护照")
 			default:
 				b.WriteString("编辑项目")
 			}
@@ -22737,6 +24049,12 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("編輯身分")
 			case "sshKey":
 				b.WriteString("編輯 SSH 金鑰")
+			case "bankAccount":
+				b.WriteString("編輯銀行帳戶")
+			case "driversLicense":
+				b.WriteString("編輯駕駛執照")
+			case "passport":
+				b.WriteString("編輯護照")
 			default:
 				b.WriteString("編輯項目")
 			}

@@ -27,12 +27,18 @@ typeSecureNote: Защищённая заметка
 typeCard: Карта
 typeIdentity: Личные данные
 typeSSHKey: Ключ SSH
+typeBankAccount: Банковский счёт
+typeDriversLicense: Водительское удостоверение
+typePassport: Загранпаспорт
 typeItem: Элемент
 typeLogins: Логины
 typeCards: Карты
 typeIdentities: Личные данные
 typeSecureNotes: Заметки
 typeSSHKeys: Ключи SSH
+typeBankAccounts: Банковские счета
+typeDriversLicenses: Водительские удостоверения
+typePassports: Загранпаспорта
 
 # Sign in
 
@@ -271,6 +277,31 @@ socialSecurityNumber: Номер соц. страхования
 passportNumber: Номер паспорта
 copyPassportNumber: Копировать номер паспорта
 licenseNumber: Водительское удостоверение
+bankName: Название банка
+nameOnAccount: Имя на счёте
+accountType: Тип счёта
+accountNumber: Номер счёта
+routingNumber: Маршрутный номер
+branchNumber: Номер отделения
+pin: PIN
+swiftCode: Код SWIFT
+iban: IBAN
+bankContactPhone: Телефон банка
+middleName: Второе имя
+dateOfBirth: Дата рождения
+issuingCountry: Страна выдачи
+issuingState: Регион выдачи
+issueDate: Дата выдачи
+expirationDate: Срок действия
+issuingAuthority: Орган, выдавший документ
+licenseClass: Категория прав
+surname: Фамилия
+givenName: Имя
+sex: Пол
+birthPlace: Место рождения
+nationality: Гражданство
+passportType: Тип паспорта
+nationalIdentificationNumber: Национальный идентификационный номер
 copyLicenseNumber: Копировать номер прав
 documents: Документы
 customFields: Пользовательские поля
@@ -308,6 +339,9 @@ copied: "{field} скопировано"
 passwordCopied: Пароль скопирован
 usernameCopied: Имя пользователя скопировано
 verificationCodeCopied: Код подтверждения скопирован
+showTotpQR: Показать QR-код
+hideTotpQR: Скрыть QR-код
+totpQRHint: Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения.
 publicKeyCopied: Публичный ключ скопирован
 websiteCopied: Веб-сайт скопирован
 cardholderNameCopied: Владелец скопирован
@@ -334,8 +368,8 @@ concealedFromHistory: Скрыто из истории буфера обмена
 # Master password reprompt
 
 repromptTitle: Проверка мастер-пароля
-repromptPrompt: "{action, select, copyPassword {Введите мастер-пароль, чтобы скопировать пароль.} copyTOTP {Введите мастер-пароль, чтобы скопировать код подтверждения.} revealTOTP {Введите мастер-пароль, чтобы показать код подтверждения.} revealPassword {Введите мастер-пароль, чтобы показать пароль.} revealCardNumber {Введите мастер-пароль, чтобы показать номер карты.} copyCardNumber {Введите мастер-пароль, чтобы скопировать номер карты.} revealSecurityCode {Введите мастер-пароль, чтобы показать код безопасности.} copySecurityCode {Введите мастер-пароль, чтобы скопировать код безопасности.} revealSSN {Введите мастер-пароль, чтобы показать номер соц. страхования.} copySSN {Введите мастер-пароль, чтобы скопировать номер соц. страхования.} revealField {Введите мастер-пароль, чтобы показать пользовательское поле.} copyField {Введите мастер-пароль, чтобы скопировать пользовательское поле.} revealPrivateKey {Введите мастер-пароль, чтобы показать приватный ключ.} copyPrivateKey {Введите мастер-пароль, чтобы скопировать приватный ключ.} revealOldPassword {Введите мастер-пароль, чтобы показать старый пароль.} copyOldPassword {Введите мастер-пароль, чтобы скопировать старый пароль.} editItem {Введите мастер-пароль, чтобы изменить элемент.} cloneItem {Введите мастер-пароль, чтобы клонировать элемент.} archiveItem {Введите мастер-пароль, чтобы архивировать элемент.} unarchiveItem {Введите мастер-пароль, чтобы разархивировать элемент.} downloadAttachment {Введите мастер-пароль, чтобы скачать вложение.} exportVault {Введите мастер-пароль, чтобы экспортировать хранилище.} updateProtectedItem {Введите мастер-пароль, чтобы обновить защищённый элемент.} other {Введите мастер-пароль, чтобы продолжить.}}"
-repromptBiometricReason: "{action, select, copyPassword {Подтвердите для копирования пароля} copyTOTP {Подтвердите для копирования кода} revealTOTP {Подтвердите для показа кода} revealPassword {Подтвердите для показа пароля} revealCardNumber {Подтвердите для показа номера карты} copyCardNumber {Подтвердите для копирования номера карты} revealSecurityCode {Подтвердите для показа кода безопасности} copySecurityCode {Подтвердите для копирования кода безопасности} revealSSN {Подтвердите для показа номера соц. страхования} copySSN {Подтвердите для копирования номера соц. страхования} revealField {Подтвердите для показа поля} copyField {Подтвердите для копирования поля} revealPrivateKey {Подтвердите для показа приватного ключа} copyPrivateKey {Подтвердите для копирования приватного ключа} revealOldPassword {Подтвердите для показа старого пароля} copyOldPassword {Подтвердите для копирования старого пароля} editItem {Подтвердите для изменения элемента} cloneItem {Подтвердите для клонирования элемента} archiveItem {Подтвердите для архивирования элемента} unarchiveItem {Подтвердите для разархивирования элемента} downloadAttachment {Подтвердите для скачивания вложения} exportVault {Подтвердите для экспорта хранилища} updateProtectedItem {Подтвердите для обновления защищённого элемента} other {Подтвердите, чтобы продолжить}}"
+repromptPrompt: "{action, select, copyPassword {Введите мастер-пароль, чтобы скопировать пароль.} copyTOTP {Введите мастер-пароль, чтобы скопировать код подтверждения.} revealTOTP {Введите мастер-пароль, чтобы показать код подтверждения.} revealPassword {Введите мастер-пароль, чтобы показать пароль.} revealCardNumber {Введите мастер-пароль, чтобы показать номер карты.} copyCardNumber {Введите мастер-пароль, чтобы скопировать номер карты.} revealSecurityCode {Введите мастер-пароль, чтобы показать код безопасности.} copySecurityCode {Введите мастер-пароль, чтобы скопировать код безопасности.} revealSSN {Введите мастер-пароль, чтобы показать номер соц. страхования.} copySSN {Введите мастер-пароль, чтобы скопировать номер соц. страхования.} revealField {Введите мастер-пароль, чтобы показать пользовательское поле.} copyField {Введите мастер-пароль, чтобы скопировать пользовательское поле.} revealPrivateKey {Введите мастер-пароль, чтобы показать приватный ключ.} copyPrivateKey {Введите мастер-пароль, чтобы скопировать приватный ключ.} revealOldPassword {Введите мастер-пароль, чтобы показать старый пароль.} copyOldPassword {Введите мастер-пароль, чтобы скопировать старый пароль.} editItem {Введите мастер-пароль, чтобы изменить элемент.} cloneItem {Введите мастер-пароль, чтобы клонировать элемент.} archiveItem {Введите мастер-пароль, чтобы архивировать элемент.} unarchiveItem {Введите мастер-пароль, чтобы разархивировать элемент.} downloadAttachment {Введите мастер-пароль, чтобы скачать вложение.} exportVault {Введите мастер-пароль, чтобы экспортировать хранилище.} updateProtectedItem {Введите мастер-пароль, чтобы обновить защищённый элемент.} revealAccountNumber {Введите мастер-пароль, чтобы показать номер счёта.} copyAccountNumber {Введите мастер-пароль, чтобы скопировать номер счёта.} revealBankPin {Введите мастер-пароль, чтобы показать PIN.} copyBankPin {Введите мастер-пароль, чтобы скопировать PIN.} revealTotpQR {Введите мастер-пароль, чтобы показать QR-код кода подтверждения.} other {Введите мастер-пароль, чтобы продолжить.}}"
+repromptBiometricReason: "{action, select, copyPassword {Подтвердите для копирования пароля} copyTOTP {Подтвердите для копирования кода} revealTOTP {Подтвердите для показа кода} revealPassword {Подтвердите для показа пароля} revealCardNumber {Подтвердите для показа номера карты} copyCardNumber {Подтвердите для копирования номера карты} revealSecurityCode {Подтвердите для показа кода безопасности} copySecurityCode {Подтвердите для копирования кода безопасности} revealSSN {Подтвердите для показа номера соц. страхования} copySSN {Подтвердите для копирования номера соц. страхования} revealField {Подтвердите для показа поля} copyField {Подтвердите для копирования поля} revealPrivateKey {Подтвердите для показа приватного ключа} copyPrivateKey {Подтвердите для копирования приватного ключа} revealOldPassword {Подтвердите для показа старого пароля} copyOldPassword {Подтвердите для копирования старого пароля} editItem {Подтвердите для изменения элемента} cloneItem {Подтвердите для клонирования элемента} archiveItem {Подтвердите для архивирования элемента} unarchiveItem {Подтвердите для разархивирования элемента} downloadAttachment {Подтвердите для скачивания вложения} exportVault {Подтвердите для экспорта хранилища} updateProtectedItem {Подтвердите для обновления защищённого элемента} revealAccountNumber {Подтвердите для показа номера счёта} copyAccountNumber {Подтвердите для копирования номера счёта} revealBankPin {Подтвердите для показа PIN} copyBankPin {Подтвердите для копирования PIN} revealTotpQR {Подтвердите для показа QR-кода кода подтверждения} other {Подтвердите, чтобы продолжить}}"
 repromptUnavailable: Проверка мастер-пароля недоступна.
 incorrectMasterPassword: Неверный мастер-пароль.
 
@@ -399,8 +433,8 @@ vaultSynced: Хранилище синхронизировано
 
 # Editor
 
-newItemOfType: "{kind, select, login {Новый логин} secureNote {Новая заметка} card {Новая карта} identity {Новые личные данные} sshKey {Новый ключ SSH} other {Новый элемент}}"
-editItemOfType: "{kind, select, login {Изменить логин} secureNote {Изменить заметку} card {Изменить карту} identity {Изменить личные данные} sshKey {Изменить ключ SSH} other {Изменить элемент}}"
+newItemOfType: "{kind, select, login {Новый логин} secureNote {Новая заметка} card {Новая карта} identity {Новые личные данные} sshKey {Новый ключ SSH} bankAccount {Новый банковский счёт} driversLicense {Новое водительское удостоверение} passport {Новый загранпаспорт} other {Новый элемент}}"
+editItemOfType: "{kind, select, login {Изменить логин} secureNote {Изменить заметку} card {Изменить карту} identity {Изменить личные данные} sshKey {Изменить ключ SSH} bankAccount {Изменить банковский счёт} driversLicense {Изменить водительское удостоверение} passport {Изменить загранпаспорт} other {Изменить элемент}}"
 unsavedChanges: Несохранённые изменения
 noChanges: Без изменений
 itemSection: Элемент

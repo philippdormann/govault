@@ -27,12 +27,18 @@ typeSecureNote: Nota segura
 typeCard: Tarjeta
 typeIdentity: Identidad
 typeSSHKey: Clave SSH
+typeBankAccount: Cuenta bancaria
+typeDriversLicense: Licencia de conducir
+typePassport: Pasaporte
 typeItem: Elemento
 typeLogins: Entradas
 typeCards: Tarjetas
 typeIdentities: Identidades
 typeSecureNotes: Notas seguras
 typeSSHKeys: Claves SSH
+typeBankAccounts: Cuentas bancarias
+typeDriversLicenses: Licencias de conducir
+typePassports: Pasaportes
 
 # Sign in
 
@@ -271,6 +277,31 @@ socialSecurityNumber: Nº de seguridad social
 passportNumber: Nº de pasaporte
 copyPassportNumber: Copiar nº de pasaporte
 licenseNumber: Número de licencia
+bankName: Nombre del banco
+nameOnAccount: Nombre en la cuenta
+accountType: Tipo de cuenta
+accountNumber: Número de cuenta
+routingNumber: Número de ruta
+branchNumber: Número de sucursal
+pin: PIN
+swiftCode: Código SWIFT
+iban: IBAN
+bankContactPhone: Teléfono del banco
+middleName: Segundo nombre
+dateOfBirth: Fecha de nacimiento
+issuingCountry: País emisor
+issuingState: Estado emisor
+issueDate: Fecha de emisión
+expirationDate: Fecha de vencimiento
+issuingAuthority: Autoridad emisora
+licenseClass: Clase de licencia
+surname: Apellido
+givenName: Nombre
+sex: Sexo
+birthPlace: Lugar de nacimiento
+nationality: Nacionalidad
+passportType: Tipo de pasaporte
+nationalIdentificationNumber: Número de identificación nacional
 copyLicenseNumber: Copiar número de licencia
 documents: Documentos
 customFields: Campos personalizados
@@ -308,6 +339,9 @@ copied: "{field} copiado"
 passwordCopied: Contraseña copiada
 usernameCopied: Usuario copiado
 verificationCodeCopied: Código de verificación copiado
+showTotpQR: Mostrar código QR
+hideTotpQR: Ocultar código QR
+totpQRHint: Escanea con tu aplicación de autenticación para agregar este código de verificación.
 publicKeyCopied: Clave pública copiada
 websiteCopied: Sitio web copiado
 cardholderNameCopied: Titular copiado
@@ -334,8 +368,8 @@ concealedFromHistory: Oculto del historial del portapapeles
 # Master password reprompt
 
 repromptTitle: Verificación de contraseña maestra
-repromptPrompt: "{action, select, copyPassword {Introduce tu contraseña maestra para copiar la contraseña.} copyTOTP {Introduce tu contraseña maestra para copiar el código de verificación.} revealTOTP {Introduce tu contraseña maestra para mostrar el código de verificación.} revealPassword {Introduce tu contraseña maestra para mostrar la contraseña.} revealCardNumber {Introduce tu contraseña maestra para mostrar el número de tarjeta.} copyCardNumber {Introduce tu contraseña maestra para copiar el número de tarjeta.} revealSecurityCode {Introduce tu contraseña maestra para mostrar el código de seguridad.} copySecurityCode {Introduce tu contraseña maestra para copiar el código de seguridad.} revealSSN {Introduce tu contraseña maestra para mostrar el nº de seguridad social.} copySSN {Introduce tu contraseña maestra para copiar el nº de seguridad social.} revealField {Introduce tu contraseña maestra para mostrar el campo personalizado.} copyField {Introduce tu contraseña maestra para copiar el campo personalizado.} revealPrivateKey {Introduce tu contraseña maestra para mostrar la clave privada.} copyPrivateKey {Introduce tu contraseña maestra para copiar la clave privada.} revealOldPassword {Introduce tu contraseña maestra para mostrar la contraseña anterior.} copyOldPassword {Introduce tu contraseña maestra para copiar la contraseña anterior.} editItem {Introduce tu contraseña maestra para editar el elemento.} cloneItem {Introduce tu contraseña maestra para clonar el elemento.} archiveItem {Introduce tu contraseña maestra para archivar el elemento.} unarchiveItem {Introduce tu contraseña maestra para desarchivar el elemento.} downloadAttachment {Introduce tu contraseña maestra para descargar el adjunto.} exportVault {Introduce tu contraseña maestra para exportar tu caja fuerte.} updateProtectedItem {Introduce tu contraseña maestra para actualizar un elemento protegido.} other {Introduce tu contraseña maestra para continuar.}}"
-repromptBiometricReason: "{action, select, copyPassword {Verificar para copiar la contraseña} copyTOTP {Verificar para copiar el código de verificación} revealTOTP {Verificar para mostrar el código de verificación} revealPassword {Verificar para mostrar la contraseña} revealCardNumber {Verificar para mostrar el número de tarjeta} copyCardNumber {Verificar para copiar el número de tarjeta} revealSecurityCode {Verificar para mostrar el código de seguridad} copySecurityCode {Verificar para copiar el código de seguridad} revealSSN {Verificar para mostrar el nº de seguridad social} copySSN {Verificar para copiar el nº de seguridad social} revealField {Verificar para mostrar el campo personalizado} copyField {Verificar para copiar el campo personalizado} revealPrivateKey {Verificar para mostrar la clave privada} copyPrivateKey {Verificar para copiar la clave privada} revealOldPassword {Verificar para mostrar la contraseña anterior} copyOldPassword {Verificar para copiar la contraseña anterior} editItem {Verificar para editar el elemento} cloneItem {Verificar para clonar el elemento} archiveItem {Verificar para archivar el elemento} unarchiveItem {Verificar para desarchivar el elemento} downloadAttachment {Verificar para descargar el adjunto} exportVault {Verificar para exportar tu caja fuerte} updateProtectedItem {Verificar para actualizar un elemento protegido} other {Verificar para continuar}}"
+repromptPrompt: "{action, select, copyPassword {Introduce tu contraseña maestra para copiar la contraseña.} copyTOTP {Introduce tu contraseña maestra para copiar el código de verificación.} revealTOTP {Introduce tu contraseña maestra para mostrar el código de verificación.} revealPassword {Introduce tu contraseña maestra para mostrar la contraseña.} revealCardNumber {Introduce tu contraseña maestra para mostrar el número de tarjeta.} copyCardNumber {Introduce tu contraseña maestra para copiar el número de tarjeta.} revealSecurityCode {Introduce tu contraseña maestra para mostrar el código de seguridad.} copySecurityCode {Introduce tu contraseña maestra para copiar el código de seguridad.} revealSSN {Introduce tu contraseña maestra para mostrar el nº de seguridad social.} copySSN {Introduce tu contraseña maestra para copiar el nº de seguridad social.} revealField {Introduce tu contraseña maestra para mostrar el campo personalizado.} copyField {Introduce tu contraseña maestra para copiar el campo personalizado.} revealPrivateKey {Introduce tu contraseña maestra para mostrar la clave privada.} copyPrivateKey {Introduce tu contraseña maestra para copiar la clave privada.} revealOldPassword {Introduce tu contraseña maestra para mostrar la contraseña anterior.} copyOldPassword {Introduce tu contraseña maestra para copiar la contraseña anterior.} editItem {Introduce tu contraseña maestra para editar el elemento.} cloneItem {Introduce tu contraseña maestra para clonar el elemento.} archiveItem {Introduce tu contraseña maestra para archivar el elemento.} unarchiveItem {Introduce tu contraseña maestra para desarchivar el elemento.} downloadAttachment {Introduce tu contraseña maestra para descargar el adjunto.} exportVault {Introduce tu contraseña maestra para exportar tu caja fuerte.} updateProtectedItem {Introduce tu contraseña maestra para actualizar un elemento protegido.} revealAccountNumber {Introduce tu contraseña maestra para mostrar el número de cuenta.} copyAccountNumber {Introduce tu contraseña maestra para copiar el número de cuenta.} revealBankPin {Introduce tu contraseña maestra para mostrar el PIN.} copyBankPin {Introduce tu contraseña maestra para copiar el PIN.} revealTotpQR {Introduce tu contraseña maestra para mostrar el código QR del código de verificación.} other {Introduce tu contraseña maestra para continuar.}}"
+repromptBiometricReason: "{action, select, copyPassword {Verificar para copiar la contraseña} copyTOTP {Verificar para copiar el código de verificación} revealTOTP {Verificar para mostrar el código de verificación} revealPassword {Verificar para mostrar la contraseña} revealCardNumber {Verificar para mostrar el número de tarjeta} copyCardNumber {Verificar para copiar el número de tarjeta} revealSecurityCode {Verificar para mostrar el código de seguridad} copySecurityCode {Verificar para copiar el código de seguridad} revealSSN {Verificar para mostrar el nº de seguridad social} copySSN {Verificar para copiar el nº de seguridad social} revealField {Verificar para mostrar el campo personalizado} copyField {Verificar para copiar el campo personalizado} revealPrivateKey {Verificar para mostrar la clave privada} copyPrivateKey {Verificar para copiar la clave privada} revealOldPassword {Verificar para mostrar la contraseña anterior} copyOldPassword {Verificar para copiar la contraseña anterior} editItem {Verificar para editar el elemento} cloneItem {Verificar para clonar el elemento} archiveItem {Verificar para archivar el elemento} unarchiveItem {Verificar para desarchivar el elemento} downloadAttachment {Verificar para descargar el adjunto} exportVault {Verificar para exportar tu caja fuerte} updateProtectedItem {Verificar para actualizar un elemento protegido} revealAccountNumber {Verificar para mostrar el número de cuenta} copyAccountNumber {Verificar para copiar el número de cuenta} revealBankPin {Verificar para mostrar el PIN} copyBankPin {Verificar para copiar el PIN} revealTotpQR {Verificar para mostrar el código QR del código de verificación} other {Verificar para continuar}}"
 repromptUnavailable: La verificación de contraseña maestra no está disponible.
 incorrectMasterPassword: Contraseña maestra incorrecta.
 
@@ -399,8 +433,8 @@ vaultSynced: Caja fuerte sincronizada
 
 # Editor
 
-newItemOfType: "{kind, select, login {Nueva entrada} secureNote {Nueva nota segura} card {Nueva tarjeta} identity {Nueva identidad} sshKey {Nueva clave SSH} other {Nuevo elemento}}"
-editItemOfType: "{kind, select, login {Editar entrada} secureNote {Editar nota segura} card {Editar tarjeta} identity {Editar identidad} sshKey {Editar clave SSH} other {Editar elemento}}"
+newItemOfType: "{kind, select, login {Nueva entrada} secureNote {Nueva nota segura} card {Nueva tarjeta} identity {Nueva identidad} sshKey {Nueva clave SSH} bankAccount {Nueva cuenta bancaria} driversLicense {Nueva licencia de conducir} passport {Nuevo pasaporte} other {Nuevo elemento}}"
+editItemOfType: "{kind, select, login {Editar entrada} secureNote {Editar nota segura} card {Editar tarjeta} identity {Editar identidad} sshKey {Editar clave SSH} bankAccount {Editar cuenta bancaria} driversLicense {Editar licencia de conducir} passport {Editar pasaporte} other {Editar elemento}}"
 unsavedChanges: Cambios sin guardar
 noChanges: Sin cambios
 itemSection: Elemento
