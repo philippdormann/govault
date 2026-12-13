@@ -29,16 +29,22 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 							tile(HealthReused, lucide.Repeat, 0xf08a0a, r.ReusedItems(), locales.HealthReused(cx)),
 							tile(HealthWeak, lucide.ShieldAlert, 0xe5484d, len(r.Weak), locales.HealthWeak(cx)),
 							tile(HealthCards, lucide.CalendarClock, 0xa25ddc, len(r.Cards), locales.HealthExpiringCards(cx)),
-							tile(HealthUnsecured, lucide.LockOpen, 0x0a84ff, len(r.Unsecured), locales.HealthUnsecured(cx)),
 						},
 					},
 					core.View{
 						Class: "flex-row gap-3",
 						Children: []core.Node{
+							tile(HealthUnsecured, lucide.LockOpen, 0x0a84ff, len(r.Unsecured), locales.HealthUnsecured(cx)),
 							tile(HealthDuplicates, lucide.Files, 0x12a594, len(r.Duplicates), locales.HealthDuplicates(cx)),
 							tile(HealthNoAuthenticator, lucide.ShieldOff, 0x6366f1, len(r.NoAuthenticator), locales.HealthNoAuthenticator(cx)),
+						},
+					},
+					core.View{
+						Class: "flex-row gap-3",
+						Children: []core.Node{
 							tile(HealthIncomplete, lucide.FileX, 0x8e8e93, len(r.Incomplete), locales.HealthIncomplete(cx)),
 							tile(HealthStale, lucide.Hourglass, 0xc4871b, len(r.Stale), locales.HealthStale(cx)),
+							tile(HealthDocuments, lucide.IdCard, 0x64748b, len(r.Documents), locales.HealthExpiringDocuments(cx)),
 						},
 					},
 				}
@@ -124,6 +130,20 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 						return archiveRowAction(cx, m, it)
 					})))
 				}
+				if len(r.Documents) > 0 && show(HealthDocuments) {
+					items := make([]health.Issue, len(r.Documents))
+					for i, d := range r.Documents {
+						items[i] = d.Issue
+					}
+					blocks = append(blocks, section(locales.HealthExpiringDocuments(cx), healthList(cx, m, items, func(i int, it health.Issue) string {
+						return documentExpiryText(cx, r.Documents[i])
+					}, func(i int, it health.Issue) *healthRowAction {
+						if !r.Documents[i].Expired {
+							return nil
+						}
+						return archiveRowAction(cx, m, it)
+					})))
+				}
 				if len(r.Unsecured) > 0 && show(HealthUnsecured) {
 					blocks = append(blocks, section(locales.UnsecuredWebsites(cx), healthList(cx, m, r.Unsecured, func(_ int, it health.Issue) string { return it.URI },
 						func(_ int, it health.Issue) *healthRowAction { return switchHTTPSRowAction(cx, m, it) })))
@@ -188,6 +208,8 @@ func healthCount(r health.Report, c HealthCategory) int {
 		return len(r.Weak)
 	case HealthCards:
 		return len(r.Cards)
+	case HealthDocuments:
+		return len(r.Documents)
 	case HealthUnsecured:
 		return len(r.Unsecured)
 	case HealthDuplicates:
@@ -273,6 +295,15 @@ func weaknessReasonText(cx *core.Scope, w health.Weakness) string {
 		return locales.WeaknessPersonal(cx)
 	}
 	return ""
+}
+
+// documentExpiryText says when a document expired or expires, with its
+// expiration date as written on the item.
+func documentExpiryText(cx *core.Scope, d health.DocumentIssue) string {
+	if d.Expired {
+		return locales.DocumentExpired(cx, d.Expires)
+	}
+	return locales.DocumentExpires(cx, d.Expires)
 }
 
 // cardExpiryText says when a card expired or expires, as MM/YYYY.
