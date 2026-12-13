@@ -3722,7 +3722,7 @@ var textsEn = i18n.NewTexts(""+
 	"A Bitwarden-compatible JSON file protected by a password you choose."+
 	"Export…"+
 	"Import backup"+
-	"Bitwarden JSON, encrypted or plain. Review every item before anything changes."+
+	"Bitwarden JSON or CSV exports. Review every item before anything changes."+
 	"Import…"+
 	"Privacy"+
 	"Show website icons"+
@@ -4410,7 +4410,7 @@ var textsEn = i18n.NewTexts(""+
 		68,
 		9,
 		13,
-		78,
+		73,
 		9,
 		7,
 		18,
@@ -5101,7 +5101,7 @@ var textsDe = i18n.NewTexts(""+
 	"Eine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort."+
 	"Exportieren…"+
 	"Backup importieren"+
-	"Bitwarden-JSON, verschlüsselt oder unverschlüsselt. Prüfe jeden Eintrag vor Änderungen."+
+	"Bitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen."+
 	"Importieren…"+
 	"Datenschutz"+
 	"Website-Symbole anzeigen"+
@@ -5789,7 +5789,7 @@ var textsDe = i18n.NewTexts(""+
 		76,
 		14,
 		18,
-		91,
+		71,
 		14,
 		11,
 		24,
@@ -6480,7 +6480,7 @@ var textsEs = i18n.NewTexts(""+
 	"Archivo JSON compatible con Bitwarden protegido con una contraseña que elijas."+
 	"Exportar…"+
 	"Importar copia de seguridad"+
-	"JSON de Bitwarden, cifrado o sin cifrar. Revisa cada elemento antes de cambiar nada."+
+	"Exportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada."+
 	"Importar…"+
 	"Privacidad"+
 	"Mostrar iconos de sitios web"+
@@ -7168,7 +7168,7 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		11,
 		27,
-		84,
+		85,
 		11,
 		10,
 		28,
@@ -7859,7 +7859,7 @@ var textsFr = i18n.NewTexts(""+
 	"Fichier JSON compatible Bitwarden protégé par un mot de passe de votre choix."+
 	"Exporter…"+
 	"Importer une sauvegarde"+
-	"JSON Bitwarden, chiffré ou en clair. Examinez chaque élément avant toute modification."+
+	"Exports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification."+
 	"Importer…"+
 	"Confidentialité"+
 	"Afficher les icônes des sites web"+
@@ -8547,7 +8547,7 @@ var textsFr = i18n.NewTexts(""+
 		79,
 		11,
 		23,
-		89,
+		82,
 		11,
 		16,
 		34,
@@ -9238,7 +9238,7 @@ var textsJa = i18n.NewTexts(""+
 	"指定したパスワードで保護された Bitwarden 互換の JSON ファイル。"+
 	"エクスポート…"+
 	"バックアップをインポート"+
-	"暗号化または平文の Bitwarden JSON。変更前にすべてのアイテムを確認できます。"+
+	"Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。"+
 	"インポート…"+
 	"プライバシー"+
 	"ウェブサイトアイコンを表示"+
@@ -9926,7 +9926,7 @@ var textsJa = i18n.NewTexts(""+
 		86,
 		21,
 		36,
-		105,
+		110,
 		18,
 		18,
 		39,
@@ -10617,7 +10617,7 @@ var textsKo = i18n.NewTexts(""+
 	"지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다."+
 	"내보내기…"+
 	"백업 가져오기"+
-	"암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다."+
+	"Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다."+
 	"가져오기…"+
 	"개인정보 보호"+
 	"웹사이트 아이콘 표시"+
@@ -11305,7 +11305,7 @@ var textsKo = i18n.NewTexts(""+
 		77,
 		15,
 		19,
-		120,
+		98,
 		15,
 		19,
 		29,
@@ -11996,7 +11996,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha."+
 	"Exportar…"+
 	"Importar backup"+
-	"JSON do Bitwarden, criptografado ou simples. Revise cada item antes de alterar qualquer coisa."+
+	"Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa."+
 	"Importar…"+
 	"Privacidade"+
 	"Mostrar ícones de sites"+
@@ -12684,7 +12684,7 @@ var textsPtBR = i18n.NewTexts(""+
 		78,
 		11,
 		15,
-		94,
+		92,
 		11,
 		11,
 		24,
@@ -13375,7 +13375,7 @@ var textsRu = i18n.NewTexts(""+
 	"JSON-файл в формате Bitwarden, защищённый вашим паролем."+
 	"Экспорт…"+
 	"Импорт резервной копии"+
-	"JSON Bitwarden, зашифрованный или открытый. Просмотр всех элементов перед изменениями."+
+	"Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями."+
 	"Импорт…"+
 	"Конфиденциальность"+
 	"Показывать значки сайтов"+
@@ -14063,7 +14063,7 @@ var textsRu = i18n.NewTexts(""+
 		90,
 		17,
 		42,
-		147,
+		126,
 		15,
 		36,
 		46,
@@ -14754,7 +14754,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"由你设置密码保护的 Bitwarden 兼容 JSON 文件。"+
 	"导出…"+
 	"导入备份"+
-	"Bitwarden JSON 格式，支持加密或明文。在应用更改前可逐项预览。"+
+	"支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。"+
 	"导入…"+
 	"隐私"+
 	"显示网站图标"+
@@ -15442,7 +15442,7 @@ var textsZhHans = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		84,
+		75,
 		9,
 		6,
 		18,
@@ -16133,7 +16133,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"由您設定密碼保護的 Bitwarden 相容 JSON 檔案。"+
 	"匯出…"+
 	"匯入備份"+
-	"Bitwarden JSON 格式，支援加密或明文。在套用變更前可逐項檢視。"+
+	"支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。"+
 	"匯入…"+
 	"隱私權"+
 	"顯示網站圖示"+
@@ -16821,7 +16821,7 @@ var textsZhHant = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		84,
+		75,
 		9,
 		9,
 		18,
@@ -28894,7 +28894,7 @@ func ImportBackup(cx *core.Scope) string { return For(cx).ImportBackup() }
 // ImportBackup is the package's ImportBackup in the language of msgs.
 func (msgs Messages) ImportBackup() string { return msgs.text(textImportBackup) }
 
-// ImportBackupDetail says "Bitwarden JSON, encrypted or plain. Review every item before anything changes."
+// ImportBackupDetail says "Bitwarden JSON or CSV exports. Review every item before anything changes."
 // in the language the app shows under cx.
 func ImportBackupDetail(cx *core.Scope) string { return For(cx).ImportBackupDetail() }
 
