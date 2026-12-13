@@ -171,6 +171,9 @@ categories: カテゴリー
 folders: フォルダー
 newFolder: 新規フォルダー
 collections: コレクション
+owner: 所有者
+myVault: マイボールト
+selectCollectionRequired: "コレクションを少なくとも1つ選択してください。"
 tools: ツール
 generator: ジェネレーター
 vaultHealth: 保管庫の健全性

@@ -171,6 +171,9 @@ categories: Kategorien
 folders: Ordner
 newFolder: Neuer Ordner
 collections: Sammlungen
+owner: Eigentümer
+myVault: Mein Tresor
+selectCollectionRequired: "Wähle mindestens eine Sammlung aus."
 tools: Werkzeuge
 generator: Generator
 vaultHealth: Tresor-Check

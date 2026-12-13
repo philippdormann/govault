@@ -171,6 +171,9 @@ categories: Категории
 folders: Папки
 newFolder: Новая папка
 collections: Коллекции
+owner: Владелец
+myVault: Моё хранилище
+selectCollectionRequired: "Выберите хотя бы одну коллекцию."
 tools: Инструменты
 generator: Генератор
 vaultHealth: Отчёты

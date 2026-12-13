@@ -1930,6 +1930,9 @@ const (
 	textFolders
 	textNewFolder
 	textCollections
+	textOwner
+	textMyVault
+	textSelectCollectionRequired
 	textTools
 	textGenerator
 	textVaultHealth
@@ -2571,6 +2574,9 @@ var keyOfText = [numTexts]string{
 	"folders",
 	"newFolder",
 	"collections",
+	"owner",
+	"myVault",
+	"selectCollectionRequired",
 	"tools",
 	"generator",
 	"vaultHealth",
@@ -3210,6 +3216,9 @@ var textsEn = i18n.NewTexts(""+
 	"Folders"+
 	"New Folder"+
 	"Collections"+
+	"Owner"+
+	"My Vault"+
+	"Select at least one collection."+
 	"Tools"+
 	"Generator"+
 	"Vault Health"+
@@ -3846,6 +3855,9 @@ var textsEn = i18n.NewTexts(""+
 		7,
 		10,
 		11,
+		5,
+		8,
+		31,
 		5,
 		9,
 		12,
@@ -4485,6 +4497,9 @@ var textsDe = i18n.NewTexts(""+
 	"Ordner"+
 	"Neuer Ordner"+
 	"Sammlungen"+
+	"Eigentümer"+
+	"Mein Tresor"+
+	"Wähle mindestens eine Sammlung aus."+
 	"Werkzeuge"+
 	"Generator"+
 	"Tresor-Check"+
@@ -5121,6 +5136,9 @@ var textsDe = i18n.NewTexts(""+
 		6,
 		12,
 		10,
+		11,
+		11,
+		36,
 		9,
 		9,
 		12,
@@ -5760,6 +5778,9 @@ var textsEs = i18n.NewTexts(""+
 	"Carpetas"+
 	"Nueva carpeta"+
 	"Colecciones"+
+	"Propietario"+
+	"Mi bóveda"+
+	"Selecciona al menos una colección."+
 	"Herramientas"+
 	"Generador"+
 	"Salud de la caja"+
@@ -6396,6 +6417,9 @@ var textsEs = i18n.NewTexts(""+
 		8,
 		13,
 		11,
+		11,
+		10,
+		35,
 		12,
 		9,
 		16,
@@ -7035,6 +7059,9 @@ var textsFr = i18n.NewTexts(""+
 	"Dossiers"+
 	"Nouveau dossier"+
 	"Collections"+
+	"Propriétaire"+
+	"Mon coffre-fort"+
+	"Sélectionnez au moins une collection."+
 	"Outils"+
 	"Générateur"+
 	"Santé du coffre"+
@@ -7671,6 +7698,9 @@ var textsFr = i18n.NewTexts(""+
 		8,
 		15,
 		11,
+		13,
+		15,
+		38,
 		6,
 		12,
 		16,
@@ -8310,6 +8340,9 @@ var textsJa = i18n.NewTexts(""+
 	"フォルダー"+
 	"新規フォルダー"+
 	"コレクション"+
+	"所有者"+
+	"マイボールト"+
+	"コレクションを少なくとも1つ選択してください。"+
 	"ツール"+
 	"ジェネレーター"+
 	"保管庫の健全性"+
@@ -8946,6 +8979,9 @@ var textsJa = i18n.NewTexts(""+
 		15,
 		21,
 		18,
+		9,
+		18,
+		67,
 		9,
 		21,
 		21,
@@ -9585,6 +9621,9 @@ var textsKo = i18n.NewTexts(""+
 	"폴더"+
 	"새 폴더"+
 	"컬렉션"+
+	"소유자"+
+	"내 볼트"+
+	"컬렉션을 하나 이상 선택하세요."+
 	"도구"+
 	"생성기"+
 	"보관함 상태"+
@@ -10221,6 +10260,9 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		10,
 		9,
+		9,
+		10,
+		43,
 		6,
 		9,
 		16,
@@ -10860,6 +10902,9 @@ var textsPtBR = i18n.NewTexts(""+
 	"Pastas"+
 	"Nova pasta"+
 	"Conjuntos"+
+	"Proprietário"+
+	"Meu cofre"+
+	"Selecione pelo menos uma coleção."+
 	"Ferramentas"+
 	"Gerador"+
 	"Saúde do cofre"+
@@ -11496,6 +11541,9 @@ var textsPtBR = i18n.NewTexts(""+
 		6,
 		10,
 		9,
+		13,
+		9,
+		35,
 		11,
 		7,
 		15,
@@ -12135,6 +12183,9 @@ var textsRu = i18n.NewTexts(""+
 	"Папки"+
 	"Новая папка"+
 	"Коллекции"+
+	"Владелец"+
+	"Моё хранилище"+
+	"Выберите хотя бы одну коллекцию."+
 	"Инструменты"+
 	"Генератор"+
 	"Отчёты"+
@@ -12771,6 +12822,9 @@ var textsRu = i18n.NewTexts(""+
 		10,
 		21,
 		18,
+		16,
+		25,
+		59,
 		22,
 		18,
 		12,
@@ -13410,6 +13464,9 @@ var textsZhHans = i18n.NewTexts(""+
 	"文件夹"+
 	"新建文件夹"+
 	"集合"+
+	"所有者"+
+	"我的保险库"+
+	"请至少选择一个收藏集。"+
 	"工具"+
 	"生成器"+
 	"密码库健康"+
@@ -14046,6 +14103,9 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		15,
 		6,
+		9,
+		15,
+		33,
 		6,
 		9,
 		15,
@@ -14685,6 +14745,9 @@ var textsZhHant = i18n.NewTexts(""+
 	"資料夾"+
 	"新增資料夾"+
 	"分類"+
+	"擁有者"+
+	"我的保險箱"+
+	"請至少選擇一個收藏集。"+
 	"工具"+
 	"產生器"+
 	"密碼庫健康"+
@@ -15321,6 +15384,9 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		15,
 		6,
+		9,
+		15,
+		33,
 		6,
 		9,
 		15,
@@ -17838,6 +17904,29 @@ func Collections(cx *core.Scope) string { return For(cx).Collections() }
 
 // Collections is the package's Collections in the language of msgs.
 func (msgs Messages) Collections() string { return msgs.text(textCollections) }
+
+// Owner says "Owner"
+// in the language the app shows under cx.
+func Owner(cx *core.Scope) string { return For(cx).Owner() }
+
+// Owner is the package's Owner in the language of msgs.
+func (msgs Messages) Owner() string { return msgs.text(textOwner) }
+
+// MyVault says "My Vault"
+// in the language the app shows under cx.
+func MyVault(cx *core.Scope) string { return For(cx).MyVault() }
+
+// MyVault is the package's MyVault in the language of msgs.
+func (msgs Messages) MyVault() string { return msgs.text(textMyVault) }
+
+// SelectCollectionRequired says "Select at least one collection."
+// in the language the app shows under cx.
+func SelectCollectionRequired(cx *core.Scope) string { return For(cx).SelectCollectionRequired() }
+
+// SelectCollectionRequired is the package's SelectCollectionRequired in the language of msgs.
+func (msgs Messages) SelectCollectionRequired() string {
+	return msgs.text(textSelectCollectionRequired)
+}
 
 // Tools says "Tools"
 // in the language the app shows under cx.

@@ -171,6 +171,9 @@ categories: Categorias
 folders: Pastas
 newFolder: Nova pasta
 collections: Conjuntos
+owner: Proprietário
+myVault: Meu cofre
+selectCollectionRequired: "Selecione pelo menos uma coleção."
 tools: Ferramentas
 generator: Gerador
 vaultHealth: Saúde do cofre

@@ -288,6 +288,9 @@ categories:
 folders: Folders
 newFolder: New Folder
 collections: Collections
+owner: Owner
+myVault: My Vault
+selectCollectionRequired: "Select at least one collection."
 tools:
   message: Tools
   description: The sidebar heading over Generator, Vault Health, Archive, Trash and Settings.

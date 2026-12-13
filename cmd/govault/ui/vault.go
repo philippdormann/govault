@@ -281,8 +281,10 @@ type sidebarEntry struct {
 	active func() bool
 	press  func()
 	// dropFolder, when set, makes the row a drop target for a drag of list
-	// items: the folder items move to, "" for No Folder.
-	dropFolder *string
+	// items: the folder items move to, "" for No Folder. dropCollection
+	// does the same for a collection.
+	dropFolder     *string
+	dropCollection *string
 }
 
 func sidebarView(cx *core.Scope, m *AppModel) core.Node {
@@ -501,6 +503,8 @@ func collectionsList(m *AppModel, vaultActive func(func(state.SearchFilter) bool
 					count:  func() int { return m.AllCounts.Get().ByCollection[id] },
 					active: vaultActive(func(f state.SearchFilter) bool { return f.CollectionID == id }),
 					press:  func() { m.SetSidebarFilter(state.SearchFilter{Category: state.FilterAll, CollectionID: id}) },
+					// Dropping items here puts them in the collection.
+					dropCollection: &id,
 				}))
 			}
 		}
@@ -585,6 +589,9 @@ func sidebarRow(m *AppModel, e sidebarEntry) core.Node {
 			return fmt.Sprintf("%d", e.count())
 		},
 		ClassFunc: func() string {
+			if e.dropCollection != nil && m.collectionDropHighlighted(*e.dropCollection) {
+				return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px] bg-gv-accent-soft"
+			}
 			if e.dropFolder != nil && m.folderDropHighlighted(*e.dropFolder) {
 				return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px] bg-gv-accent-soft"
 			}
@@ -594,6 +601,9 @@ func sidebarRow(m *AppModel, e sidebarEntry) core.Node {
 			return "flex-row items-center gap-2 h-[28px] px-2 rounded-[6px]"
 		},
 		StyleFunc: func() core.Style {
+			if e.dropCollection != nil {
+				return m.collectionDropStyle(*e.dropCollection)
+			}
 			if e.dropFolder != nil {
 				return m.folderDropStyle(*e.dropFolder)
 			}
@@ -605,6 +615,9 @@ func sidebarRow(m *AppModel, e sidebarEntry) core.Node {
 	var node core.Node = row
 	if e.dropFolder != nil {
 		node = folderDropTarget(m, *e.dropFolder, row)
+	}
+	if e.dropCollection != nil {
+		node = collectionDropTarget(m, *e.dropCollection, row)
 	}
 	return sidebarTooltip(e.label, node)
 }
