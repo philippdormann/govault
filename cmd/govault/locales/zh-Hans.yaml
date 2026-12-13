@@ -446,6 +446,7 @@ addNote: 添加备注
 generatePassword: 生成密码
 authenticatorKey: 验证器
 authenticatorKeyPlaceholder: otpauth:// URI 或设置密钥
+editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 removeWebsite: 移除网站
 addWebsite: 添加网站
 cardholder: 持卡人
@@ -553,6 +554,7 @@ useUsername: 使用此用户名
 healthReused: 重复使用
 healthWeak: 弱密码
 healthExpiringCards: 即将过期的支付卡
+healthExpiringDocuments: 即将过期的文档
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此类别中没有问题。
 healthAllClear: 一切正常
@@ -570,6 +572,8 @@ weakOneClass: 仅使用一种字符类型
 weakGuessable: 容易被猜到
 cardExpired: "已于 {expiry} 过期"
 cardExpires: "将于 {expiry} 过期"
+documentExpired: "已于 {expiry} 过期"
+documentExpires: "将于 {expiry} 过期"
 
 # Backup and import
 
@@ -678,7 +682,7 @@ exportBackup: 导出加密备份
 exportBackupDetail: 由你设置密码保护的 Bitwarden 兼容 JSON 文件。
 exportEllipsis: 导出…
 importBackup: 导入备份
-importBackupDetail: Bitwarden JSON 格式，支持加密或明文。在应用更改前可逐项预览。
+importBackupDetail: 支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。
 importEllipsis: 导入…
 privacy: 隐私
 showWebsiteIcons: 显示网站图标
@@ -855,3 +859,29 @@ vaultItems: 密码库项目
 healthDuplicates: 重复项
 bulkMoveStopped: 移动未完成
 bulkMoveMaybePartial: "{reason} 部分项目可能已在文件夹中。"
+mergeDuplicates: 合并…
+mergeDuplicatesConfirm: 合并
+mergeDuplicatesTitle: 将重复项合并为一项？
+mergeDuplicatesMessage: “{name}”将被保留，连同其密码。其他{count, plural, other {# 项}}的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。
+mergeDuplicatesDone: "{count, plural, other {# 个登录项已合并为一项}}"
+mergeDuplicatesFailed: 合并失败
+mergeDuplicatesPartial: "{count, plural, other {# 项无法移到回收站}}"
+mergedAuthenticatorKey: 合并的验证器密钥
+healthNoAuthenticator: 无验证器密钥
+healthIncomplete: 不完整的登录
+healthStale: 陈旧密码
+weaknessPersonal: 包含用户名或网站
+incompleteNoPassword: 无密码
+incompleteNoWebsite: 无网站
+incompleteNoPasswordOrWebsite: 无密码也无网站
+staleSince: "自 {year} 年以来未更改"
+healthNewPassword: 新密码
+switchToHTTPS: 切换到 HTTPS…
+switchToHTTPSConfirm: 切换到 HTTPS
+switchHTTPSTitle: 切换到 HTTPS？
+switchHTTPSMessage: “{name}”将使用 {new} 而非 {old}。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。
+switchHTTPSDone: 已切换到 HTTPS
+trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永久删除}}"
+weakPasswordDetail: "弱密码：{reason}"
+expiredCard: 已过期的卡片
+expiredDocument: 已过期的文档

@@ -446,6 +446,7 @@ addNote: Ajouter une note
 generatePassword: Générer un mot de passe
 authenticatorKey: Authentificateur
 authenticatorKeyPlaceholder: URI otpauth:// ou clé de configuration
+editorTotpQRHint: Saisissez une clé d’authentification valide pour voir son QR code et le code actuel.
 removeWebsite: Retirer le site web
 addWebsite: Ajouter un site web
 cardholder: Titulaire
@@ -553,6 +554,7 @@ useUsername: Utiliser ce nom d’utilisateur
 healthReused: Réutilisés
 healthWeak: Faibles
 healthExpiringCards: Cartes expirant bientôt
+healthExpiringDocuments: Documents expirant bientôt
 healthUnsecured: HTTP non sécurisé
 healthFilterEmpty: Aucun problème dans cette catégorie.
 healthAllClear: Tout est en ordre
@@ -570,6 +572,8 @@ weakOneClass: N’utilise qu’un seul type de caractère
 weakGuessable: Facile à deviner
 cardExpired: "Expirée {expiry}"
 cardExpires: "Expire {expiry}"
+documentExpired: "Expiré {expiry}"
+documentExpires: "Expire {expiry}"
 
 # Backup and import
 
@@ -678,7 +682,7 @@ exportBackup: Exporter une sauvegarde chiffrée
 exportBackupDetail: Fichier JSON compatible Bitwarden protégé par un mot de passe de votre choix.
 exportEllipsis: Exporter…
 importBackup: Importer une sauvegarde
-importBackupDetail: JSON Bitwarden, chiffré ou en clair. Examinez chaque élément avant toute modification.
+importBackupDetail: Exports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification.
 importEllipsis: Importer…
 privacy: Confidentialité
 showWebsiteIcons: Afficher les icônes des sites web
@@ -855,6 +859,32 @@ vaultItems: Éléments du coffre
 healthDuplicates: Doublons
 bulkMoveStopped: Le déplacement ne s’est pas terminé
 bulkMoveMaybePartial: "{reason} Certains éléments se trouvent peut-être déjà dans le dossier."
+mergeDuplicates: Fusionner…
+mergeDuplicatesConfirm: Fusionner
+mergeDuplicatesTitle: Fusionner les doublons en un seul ?
+mergeDuplicatesMessage: « {name} » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de {count, plural, one {l’autre élément} other {les autres éléments}} lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.
+mergeDuplicatesDone: "{count, plural, one {# identifiant fusionné en un seul} other {# identifiants fusionnés en un seul}}"
+mergeDuplicatesFailed: Échec de la fusion
+mergeDuplicatesPartial: "{count, plural, one {# élément n’a pas pu passer à la corbeille} other {# éléments n’ont pas pu passer à la corbeille}}"
+mergedAuthenticatorKey: Clé d’authentification fusionnée
+healthNoAuthenticator: Aucune clé d’authentification
+healthIncomplete: Identifiants incomplets
+healthStale: Mots de passe anciens
+weaknessPersonal: Contient le nom d’utilisateur ou le site web
+incompleteNoPassword: Aucun mot de passe
+incompleteNoWebsite: Aucun site web
+incompleteNoPasswordOrWebsite: Ni mot de passe ni site web
+staleSince: "Inchangé depuis {year}"
+healthNewPassword: Nouveau mot de passe
+switchToHTTPS: Passer en HTTPS…
+switchToHTTPSConfirm: Passer en HTTPS
+switchHTTPSTitle: Passer en HTTPS ?
+switchHTTPSMessage: « {name} » utilisera {new} au lieu de {old}. Si le site ne propose pas HTTPS, la connexion risque de ne plus fonctionner. Vous pourrez revenir en arrière dans l’éditeur à tout moment.
+switchHTTPSDone: Passage en HTTPS effectué
+trashExpiringSoon: "{count, plural, one {# élément dans la corbeille sera bientôt supprimé définitivement} other {# éléments dans la corbeille seront bientôt supprimés définitivement}}"
+weakPasswordDetail: "Mot de passe faible : {reason}"
+expiredCard: Carte expirée
+expiredDocument: Document expiré
 
 # NSGo catalogs
 

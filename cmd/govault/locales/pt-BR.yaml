@@ -446,6 +446,7 @@ addNote: Adicionar uma anotação
 generatePassword: Gerar senha
 authenticatorKey: Autenticador
 authenticatorKeyPlaceholder: URI otpauth:// ou chave de configuração
+editorTotpQRHint: Digite uma chave de autenticador válida para ver seu código QR e o código atual.
 removeWebsite: Remover site
 addWebsite: Adicionar site
 cardholder: Titular
@@ -553,6 +554,7 @@ useUsername: Usar nome de usuário
 healthReused: Reutilizadas
 healthWeak: Fracas
 healthExpiringCards: Cartões vencendo
+healthExpiringDocuments: Documentos vencendo
 healthUnsecured: HTTP inseguro
 healthFilterEmpty: Nenhum problema nesta categoria.
 healthAllClear: Tudo certo
@@ -570,6 +572,8 @@ weakOneClass: Usa apenas um tipo de caractere
 weakGuessable: Fácil de adivinhar
 cardExpired: "Vencido {expiry}"
 cardExpires: "Vence {expiry}"
+documentExpired: "Vencido {expiry}"
+documentExpires: "Vence {expiry}"
 
 # Backup and import
 
@@ -678,7 +682,7 @@ exportBackup: Exportar backup criptografado
 exportBackupDetail: Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha.
 exportEllipsis: Exportar…
 importBackup: Importar backup
-importBackupDetail: JSON do Bitwarden, criptografado ou simples. Revise cada item antes de alterar qualquer coisa.
+importBackupDetail: Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa.
 importEllipsis: Importar…
 privacy: Privacidade
 showWebsiteIcons: Mostrar ícones de sites
@@ -855,6 +859,32 @@ vaultItems: Itens do cofre
 healthDuplicates: Duplicados
 bulkMoveStopped: A movimentação não terminou
 bulkMoveMaybePartial: "{reason} Alguns itens podem já estar na pasta."
+mergeDuplicates: Mesclar…
+mergeDuplicatesConfirm: Mesclar
+mergeDuplicatesTitle: Mesclar duplicados em um só?
+mergeDuplicatesMessage: “{name}” é mantido, com sua senha. Os sites, notas e campos personalizados de {count, plural, one {o outro item} other {os outros itens}} são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.
+mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# logins mesclados em um só}}"
+mergeDuplicatesFailed: A mesclagem falhou
+mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
+mergedAuthenticatorKey: Chave de autenticação mesclada
+healthNoAuthenticator: Sem chave de autenticação
+healthIncomplete: Logins incompletos
+healthStale: Senhas antigas
+weaknessPersonal: Contém o nome de usuário ou o site
+incompleteNoPassword: Sem senha
+incompleteNoWebsite: Sem site
+incompleteNoPasswordOrWebsite: Sem senha nem site
+staleSince: "Sem alterações desde {year}"
+healthNewPassword: Nova senha
+switchToHTTPS: Mudar para HTTPS…
+switchToHTTPSConfirm: Mudar para HTTPS
+switchHTTPSTitle: Mudar para HTTPS?
+switchHTTPSMessage: “{name}” usará {new} em vez de {old}. Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser.
+switchHTTPSDone: Mudança para HTTPS concluída
+trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído permanentemente em breve} other {# itens na lixeira serão excluídos permanentemente em breve}}"
+weakPasswordDetail: "Senha fraca: {reason}"
+expiredCard: Cartão expirado
+expiredDocument: Documento expirado
 
 # NSGo catalogs
 

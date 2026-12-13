@@ -446,6 +446,7 @@ addNote: 메모 추가
 generatePassword: 비밀번호 생성
 authenticatorKey: 인증기
 authenticatorKeyPlaceholder: otpauth:// URI 또는 설정 키
+editorTotpQRHint: 유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다.
 removeWebsite: 웹사이트 제거
 addWebsite: 웹사이트 추가
 cardholder: 카드 소유자
@@ -553,6 +554,7 @@ useUsername: 이 사용자 이름 사용
 healthReused: 중복 사용
 healthWeak: 취약한 비밀번호
 healthExpiringCards: 만료 예정 카드
+healthExpiringDocuments: 만료 예정 문서
 healthUnsecured: 안전하지 않은 HTTP
 healthFilterEmpty: 이 카테고리에 문제가 없습니다.
 healthAllClear: 모두 안전함
@@ -570,6 +572,8 @@ weakOneClass: 한 가지 문자 유형만 사용
 weakGuessable: 추측하기 쉬움
 cardExpired: "{expiry} 만료됨"
 cardExpires: "{expiry} 만료 예정"
+documentExpired: "{expiry} 만료됨"
+documentExpires: "{expiry} 만료 예정"
 
 # Backup and import
 
@@ -678,7 +682,7 @@ exportBackup: 암호화된 백업 내보내기
 exportBackupDetail: 지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다.
 exportEllipsis: 내보내기…
 importBackup: 백업 가져오기
-importBackupDetail: 암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다.
+importBackupDetail: Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다.
 importEllipsis: 가져오기…
 privacy: 개인정보 보호
 showWebsiteIcons: 웹사이트 아이콘 표시
@@ -855,6 +859,32 @@ vaultItems: 보관함 항목
 healthDuplicates: 중복
 bulkMoveStopped: 이동이 완료되지 않음
 bulkMoveMaybePartial: "{reason} 일부 항목은 이미 폴더에 있을 수 있습니다."
+mergeDuplicates: 병합…
+mergeDuplicatesConfirm: 병합
+mergeDuplicatesTitle: 중복 항목을 하나로 병합할까요?
+mergeDuplicatesMessage: “{name}”은(는) 비밀번호와 함께 유지됩니다. 다른 {count, plural, other {#개}} 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.
+mergeDuplicatesDone: "{count, plural, other {로그인 #개를 하나로 병합}}"
+mergeDuplicatesFailed: 병합 실패
+mergeDuplicatesPartial: "{count, plural, other {#개를 휴지통으로 이동하지 못했습니다}}"
+mergedAuthenticatorKey: 병합된 인증기
+healthNoAuthenticator: 인증기 없음
+healthIncomplete: 불완전한 로그인
+healthStale: 오래된 비밀번호
+weaknessPersonal: 사용자 이름 또는 웹사이트 포함
+incompleteNoPassword: 비밀번호 없음
+incompleteNoWebsite: 웹사이트 없음
+incompleteNoPasswordOrWebsite: 비밀번호도 웹사이트도 없음
+staleSince: "{year}년 이후 변경 없음"
+healthNewPassword: 새 비밀번호
+switchToHTTPS: HTTPS로 전환…
+switchToHTTPSConfirm: HTTPS로 전환
+switchHTTPSTitle: HTTPS로 전환할까요?
+switchHTTPSMessage: “{name}”은(는) {old} 대신 {new}을(를) 사용합니다. 웹사이트가 HTTPS를 제공하지 않으면 로그인이 중단될 수 있습니다. 편집기에서 언제든 되돌릴 수 있습니다.
+switchHTTPSDone: HTTPS로 전환했습니다
+trashExpiringSoon: "{count, plural, other {휴지통의 항목 #개가 곧 완전히 삭제됩니다}}"
+weakPasswordDetail: "약한 비밀번호: {reason}"
+expiredCard: 만료된 카드
+expiredDocument: 만료된 문서
 
 # NSGo catalogs
 
