@@ -178,6 +178,9 @@ categories: Categorías
 folders: Carpetas
 newFolder: Nueva carpeta
 collections: Colecciones
+owner: Propietario
+myVault: Mi bóveda
+selectCollectionRequired: "Selecciona al menos una colección."
 tools: Herramientas
 generator: Generador
 vaultHealth: Salud de la caja

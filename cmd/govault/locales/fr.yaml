@@ -178,6 +178,9 @@ categories: Catégories
 folders: Dossiers
 newFolder: Nouveau dossier
 collections: Collections
+owner: Propriétaire
+myVault: Mon coffre-fort
+selectCollectionRequired: "Sélectionnez au moins une collection."
 tools: Outils
 generator: Générateur
 vaultHealth: Santé du coffre

@@ -178,6 +178,9 @@ categories: 类别
 folders: 文件夹
 newFolder: 新建文件夹
 collections: 集合
+owner: 所有者
+myVault: 我的保险库
+selectCollectionRequired: "请至少选择一个收藏集。"
 tools: 工具
 generator: 生成器
 vaultHealth: 密码库健康

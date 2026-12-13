@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"errors"
+	"slices"
 	"strings"
 
 	"github.com/nsgo-dev/nsgo/base"
@@ -531,6 +532,111 @@ func (m *AppModel) dragPreview(data any) core.Node {
 	}
 }
 
+// A drop on a sidebar collection puts the carried items in it: an item
+// of the collection's organization joins it, a personal item is shared
+// into the organization there, and an item of another organization
+// cannot move. collectionDropState is the collection a drag is over.
+type collectionDropState struct {
+	active       bool
+	collectionID string
+}
+
+func (m *AppModel) collectionByID(id string) (state.Collection, bool) {
+	for _, col := range m.Collections.Get() {
+		if col.ID == id {
+			return col, true
+		}
+	}
+	return state.Collection{}, false
+}
+
+// acceptsCollectionItem reports whether dropping c on the collection
+// would change it: it is personal, or of the collection's organization
+// without already being in the collection.
+func (m *AppModel) acceptsCollectionItem(c *state.Cipher, col state.Collection) bool {
+	if c.DeletedDate != nil {
+		return false
+	}
+	if c.OrganizationID == nil || *c.OrganizationID == "" {
+		return true
+	}
+	return *c.OrganizationID == col.OrganizationID && !slices.Contains(c.CollectionIDs, col.ID)
+}
+
+// collectionDropTarget makes view a drop target for list-item drags on a
+// collection, lighting the row while a drag is over it.
+func collectionDropTarget(m *AppModel, collectionID string, view core.View) core.Node {
+	return dragdrop.Target{
+		View: view,
+		Accept: func(data any) bool {
+			d, ok := data.(folderDrag)
+			if !ok || len(d.ids) == 0 || !m.writesAllowed() {
+				return false
+			}
+			col, found := m.collectionByID(collectionID)
+			if !found {
+				return false
+			}
+			for _, id := range d.ids {
+				if c, err := m.Core.GetCipher(id); err == nil && m.acceptsCollectionItem(c, col) {
+					return true
+				}
+			}
+			return false
+		},
+		OnEnter: func(dragdrop.Event) {
+			m.CollectionDrop.Set(collectionDropState{active: true, collectionID: collectionID})
+		},
+		OnLeave: func(dragdrop.Event) {
+			if m.CollectionDrop.Get() == (collectionDropState{active: true, collectionID: collectionID}) {
+				m.CollectionDrop.Set(collectionDropState{})
+			}
+		},
+		OnDrop: func(e dragdrop.Event) { m.dropOnCollection(e.Data, collectionID) },
+	}
+}
+
+// dropOnCollection puts the carried items that belong in the collection
+// into it, each through the same per-item call the editor's collections
+// use; the rest stay as they are.
+func (m *AppModel) dropOnCollection(data any, collectionID string) {
+	d, ok := data.(folderDrag)
+	if !ok || !m.writesAllowed() {
+		return
+	}
+	col, found := m.collectionByID(collectionID)
+	if !found {
+		return
+	}
+	var items []*state.Cipher
+	for _, id := range d.ids {
+		if c, err := m.Core.GetCipher(id); err == nil && m.acceptsCollectionItem(c, col) {
+			items = append(items, c)
+		}
+	}
+	if len(items) == 0 {
+		return
+	}
+	m.runBulk(items, bulkCollectionMoved, func(ctx context.Context, c *state.Cipher) error {
+		_, err := m.Core.AddCipherToCollection(ctx, c.ID, collectionID)
+		return err
+	})
+}
+
+// collectionDropHighlighted reports whether a drag is over collectionID.
+func (m *AppModel) collectionDropHighlighted(collectionID string) bool {
+	d := m.CollectionDrop.Get()
+	return d.active && d.collectionID == collectionID
+}
+
+// collectionDropStyle rings a collection row a drag is over.
+func (m *AppModel) collectionDropStyle(collectionID string) core.Style {
+	if m.collectionDropHighlighted(collectionID) {
+		return core.Style{Shadows: []core.BoxShadow{core.Ring(2, m.Scope.Palette().Selection)}}
+	}
+	return core.Style{}
+}
+
 // bulkResult names what an action did, for its result message.
 type bulkResult int
 
@@ -541,6 +647,7 @@ const (
 	bulkUnarchived
 	bulkDeleted
 	bulkMoved
+	bulkCollectionMoved
 )
 
 // dispatch runs work in the session, then clears the selection, refreshes
@@ -581,7 +688,7 @@ func (m *AppModel) showBulkResult(kind bulkResult, out bulkOutcome) {
 		done = locales.BulkUnarchivedCount(cx, out.done)
 	case bulkDeleted:
 		done = locales.BulkDeletedCount(cx, out.done)
-	case bulkMoved:
+	case bulkMoved, bulkCollectionMoved:
 		done = locales.BulkMovedCount(cx, out.done)
 	}
 	var notDone []string
