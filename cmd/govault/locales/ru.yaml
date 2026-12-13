@@ -446,6 +446,7 @@ addNote: Добавить заметку
 generatePassword: Сгенерировать пароль
 authenticatorKey: Аутентификатор
 authenticatorKeyPlaceholder: URI otpauth:// или ключ настройки
+editorTotpQRHint: Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код.
 removeWebsite: Удалить сайт
 addWebsite: Добавить сайт
 cardholder: Владелец
@@ -553,6 +554,7 @@ useUsername: Использовать имя
 healthReused: Повторы
 healthWeak: Слабые
 healthExpiringCards: Истекающие карты
+healthExpiringDocuments: Истекающие документы
 healthUnsecured: Небезопасный HTTP
 healthFilterEmpty: В этой категории проблем нет.
 healthAllClear: Всё в порядке
@@ -570,6 +572,8 @@ weakOneClass: Только один тип символов
 weakGuessable: Легко угадать
 cardExpired: "Истекла {expiry}"
 cardExpires: "Истекает {expiry}"
+documentExpired: "Истёк {expiry}"
+documentExpires: "Истекает {expiry}"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: Переключено на HTTPS
 trashExpiringSoon: "{count, plural, one {# элемент в корзине скоро будет удалён окончательно} few {# элемента в корзине скоро будут удалены окончательно} many {# элементов в корзине скоро будут удалены окончательно} other {# элемента в корзине скоро будут удалены окончательно}}"
 weakPasswordDetail: "Слабый пароль: {reason}"
 expiredCard: Карта с истёкшим сроком
+expiredDocument: Документ с истёкшим сроком
 
 # NSGo catalogs
 

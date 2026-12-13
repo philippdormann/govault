@@ -446,6 +446,7 @@ addNote: Añadir una nota
 generatePassword: Generar contraseña
 authenticatorKey: Autenticador
 authenticatorKeyPlaceholder: URI otpauth:// o clave de configuración
+editorTotpQRHint: Introduce una clave de autenticación válida para ver su código QR y el código actual.
 removeWebsite: Quitar sitio web
 addWebsite: Añadir sitio web
 cardholder: Titular
@@ -553,6 +554,7 @@ useUsername: Usar nombre de usuario
 healthReused: Reutilizadas
 healthWeak: Débiles
 healthExpiringCards: Tarjetas por caducar
+healthExpiringDocuments: Documentos por caducar
 healthUnsecured: HTTP inseguro
 healthFilterEmpty: No hay problemas en esta categoría.
 healthAllClear: Todo correcto
@@ -570,6 +572,8 @@ weakOneClass: Usa un solo tipo de carácter
 weakGuessable: Fácil de adivinar
 cardExpired: "Caducada {expiry}"
 cardExpires: "Caduca {expiry}"
+documentExpired: "Caducado {expiry}"
+documentExpires: "Caduca {expiry}"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: Cambiado a HTTPS
 trashExpiringSoon: "{count, plural, one {# elemento en la papelera se eliminará permanentemente pronto} other {# elementos en la papelera se eliminarán permanentemente pronto}}"
 weakPasswordDetail: "Contraseña débil: {reason}"
 expiredCard: Tarjeta caducada
+expiredDocument: Documento caducado
 
 # NSGo catalogs
 

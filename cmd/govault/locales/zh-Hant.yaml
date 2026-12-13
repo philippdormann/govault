@@ -446,6 +446,7 @@ addNote: 新增備註
 generatePassword: 產生密碼
 authenticatorKey: 驗證器
 authenticatorKeyPlaceholder: otpauth:// URI 或設定金鑰
+editorTotpQRHint: 輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。
 removeWebsite: 移除網站
 addWebsite: 新增網站
 cardholder: 持卡人
@@ -553,6 +554,7 @@ useUsername: 使用此使用者名稱
 healthReused: 重複使用
 healthWeak: 弱密碼
 healthExpiringCards: 即將到期的付款卡
+healthExpiringDocuments: 即將到期的文件
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此類別中沒有問題。
 healthAllClear: 一切正常
@@ -570,6 +572,8 @@ weakOneClass: 僅使用一種字元類型
 weakGuessable: 容易被猜到
 cardExpired: "已於 {expiry} 過期"
 cardExpires: "將於 {expiry} 到期"
+documentExpired: "已於 {expiry} 過期"
+documentExpires: "將於 {expiry} 到期"
 
 # Backup and import
 
@@ -880,6 +884,7 @@ switchHTTPSDone: 已切換到 HTTPS
 trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永久刪除}}"
 weakPasswordDetail: "弱密碼：{reason}"
 expiredCard: 已過期的卡片
+expiredDocument: 已過期的文件
 
 # NSGo catalogs
 
