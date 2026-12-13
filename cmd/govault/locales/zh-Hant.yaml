@@ -27,12 +27,18 @@ typeSecureNote: 安全筆記
 typeCard: 付款卡
 typeIdentity: 身分
 typeSSHKey: SSH 金鑰
+typeBankAccount: 銀行帳戶
+typeDriversLicense: 駕駛執照
+typePassport: 護照
 typeItem: 項目
 typeLogins: 登入
 typeCards: 付款卡
 typeIdentities: 身分
 typeSecureNotes: 安全筆記
 typeSSHKeys: SSH 金鑰
+typeBankAccounts: 銀行帳戶
+typeDriversLicenses: 駕駛執照
+typePassports: 護照
 
 # Sign in
 
@@ -271,6 +277,31 @@ socialSecurityNumber: 社會保險號碼
 passportNumber: 護照號碼
 copyPassportNumber: 複製護照號碼
 licenseNumber: 駕照號碼
+bankName: 銀行名稱
+nameOnAccount: 帳戶持有人姓名
+accountType: 帳戶類型
+accountNumber: 帳號
+routingNumber: 路由號碼
+branchNumber: 分行號
+pin: PIN
+swiftCode: SWIFT 代碼
+iban: IBAN
+bankContactPhone: 銀行聯絡電話
+middleName: 中間名
+dateOfBirth: 出生日期
+issuingCountry: 簽發國家
+issuingState: 簽發州
+issueDate: 簽發日期
+expirationDate: 到期日期
+issuingAuthority: 簽發機構
+licenseClass: 執照類別
+surname: 姓
+givenName: 名
+sex: 性別
+birthPlace: 出生地
+nationality: 國籍
+passportType: 護照類型
+nationalIdentificationNumber: 國家身分證號
 copyLicenseNumber: 複製駕照號碼
 documents: 證件
 customFields: 自訂欄位
@@ -308,6 +339,9 @@ copied: "已複製 {field}"
 passwordCopied: 已複製密碼
 usernameCopied: 已複製使用者名稱
 verificationCodeCopied: 已複製驗證碼
+showTotpQR: 顯示 QR 碼
+hideTotpQR: 隱藏 QR 碼
+totpQRHint: 使用你的驗證器應用程式掃描以新增此驗證碼。
 publicKeyCopied: 已複製公開金鑰
 websiteCopied: 已複製網站
 cardholderNameCopied: 已複製持卡人姓名
@@ -334,8 +368,8 @@ concealedFromHistory: 已從剪貼簿記錄中隱藏
 # Master password reprompt
 
 repromptTitle: 主密碼驗證
-repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} other {請輸入主密碼以繼續。}}"
-repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} other {驗證以繼續}}"
+repromptPrompt: "{action, select, copyPassword {請輸入主密碼以複製密碼。} copyTOTP {請輸入主密碼以複製驗證碼。} revealTOTP {請輸入主密碼以顯示驗證碼。} revealPassword {請輸入主密碼以顯示密碼。} revealCardNumber {請輸入主密碼以顯示卡號。} copyCardNumber {請輸入主密碼以複製卡號。} revealSecurityCode {請輸入主密碼以顯示安全代碼。} copySecurityCode {請輸入主密碼以複製安全代碼。} revealSSN {請輸入主密碼以顯示社會保險號碼。} copySSN {請輸入主密碼以複製社會保險號碼。} revealField {請輸入主密碼以顯示自訂欄位。} copyField {請輸入主密碼以複製自訂欄位。} revealPrivateKey {請輸入主密碼以顯示私密金鑰。} copyPrivateKey {請輸入主密碼以複製私密金鑰。} revealOldPassword {請輸入主密碼以顯示舊密碼。} copyOldPassword {請輸入主密碼以複製舊密碼。} editItem {請輸入主密碼以編輯項目。} cloneItem {請輸入主密碼以複製項目副本。} archiveItem {請輸入主密碼以封存項目。} unarchiveItem {請輸入主密碼以取消封存項目。} downloadAttachment {請輸入主密碼以下載附件。} exportVault {請輸入主密碼以匯出密碼庫。} updateProtectedItem {請輸入主密碼以更新受保護的項目。} revealAccountNumber {請輸入主密碼以顯示帳號。} copyAccountNumber {請輸入主密碼以複製帳號。} revealBankPin {請輸入主密碼以顯示 PIN。} copyBankPin {請輸入主密碼以複製 PIN。} revealTotpQR {請輸入主密碼以顯示驗證碼 QR 碼。} other {請輸入主密碼以繼續。}}"
+repromptBiometricReason: "{action, select, copyPassword {驗證以複製密碼} copyTOTP {驗證以複製驗證碼} revealTOTP {驗證以顯示驗證碼} revealPassword {驗證以顯示密碼} revealCardNumber {驗證以顯示卡號} copyCardNumber {驗證以複製卡號} revealSecurityCode {驗證以顯示安全代碼} copySecurityCode {驗證以複製安全代碼} revealSSN {驗證以顯示社會保險號碼} copySSN {驗證以複製社會保險號碼} revealField {驗證以顯示自訂欄位} copyField {驗證以複製自訂欄位} revealPrivateKey {驗證以顯示私密金鑰} copyPrivateKey {驗證以複製私密金鑰} revealOldPassword {驗證以顯示舊密碼} copyOldPassword {驗證以複製舊密碼} editItem {驗證以編輯項目} cloneItem {驗證以複製項目副本} archiveItem {驗證以封存項目} unarchiveItem {驗證以取消封存項目} downloadAttachment {驗證以下載附件} exportVault {驗證以匯出密碼庫} updateProtectedItem {驗證以更新受保護的項目} revealAccountNumber {驗證以顯示帳號} copyAccountNumber {驗證以複製帳號} revealBankPin {驗證以顯示 PIN} copyBankPin {驗證以複製 PIN} revealTotpQR {驗證以顯示驗證碼 QR 碼} other {驗證以繼續}}"
 repromptUnavailable: 主密碼驗證無法使用。
 incorrectMasterPassword: 主密碼不正確。
 
@@ -399,8 +433,8 @@ vaultSynced: 密碼庫已同步
 
 # Editor
 
-newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} other {新增項目}}"
-editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} other {編輯項目}}"
+newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} bankAccount {新增銀行帳戶} driversLicense {新增駕駛執照} passport {新增護照} other {新增項目}}"
+editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} bankAccount {編輯銀行帳戶} driversLicense {編輯駕駛執照} passport {編輯護照} other {編輯項目}}"
 unsavedChanges: 有未儲存的變更
 noChanges: 無變更
 itemSection: 項目
