@@ -241,6 +241,7 @@ func (s *Service) Search(query string, filter state.SearchFilter) []state.Cipher
 
 			HasPasskey:   c.Login != nil && len(c.Login.Fido2Credentials) > 0,
 			CardExpired:  state.CardExpired(c),
+			DocExpired:   state.DocumentExpired(c),
 			RevisionDate: c.RevisionDate,
 			URIs:         loginURIs(c),
 
