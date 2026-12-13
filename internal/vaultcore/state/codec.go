@@ -96,6 +96,27 @@ func decryptCipher(enc *api.EncryptedCipher, userKey *crypto.SymmetricKey) (*Cip
 		}
 		c.SSHKey = key
 	}
+	if enc.BankAccount != nil {
+		acct, err := decryptBankAccount(enc.BankAccount, activeKey)
+		if err != nil {
+			return nil, err
+		}
+		c.BankAccount = acct
+	}
+	if enc.DriversLicense != nil {
+		lic, err := decryptDriversLicense(enc.DriversLicense, activeKey)
+		if err != nil {
+			return nil, err
+		}
+		c.DriversLicense = lic
+	}
+	if enc.Passport != nil {
+		pass, err := decryptPassport(enc.Passport, activeKey)
+		if err != nil {
+			return nil, err
+		}
+		c.Passport = pass
+	}
 	if len(enc.Fields) > 0 {
 		c.Fields = make([]CustomField, len(enc.Fields))
 		for i, f := range enc.Fields {
@@ -176,6 +197,15 @@ func collectProven(c *Cipher, key *crypto.SymmetricKey) map[string]bool {
 	}
 	if c.SSHKey != nil {
 		extras = append(extras, c.SSHKey.Extra)
+	}
+	if c.BankAccount != nil {
+		extras = append(extras, c.BankAccount.Extra)
+	}
+	if c.DriversLicense != nil {
+		extras = append(extras, c.DriversLicense.Extra)
+	}
+	if c.Passport != nil {
+		extras = append(extras, c.Passport.Extra)
 	}
 	for _, f := range c.Fields {
 		extras = append(extras, f.Extra)
@@ -265,6 +295,27 @@ func encryptCipherPayload(c *Cipher, userKey *crypto.SymmetricKey) (*api.CipherP
 			return nil, err
 		}
 		p.SSHKey = key
+	}
+	if c.BankAccount != nil {
+		acct, err := encryptBankAccount(c.BankAccount, activeKey, sl)
+		if err != nil {
+			return nil, err
+		}
+		p.BankAccount = acct
+	}
+	if c.DriversLicense != nil {
+		lic, err := encryptDriversLicense(c.DriversLicense, activeKey, sl)
+		if err != nil {
+			return nil, err
+		}
+		p.DriversLicense = lic
+	}
+	if c.Passport != nil {
+		pass, err := encryptPassport(c.Passport, activeKey, sl)
+		if err != nil {
+			return nil, err
+		}
+		p.Passport = pass
 	}
 	if len(c.Fields) > 0 {
 		p.Fields = make([]api.EncryptedField, len(c.Fields))
@@ -611,6 +662,116 @@ func encryptSSHKey(k *SSHKey, key *crypto.SymmetricKey, sl *sealer) (*api.Encryp
 	return &api.EncryptedSSHKey{PrivateKey: out[0], PublicKey: out[1], KeyFingerprint: out[2], Extra: sl.keep(k.Extra), Shape: cloneShape(k.Shape)}, nil
 }
 
+func decryptBankAccount(enc *api.EncryptedBankAccount, key *crypto.SymmetricKey) (*BankAccount, error) {
+	fields := []*string{enc.BankName, enc.NameOnAccount, enc.AccountType, enc.AccountNumber, enc.RoutingNumber, enc.BranchNumber, enc.Pin, enc.SwiftCode, enc.IBAN, enc.BankContactPhone}
+	out := make([]string, len(fields))
+	for i, f := range fields {
+		v, err := decryptOptional(f, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = v
+	}
+	return &BankAccount{
+		BankName: out[0], NameOnAccount: out[1], AccountType: out[2], AccountNumber: out[3],
+		RoutingNumber: out[4], BranchNumber: out[5], Pin: out[6], SwiftCode: out[7],
+		IBAN: out[8], BankContactPhone: out[9],
+		Extra: cloneExtra(enc.Extra), Shape: cloneShape(enc.Shape),
+	}, nil
+}
+
+func encryptBankAccount(b *BankAccount, key *crypto.SymmetricKey, sl *sealer) (*api.EncryptedBankAccount, error) {
+	vals := []string{b.BankName, b.NameOnAccount, b.AccountType, b.AccountNumber, b.RoutingNumber, b.BranchNumber, b.Pin, b.SwiftCode, b.IBAN, b.BankContactPhone}
+	out := make([]*string, len(vals))
+	for i, v := range vals {
+		ev, err := encryptOptional(v, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = ev
+	}
+	return &api.EncryptedBankAccount{
+		BankName: out[0], NameOnAccount: out[1], AccountType: out[2], AccountNumber: out[3],
+		RoutingNumber: out[4], BranchNumber: out[5], Pin: out[6], SwiftCode: out[7],
+		IBAN: out[8], BankContactPhone: out[9],
+		Extra: sl.keep(b.Extra), Shape: cloneShape(b.Shape),
+	}, nil
+}
+
+func decryptDriversLicense(enc *api.EncryptedDriversLicense, key *crypto.SymmetricKey) (*DriversLicense, error) {
+	fields := []*string{enc.FirstName, enc.MiddleName, enc.LastName, enc.DateOfBirth, enc.LicenseNumber, enc.IssuingCountry, enc.IssuingState, enc.IssueDate, enc.ExpirationDate, enc.IssuingAuthority, enc.LicenseClass}
+	out := make([]string, len(fields))
+	for i, f := range fields {
+		v, err := decryptOptional(f, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = v
+	}
+	return &DriversLicense{
+		FirstName: out[0], MiddleName: out[1], LastName: out[2], DateOfBirth: out[3],
+		LicenseNumber: out[4], IssuingCountry: out[5], IssuingState: out[6], IssueDate: out[7],
+		ExpirationDate: out[8], IssuingAuthority: out[9], LicenseClass: out[10],
+		Extra: cloneExtra(enc.Extra), Shape: cloneShape(enc.Shape),
+	}, nil
+}
+
+func encryptDriversLicense(l *DriversLicense, key *crypto.SymmetricKey, sl *sealer) (*api.EncryptedDriversLicense, error) {
+	vals := []string{l.FirstName, l.MiddleName, l.LastName, l.DateOfBirth, l.LicenseNumber, l.IssuingCountry, l.IssuingState, l.IssueDate, l.ExpirationDate, l.IssuingAuthority, l.LicenseClass}
+	out := make([]*string, len(vals))
+	for i, v := range vals {
+		ev, err := encryptOptional(v, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = ev
+	}
+	return &api.EncryptedDriversLicense{
+		FirstName: out[0], MiddleName: out[1], LastName: out[2], DateOfBirth: out[3],
+		LicenseNumber: out[4], IssuingCountry: out[5], IssuingState: out[6], IssueDate: out[7],
+		ExpirationDate: out[8], IssuingAuthority: out[9], LicenseClass: out[10],
+		Extra: sl.keep(l.Extra), Shape: cloneShape(l.Shape),
+	}, nil
+}
+
+func decryptPassport(enc *api.EncryptedPassport, key *crypto.SymmetricKey) (*Passport, error) {
+	fields := []*string{enc.Surname, enc.GivenName, enc.DateOfBirth, enc.Sex, enc.BirthPlace, enc.Nationality, enc.IssuingCountry, enc.PassportNumber, enc.PassportType, enc.NationalIdentificationNumber, enc.IssuingAuthority, enc.IssueDate, enc.ExpirationDate}
+	out := make([]string, len(fields))
+	for i, f := range fields {
+		v, err := decryptOptional(f, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = v
+	}
+	return &Passport{
+		Surname: out[0], GivenName: out[1], DateOfBirth: out[2], Sex: out[3],
+		BirthPlace: out[4], Nationality: out[5], IssuingCountry: out[6], PassportNumber: out[7],
+		PassportType: out[8], NationalIdentificationNumber: out[9], IssuingAuthority: out[10],
+		IssueDate: out[11], ExpirationDate: out[12],
+		Extra: cloneExtra(enc.Extra), Shape: cloneShape(enc.Shape),
+	}, nil
+}
+
+func encryptPassport(p *Passport, key *crypto.SymmetricKey, sl *sealer) (*api.EncryptedPassport, error) {
+	vals := []string{p.Surname, p.GivenName, p.DateOfBirth, p.Sex, p.BirthPlace, p.Nationality, p.IssuingCountry, p.PassportNumber, p.PassportType, p.NationalIdentificationNumber, p.IssuingAuthority, p.IssueDate, p.ExpirationDate}
+	out := make([]*string, len(vals))
+	for i, v := range vals {
+		ev, err := encryptOptional(v, key)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = ev
+	}
+	return &api.EncryptedPassport{
+		Surname: out[0], GivenName: out[1], DateOfBirth: out[2], Sex: out[3],
+		BirthPlace: out[4], Nationality: out[5], IssuingCountry: out[6], PassportNumber: out[7],
+		PassportType: out[8], NationalIdentificationNumber: out[9], IssuingAuthority: out[10],
+		IssueDate: out[11], ExpirationDate: out[12],
+		Extra: sl.keep(p.Extra), Shape: cloneShape(p.Shape),
+	}, nil
+}
+
 func decryptBytesFromString(encStr string, key *crypto.SymmetricKey) ([]byte, error) {
 	parsed, err := crypto.ParseEncString(encStr)
 	if err != nil {
@@ -707,6 +868,24 @@ func cloneCipher(c *Cipher) *Cipher {
 		k.Shape = cloneShape(c.SSHKey.Shape)
 		cp.SSHKey = &k
 	}
+	if c.BankAccount != nil {
+		b := *c.BankAccount
+		b.Extra = cloneExtra(c.BankAccount.Extra)
+		b.Shape = cloneShape(c.BankAccount.Shape)
+		cp.BankAccount = &b
+	}
+	if c.DriversLicense != nil {
+		l := *c.DriversLicense
+		l.Extra = cloneExtra(c.DriversLicense.Extra)
+		l.Shape = cloneShape(c.DriversLicense.Shape)
+		cp.DriversLicense = &l
+	}
+	if c.Passport != nil {
+		p := *c.Passport
+		p.Extra = cloneExtra(c.Passport.Extra)
+		p.Shape = cloneShape(c.Passport.Shape)
+		cp.Passport = &p
+	}
 	cp.Fields = nil
 	for _, f := range c.Fields {
 		f.LinkedID = cloneIntPtr(f.LinkedID)
@@ -786,6 +965,31 @@ func summarizeCipher(c *Cipher) CipherSummary {
 	case api.CipherTypeSSHKey:
 		if c.SSHKey != nil {
 			subtitle = c.SSHKey.KeyFingerprint
+		}
+	case api.CipherTypeBankAccount:
+		if c.BankAccount != nil {
+			subtitle = c.BankAccount.BankName
+		}
+	case api.CipherTypeDriversLicense:
+		if l := c.DriversLicense; l != nil {
+			name := strings.TrimSpace(l.FirstName + " " + l.LastName)
+			switch {
+			case name != "" && l.IssuingState != "":
+				subtitle = name + ", " + l.IssuingState
+			case name != "":
+				subtitle = name
+			default:
+				subtitle = l.IssuingState
+			}
+		}
+	case api.CipherTypePassport:
+		if p := c.Passport; p != nil {
+			name := strings.TrimSpace(p.GivenName + " " + p.Surname)
+			if name != "" && p.IssuingCountry != "" {
+				subtitle = name + ", " + p.IssuingCountry
+			} else {
+				subtitle = name
+			}
 		}
 	}
 	return CipherSummary{

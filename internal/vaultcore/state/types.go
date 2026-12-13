@@ -124,6 +124,9 @@ type Cipher struct {
 	Card             *Card
 	Identity         *Identity
 	SSHKey           *SSHKey
+	BankAccount      *BankAccount
+	DriversLicense   *DriversLicense
+	Passport         *Passport
 	Fields           []CustomField
 	PasswordHistory  []PasswordHistoryEntry
 	Attachments      []Attachment
@@ -239,6 +242,55 @@ type SSHKey struct {
 	KeyFingerprint string
 	Extra          map[string]json.RawMessage
 	Shape          api.Shape
+}
+
+type BankAccount struct {
+	BankName         string
+	NameOnAccount    string
+	AccountType      string
+	AccountNumber    string
+	RoutingNumber    string
+	BranchNumber     string
+	Pin              string
+	SwiftCode        string
+	IBAN             string
+	BankContactPhone string
+	Extra            map[string]json.RawMessage
+	Shape            api.Shape
+}
+
+type DriversLicense struct {
+	FirstName        string
+	MiddleName       string
+	LastName         string
+	DateOfBirth      string
+	LicenseNumber    string
+	IssuingCountry   string
+	IssuingState     string
+	IssueDate        string
+	ExpirationDate   string
+	IssuingAuthority string
+	LicenseClass     string
+	Extra            map[string]json.RawMessage
+	Shape            api.Shape
+}
+
+type Passport struct {
+	Surname                      string
+	GivenName                    string
+	DateOfBirth                  string
+	Sex                          string
+	BirthPlace                   string
+	Nationality                  string
+	IssuingCountry               string
+	PassportNumber               string
+	PassportType                 string
+	NationalIdentificationNumber string
+	IssuingAuthority             string
+	IssueDate                    string
+	ExpirationDate               string
+	Extra                        map[string]json.RawMessage
+	Shape                        api.Shape
 }
 
 type CustomField struct {
