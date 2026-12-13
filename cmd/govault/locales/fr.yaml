@@ -17,6 +17,7 @@ restore: Restaurer
 verify: Vérifier
 copy: Copier
 undo: Annuler
+retry: Réessayer
 never: Jamais
 notAvailable: "—"
 
@@ -862,6 +863,26 @@ mergeDuplicatesMessage: « {name} » est conservé, avec son mot de passe. Les s
 mergeDuplicatesDone: "{count, plural, one {# identifiant fusionné en un seul} other {# identifiants fusionnés en un seul}}"
 mergeDuplicatesFailed: Échec de la fusion
 mergeDuplicatesPartial: "{count, plural, one {# élément n’a pas pu passer à la corbeille} other {# éléments n’ont pas pu passer à la corbeille}}"
+mergeDuplicatesKeptNewest: Conservé · le plus récent
+mergeDuplicatesDifferentPassword: Mot de passe différent → historique
+mergeDuplicatesAddsPassword: Ajoute son mot de passe
+mergeDuplicatesPasskeyNotCopied: Clé d’accès non copiée
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# pièce jointe non copiée} other {# pièces jointes non copiées}}"
+mergeDuplicatesKeepHeading: Conserver un élément
+mergeDuplicatesPasswordHeading: Mot de passe à conserver
+mergeDuplicatesKeeperKeeps: L’élément conservé garde son nom, son identifiant, ses clés d’accès et ses pièces jointes. Tout le reste y est fusionné.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Ajoute 1 site web} other {Ajoute # sites web}}"
+mergeDuplicatesAddsNotes: Ajoute ses notes
+mergeDuplicatesAddsFields: "{count, plural, one {Ajoute 1 champ personnalisé} other {Ajoute # champs personnalisés}}"
+mergeDuplicatesPasswordStaysActive: Son mot de passe reste actif
+mergeDuplicatesPasswordToHistory: Son mot de passe passe dans l’historique
+mergeDuplicatesAddsAuthenticator: Ajoute sa clé d’authentification
+mergeDuplicatesAuthenticatorToField: Sa clé d’authentification passe dans un champ masqué
+mergeDuplicatesNothingAdded: Rien de nouveau à ajouter
+mergeDuplicatesNotCopiedHeading: Non copié
+mergeDuplicatesReasonHidden: Un mot de passe masqué par une organisation ne peut pas être fusionné.
+mergeDuplicatesReasonUnavailable: La fusion est indisponible pour le moment.
+mergeDuplicatesReasonBusy: Fusion en cours…
 mergedAuthenticatorKey: Clé d’authentification fusionnée
 healthNoAuthenticator: Aucune clé d’authentification
 healthIncomplete: Identifiants incomplets

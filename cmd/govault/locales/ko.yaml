@@ -17,6 +17,7 @@ restore: 복원
 verify: 확인
 copy: 복사
 undo: 실행 취소
+retry: 다시 시도
 never: 안 함
 notAvailable: "—"
 
@@ -862,6 +863,26 @@ mergeDuplicatesMessage: “{name}”은(는) 비밀번호와 함께 유지됩니
 mergeDuplicatesDone: "{count, plural, other {로그인 #개를 하나로 병합}}"
 mergeDuplicatesFailed: 병합 실패
 mergeDuplicatesPartial: "{count, plural, other {#개를 휴지통으로 이동하지 못했습니다}}"
+mergeDuplicatesKeptNewest: 유지 · 최신 항목
+mergeDuplicatesDifferentPassword: 다른 비밀번호 → 기록
+mergeDuplicatesAddsPassword: 비밀번호 추가
+mergeDuplicatesPasskeyNotCopied: 패스키는 복사되지 않음
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {첨부 파일 #개 복사 안 됨}}"
+mergeDuplicatesKeepHeading: 유지할 항목
+mergeDuplicatesPasswordHeading: 유지할 비밀번호
+mergeDuplicatesKeeperKeeps: 유지되는 항목은 이름, 사용자 이름, 패스키, 첨부 파일을 그대로 유지합니다. 나머지는 모두 통합됩니다.
+mergeDuplicatesAddsWebsites: "{count, plural, other {웹사이트 #개 추가}}"
+mergeDuplicatesAddsNotes: 메모 추가
+mergeDuplicatesAddsFields: "{count, plural, other {사용자 지정 필드 #개 추가}}"
+mergeDuplicatesPasswordStaysActive: 비밀번호는 활성 상태 유지
+mergeDuplicatesPasswordToHistory: 비밀번호는 기록으로 이동
+mergeDuplicatesAddsAuthenticator: 인증기 추가
+mergeDuplicatesAuthenticatorToField: 인증기는 숨겨진 필드로 이동
+mergeDuplicatesNothingAdded: 추가할 새 항목 없음
+mergeDuplicatesNotCopiedHeading: 복사되지 않음
+mergeDuplicatesReasonHidden: 조직에서 숨긴 비밀번호는 병합할 수 없습니다.
+mergeDuplicatesReasonUnavailable: 지금은 병합할 수 없습니다.
+mergeDuplicatesReasonBusy: 병합 중…
 mergedAuthenticatorKey: 병합된 인증기
 healthNoAuthenticator: 인증기 없음
 healthIncomplete: 불완전한 로그인

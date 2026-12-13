@@ -17,6 +17,7 @@ restore: 恢复
 verify: 验证
 copy: 复制
 undo: 撤销
+retry: 重试
 never: 从不
 notAvailable: "—"
 
@@ -862,6 +863,26 @@ mergeDuplicatesMessage: “{name}”将被保留，连同其密码。其他{coun
 mergeDuplicatesDone: "{count, plural, other {# 个登录项已合并为一项}}"
 mergeDuplicatesFailed: 合并失败
 mergeDuplicatesPartial: "{count, plural, other {# 项无法移到回收站}}"
+mergeDuplicatesKeptNewest: 保留 · 最新
+mergeDuplicatesDifferentPassword: 密码不同 → 历史记录
+mergeDuplicatesAddsPassword: 添加其密码
+mergeDuplicatesPasskeyNotCopied: 通行密钥不复制
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {# 个附件不复制}}"
+mergeDuplicatesKeepHeading: 保留一项
+mergeDuplicatesPasswordHeading: 要保留的密码
+mergeDuplicatesKeeperKeeps: 保留的项目将保留其名称、用户名、通行密钥和附件。其他所有内容都将合并到其中。
+mergeDuplicatesAddsWebsites: "{count, plural, other {添加 # 个网站}}"
+mergeDuplicatesAddsNotes: 添加其备注
+mergeDuplicatesAddsFields: "{count, plural, other {添加 # 个自定义字段}}"
+mergeDuplicatesPasswordStaysActive: 其密码仍为活动密码
+mergeDuplicatesPasswordToHistory: 其密码将进入历史记录
+mergeDuplicatesAddsAuthenticator: 添加其验证器密钥
+mergeDuplicatesAuthenticatorToField: 其验证器密钥将进入隐藏字段
+mergeDuplicatesNothingAdded: 没有可添加的新内容
+mergeDuplicatesNotCopiedHeading: 不复制
+mergeDuplicatesReasonHidden: 组织隐藏的密码无法合并。
+mergeDuplicatesReasonUnavailable: 目前无法合并。
+mergeDuplicatesReasonBusy: 正在合并…
 mergedAuthenticatorKey: 合并的验证器密钥
 healthNoAuthenticator: 无验证器密钥
 healthIncomplete: 不完整的登录

@@ -17,6 +17,7 @@ restore: Restaurar
 verify: Verificar
 copy: Copiar
 undo: Deshacer
+retry: Reintentar
 never: Nunca
 notAvailable: "—"
 
@@ -862,6 +863,26 @@ mergeDuplicatesMessage: «{name}» se conserva, con su contraseña. Los sitios w
 mergeDuplicatesDone: "{count, plural, one {# inicio de sesión combinado en uno} other {# inicios de sesión combinados en uno}}"
 mergeDuplicatesFailed: No se pudo combinar
 mergeDuplicatesPartial: "{count, plural, one {# elemento no pudo moverse a la papelera} other {# elementos no pudieron moverse a la papelera}}"
+mergeDuplicatesKeptNewest: Conservado · más reciente
+mergeDuplicatesDifferentPassword: Contraseña distinta → historial
+mergeDuplicatesAddsPassword: Añade su contraseña
+mergeDuplicatesPasskeyNotCopied: Clave de acceso no copiada
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# adjunto no copiado} other {# adjuntos no copiados}}"
+mergeDuplicatesKeepHeading: Conservar un elemento
+mergeDuplicatesPasswordHeading: Contraseña que se conserva
+mergeDuplicatesKeeperKeeps: El elemento conservado mantiene su nombre, usuario, claves de acceso y adjuntos. Todo lo demás se combina en él.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Añade 1 sitio web} other {Añade # sitios web}}"
+mergeDuplicatesAddsNotes: Añade sus notas
+mergeDuplicatesAddsFields: "{count, plural, one {Añade 1 campo personalizado} other {Añade # campos personalizados}}"
+mergeDuplicatesPasswordStaysActive: Su contraseña sigue activa
+mergeDuplicatesPasswordToHistory: Su contraseña pasa al historial
+mergeDuplicatesAddsAuthenticator: Añade su clave de autenticación
+mergeDuplicatesAuthenticatorToField: Su clave de autenticación pasa a un campo oculto
+mergeDuplicatesNothingAdded: Nada nuevo que añadir
+mergeDuplicatesNotCopiedHeading: No copiado
+mergeDuplicatesReasonHidden: Una contraseña oculta por una organización no se puede combinar.
+mergeDuplicatesReasonUnavailable: La combinación no está disponible ahora.
+mergeDuplicatesReasonBusy: Combinando…
 mergedAuthenticatorKey: Clave de autenticación combinada
 healthNoAuthenticator: Sin clave de autenticación
 healthIncomplete: Inicios de sesión incompletos
