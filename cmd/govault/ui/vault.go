@@ -1020,6 +1020,22 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 							})
 						},
 					}
+					expiredDoc := core.Show{
+						When: flag(func(s state.CipherSummary) bool { return s.DocExpired }),
+						Then: func(cx *core.Scope) core.Node {
+							label := locales.ExpiredDocument(cx)
+							return core.Dynamic(func(cx *core.Scope) core.Node {
+								class := "text-gv-danger"
+								if selected() {
+									class = "text-white/90"
+								}
+								return core.Icon{
+									TestID: "vault-row-document-expired", SVG: lucide.CalendarX(), Label: label, Class: class,
+									Style: core.Style{Width: core.Pt(12), Height: core.Pt(12)},
+								}
+							})
+						},
+					}
 					passkey := core.Show{
 						When: flag(func(s state.CipherSummary) bool { return s.HasPasskey }),
 						Then: func(cx *core.Scope) core.Node {
@@ -1106,6 +1122,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 										Class: "flex-row items-center gap-1.5",
 										Children: []core.Node{
 											expiredCard,
+											expiredDoc,
 											indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
 											indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
 											passkey,

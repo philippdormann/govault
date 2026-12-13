@@ -13,6 +13,7 @@ const (
 	HealthReused          HealthCategory = "reused"
 	HealthWeak            HealthCategory = "weak"
 	HealthCards           HealthCategory = "cards"
+	HealthDocuments       HealthCategory = "documents"
 	HealthUnsecured       HealthCategory = "unsecured"
 	HealthDuplicates      HealthCategory = "duplicates"
 	HealthNoAuthenticator HealthCategory = "no-authenticator"
