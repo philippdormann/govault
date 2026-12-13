@@ -906,6 +906,7 @@ trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永�
 weakPasswordDetail: "弱密碼：{reason}"
 expiredCard: 已過期的卡片
 expiredDocument: 已過期的文件
+expired: 已過期
 
 # NSGo catalogs
 

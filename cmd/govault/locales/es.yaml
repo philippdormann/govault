@@ -906,6 +906,7 @@ trashExpiringSoon: "{count, plural, one {# elemento en la papelera se eliminará
 weakPasswordDetail: "Contraseña débil: {reason}"
 expiredCard: Tarjeta caducada
 expiredDocument: Documento caducado
+expired: Caducado
 
 # NSGo catalogs
 

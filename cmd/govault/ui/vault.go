@@ -2076,6 +2076,17 @@ func detailHeader(cx *core.Scope, m *AppModel, c *state.Cipher, isTrash bool, of
 			}
 		}
 	}
+	if state.CardExpired(c) || state.DocumentExpired(c) {
+		pills = append(pills, core.View{
+			TestID: "detail-expired",
+			Label:  locales.Expired(cx),
+			Class:  "flex-row items-center gap-1 h-[20px] px-2 rounded-full bg-gv-danger/10 border border-gv-danger/25",
+			Children: []core.Node{
+				icon(lucide.CalendarX(), 11, "text-gv-danger"),
+				core.Text{Class: "text-[11.5px] font-medium text-gv-danger", Content: locales.Expired(cx)},
+			},
+		})
+	}
 	if org := m.OrganizationName(c.OrganizationID); org != "" {
 		pills = append(pills, pill(lucide.Building, org))
 	}

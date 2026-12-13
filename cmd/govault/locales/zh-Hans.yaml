@@ -906,3 +906,4 @@ trashExpiringSoon: "{count, plural, other {回收站中的 # 项将很快被永�
 weakPasswordDetail: "弱密码：{reason}"
 expiredCard: 已过期的卡片
 expiredDocument: 已过期的文档
+expired: 已过期

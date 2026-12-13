@@ -441,6 +441,36 @@ func TestListShowsExpiredCardIcon(t *testing.T) {
 	}
 }
 
+func TestDetailShowsExpiredBadge(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{ID: "card-expired", Type: api.CipherTypeCard, Name: "Old Card",
+		Card: &state.Card{ExpMonth: "1", ExpYear: "2020"}})
+	add(&state.Cipher{ID: "card-valid", Type: api.CipherTypeCard, Name: "Good Card",
+		Card: &state.Card{ExpMonth: "12", ExpYear: "2099"}})
+	add(&state.Cipher{ID: "pass-expired", Type: api.CipherTypePassport, Name: "Old Passport",
+		Passport: &state.Passport{ExpirationDate: "2024-03-09"}})
+	add(&state.Cipher{ID: "pass-valid", Type: api.CipherTypePassport, Name: "Good Passport",
+		Passport: &state.Passport{ExpirationDate: "2032-03-09"}})
+	add(&state.Cipher{ID: "lic-expired", Type: api.CipherTypeDriversLicense, Name: "Old License",
+		DriversLicense: &state.DriversLicense{ExpirationDate: "2025-06-01"}})
+	add(&state.Cipher{ID: "lic-valid", Type: api.CipherTypeDriversLicense, Name: "Good License",
+		DriversLicense: &state.DriversLicense{ExpirationDate: "2032-06-01"}})
+
+	app, m, root := startSecurityApp(t, svc, PlatformHooks{})
+	for _, id := range []string{"card-expired", "pass-expired", "lic-expired"} {
+		app.Post(func() { m.SelectCipher(root, id) })
+		app.WaitFor("id:detail-expired >> text:Expired", 2*time.Second)
+	}
+	for _, id := range []string{"card-valid", "pass-valid", "lic-valid"} {
+		app.Post(func() { m.SelectCipher(root, id) })
+		app.WaitForGone("id:detail-expired", 2*time.Second)
+	}
+}
+
 func TestHealthExpiringDocuments(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	add := func(c *state.Cipher) {
