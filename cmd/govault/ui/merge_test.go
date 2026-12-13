@@ -124,6 +124,60 @@ func TestMergedCipherAdoptsAnEmptyPasswordAndKeepsAConflictingTOTP(t *testing.T)
 	}
 }
 
+func TestMergedCipherChoiceKeepsChosenPassword(t *testing.T) {
+	t0 := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	t1 := t0.Add(24 * time.Hour)
+	t2 := t1.Add(24 * time.Hour)
+	keeper := &state.Cipher{
+		ID: "keep", Type: api.CipherTypeLogin, Name: "GitHub", RevisionDate: &t2,
+		Login: &state.Login{Username: "alex", Password: "keeper-password-1", PasswordRevisionDate: &t2},
+	}
+	other := &state.Cipher{
+		ID: "other", Type: api.CipherTypeLogin, Name: "GitHub (old)", RevisionDate: &t1,
+		Login: &state.Login{Username: "alex", Password: "other-password-9", PasswordRevisionDate: &t1},
+	}
+
+	got := mergedCipherChoice(keeper, []*state.Cipher{other}, "Merged authenticator key", true, "other")
+	if got.Login.Password != "other-password-9" {
+		t.Fatalf("active password = %q, want the chosen other's", got.Login.Password)
+	}
+	if got.Login.PasswordRevisionDate == nil || !got.Login.PasswordRevisionDate.Equal(t1) {
+		t.Fatalf("password revision = %v, want the chosen one's", got.Login.PasswordRevisionDate)
+	}
+	foundKeeper, foundOther := false, false
+	for _, h := range got.PasswordHistory {
+		foundKeeper = foundKeeper || h.Password == "keeper-password-1"
+		foundOther = foundOther || h.Password == "other-password-9"
+	}
+	if !foundKeeper || foundOther {
+		t.Fatalf("history = %+v, want the keeper's demoted password only", got.PasswordHistory)
+	}
+	if keeper.Login.Password != "keeper-password-1" || other.Login.Password != "other-password-9" {
+		t.Fatal("inputs changed")
+	}
+
+	// Choosing the keeper's own password is the plain merge.
+	got = mergedCipherChoice(keeper, []*state.Cipher{other}, "Merged authenticator key", true, "keep")
+	if got.Login.Password != "keeper-password-1" {
+		t.Fatalf("active password = %q", got.Login.Password)
+	}
+}
+
+func TestDefaultPasswordIDAndPickKeeperByID(t *testing.T) {
+	withPw := &state.Cipher{ID: "a", Login: &state.Login{Password: "pw-a"}}
+	empty := &state.Cipher{ID: "b", Login: &state.Login{}}
+	ciphers := []*state.Cipher{empty, withPw}
+	if got := defaultPasswordID(ciphers, empty); got != "a" {
+		t.Fatalf("defaultPasswordID(empty keeper) = %q, want the only password", got)
+	}
+	if got := defaultPasswordID(ciphers, withPw); got != "a" {
+		t.Fatalf("defaultPasswordID(keeper with password) = %q", got)
+	}
+	if _, ok := pickKeeperByID(ciphers, "missing"); ok {
+		t.Fatal("pickKeeperByID found a missing id")
+	}
+}
+
 func TestPickMergeKeeperIsTheNewest(t *testing.T) {
 	t0 := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	t1 := t0.Add(time.Hour)

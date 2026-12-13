@@ -8,6 +8,7 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/health"
+	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
 func HealthView(cx *core.Scope, m *AppModel) core.Node {
@@ -29,16 +30,22 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 							tile(HealthReused, lucide.Repeat, 0xf08a0a, r.ReusedItems(), locales.HealthReused(cx)),
 							tile(HealthWeak, lucide.ShieldAlert, 0xe5484d, len(r.Weak), locales.HealthWeak(cx)),
 							tile(HealthCards, lucide.CalendarClock, 0xa25ddc, len(r.Cards), locales.HealthExpiringCards(cx)),
-							tile(HealthUnsecured, lucide.LockOpen, 0x0a84ff, len(r.Unsecured), locales.HealthUnsecured(cx)),
 						},
 					},
 					core.View{
 						Class: "flex-row gap-3",
 						Children: []core.Node{
+							tile(HealthUnsecured, lucide.LockOpen, 0x0a84ff, len(r.Unsecured), locales.HealthUnsecured(cx)),
 							tile(HealthDuplicates, lucide.Files, 0x12a594, len(r.Duplicates), locales.HealthDuplicates(cx)),
 							tile(HealthNoAuthenticator, lucide.ShieldOff, 0x6366f1, len(r.NoAuthenticator), locales.HealthNoAuthenticator(cx)),
+						},
+					},
+					core.View{
+						Class: "flex-row gap-3",
+						Children: []core.Node{
 							tile(HealthIncomplete, lucide.FileX, 0x8e8e93, len(r.Incomplete), locales.HealthIncomplete(cx)),
 							tile(HealthStale, lucide.Hourglass, 0xc4871b, len(r.Stale), locales.HealthStale(cx)),
+							tile(HealthDocuments, lucide.IdCard, 0x64748b, len(r.Documents), locales.HealthExpiringDocuments(cx)),
 						},
 					},
 				}
@@ -124,6 +131,20 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 						return archiveRowAction(cx, m, it)
 					})))
 				}
+				if len(r.Documents) > 0 && show(HealthDocuments) {
+					items := make([]health.Issue, len(r.Documents))
+					for i, d := range r.Documents {
+						items[i] = d.Issue
+					}
+					blocks = append(blocks, section(locales.HealthExpiringDocuments(cx), healthList(cx, m, items, func(i int, it health.Issue) string {
+						return documentExpiryText(cx, r.Documents[i])
+					}, func(i int, it health.Issue) *healthRowAction {
+						if !r.Documents[i].Expired {
+							return nil
+						}
+						return archiveRowAction(cx, m, it)
+					})))
+				}
 				if len(r.Unsecured) > 0 && show(HealthUnsecured) {
 					blocks = append(blocks, section(locales.UnsecuredWebsites(cx), healthList(cx, m, r.Unsecured, func(_ int, it health.Issue) string { return it.URI },
 						func(_ int, it health.Issue) *healthRowAction { return switchHTTPSRowAction(cx, m, it) })))
@@ -145,26 +166,51 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					for _, it := range g.Items {
 						ids = append(ids, it.CipherID)
 					}
-					blocks = append(blocks, section(title, core.View{
-						TestID: "health-duplicate-group",
-						Class:  "gap-1.5",
-						Children: []core.Node{
-							core.View{
-								Class: "flex-row items-center gap-2 px-1",
-								Children: []core.Node{
-									core.Text{MaxLines: 1, Class: "flex-1 text-[12px] text-gv-fg2", Content: header},
-									ui.Button{
-										TestID:   "health-merge-duplicates",
-										Text:     locales.MergeDuplicates(cx),
-										Icon:     lucide.Merge,
-										Variant:  ui.ButtonSecondary,
-										Disabled: func() bool { return !m.canMergeDuplicates(ids) },
-										OnPress:  func() { m.MergeDuplicates(cx, group) },
-									},
+					ciphers := m.duplicateCiphers(ids)
+					var keeper *state.Cipher
+					if len(ciphers) > 0 {
+						keeper, _ = pickMergeKeeper(ciphers)
+					}
+					hints := make(map[string]string, len(ciphers))
+					for _, c := range ciphers {
+						if keeper != nil && c.ID == keeper.ID {
+							hint := locales.MergeDuplicatesKeptNewest(cx)
+							if rev := cipherRevisionTime(c); !rev.IsZero() {
+								hint += " · " + formatRelativeTime(cx, rev)
+							}
+							hints[c.ID] = hint
+						} else {
+							hints[c.ID] = mergeRowHint(cx, keeper, c)
+						}
+					}
+					children := []core.Node{
+						core.View{
+							Class: "flex-row items-center gap-2 px-1",
+							Children: []core.Node{
+								core.Text{MaxLines: 1, Class: "flex-1 text-[12px] text-gv-fg2", Content: header},
+								ui.Button{
+									TestID:   "health-merge-duplicates",
+									Text:     locales.MergeDuplicates(cx),
+									Icon:     lucide.Merge,
+									Variant:  ui.ButtonSecondary,
+									Disabled: func() bool { return !m.canMergeDuplicates(ids) },
+									OnPress:  func() { m.MergeDuplicates(cx, group) },
 								},
 							},
-							healthList(cx, m, g.Items, func(int, health.Issue) string { return "" }, nil),
 						},
+					}
+					if reason := m.mergeBlockReason(ids); reason != "" {
+						children = append(children, core.Text{
+							TestID:  "health-merge-reason",
+							Class:   "px-1 text-[11.5px] text-gv-fg3",
+							Content: reason,
+						})
+					}
+					children = append(children, healthList(cx, m, g.Items, func(_ int, it health.Issue) string { return hints[it.CipherID] }, nil))
+					blocks = append(blocks, section(title, core.View{
+						TestID:   "health-duplicate-group",
+						Class:    "gap-1.5",
+						Children: children,
 					}))
 				}
 				blocks = append(blocks, core.Text{
@@ -188,6 +234,8 @@ func healthCount(r health.Report, c HealthCategory) int {
 		return len(r.Weak)
 	case HealthCards:
 		return len(r.Cards)
+	case HealthDocuments:
+		return len(r.Documents)
 	case HealthUnsecured:
 		return len(r.Unsecured)
 	case HealthDuplicates:
@@ -273,6 +321,15 @@ func weaknessReasonText(cx *core.Scope, w health.Weakness) string {
 		return locales.WeaknessPersonal(cx)
 	}
 	return ""
+}
+
+// documentExpiryText says when a document expired or expires, with its
+// expiration date as written on the item.
+func documentExpiryText(cx *core.Scope, d health.DocumentIssue) string {
+	if d.Expired {
+		return locales.DocumentExpired(cx, d.Expires)
+	}
+	return locales.DocumentExpires(cx, d.Expires)
 }
 
 // cardExpiryText says when a card expired or expires, as MM/YYYY.
