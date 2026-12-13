@@ -1,5 +1,5 @@
-// Package health analyzes the decrypted vault locally for password and card
-// hygiene issues. It performs no network calls.
+// Package health analyzes the decrypted vault locally for password, card
+// and document hygiene issues. It performs no network calls.
 package health
 
 import (
@@ -75,6 +75,14 @@ type CardIssue struct {
 	Expired bool
 }
 
+// DocumentIssue is a passport or driver's license that has expired or
+// expires soon. Expires is the expiration date as written on the item.
+type DocumentIssue struct {
+	Issue
+	Expired bool
+	Expires string
+}
+
 // IncompleteIssue is a login that cannot sign in by itself: it has no
 // password, no website, or neither.
 type IncompleteIssue struct {
@@ -94,6 +102,7 @@ type Report struct {
 	Reused    []ReusedGroup
 	Weak      []Issue
 	Cards     []CardIssue
+	Documents []DocumentIssue
 	Unsecured []Issue
 	// Duplicates counts in TotalIssues by group.
 	Duplicates []DuplicateGroup
@@ -113,7 +122,7 @@ func (r Report) ReusedItems() int {
 }
 
 func (r Report) TotalIssues() int {
-	return r.ReusedItems() + len(r.Weak) + len(r.Cards) + len(r.Unsecured) + len(r.Duplicates) +
+	return r.ReusedItems() + len(r.Weak) + len(r.Cards) + len(r.Documents) + len(r.Unsecured) + len(r.Duplicates) +
 		len(r.NoAuthenticator) + len(r.Incomplete) + len(r.Stale)
 }
 
@@ -182,6 +191,10 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 			if ci, ok := cardIssue(c, now); ok {
 				r.Cards = append(r.Cards, ci)
 			}
+		case (c.Passport != nil && c.Type == api.CipherTypePassport) || (c.DriversLicense != nil && c.Type == api.CipherTypeDriversLicense):
+			if di, ok := documentIssue(c, now); ok {
+				r.Documents = append(r.Documents, di)
+			}
 		}
 	}
 	for _, group := range byPassword {
@@ -225,6 +238,15 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 	slices.SortFunc(r.Incomplete, func(a, b IncompleteIssue) int { return compareIssue(a.Issue, b.Issue) })
 	slices.SortFunc(r.Stale, func(a, b StaleIssue) int { return compareIssue(a.Issue, b.Issue) })
 	slices.SortFunc(r.Cards, func(a, b CardIssue) int {
+		if a.Expired != b.Expired {
+			if a.Expired {
+				return -1
+			}
+			return 1
+		}
+		return compareIssue(a.Issue, b.Issue)
+	})
+	slices.SortFunc(r.Documents, func(a, b DocumentIssue) int {
 		if a.Expired != b.Expired {
 			if a.Expired {
 				return -1
@@ -315,6 +337,10 @@ func issue(c *state.Cipher) Issue {
 		if sub == "" {
 			sub = c.Card.CardholderName
 		}
+	case c.DriversLicense != nil:
+		sub = strings.TrimSpace(strings.Join([]string{c.DriversLicense.FirstName, c.DriversLicense.LastName}, " "))
+	case c.Passport != nil:
+		sub = strings.TrimSpace(strings.Join([]string{c.Passport.GivenName, c.Passport.Surname}, " "))
 	}
 	return Issue{CipherID: c.ID, Type: c.Type, Name: c.Name, Subtitle: sub}
 }
@@ -472,6 +498,29 @@ func cardIssue(c *state.Cipher, now time.Time) (CardIssue, bool) {
 		return CardIssue{Issue: it}, true
 	}
 	return CardIssue{}, false
+}
+
+// documentIssue reports a passport or driver's license past its
+// expiration date, or expiring within ExpiringWindow.
+func documentIssue(c *state.Cipher, now time.Time) (DocumentIssue, bool) {
+	end, ok := state.DocumentExpiry(c)
+	if !ok {
+		return DocumentIssue{}, false
+	}
+	expires := ""
+	switch {
+	case c.Passport != nil:
+		expires = strings.TrimSpace(c.Passport.ExpirationDate)
+	case c.DriversLicense != nil:
+		expires = strings.TrimSpace(c.DriversLicense.ExpirationDate)
+	}
+	switch {
+	case !now.Before(end):
+		return DocumentIssue{Issue: issue(c), Expired: true, Expires: expires}, true
+	case end.Sub(now) <= ExpiringWindow:
+		return DocumentIssue{Issue: issue(c), Expires: expires}, true
+	}
+	return DocumentIssue{}, false
 }
 
 func insecureURI(uris []state.LoginURI) (string, bool) {

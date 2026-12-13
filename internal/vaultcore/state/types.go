@@ -98,8 +98,11 @@ type CipherSummary struct {
 	HasPasskey   bool
 	// CardExpired reports whether the item is a card past its expiry.
 	CardExpired bool
-	Reprompt    int
-	URIs        []string
+	// DocExpired reports whether the item is a passport or driver's
+	// license past its expiration date.
+	DocExpired bool
+	Reprompt   int
+	URIs       []string
 
 	OrganizationID *string
 	CollectionIDs  []string

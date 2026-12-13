@@ -1,6 +1,7 @@
 package health
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -135,6 +136,58 @@ func TestWeaknessOfCipher(t *testing.T) {
 		if got := WeaknessOfCipher(tc.cipher); got != tc.want {
 			t.Errorf("%s weakness = %v, want %v", tc.cipher.ID, got, tc.want)
 		}
+	}
+}
+
+// Passport and license expiration dates flag expired and soon-expiring
+// documents; a document is valid through its expiration date.
+func TestExpiringDocuments(t *testing.T) {
+	now := time.Date(2026, 12, 13, 12, 0, 0, 0, time.UTC)
+	when := now.AddDate(0, 0, -1)
+	archived := &state.Cipher{
+		ID: "arch", Name: "Old Passport", Type: api.CipherTypePassport, ArchivedDate: &when,
+		Passport: &state.Passport{Surname: "Doe", GivenName: "Alice", ExpirationDate: "2020-01-01"},
+	}
+	r := Analyze([]*state.Cipher{
+		{ID: "expired-pass", Name: "Passport", Type: api.CipherTypePassport,
+			Passport: &state.Passport{Surname: "Doe", GivenName: "Alice", ExpirationDate: "2024-03-09"}},
+		{ID: "expired-month", Name: "License", Type: api.CipherTypeDriversLicense,
+			DriversLicense: &state.DriversLicense{FirstName: "Bob", LastName: "Doe", ExpirationDate: "2026-11"}},
+		{ID: "soon", Name: "License soon", Type: api.CipherTypeDriversLicense,
+			DriversLicense: &state.DriversLicense{FirstName: "Carol", LastName: "Doe", ExpirationDate: "2027-01-10"}},
+		{ID: "today", Name: "License today", Type: api.CipherTypeDriversLicense,
+			DriversLicense: &state.DriversLicense{FirstName: "Dan", LastName: "Doe", ExpirationDate: "2026-12-13"}},
+		{ID: "bad-date", Name: "Passport ?", Type: api.CipherTypePassport,
+			Passport: &state.Passport{Surname: "Doe", GivenName: "Eve", ExpirationDate: "someday"}},
+		{ID: "far", Name: "Passport far", Type: api.CipherTypePassport,
+			Passport: &state.Passport{Surname: "Doe", GivenName: "Fred", ExpirationDate: "2032-03-09"}},
+		archived,
+	}, now)
+	if len(r.Documents) != 4 {
+		t.Fatalf("Documents = %+v", r.Documents)
+	}
+	// Expired first (by name), then expiring soon: the license expiring
+	// today is valid through today and counts as expiring, not expired.
+	var got []string
+	for _, d := range r.Documents {
+		got = append(got, d.CipherID)
+	}
+	want := []string{"expired-month", "expired-pass", "soon", "today"}
+	if strings.Join(got, ",") != strings.Join(want, ",") {
+		t.Fatalf("Documents order = %v, want %v", got, want)
+	}
+	if !r.Documents[0].Expired || !r.Documents[1].Expired || r.Documents[2].Expired || r.Documents[3].Expired {
+		t.Fatalf("expired flags = %+v", r.Documents)
+	}
+	if r.Documents[1].Expires != "2024-03-09" || r.Documents[1].Subtitle != "Alice Doe" {
+		t.Fatalf("Documents[1] = %+v", r.Documents[1])
+	}
+	if r.TotalIssues() != 4 {
+		t.Fatalf("TotalIssues = %d", r.TotalIssues())
+	}
+	// The date writ large: valid through the expiration day itself.
+	if state.DocumentExpired(&state.Cipher{Type: api.CipherTypePassport, Passport: &state.Passport{ExpirationDate: "2999-01-01"}}) {
+		t.Fatal("far-future passport expired")
 	}
 }
 
