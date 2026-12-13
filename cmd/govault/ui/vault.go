@@ -940,6 +940,11 @@ func rowMenu(cx *core.Scope, m *AppModel, id string, at core.Point) {
 			desktop.MenuItem{Label: locales.Edit(cx), Disabled: offline || readOnly || m.PasswordHidden(c), OnSelect: func() { m.StartEditCipher(cx) }},
 			desktop.MenuItem{Label: locales.Clone(cx), Disabled: !m.CanClone(c), OnSelect: func() { m.CloneActive(cx) }},
 			desktop.MenuItem{Label: fav, Disabled: offline || readOnly || !m.CanFavorite(c), OnSelect: m.ToggleFavorite},
+		)
+		if sub, ok := m.assignToCollectionMenu(cx, []*state.Cipher{c}); ok {
+			items = append(items, sub)
+		}
+		items = append(items,
 			desktop.MenuItem{Separator: true},
 		)
 		if c.ArchivedDate != nil {

@@ -617,10 +617,141 @@ func (m *AppModel) dropOnCollection(data any, collectionID string) {
 	if len(items) == 0 {
 		return
 	}
+	m.addItemsToCollection(items, collectionID)
+}
+
+// addItemsToCollection puts each item in the collection through the
+// per-item call the editor's collections use, with one result message.
+func (m *AppModel) addItemsToCollection(items []*state.Cipher, collectionID string) {
+	if len(items) == 0 || !m.writesAllowed() {
+		return
+	}
 	m.runBulk(items, bulkCollectionMoved, func(ctx context.Context, c *state.Cipher) error {
 		_, err := m.Core.AddCipherToCollection(ctx, c.ID, collectionID)
 		return err
 	})
+}
+
+// assignToCollectionMenu is the "Assign to Collection" submenu of the item
+// and selection context menus: one checked entry per collection the
+// account has. With one item, choosing a collection adds the item to it —
+// sharing a personal item into its organization — or removes it from a
+// collection it is in, except its last one, which stays. With several
+// items, choosing a collection adds every selected item that belongs
+// there and skips the rest. An account without collections gets no
+// submenu.
+func (m *AppModel) assignToCollectionMenu(cx *core.Scope, items []*state.Cipher) (desktop.MenuItem, bool) {
+	cols := m.Collections.Get()
+	if len(cols) == 0 || len(items) == 0 {
+		return desktop.MenuItem{}, false
+	}
+	off := !m.writesAllowed()
+	orgs := map[string]bool{}
+	for _, col := range cols {
+		orgs[col.OrganizationID] = true
+	}
+	label := func(col state.Collection) string {
+		if len(orgs) > 1 {
+			if name := m.OrganizationName(&col.OrganizationID); name != "" {
+				return name + " · " + col.Name
+			}
+		}
+		return col.Name
+	}
+	var sub []desktop.MenuItem
+	if len(items) == 1 {
+		c := items[0]
+		for _, col := range cols {
+			colID := col.ID
+			member := slices.Contains(c.CollectionIDs, colID)
+			entry := desktop.MenuItem{Label: label(col), Checkable: true, Checked: member}
+			switch {
+			case off || m.CipherReadOnly(c):
+				entry.Disabled = true
+			case member && len(c.CollectionIDs) <= 1:
+				entry.Disabled = true // an item keeps at least one collection
+			case !member && c.OrganizationID != nil && *c.OrganizationID != "" && *c.OrganizationID != col.OrganizationID:
+				entry.Disabled = true // another organization's collection
+			}
+			if !entry.Disabled {
+				entry.OnSelect = func() { m.changeCipherCollection(c, colID, !member) }
+			}
+			sub = append(sub, entry)
+		}
+	} else {
+		for _, col := range cols {
+			colID := col.ID
+			var targets []*state.Cipher
+			applicable, members := 0, 0
+			for _, c := range items {
+				if c.DeletedDate != nil || m.CipherReadOnly(c) {
+					continue
+				}
+				if c.OrganizationID == nil || *c.OrganizationID == "" || *c.OrganizationID == col.OrganizationID {
+					applicable++
+					if slices.Contains(c.CollectionIDs, colID) {
+						members++
+					} else {
+						targets = append(targets, c)
+					}
+				}
+			}
+			toAdd := targets
+			sub = append(sub, desktop.MenuItem{
+				Label: label(col), Checkable: true,
+				Checked:  applicable > 0 && members == applicable,
+				Disabled: off || len(toAdd) == 0,
+				OnSelect: func() { m.addItemsToCollection(toAdd, colID) },
+			})
+		}
+	}
+	return desktop.MenuItem{Label: locales.AssignToCollectionMenu(cx), Items: sub}, true
+}
+
+// changeCipherCollection adds c to a collection, or removes it from one,
+// keeping the item open and its detail in step, as ToggleFavorite does.
+func (m *AppModel) changeCipherCollection(c *state.Cipher, collectionID string, add bool) {
+	if c == nil || !m.writesAllowed() || m.CipherReadOnly(c) || c.DeletedDate != nil {
+		return
+	}
+	id := c.ID
+	var remaining []string
+	if !add {
+		for _, colID := range c.CollectionIDs {
+			if colID != collectionID {
+				remaining = append(remaining, colID)
+			}
+		}
+		if len(remaining) == 0 {
+			return
+		}
+	}
+	gen := m.LockGeneration()
+	go func() {
+		var saved *state.Cipher
+		var err error
+		if add {
+			saved, err = m.Core.AddCipherToCollection(context.Background(), id, collectionID)
+		} else {
+			saved, err = m.Core.SetCipherCollections(context.Background(), id, remaining)
+		}
+		m.Scope.Post(func() {
+			if !m.StillUnlocked(gen) {
+				return
+			}
+			var lc *state.LocalCopyError
+			switch {
+			case errors.As(err, &lc):
+				m.applyCipherUpdate(saved)
+				m.ShowLocalCopyWarning(locales.BulkMovedCount(m.Scope, 1))
+			case err != nil:
+				m.ShowToast(ui.ToastError, locales.UpdateFailed(m.Scope), m.errorText(err))
+			default:
+				m.applyCipherUpdate(saved)
+				m.ShowToast(ui.ToastSuccess, locales.BulkMovedCount(m.Scope, 1), "")
+			}
+		})
+	}()
 }
 
 // collectionDropHighlighted reports whether a drag is over collectionID.
@@ -727,6 +858,11 @@ func selectionMenu(cx *core.Scope, m *AppModel, at core.Point) {
 			desktop.MenuItem{Label: locales.MoveToFolderMenu(cx), Disabled: off || len(b.movable) == 0, OnSelect: m.ChooseFolderForSelection},
 			desktop.MenuItem{Label: locales.ArchiveAction(cx), Disabled: off || len(b.archivable) == 0, OnSelect: func() { m.ArchiveSelection(cx, true) }},
 			desktop.MenuItem{Label: locales.UnarchiveAction(cx), Disabled: off || len(b.unarchivable) == 0, OnSelect: func() { m.ArchiveSelection(cx, false) }},
+		)
+		if sub, ok := m.assignToCollectionMenu(cx, b.all); ok {
+			items = append(items, sub)
+		}
+		items = append(items,
 			desktop.MenuItem{Separator: true},
 			desktop.MenuItem{Label: locales.MoveToTrashMenu(cx), Disabled: off || len(b.trashable) == 0, OnSelect: m.ConfirmTrashSelection},
 		)
