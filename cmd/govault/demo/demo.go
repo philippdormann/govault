@@ -268,6 +268,20 @@ func subtitle(c *state.Cipher) string {
 		return strings.TrimSpace(c.Identity.FirstName + " " + c.Identity.LastName)
 	case c.SSHKey != nil:
 		return c.SSHKey.KeyFingerprint
+	case c.BankAccount != nil:
+		return c.BankAccount.BankName
+	case c.DriversLicense != nil:
+		name := strings.TrimSpace(c.DriversLicense.FirstName + " " + c.DriversLicense.LastName)
+		if name != "" && c.DriversLicense.IssuingState != "" {
+			return name + ", " + c.DriversLicense.IssuingState
+		}
+		return name
+	case c.Passport != nil:
+		name := strings.TrimSpace(c.Passport.GivenName + " " + c.Passport.Surname)
+		if name != "" && c.Passport.IssuingCountry != "" {
+			return name + ", " + c.Passport.IssuingCountry
+		}
+		return name
 	}
 	return ""
 }
@@ -667,6 +681,40 @@ func seedCiphers() []*state.Cipher {
 			SSHKey:       demoSSHKey("deploy@northwind"),
 			Notes:        "Used by CI to reach the production bastion.",
 			CreationDate: ago(90 * day), RevisionDate: ago(12 * day),
+		},
+		{
+			ID: "c-bank", Type: api.CipherTypeBankAccount, Name: "Checking Account",
+			FolderID: folder("f-finance"),
+			BankAccount: &state.BankAccount{
+				BankName: "First Bank", NameOnAccount: "Alex Morgan", AccountType: "Checking",
+				AccountNumber: "000123456789", RoutingNumber: "021000021", Pin: "4815",
+				BankContactPhone: "+1 800 555 0110",
+			},
+			Notes:        "Everyday checking. Online banking uses the GitHub-style sign-in on the bank's site.",
+			CreationDate: ago(500 * day), RevisionDate: ago(45 * day),
+		},
+		{
+			ID: "c-license", Type: api.CipherTypeDriversLicense, Name: "Driver's License",
+			FolderID: folder("f-personal"),
+			DriversLicense: &state.DriversLicense{
+				FirstName: "Alex", LastName: "Morgan", DateOfBirth: "1992-04-18",
+				LicenseNumber: "D12345678", IssuingCountry: "US", IssuingState: "CA",
+				IssueDate: "2021-06-01", ExpirationDate: "2029-06-01",
+				IssuingAuthority: "California DMV", LicenseClass: "C",
+			},
+			CreationDate: ago(1800 * day), RevisionDate: ago(300 * day),
+		},
+		{
+			ID: "c-passport", Type: api.CipherTypePassport, Name: "Passport",
+			FolderID: folder("f-personal"),
+			Passport: &state.Passport{
+				Surname: "Morgan", GivenName: "Alex", DateOfBirth: "1992-04-18", Sex: "M",
+				BirthPlace: "San Francisco, CA", Nationality: "USA", IssuingCountry: "US",
+				PassportNumber: "C79481352", PassportType: "P",
+				IssuingAuthority: "U.S. Department of State",
+				IssueDate:        "2022-03-10", ExpirationDate: "2032-03-09",
+			},
+			CreationDate: ago(1700 * day), RevisionDate: ago(60 * day),
 		},
 		{
 			ID: "c-myspace", Type: api.CipherTypeLogin, Name: "Myspace",

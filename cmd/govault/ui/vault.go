@@ -122,6 +122,12 @@ func typePluralLabel(cx *core.Scope, t api.CipherType) string {
 		return locales.TypeSecureNotes(cx)
 	case api.CipherTypeSSHKey:
 		return locales.TypeSSHKeys(cx)
+	case api.CipherTypeBankAccount:
+		return locales.TypeBankAccounts(cx)
+	case api.CipherTypeDriversLicense:
+		return locales.TypeDriversLicenses(cx)
+	case api.CipherTypePassport:
+		return locales.TypePassports(cx)
 	}
 	return locales.AllItems(cx)
 }
@@ -336,6 +342,9 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 					sidebarRow(typeEntry("sidebar-type-identity", typePluralLabel(cx, api.CipherTypeIdentity), api.CipherTypeIdentity, lucide.IdCard, 0xa25ddc, func(c VaultCounts) int { return c.Identity })),
 					sidebarRow(typeEntry("sidebar-type-note", typePluralLabel(cx, api.CipherTypeSecureNote), api.CipherTypeSecureNote, lucide.StickyNote, 0xf08a0a, func(c VaultCounts) int { return c.SecureNote })),
 					sidebarRow(typeEntry("sidebar-type-ssh", typePluralLabel(cx, api.CipherTypeSSHKey), api.CipherTypeSSHKey, lucide.KeyRound, 0x6b7a90, func(c VaultCounts) int { return c.SSHKey })),
+					sidebarRow(typeEntry("sidebar-type-bank", typePluralLabel(cx, api.CipherTypeBankAccount), api.CipherTypeBankAccount, lucide.Landmark, 0x12a594, func(c VaultCounts) int { return c.BankAccount })),
+					sidebarRow(typeEntry("sidebar-type-license", typePluralLabel(cx, api.CipherTypeDriversLicense), api.CipherTypeDriversLicense, lucide.Car, 0xe8912d, func(c VaultCounts) int { return c.DriversLicense })),
+					sidebarRow(typeEntry("sidebar-type-passport", typePluralLabel(cx, api.CipherTypePassport), api.CipherTypePassport, lucide.BookUser, 0x5b8def, func(c VaultCounts) int { return c.Passport })),
 					foldersHeader(m, ui.Button{
 						TestID:   "sidebar-add-folder",
 						Icon:     lucide.Plus,
@@ -1673,6 +1682,24 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 		}
 	}
 
+	if b := c.BankAccount; b != nil {
+		if s := bankAccountSection(cx, m, c, b); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
+	if l := c.DriversLicense; l != nil {
+		if s := driversLicenseSection(cx, m, c, l); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
+	if p := c.Passport; p != nil {
+		if s := passportSection(cx, m, c, p); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
 	if len(c.Fields) > 0 {
 		var rows []core.Node
 		for i, f := range c.Fields {
@@ -1736,6 +1763,99 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			},
 		},
 	}
+}
+
+// plainFieldRow is a visible value with a copy button, or nil when the
+// value is empty. A concealed copy keeps the value out of clipboard
+// history, for document numbers.
+func plainFieldRow(cx *core.Scope, m *AppModel, label, v string, mono, concealed bool) core.Node {
+	if strings.TrimSpace(v) == "" {
+		return nil
+	}
+	copy := func() { m.CopyPlainValue(locales.Copied(cx, label), v) }
+	if concealed {
+		copy = func() { m.CopySecretValue(locales.Copied(cx, label), v) }
+	}
+	return fieldRow(label, fieldOpts{
+		mono:    mono,
+		value:   staticValue(v),
+		actions: []core.Node{actionIcon(cx, "", locales.CopyField(cx, label), lucide.Copy, copy)},
+	})
+}
+
+func bankAccountSection(cx *core.Scope, m *AppModel, c *state.Cipher, b *state.BankAccount) core.Node {
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.BankName(cx), b.BankName, false, false),
+		plainFieldRow(cx, m, locales.NameOnAccount(cx), b.NameOnAccount, false, false),
+		plainFieldRow(cx, m, locales.AccountType(cx), b.AccountType, false, false),
+	}
+	if b.AccountNumber != "" {
+		rows = append(rows, secretRow(cx, m, c, locales.AccountNumber(cx), b.AccountNumber, "detail-bank-account-number", RepromptRevealAccountNumber, true, nil, func() {
+			m.GateReprompt(cx, c, RepromptCopyAccountNumber, func() { m.CopySecretValue(locales.Copied(cx, locales.AccountNumber(cx)), b.AccountNumber) })
+		}))
+	}
+	rows = append(rows,
+		plainFieldRow(cx, m, locales.RoutingNumber(cx), b.RoutingNumber, true, false),
+		plainFieldRow(cx, m, locales.BranchNumber(cx), b.BranchNumber, true, false),
+	)
+	if b.Pin != "" {
+		rows = append(rows, secretRow(cx, m, c, locales.Pin(cx), b.Pin, "detail-bank-pin", RepromptRevealBankPin, true, nil, func() {
+			m.GateReprompt(cx, c, RepromptCopyBankPin, func() { m.CopySecretValue(locales.Copied(cx, locales.Pin(cx)), b.Pin) })
+		}))
+	}
+	rows = append(rows,
+		plainFieldRow(cx, m, locales.SwiftCode(cx), b.SwiftCode, true, false),
+		plainFieldRow(cx, m, locales.Iban(cx), b.IBAN, true, false),
+		plainFieldRow(cx, m, locales.BankContactPhone(cx), b.BankContactPhone, false, false),
+	)
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypeBankAccount(cx), card(rows...))
+}
+
+func driversLicenseSection(cx *core.Scope, m *AppModel, c *state.Cipher, l *state.DriversLicense) core.Node {
+	fullName := strings.Join(strings.Fields(strings.Join([]string{l.FirstName, l.MiddleName, l.LastName}, " ")), " ")
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.FullName(cx), fullName, false, false),
+		plainFieldRow(cx, m, locales.DateOfBirth(cx), l.DateOfBirth, false, false),
+		plainFieldRow(cx, m, locales.LicenseNumber(cx), l.LicenseNumber, true, true),
+		plainFieldRow(cx, m, locales.IssuingCountry(cx), l.IssuingCountry, false, false),
+		plainFieldRow(cx, m, locales.IssuingState(cx), l.IssuingState, false, false),
+		plainFieldRow(cx, m, locales.IssueDate(cx), l.IssueDate, false, false),
+		plainFieldRow(cx, m, locales.ExpirationDate(cx), l.ExpirationDate, false, false),
+		plainFieldRow(cx, m, locales.IssuingAuthority(cx), l.IssuingAuthority, false, false),
+		plainFieldRow(cx, m, locales.LicenseClass(cx), l.LicenseClass, false, false),
+	}
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypeDriversLicense(cx), card(rows...))
+}
+
+func passportSection(cx *core.Scope, m *AppModel, c *state.Cipher, p *state.Passport) core.Node {
+	fullName := strings.Join(strings.Fields(strings.Join([]string{p.GivenName, p.Surname}, " ")), " ")
+	rows := []core.Node{
+		plainFieldRow(cx, m, locales.FullName(cx), fullName, false, false),
+		plainFieldRow(cx, m, locales.DateOfBirth(cx), p.DateOfBirth, false, false),
+		plainFieldRow(cx, m, locales.Sex(cx), p.Sex, false, false),
+		plainFieldRow(cx, m, locales.BirthPlace(cx), p.BirthPlace, false, false),
+		plainFieldRow(cx, m, locales.Nationality(cx), p.Nationality, false, false),
+		plainFieldRow(cx, m, locales.IssuingCountry(cx), p.IssuingCountry, false, false),
+		plainFieldRow(cx, m, locales.PassportNumber(cx), p.PassportNumber, true, true),
+		plainFieldRow(cx, m, locales.PassportType(cx), p.PassportType, false, false),
+		plainFieldRow(cx, m, locales.NationalIdentificationNumber(cx), p.NationalIdentificationNumber, true, true),
+		plainFieldRow(cx, m, locales.IssuingAuthority(cx), p.IssuingAuthority, false, false),
+		plainFieldRow(cx, m, locales.IssueDate(cx), p.IssueDate, false, false),
+		plainFieldRow(cx, m, locales.ExpirationDate(cx), p.ExpirationDate, false, false),
+	}
+	rows = nonNil(rows...)
+	if len(rows) == 0 {
+		return nil
+	}
+	return section(locales.TypePassport(cx), card(rows...))
 }
 
 func sshKeySection(cx *core.Scope, m *AppModel, c *state.Cipher, k *state.SSHKey) core.Node {
