@@ -1664,10 +1664,10 @@ var Parameters = map[string][]string{
 	"BulkDeletedCount":                    {"count"},
 	"BulkMovedCount":                      {"count"},
 	"BulkMoveMaybePartial":                {"reason"},
-	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesAttachmentsNotCopied": {"count"},
 	"MergeDuplicatesAddsWebsites":         {"count"},
 	"MergeDuplicatesAddsFields":           {"count"},
+	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesDone":                 {"count"},
 	"MergeDuplicatesPartial":              {"count"},
 	"StaleSince":                          {"year"},
@@ -1802,10 +1802,10 @@ type Translation struct {
 	BulkDeletedCount                    func(count int) string
 	BulkMovedCount                      func(count int) string
 	BulkMoveMaybePartial                func(reason string) string
-	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesAttachmentsNotCopied func(count int) string
 	MergeDuplicatesAddsWebsites         func(count int) string
 	MergeDuplicatesAddsFields           func(count int) string
+	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesDone                 func(count int) string
 	MergeDuplicatesPartial              func(count int) string
 	StaleSince                          func(year string) string
@@ -1833,7 +1833,6 @@ const (
 	textVerify
 	textCopy
 	textUndo
-	textRetry
 	textNever
 	textNotAvailable
 	textTypeLogin
@@ -2091,9 +2090,6 @@ const (
 	textPasswordCopied
 	textUsernameCopied
 	textVerificationCodeCopied
-	textShowTotpQR
-	textHideTotpQR
-	textTotpQRHint
 	textPublicKeyCopied
 	textWebsiteCopied
 	textCardholderNameCopied
@@ -2172,7 +2168,6 @@ const (
 	textGeneratePassword
 	textAuthenticatorKey
 	textAuthenticatorKeyPlaceholder
-	textEditorTotpQRHint
 	textRemoveWebsite
 	textAddWebsite
 	textCardholder
@@ -2490,9 +2485,7 @@ const (
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
-	textMergeDuplicates
-	textMergeDuplicatesConfirm
-	textMergeDuplicatesTitle
+	textRetry
 	textMergeDuplicatesKeptNewest
 	textMergeDuplicatesDifferentPassword
 	textMergeDuplicatesAddsPassword
@@ -2510,6 +2503,9 @@ const (
 	textMergeDuplicatesReasonHidden
 	textMergeDuplicatesReasonUnavailable
 	textMergeDuplicatesReasonBusy
+	textMergeDuplicates
+	textMergeDuplicatesConfirm
+	textMergeDuplicatesTitle
 	textMergeDuplicatesFailed
 	textMergedAuthenticatorKey
 	textHealthNoAuthenticator
@@ -2526,6 +2522,7 @@ const (
 	textSwitchHTTPSDone
 	textExpiredCard
 	textExpiredDocument
+	textExpired
 	numTexts
 )
 
@@ -2547,7 +2544,6 @@ var keyOfText = [numTexts]string{
 	"verify",
 	"copy",
 	"undo",
-	"retry",
 	"never",
 	"notAvailable",
 	"typeLogin",
@@ -2805,9 +2801,6 @@ var keyOfText = [numTexts]string{
 	"passwordCopied",
 	"usernameCopied",
 	"verificationCodeCopied",
-	"showTotpQR",
-	"hideTotpQR",
-	"totpQRHint",
 	"publicKeyCopied",
 	"websiteCopied",
 	"cardholderNameCopied",
@@ -2886,7 +2879,6 @@ var keyOfText = [numTexts]string{
 	"generatePassword",
 	"authenticatorKey",
 	"authenticatorKeyPlaceholder",
-	"editorTotpQRHint",
 	"removeWebsite",
 	"addWebsite",
 	"cardholder",
@@ -3204,9 +3196,7 @@ var keyOfText = [numTexts]string{
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
-	"mergeDuplicates",
-	"mergeDuplicatesConfirm",
-	"mergeDuplicatesTitle",
+	"retry",
 	"mergeDuplicatesKeptNewest",
 	"mergeDuplicatesDifferentPassword",
 	"mergeDuplicatesAddsPassword",
@@ -3224,6 +3214,9 @@ var keyOfText = [numTexts]string{
 	"mergeDuplicatesReasonHidden",
 	"mergeDuplicatesReasonUnavailable",
 	"mergeDuplicatesReasonBusy",
+	"mergeDuplicates",
+	"mergeDuplicatesConfirm",
+	"mergeDuplicatesTitle",
 	"mergeDuplicatesFailed",
 	"mergedAuthenticatorKey",
 	"healthNoAuthenticator",
@@ -3240,6 +3233,7 @@ var keyOfText = [numTexts]string{
 	"switchHTTPSDone",
 	"expiredCard",
 	"expiredDocument",
+	"expired",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3259,7 +3253,6 @@ var textsEn = i18n.NewTexts(""+
 	"Verify"+
 	"Copy"+
 	"Undo"+
-	"Retry"+
 	"Never"+
 	"—"+
 	"Login"+
@@ -3517,9 +3510,6 @@ var textsEn = i18n.NewTexts(""+
 	"Password copied"+
 	"Username copied"+
 	"Verification code copied"+
-	"Show QR Code"+
-	"Hide QR Code"+
-	"Scan with your authenticator app to add this verification code."+
 	"Public key copied"+
 	"Website copied"+
 	"Cardholder name copied"+
@@ -3598,7 +3588,6 @@ var textsEn = i18n.NewTexts(""+
 	"Generate password"+
 	"Authenticator"+
 	"otpauth:// URI or setup key"+
-	"Enter a valid authenticator key to see its QR code and current code."+
 	"Remove website"+
 	"Add Website"+
 	"Cardholder"+
@@ -3777,7 +3766,7 @@ var textsEn = i18n.NewTexts(""+
 	"A Bitwarden-compatible JSON file protected by a password you choose."+
 	"Export…"+
 	"Import backup"+
-	"Bitwarden JSON or CSV exports. Review every item before anything changes."+
+	"Bitwarden JSON, encrypted or plain. Review every item before anything changes."+
 	"Import…"+
 	"Privacy"+
 	"Show website icons"+
@@ -3916,9 +3905,7 @@ var textsEn = i18n.NewTexts(""+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
-	"Merge…"+
-	"Merge"+
-	"Merge duplicates into one?"+
+	"Retry"+
 	"Kept · newest"+
 	"Different password → history"+
 	"Adds its password"+
@@ -3936,6 +3923,9 @@ var textsEn = i18n.NewTexts(""+
 	"A password hidden by an organization cannot merge."+
 	"Merging is unavailable right now."+
 	"Merging in progress…"+
+	"Merge…"+
+	"Merge"+
+	"Merge duplicates into one?"+
 	"Merge failed"+
 	"Merged authenticator key"+
 	"No authenticator key"+
@@ -3951,7 +3941,8 @@ var textsEn = i18n.NewTexts(""+
 	"Switch to HTTPS?"+
 	"Switched to HTTPS"+
 	"Expired card"+
-	"Expired document",
+	"Expired document"+
+	"Expired",
 	[]uint16{
 		25,
 		15,
@@ -3968,7 +3959,6 @@ var textsEn = i18n.NewTexts(""+
 		6,
 		4,
 		4,
-		5,
 		5,
 		3,
 		5,
@@ -4226,9 +4216,6 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		15,
 		24,
-		12,
-		12,
-		63,
 		17,
 		14,
 		22,
@@ -4307,7 +4294,6 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		13,
 		27,
-		68,
 		14,
 		11,
 		10,
@@ -4486,7 +4472,7 @@ var textsEn = i18n.NewTexts(""+
 		68,
 		9,
 		13,
-		73,
+		78,
 		9,
 		7,
 		18,
@@ -4625,9 +4611,7 @@ var textsEn = i18n.NewTexts(""+
 		11,
 		10,
 		23,
-		8,
 		5,
-		26,
 		14,
 		30,
 		17,
@@ -4645,6 +4629,9 @@ var textsEn = i18n.NewTexts(""+
 		50,
 		33,
 		22,
+		8,
+		5,
+		26,
 		12,
 		24,
 		20,
@@ -4661,6 +4648,7 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		12,
 		16,
+		7,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -4680,7 +4668,6 @@ var textsDe = i18n.NewTexts(""+
 	"Prüfen"+
 	"Kopieren"+
 	"Rückgängig"+
-	"Erneut versuchen"+
 	"Nie"+
 	"—"+
 	"Zugangsdaten"+
@@ -4938,9 +4925,6 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort kopiert"+
 	"Nutzername kopiert"+
 	"Verifizierungscode kopiert"+
-	"QR-Code anzeigen"+
-	"QR-Code ausblenden"+
-	"Scanne den Code mit deiner Authenticator-App, um diesen Verifizierungscode hinzuzufügen."+
 	"Öffentlicher Schlüssel kopiert"+
 	"Website kopiert"+
 	"Karteninhaber kopiert"+
@@ -5019,7 +5003,6 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort generieren"+
 	"Authenticator"+
 	"otpauth://-URI oder Einrichtungsschlüssel"+
-	"Gib einen gültigen Authenticator-Schlüssel ein, um seinen QR-Code und den aktuellen Code zu sehen."+
 	"Website entfernen"+
 	"Website hinzufügen"+
 	"Karteninhaber"+
@@ -5198,7 +5181,7 @@ var textsDe = i18n.NewTexts(""+
 	"Eine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort."+
 	"Exportieren…"+
 	"Backup importieren"+
-	"Bitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen."+
+	"Bitwarden-JSON, verschlüsselt oder unverschlüsselt. Prüfe jeden Eintrag vor Änderungen."+
 	"Importieren…"+
 	"Datenschutz"+
 	"Website-Symbole anzeigen"+
@@ -5337,9 +5320,7 @@ var textsDe = i18n.NewTexts(""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
-	"Zusammenführen…"+
-	"Zusammenführen"+
-	"Duplikate zu einem Eintrag zusammenführen?"+
+	"Erneut versuchen"+
 	"Behalten · neuester Eintrag"+
 	"Anderes Passwort → Passwortverlauf"+
 	"Passwort wird übernommen"+
@@ -5357,6 +5338,9 @@ var textsDe = i18n.NewTexts(""+
 	"Ein von einer Organisation ausgeblendetes Passwort kann nicht zusammengeführt werden."+
 	"Das Zusammenführen ist derzeit nicht möglich."+
 	"Zusammenführen läuft…"+
+	"Zusammenführen…"+
+	"Zusammenführen"+
+	"Duplikate zu einem Eintrag zusammenführen?"+
 	"Zusammenführen fehlgeschlagen"+
 	"Zusammengeführter Authenticator-Schlüssel"+
 	"Kein Authenticator-Schlüssel"+
@@ -5372,7 +5356,8 @@ var textsDe = i18n.NewTexts(""+
 	"Auf HTTPS umstellen?"+
 	"Auf HTTPS umgestellt"+
 	"Abgelaufene Karte"+
-	"Abgelaufenes Dokument",
+	"Abgelaufenes Dokument"+
+	"Abgelaufen",
 	[]uint16{
 		42,
 		23,
@@ -5389,7 +5374,6 @@ var textsDe = i18n.NewTexts(""+
 		7,
 		8,
 		12,
-		16,
 		3,
 		3,
 		12,
@@ -5647,9 +5631,6 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		18,
 		26,
-		16,
-		18,
-		89,
 		32,
 		15,
 		21,
@@ -5728,7 +5709,6 @@ var textsDe = i18n.NewTexts(""+
 		19,
 		13,
 		42,
-		100,
 		17,
 		19,
 		13,
@@ -5907,7 +5887,7 @@ var textsDe = i18n.NewTexts(""+
 		76,
 		14,
 		18,
-		71,
+		91,
 		14,
 		11,
 		24,
@@ -6046,9 +6026,7 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		9,
 		31,
-		18,
-		15,
-		43,
+		16,
 		28,
 		36,
 		25,
@@ -6066,6 +6044,9 @@ var textsDe = i18n.NewTexts(""+
 		86,
 		47,
 		25,
+		18,
+		15,
+		43,
 		30,
 		43,
 		29,
@@ -6082,6 +6063,7 @@ var textsDe = i18n.NewTexts(""+
 		20,
 		17,
 		21,
+		10,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6101,7 +6083,6 @@ var textsEs = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Deshacer"+
-	"Reintentar"+
 	"Nunca"+
 	"—"+
 	"Entrada"+
@@ -6359,9 +6340,6 @@ var textsEs = i18n.NewTexts(""+
 	"Contraseña copiada"+
 	"Usuario copiado"+
 	"Código de verificación copiado"+
-	"Mostrar código QR"+
-	"Ocultar código QR"+
-	"Escanea con tu aplicación de autenticación para agregar este código de verificación."+
 	"Clave pública copiada"+
 	"Sitio web copiado"+
 	"Titular copiado"+
@@ -6440,7 +6418,6 @@ var textsEs = i18n.NewTexts(""+
 	"Generar contraseña"+
 	"Autenticador"+
 	"URI otpauth:// o clave de configuración"+
-	"Introduce una clave de autenticación válida para ver su código QR y el código actual."+
 	"Quitar sitio web"+
 	"Añadir sitio web"+
 	"Titular"+
@@ -6619,7 +6596,7 @@ var textsEs = i18n.NewTexts(""+
 	"Archivo JSON compatible con Bitwarden protegido con una contraseña que elijas."+
 	"Exportar…"+
 	"Importar copia de seguridad"+
-	"Exportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada."+
+	"JSON de Bitwarden, cifrado o sin cifrar. Revisa cada elemento antes de cambiar nada."+
 	"Importar…"+
 	"Privacidad"+
 	"Mostrar iconos de sitios web"+
@@ -6758,9 +6735,7 @@ var textsEs = i18n.NewTexts(""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
-	"Combinar…"+
-	"Combinar"+
-	"¿Combinar duplicados en uno solo?"+
+	"Reintentar"+
 	"Conservado · más reciente"+
 	"Contraseña distinta → historial"+
 	"Añade su contraseña"+
@@ -6778,6 +6753,9 @@ var textsEs = i18n.NewTexts(""+
 	"Una contraseña oculta por una organización no se puede combinar."+
 	"La combinación no está disponible ahora."+
 	"Combinando…"+
+	"Combinar…"+
+	"Combinar"+
+	"¿Combinar duplicados en uno solo?"+
 	"No se pudo combinar"+
 	"Clave de autenticación combinada"+
 	"Sin clave de autenticación"+
@@ -6793,7 +6771,8 @@ var textsEs = i18n.NewTexts(""+
 	"¿Cambiar a HTTPS?"+
 	"Cambiado a HTTPS"+
 	"Tarjeta caducada"+
-	"Documento caducado",
+	"Documento caducado"+
+	"Caducado",
 	[]uint16{
 		35,
 		12,
@@ -6810,7 +6789,6 @@ var textsEs = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		10,
 		5,
 		3,
 		7,
@@ -7068,9 +7046,6 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		15,
 		32,
-		18,
-		18,
-		88,
 		22,
 		17,
 		15,
@@ -7149,7 +7124,6 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		12,
 		40,
-		89,
 		16,
 		17,
 		7,
@@ -7328,7 +7302,7 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		11,
 		27,
-		85,
+		84,
 		11,
 		10,
 		28,
@@ -7467,9 +7441,7 @@ var textsEs = i18n.NewTexts(""+
 		27,
 		10,
 		24,
-		11,
-		8,
-		34,
+		10,
 		27,
 		34,
 		21,
@@ -7487,6 +7459,9 @@ var textsEs = i18n.NewTexts(""+
 		66,
 		42,
 		13,
+		11,
+		8,
+		34,
 		19,
 		33,
 		27,
@@ -7503,6 +7478,7 @@ var textsEs = i18n.NewTexts(""+
 		16,
 		16,
 		18,
+		8,
 	})
 
 // textsFr are the messages without arguments in fr.
@@ -7522,7 +7498,6 @@ var textsFr = i18n.NewTexts(""+
 	"Vérifier"+
 	"Copier"+
 	"Annuler"+
-	"Réessayer"+
 	"Jamais"+
 	"—"+
 	"Identifiant"+
@@ -7780,9 +7755,6 @@ var textsFr = i18n.NewTexts(""+
 	"Mot de passe copié"+
 	"Nom d’utilisateur copié"+
 	"Code de vérification copié"+
-	"Afficher le QR code"+
-	"Masquer le QR code"+
-	"Scannez avec votre application d’authentification pour ajouter ce code de vérification."+
 	"Clé publique copiée"+
 	"Site web copié"+
 	"Titulaire copié"+
@@ -7861,7 +7833,6 @@ var textsFr = i18n.NewTexts(""+
 	"Générer un mot de passe"+
 	"Authentificateur"+
 	"URI otpauth:// ou clé de configuration"+
-	"Saisissez une clé d’authentification valide pour voir son QR code et le code actuel."+
 	"Retirer le site web"+
 	"Ajouter un site web"+
 	"Titulaire"+
@@ -8040,7 +8011,7 @@ var textsFr = i18n.NewTexts(""+
 	"Fichier JSON compatible Bitwarden protégé par un mot de passe de votre choix."+
 	"Exporter…"+
 	"Importer une sauvegarde"+
-	"Exports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification."+
+	"JSON Bitwarden, chiffré ou en clair. Examinez chaque élément avant toute modification."+
 	"Importer…"+
 	"Confidentialité"+
 	"Afficher les icônes des sites web"+
@@ -8179,9 +8150,7 @@ var textsFr = i18n.NewTexts(""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
-	"Fusionner…"+
-	"Fusionner"+
-	"Fusionner les doublons en un seul ?"+
+	"Réessayer"+
 	"Conservé · le plus récent"+
 	"Mot de passe différent → historique"+
 	"Ajoute son mot de passe"+
@@ -8199,6 +8168,9 @@ var textsFr = i18n.NewTexts(""+
 	"Un mot de passe masqué par une organisation ne peut pas être fusionné."+
 	"La fusion est indisponible pour le moment."+
 	"Fusion en cours…"+
+	"Fusionner…"+
+	"Fusionner"+
+	"Fusionner les doublons en un seul ?"+
 	"Échec de la fusion"+
 	"Clé d’authentification fusionnée"+
 	"Aucune clé d’authentification"+
@@ -8214,7 +8186,8 @@ var textsFr = i18n.NewTexts(""+
 	"Passer en HTTPS ?"+
 	"Passage en HTTPS effectué"+
 	"Carte expirée"+
-	"Document expiré",
+	"Document expiré"+
+	"Expiré",
 	[]uint16{
 		41,
 		24,
@@ -8231,7 +8204,6 @@ var textsFr = i18n.NewTexts(""+
 		9,
 		6,
 		7,
-		10,
 		6,
 		3,
 		11,
@@ -8489,9 +8461,6 @@ var textsFr = i18n.NewTexts(""+
 		19,
 		26,
 		28,
-		19,
-		18,
-		90,
 		21,
 		15,
 		16,
@@ -8570,7 +8539,6 @@ var textsFr = i18n.NewTexts(""+
 		25,
 		16,
 		39,
-		87,
 		19,
 		19,
 		9,
@@ -8749,7 +8717,7 @@ var textsFr = i18n.NewTexts(""+
 		79,
 		11,
 		23,
-		82,
+		89,
 		11,
 		16,
 		34,
@@ -8888,9 +8856,7 @@ var textsFr = i18n.NewTexts(""+
 		20,
 		8,
 		39,
-		12,
-		9,
-		35,
+		10,
 		28,
 		38,
 		23,
@@ -8908,6 +8874,9 @@ var textsFr = i18n.NewTexts(""+
 		73,
 		42,
 		18,
+		12,
+		9,
+		35,
 		19,
 		36,
 		32,
@@ -8924,6 +8893,7 @@ var textsFr = i18n.NewTexts(""+
 		26,
 		14,
 		16,
+		7,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -8943,7 +8913,6 @@ var textsJa = i18n.NewTexts(""+
 	"確認"+
 	"コピー"+
 	"取り消す"+
-	"再試行"+
 	"しない"+
 	"—"+
 	"ログイン"+
@@ -9201,9 +9170,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードをコピーしました"+
 	"ユーザー名をコピーしました"+
 	"認証コードをコピーしました"+
-	"QRコードを表示"+
-	"QRコードを非表示"+
-	"認証アプリでスキャンして、この確認コードを追加します。"+
 	"公開鍵をコピーしました"+
 	"ウェブサイトをコピーしました"+
 	"名義人名をコピーしました"+
@@ -9282,7 +9248,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードを生成"+
 	"認証キー"+
 	"otpauth:// URI またはセットアップキー"+
-	"有効な認証キーを入力すると、QRコードと現在のコードが表示されます。"+
 	"ウェブサイトを削除"+
 	"ウェブサイトを追加"+
 	"名義人"+
@@ -9461,7 +9426,7 @@ var textsJa = i18n.NewTexts(""+
 	"指定したパスワードで保護された Bitwarden 互換の JSON ファイル。"+
 	"エクスポート…"+
 	"バックアップをインポート"+
-	"Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。"+
+	"暗号化または平文の Bitwarden JSON。変更前にすべてのアイテムを確認できます。"+
 	"インポート…"+
 	"プライバシー"+
 	"ウェブサイトアイコンを表示"+
@@ -9600,9 +9565,7 @@ var textsJa = i18n.NewTexts(""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
-	"統合…"+
-	"統合"+
-	"重複を1つに統合しますか？"+
+	"再試行"+
 	"保持 · 最新"+
 	"異なるパスワード → 履歴"+
 	"パスワードを追加"+
@@ -9620,6 +9583,9 @@ var textsJa = i18n.NewTexts(""+
 	"組織により非表示のパスワードは統合できません。"+
 	"現在、統合は利用できません。"+
 	"統合中…"+
+	"統合…"+
+	"統合"+
+	"重複を1つに統合しますか？"+
 	"統合に失敗しました"+
 	"統合された認証キー"+
 	"認証キーなし"+
@@ -9635,7 +9601,8 @@ var textsJa = i18n.NewTexts(""+
 	"HTTPSに切り替えますか？"+
 	"HTTPSに切り替えました"+
 	"期限切れのカード"+
-	"期限切れの文書",
+	"期限切れの文書"+
+	"期限切れ",
 	[]uint16{
 		57,
 		30,
@@ -9652,7 +9619,6 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		9,
 		12,
-		9,
 		9,
 		3,
 		12,
@@ -9910,9 +9876,6 @@ var textsJa = i18n.NewTexts(""+
 		39,
 		39,
 		39,
-		20,
-		23,
-		81,
 		33,
 		42,
 		36,
@@ -9991,7 +9954,6 @@ var textsJa = i18n.NewTexts(""+
 		24,
 		12,
 		48,
-		98,
 		27,
 		27,
 		9,
@@ -10170,7 +10132,7 @@ var textsJa = i18n.NewTexts(""+
 		86,
 		21,
 		36,
-		110,
+		105,
 		18,
 		18,
 		39,
@@ -10310,8 +10272,6 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		36,
 		9,
-		6,
-		37,
 		16,
 		35,
 		24,
@@ -10329,6 +10289,9 @@ var textsJa = i18n.NewTexts(""+
 		69,
 		42,
 		12,
+		9,
+		6,
+		37,
 		27,
 		27,
 		18,
@@ -10345,6 +10308,7 @@ var textsJa = i18n.NewTexts(""+
 		29,
 		24,
 		21,
+		12,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -10364,7 +10328,6 @@ var textsKo = i18n.NewTexts(""+
 	"확인"+
 	"복사"+
 	"실행 취소"+
-	"다시 시도"+
 	"안 함"+
 	"—"+
 	"로그인"+
@@ -10622,9 +10585,6 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 복사됨"+
 	"사용자 이름 복사됨"+
 	"인증 코드 복사됨"+
-	"QR 코드 표시"+
-	"QR 코드 숨기기"+
-	"인증 앱으로 스캔하여 이 인증 코드를 추가하세요."+
 	"공개 키 복사됨"+
 	"웹사이트 복사됨"+
 	"카드 소유자 이름 복사됨"+
@@ -10703,7 +10663,6 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 생성"+
 	"인증기"+
 	"otpauth:// URI 또는 설정 키"+
-	"유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다."+
 	"웹사이트 제거"+
 	"웹사이트 추가"+
 	"카드 소유자"+
@@ -10882,7 +10841,7 @@ var textsKo = i18n.NewTexts(""+
 	"지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다."+
 	"내보내기…"+
 	"백업 가져오기"+
-	"Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다."+
+	"암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다."+
 	"가져오기…"+
 	"개인정보 보호"+
 	"웹사이트 아이콘 표시"+
@@ -11021,9 +10980,7 @@ var textsKo = i18n.NewTexts(""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
-	"병합…"+
-	"병합"+
-	"중복 항목을 하나로 병합할까요?"+
+	"다시 시도"+
 	"유지 · 최신 항목"+
 	"다른 비밀번호 → 기록"+
 	"비밀번호 추가"+
@@ -11041,6 +10998,9 @@ var textsKo = i18n.NewTexts(""+
 	"조직에서 숨긴 비밀번호는 병합할 수 없습니다."+
 	"지금은 병합할 수 없습니다."+
 	"병합 중…"+
+	"병합…"+
+	"병합"+
+	"중복 항목을 하나로 병합할까요?"+
 	"병합 실패"+
 	"병합된 인증기"+
 	"인증기 없음"+
@@ -11056,7 +11016,8 @@ var textsKo = i18n.NewTexts(""+
 	"HTTPS로 전환할까요?"+
 	"HTTPS로 전환했습니다"+
 	"만료된 카드"+
-	"만료된 문서",
+	"만료된 문서"+
+	"만료됨",
 	[]uint16{
 		37,
 		16,
@@ -11072,7 +11033,6 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		13,
 		13,
 		7,
 		3,
@@ -11331,9 +11291,6 @@ var textsKo = i18n.NewTexts(""+
 		22,
 		26,
 		23,
-		16,
-		19,
-		67,
 		20,
 		22,
 		33,
@@ -11412,7 +11369,6 @@ var textsKo = i18n.NewTexts(""+
 		19,
 		9,
 		32,
-		88,
 		19,
 		19,
 		16,
@@ -11591,7 +11547,7 @@ var textsKo = i18n.NewTexts(""+
 		77,
 		15,
 		19,
-		98,
+		120,
 		15,
 		19,
 		29,
@@ -11730,9 +11686,7 @@ var textsKo = i18n.NewTexts(""+
 		16,
 		6,
 		29,
-		9,
-		6,
-		43,
+		13,
 		23,
 		30,
 		19,
@@ -11750,6 +11704,9 @@ var textsKo = i18n.NewTexts(""+
 		63,
 		37,
 		13,
+		9,
+		6,
+		43,
 		13,
 		19,
 		16,
@@ -11766,6 +11723,7 @@ var textsKo = i18n.NewTexts(""+
 		27,
 		16,
 		16,
+		9,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -11785,7 +11743,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Desfazer"+
-	"Tentar novamente"+
 	"Nunca"+
 	"—"+
 	"Credencial"+
@@ -12043,9 +12000,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Senha copiada"+
 	"Nome de usuário copiado"+
 	"Código de verificação copiado"+
-	"Mostrar código QR"+
-	"Ocultar código QR"+
-	"Escaneie com seu aplicativo autenticador para adicionar este código de verificação."+
 	"Chave pública copiada"+
 	"Site copiado"+
 	"Titular copiado"+
@@ -12124,7 +12078,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Gerar senha"+
 	"Autenticador"+
 	"URI otpauth:// ou chave de configuração"+
-	"Digite uma chave de autenticador válida para ver seu código QR e o código atual."+
 	"Remover site"+
 	"Adicionar site"+
 	"Titular"+
@@ -12303,7 +12256,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha."+
 	"Exportar…"+
 	"Importar backup"+
-	"Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa."+
+	"JSON do Bitwarden, criptografado ou simples. Revise cada item antes de alterar qualquer coisa."+
 	"Importar…"+
 	"Privacidade"+
 	"Mostrar ícones de sites"+
@@ -12442,9 +12395,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
-	"Mesclar…"+
-	"Mesclar"+
-	"Mesclar duplicados em um só?"+
+	"Tentar novamente"+
 	"Mantido · o mais recente"+
 	"Senha diferente → histórico"+
 	"Adiciona sua senha"+
@@ -12462,6 +12413,9 @@ var textsPtBR = i18n.NewTexts(""+
 	"Uma senha oculta por uma organização não pode ser mesclada."+
 	"A mesclagem está indisponível no momento."+
 	"Mesclando…"+
+	"Mesclar…"+
+	"Mesclar"+
+	"Mesclar duplicados em um só?"+
 	"A mesclagem falhou"+
 	"Chave de autenticação mesclada"+
 	"Sem chave de autenticação"+
@@ -12477,7 +12431,8 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mudar para HTTPS?"+
 	"Mudança para HTTPS concluída"+
 	"Cartão expirado"+
-	"Documento expirado",
+	"Documento expirado"+
+	"Vencido",
 	[]uint16{
 		37,
 		13,
@@ -12494,7 +12449,6 @@ var textsPtBR = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		16,
 		5,
 		3,
 		10,
@@ -12752,9 +12706,6 @@ var textsPtBR = i18n.NewTexts(""+
 		13,
 		24,
 		32,
-		18,
-		18,
-		86,
 		22,
 		12,
 		15,
@@ -12833,7 +12784,6 @@ var textsPtBR = i18n.NewTexts(""+
 		11,
 		12,
 		41,
-		83,
 		12,
 		14,
 		7,
@@ -13012,7 +12962,7 @@ var textsPtBR = i18n.NewTexts(""+
 		78,
 		11,
 		15,
-		92,
+		94,
 		11,
 		11,
 		24,
@@ -13151,9 +13101,7 @@ var textsPtBR = i18n.NewTexts(""+
 		14,
 		10,
 		30,
-		10,
-		7,
-		29,
+		16,
 		25,
 		30,
 		18,
@@ -13171,6 +13119,9 @@ var textsPtBR = i18n.NewTexts(""+
 		62,
 		43,
 		12,
+		10,
+		7,
+		29,
 		18,
 		32,
 		27,
@@ -13187,6 +13138,7 @@ var textsPtBR = i18n.NewTexts(""+
 		30,
 		16,
 		18,
+		7,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -13206,7 +13158,6 @@ var textsRu = i18n.NewTexts(""+
 	"Подтвердить"+
 	"Копировать"+
 	"Отменить"+
-	"Повторить"+
 	"Никогда"+
 	"—"+
 	"Логин"+
@@ -13464,9 +13415,6 @@ var textsRu = i18n.NewTexts(""+
 	"Пароль скопирован"+
 	"Имя пользователя скопировано"+
 	"Код подтверждения скопирован"+
-	"Показать QR-код"+
-	"Скрыть QR-код"+
-	"Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения."+
 	"Публичный ключ скопирован"+
 	"Веб-сайт скопирован"+
 	"Владелец скопирован"+
@@ -13545,7 +13493,6 @@ var textsRu = i18n.NewTexts(""+
 	"Сгенерировать пароль"+
 	"Аутентификатор"+
 	"URI otpauth:// или ключ настройки"+
-	"Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код."+
 	"Удалить сайт"+
 	"Добавить сайт"+
 	"Владелец"+
@@ -13724,7 +13671,7 @@ var textsRu = i18n.NewTexts(""+
 	"JSON-файл в формате Bitwarden, защищённый вашим паролем."+
 	"Экспорт…"+
 	"Импорт резервной копии"+
-	"Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями."+
+	"JSON Bitwarden, зашифрованный или открытый. Просмотр всех элементов перед изменениями."+
 	"Импорт…"+
 	"Конфиденциальность"+
 	"Показывать значки сайтов"+
@@ -13863,9 +13810,7 @@ var textsRu = i18n.NewTexts(""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
-	"Объединить…"+
-	"Объединить"+
-	"Объединить дубликаты в одну запись?"+
+	"Повторить"+
 	"Сохраняется · самая новая"+
 	"Другой пароль → в историю"+
 	"Пароль будет добавлен"+
@@ -13883,6 +13828,9 @@ var textsRu = i18n.NewTexts(""+
 	"Пароль, скрытый организацией, нельзя объединить."+
 	"Объединение сейчас недоступно."+
 	"Объединение выполняется…"+
+	"Объединить…"+
+	"Объединить"+
+	"Объединить дубликаты в одну запись?"+
 	"Не удалось объединить"+
 	"Объединённый ключ аутентификатора"+
 	"Нет ключа аутентификатора"+
@@ -13898,7 +13846,8 @@ var textsRu = i18n.NewTexts(""+
 	"Переключить на HTTPS?"+
 	"Переключено на HTTPS"+
 	"Карта с истёкшим сроком"+
-	"Документ с истёкшим сроком",
+	"Документ с истёкшим сроком"+
+	"Истёк",
 	[]uint16{
 		86,
 		35,
@@ -13915,7 +13864,6 @@ var textsRu = i18n.NewTexts(""+
 		22,
 		20,
 		16,
-		18,
 		14,
 		3,
 		10,
@@ -14173,9 +14121,6 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		54,
 		54,
-		26,
-		22,
-		152,
 		48,
 		36,
 		37,
@@ -14254,7 +14199,6 @@ var textsRu = i18n.NewTexts(""+
 		39,
 		28,
 		49,
-		153,
 		23,
 		25,
 		16,
@@ -14433,7 +14377,7 @@ var textsRu = i18n.NewTexts(""+
 		90,
 		17,
 		42,
-		126,
+		147,
 		15,
 		36,
 		46,
@@ -14572,9 +14516,7 @@ var textsRu = i18n.NewTexts(""+
 		35,
 		18,
 		46,
-		23,
-		20,
-		65,
+		18,
 		47,
 		47,
 		40,
@@ -14592,6 +14534,9 @@ var textsRu = i18n.NewTexts(""+
 		89,
 		57,
 		48,
+		23,
+		20,
+		65,
 		40,
 		64,
 		48,
@@ -14608,6 +14553,7 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		43,
 		49,
+		10,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -14627,7 +14573,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"验证"+
 	"复制"+
 	"撤销"+
-	"重试"+
 	"从不"+
 	"—"+
 	"登录"+
@@ -14885,9 +14830,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"已复制密码"+
 	"已复制用户名"+
 	"已复制验证码"+
-	"显示 QR 码"+
-	"隐藏 QR 码"+
-	"使用你的验证器应用扫描以添加此验证码。"+
 	"已复制公钥"+
 	"已复制网站"+
 	"已复制持卡人姓名"+
@@ -14966,7 +14908,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"生成密码"+
 	"验证器"+
 	"otpauth:// URI 或设置密钥"+
-	"输入有效的验证器密钥即可查看其二维码和当前验证码。"+
 	"移除网站"+
 	"添加网站"+
 	"持卡人"+
@@ -15145,7 +15086,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"由你设置密码保护的 Bitwarden 兼容 JSON 文件。"+
 	"导出…"+
 	"导入备份"+
-	"支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。"+
+	"Bitwarden JSON 格式，支持加密或明文。在应用更改前可逐项预览。"+
 	"导入…"+
 	"隐私"+
 	"显示网站图标"+
@@ -15284,9 +15225,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
-	"合并…"+
-	"合并"+
-	"将重复项合并为一项？"+
+	"重试"+
 	"保留 · 最新"+
 	"密码不同 → 历史记录"+
 	"添加其密码"+
@@ -15304,6 +15243,9 @@ var textsZhHans = i18n.NewTexts(""+
 	"组织隐藏的密码无法合并。"+
 	"目前无法合并。"+
 	"正在合并…"+
+	"合并…"+
+	"合并"+
+	"将重复项合并为一项？"+
 	"合并失败"+
 	"合并的验证器密钥"+
 	"无验证器密钥"+
@@ -15319,7 +15261,8 @@ var textsZhHans = i18n.NewTexts(""+
 	"切换到 HTTPS？"+
 	"已切换到 HTTPS"+
 	"已过期的卡片"+
-	"已过期的文档",
+	"已过期的文档"+
+	"已过期",
 	[]uint16{
 		39,
 		15,
@@ -15327,7 +15270,6 @@ var textsZhHans = i18n.NewTexts(""+
 		30,
 		21,
 		21,
-		6,
 		6,
 		6,
 		6,
@@ -15594,9 +15536,6 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		18,
 		18,
-		13,
-		13,
-		57,
 		15,
 		15,
 		24,
@@ -15675,7 +15614,6 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		75,
 		12,
 		12,
 		9,
@@ -15854,7 +15792,7 @@ var textsZhHans = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		75,
+		84,
 		9,
 		6,
 		18,
@@ -15993,9 +15931,7 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		9,
 		15,
-		9,
 		6,
-		30,
 		16,
 		29,
 		15,
@@ -16013,6 +15949,9 @@ var textsZhHans = i18n.NewTexts(""+
 		36,
 		21,
 		15,
+		9,
+		6,
+		30,
 		12,
 		24,
 		18,
@@ -16029,6 +15968,7 @@ var textsZhHans = i18n.NewTexts(""+
 		18,
 		18,
 		18,
+		9,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
@@ -16048,7 +15988,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"驗證"+
 	"複製"+
 	"復原"+
-	"重試"+
 	"永不"+
 	"—"+
 	"登入"+
@@ -16306,9 +16245,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"已複製密碼"+
 	"已複製使用者名稱"+
 	"已複製驗證碼"+
-	"顯示 QR 碼"+
-	"隱藏 QR 碼"+
-	"使用你的驗證器應用程式掃描以新增此驗證碼。"+
 	"已複製公開金鑰"+
 	"已複製網站"+
 	"已複製持卡人姓名"+
@@ -16387,7 +16323,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"產生密碼"+
 	"驗證器"+
 	"otpauth:// URI 或設定金鑰"+
-	"輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。"+
 	"移除網站"+
 	"新增網站"+
 	"持卡人"+
@@ -16566,7 +16501,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"由您設定密碼保護的 Bitwarden 相容 JSON 檔案。"+
 	"匯出…"+
 	"匯入備份"+
-	"支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。"+
+	"Bitwarden JSON 格式，支援加密或明文。在套用變更前可逐項檢視。"+
 	"匯入…"+
 	"隱私權"+
 	"顯示網站圖示"+
@@ -16705,9 +16640,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
-	"合併…"+
-	"合併"+
-	"將重複項目合併為一項？"+
+	"重試"+
 	"保留 · 最新"+
 	"密碼不同 → 歷史記錄"+
 	"新增其密碼"+
@@ -16725,6 +16658,9 @@ var textsZhHant = i18n.NewTexts(""+
 	"組織隱藏的密碼無法合併。"+
 	"目前無法合併。"+
 	"正在合併…"+
+	"合併…"+
+	"合併"+
+	"將重複項目合併為一項？"+
 	"合併失敗"+
 	"合併的驗證器金鑰"+
 	"無驗證器金鑰"+
@@ -16740,7 +16676,8 @@ var textsZhHant = i18n.NewTexts(""+
 	"切換到 HTTPS？"+
 	"已切換到 HTTPS"+
 	"已過期的卡片"+
-	"已過期的文件",
+	"已過期的文件"+
+	"已過期",
 	[]uint16{
 		39,
 		15,
@@ -16748,7 +16685,6 @@ var textsZhHant = i18n.NewTexts(""+
 		30,
 		21,
 		21,
-		6,
 		6,
 		6,
 		6,
@@ -17015,9 +16951,6 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		24,
 		18,
-		13,
-		13,
-		63,
 		21,
 		15,
 		24,
@@ -17096,7 +17029,6 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		73,
 		12,
 		12,
 		9,
@@ -17275,7 +17207,7 @@ var textsZhHant = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		75,
+		84,
 		9,
 		9,
 		18,
@@ -17414,9 +17346,7 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		12,
 		15,
-		9,
 		6,
-		33,
 		16,
 		29,
 		15,
@@ -17434,6 +17364,9 @@ var textsZhHant = i18n.NewTexts(""+
 		36,
 		21,
 		15,
+		9,
+		6,
+		33,
 		12,
 		24,
 		18,
@@ -17450,6 +17383,7 @@ var textsZhHant = i18n.NewTexts(""+
 		18,
 		18,
 		18,
+		9,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -17882,9 +17816,6 @@ func Supply(lang string, t Translation) {
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
 	}
-	if t.MergeDuplicatesMessage != nil {
-		s.MergeDuplicatesMessage = t.MergeDuplicatesMessage
-	}
 	if t.MergeDuplicatesAttachmentsNotCopied != nil {
 		s.MergeDuplicatesAttachmentsNotCopied = t.MergeDuplicatesAttachmentsNotCopied
 	}
@@ -17893,6 +17824,9 @@ func Supply(lang string, t Translation) {
 	}
 	if t.MergeDuplicatesAddsFields != nil {
 		s.MergeDuplicatesAddsFields = t.MergeDuplicatesAddsFields
+	}
+	if t.MergeDuplicatesMessage != nil {
+		s.MergeDuplicatesMessage = t.MergeDuplicatesMessage
 	}
 	if t.MergeDuplicatesDone != nil {
 		s.MergeDuplicatesDone = t.MergeDuplicatesDone
@@ -18039,15 +17973,6 @@ func Undo(cx *core.Scope) string { return For(cx).Undo() }
 
 // Undo is the package's Undo in the language of msgs.
 func (msgs Messages) Undo() string { return msgs.text(textUndo) }
-
-// Retry says "Retry"
-// in the language the app shows under cx.
-//
-// A button that tries a failed step again, such as moving merged items to Trash.
-func Retry(cx *core.Scope) string { return For(cx).Retry() }
-
-// Retry is the package's Retry in the language of msgs.
-func (msgs Messages) Retry() string { return msgs.text(textRetry) }
 
 // Never says "Never"
 // in the language the app shows under cx.
@@ -21766,27 +21691,6 @@ func VerificationCodeCopied(cx *core.Scope) string { return For(cx).Verification
 // VerificationCodeCopied is the package's VerificationCodeCopied in the language of msgs.
 func (msgs Messages) VerificationCodeCopied() string { return msgs.text(textVerificationCodeCopied) }
 
-// ShowTotpQR says "Show QR Code"
-// in the language the app shows under cx.
-func ShowTotpQR(cx *core.Scope) string { return For(cx).ShowTotpQR() }
-
-// ShowTotpQR is the package's ShowTotpQR in the language of msgs.
-func (msgs Messages) ShowTotpQR() string { return msgs.text(textShowTotpQR) }
-
-// HideTotpQR says "Hide QR Code"
-// in the language the app shows under cx.
-func HideTotpQR(cx *core.Scope) string { return For(cx).HideTotpQR() }
-
-// HideTotpQR is the package's HideTotpQR in the language of msgs.
-func (msgs Messages) HideTotpQR() string { return msgs.text(textHideTotpQR) }
-
-// TotpQRHint says "Scan with your authenticator app to add this verification code."
-// in the language the app shows under cx.
-func TotpQRHint(cx *core.Scope) string { return For(cx).TotpQRHint() }
-
-// TotpQRHint is the package's TotpQRHint in the language of msgs.
-func (msgs Messages) TotpQRHint() string { return msgs.text(textTotpQRHint) }
-
 // PublicKeyCopied says "Public key copied"
 // in the language the app shows under cx.
 func PublicKeyCopied(cx *core.Scope) string { return For(cx).PublicKeyCopied() }
@@ -25076,13 +24980,6 @@ func AuthenticatorKeyPlaceholder(cx *core.Scope) string { return For(cx).Authent
 func (msgs Messages) AuthenticatorKeyPlaceholder() string {
 	return msgs.text(textAuthenticatorKeyPlaceholder)
 }
-
-// EditorTotpQRHint says "Enter a valid authenticator key to see its QR code and current code."
-// in the language the app shows under cx.
-func EditorTotpQRHint(cx *core.Scope) string { return For(cx).EditorTotpQRHint() }
-
-// EditorTotpQRHint is the package's EditorTotpQRHint in the language of msgs.
-func (msgs Messages) EditorTotpQRHint() string { return msgs.text(textEditorTotpQRHint) }
 
 // RemoveWebsite says "Remove website"
 // in the language the app shows under cx.
@@ -29484,7 +29381,7 @@ func ImportBackup(cx *core.Scope) string { return For(cx).ImportBackup() }
 // ImportBackup is the package's ImportBackup in the language of msgs.
 func (msgs Messages) ImportBackup() string { return msgs.text(textImportBackup) }
 
-// ImportBackupDetail says "Bitwarden JSON or CSV exports. Review every item before anything changes."
+// ImportBackupDetail says "Bitwarden JSON, encrypted or plain. Review every item before anything changes."
 // in the language the app shows under cx.
 func ImportBackupDetail(cx *core.Scope) string { return For(cx).ImportBackupDetail() }
 
@@ -33685,184 +33582,14 @@ func (msgs Messages) BulkMoveMaybePartial(reason string) string {
 	}
 }
 
-// MergeDuplicates says "Merge…"
+// Retry says "Retry"
 // in the language the app shows under cx.
 //
-// Button in a Vault Health duplicate group that opens a dialog to merge the group's logins into one, picking which item is kept.
-func MergeDuplicates(cx *core.Scope) string { return For(cx).MergeDuplicates() }
+// A button that tries a failed step again, such as moving merged items to Trash.
+func Retry(cx *core.Scope) string { return For(cx).Retry() }
 
-// MergeDuplicates is the package's MergeDuplicates in the language of msgs.
-func (msgs Messages) MergeDuplicates() string { return msgs.text(textMergeDuplicates) }
-
-// MergeDuplicatesConfirm says "Merge"
-// in the language the app shows under cx.
-//
-// Button that confirms merging a Vault Health duplicate group into one login.
-func MergeDuplicatesConfirm(cx *core.Scope) string { return For(cx).MergeDuplicatesConfirm() }
-
-// MergeDuplicatesConfirm is the package's MergeDuplicatesConfirm in the language of msgs.
-func (msgs Messages) MergeDuplicatesConfirm() string { return msgs.text(textMergeDuplicatesConfirm) }
-
-// MergeDuplicatesTitle says "Merge duplicates into one?"
-// in the language the app shows under cx.
-//
-// Title of the dialog before merging a group of duplicate logins into one.
-func MergeDuplicatesTitle(cx *core.Scope) string { return For(cx).MergeDuplicatesTitle() }
-
-// MergeDuplicatesTitle is the package's MergeDuplicatesTitle in the language of msgs.
-func (msgs Messages) MergeDuplicatesTitle() string { return msgs.text(textMergeDuplicatesTitle) }
-
-// MergeDuplicatesMessage says "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
-// in the language the app shows under cx.
-//
-// Summary at the top of the merge dialog. name is the kept item's name; count is how many other items merge into it and move to Trash.
-func MergeDuplicatesMessage(cx *core.Scope, name string, count int) string {
-	return For(cx).MergeDuplicatesMessage(name, count)
-}
-
-// MergeDuplicatesMessage is the package's MergeDuplicatesMessage in the language of msgs.
-func (msgs Messages) MergeDuplicatesMessage(name string, count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesMessage(name, count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesMessage; f != nil {
-			return f(name, count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(msgs.arg(name))
-			b.WriteString("” is kept, with its password. Websites, notes and custom fields from the other ")
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("item")
-			default:
-				b.WriteString("items")
-			}
-			b.WriteString(" are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied.")
-			return b.String()
-		case "de":
-			var b strings.Builder
-			b.WriteString("„")
-			b.WriteString(name)
-			b.WriteString("“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder ")
-			switch i18n.Cardinal("de", float64(count)) {
-			case i18n.One:
-				b.WriteString("des anderen Eintrags")
-			default:
-				b.WriteString("der anderen Einträge")
-			}
-			b.WriteString(" werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.")
-			return b.String()
-		case "es":
-			var b strings.Builder
-			b.WriteString("«")
-			b.WriteString(name)
-			b.WriteString("» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de ")
-			switch i18n.Cardinal("es", float64(count)) {
-			case i18n.One:
-				b.WriteString("la otra entrada")
-			default:
-				b.WriteString("las demás entradas")
-			}
-			b.WriteString(" se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.")
-			return b.String()
-		case "fr":
-			var b strings.Builder
-			b.WriteString("« ")
-			b.WriteString(name)
-			b.WriteString(" » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de ")
-			switch i18n.Cardinal("fr", float64(count)) {
-			case i18n.One:
-				b.WriteString("l’autre élément")
-			default:
-				b.WriteString("les autres éléments")
-			}
-			b.WriteString(" lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.")
-			return b.String()
-		case "ja":
-			var b strings.Builder
-			b.WriteString("「")
-			b.WriteString(name)
-			b.WriteString("」がパスワードとともに保持されます。他の")
-			switch i18n.Cardinal("ja", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(count)))
-				b.WriteString(" 件")
-			}
-			b.WriteString("のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。")
-			return b.String()
-		case "ko":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("”은(는) 비밀번호와 함께 유지됩니다. 다른 ")
-			switch i18n.Cardinal("ko", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ko", float64(count)))
-				b.WriteString("개")
-			}
-			b.WriteString(" 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.")
-			return b.String()
-		case "pt-BR":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("” é mantido, com sua senha. Os sites, notas e campos personalizados de ")
-			switch i18n.Cardinal("pt-BR", float64(count)) {
-			case i18n.One:
-				b.WriteString("o outro item")
-			default:
-				b.WriteString("os outros itens")
-			}
-			b.WriteString(" são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.")
-			return b.String()
-		case "ru":
-			var b strings.Builder
-			b.WriteString("«")
-			b.WriteString(name)
-			b.WriteString("» останется, со своим паролем. Сайты, заметки и пользовательские поля из ")
-			switch i18n.Cardinal("ru", float64(count)) {
-			case i18n.One:
-				b.WriteString("другой записи")
-			case i18n.Few:
-				b.WriteString("других записей")
-			case i18n.Many:
-				b.WriteString("других записей")
-			default:
-				b.WriteString("других записей")
-			}
-			b.WriteString(" будут добавлены к нему, их пароли попадут в его историю паролей, а сами записи переместятся в корзину, откуда их можно восстановить. Вложения и Passkey не копируются.")
-			return b.String()
-		case "zh-Hans":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("”将被保留，连同其密码。其他")
-			switch i18n.Cardinal("zh-Hans", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
-				b.WriteString(" 项")
-			}
-			b.WriteString("的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。")
-			return b.String()
-		case "zh-Hant":
-			var b strings.Builder
-			b.WriteString("「")
-			b.WriteString(name)
-			b.WriteString("」將被保留，連同其密碼。其他")
-			switch i18n.Cardinal("zh-Hant", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
-				b.WriteString(" 項")
-			}
-			b.WriteString("的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。")
-			return b.String()
-		}
-	}
-}
+// Retry is the package's Retry in the language of msgs.
+func (msgs Messages) Retry() string { return msgs.text(textRetry) }
 
 // MergeDuplicatesKeptNewest says "Kept · newest"
 // in the language the app shows under cx.
@@ -34458,6 +34185,185 @@ func MergeDuplicatesReasonBusy(cx *core.Scope) string { return For(cx).MergeDupl
 // MergeDuplicatesReasonBusy is the package's MergeDuplicatesReasonBusy in the language of msgs.
 func (msgs Messages) MergeDuplicatesReasonBusy() string {
 	return msgs.text(textMergeDuplicatesReasonBusy)
+}
+
+// MergeDuplicates says "Merge…"
+// in the language the app shows under cx.
+//
+// Button in a Vault Health duplicate group that opens a dialog to merge the group's logins into one, picking which item is kept.
+func MergeDuplicates(cx *core.Scope) string { return For(cx).MergeDuplicates() }
+
+// MergeDuplicates is the package's MergeDuplicates in the language of msgs.
+func (msgs Messages) MergeDuplicates() string { return msgs.text(textMergeDuplicates) }
+
+// MergeDuplicatesConfirm says "Merge"
+// in the language the app shows under cx.
+//
+// Button that confirms merging a Vault Health duplicate group into one login.
+func MergeDuplicatesConfirm(cx *core.Scope) string { return For(cx).MergeDuplicatesConfirm() }
+
+// MergeDuplicatesConfirm is the package's MergeDuplicatesConfirm in the language of msgs.
+func (msgs Messages) MergeDuplicatesConfirm() string { return msgs.text(textMergeDuplicatesConfirm) }
+
+// MergeDuplicatesTitle says "Merge duplicates into one?"
+// in the language the app shows under cx.
+//
+// Title of the dialog before merging a group of duplicate logins into one.
+func MergeDuplicatesTitle(cx *core.Scope) string { return For(cx).MergeDuplicatesTitle() }
+
+// MergeDuplicatesTitle is the package's MergeDuplicatesTitle in the language of msgs.
+func (msgs Messages) MergeDuplicatesTitle() string { return msgs.text(textMergeDuplicatesTitle) }
+
+// MergeDuplicatesMessage says "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
+// in the language the app shows under cx.
+//
+// Summary at the top of the merge dialog. name is the kept item's name; count is how many other items merge into it and move to Trash.
+func MergeDuplicatesMessage(cx *core.Scope, name string, count int) string {
+	return For(cx).MergeDuplicatesMessage(name, count)
+}
+
+// MergeDuplicatesMessage is the package's MergeDuplicatesMessage in the language of msgs.
+func (msgs Messages) MergeDuplicatesMessage(name string, count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesMessage(name, count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].MergeDuplicatesMessage; f != nil {
+			return f(name, count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(msgs.arg(name))
+			b.WriteString("” is kept, with its password. Websites, notes and custom fields from the other ")
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString("item")
+			default:
+				b.WriteString("items")
+			}
+			b.WriteString(" are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied.")
+			return b.String()
+		case "de":
+			var b strings.Builder
+			b.WriteString("„")
+			b.WriteString(name)
+			b.WriteString("“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder ")
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString("des anderen Eintrags")
+			default:
+				b.WriteString("der anderen Einträge")
+			}
+			b.WriteString(" werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.")
+			return b.String()
+		case "es":
+			var b strings.Builder
+			b.WriteString("«")
+			b.WriteString(name)
+			b.WriteString("» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de ")
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString("la otra entrada")
+			default:
+				b.WriteString("las demás entradas")
+			}
+			b.WriteString(" se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.")
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			b.WriteString("« ")
+			b.WriteString(name)
+			b.WriteString(" » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de ")
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString("l’autre élément")
+			default:
+				b.WriteString("les autres éléments")
+			}
+			b.WriteString(" lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.")
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			b.WriteString("「")
+			b.WriteString(name)
+			b.WriteString("」がパスワードとともに保持されます。他の")
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件")
+			}
+			b.WriteString("のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。")
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("”은(는) 비밀번호와 함께 유지됩니다. 다른 ")
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개")
+			}
+			b.WriteString(" 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.")
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("” é mantido, com sua senha. Os sites, notas e campos personalizados de ")
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString("o outro item")
+			default:
+				b.WriteString("os outros itens")
+			}
+			b.WriteString(" são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.")
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			b.WriteString("«")
+			b.WriteString(name)
+			b.WriteString("» останется, со своим паролем. Сайты, заметки и пользовательские поля из ")
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString("другой записи")
+			case i18n.Few:
+				b.WriteString("других записей")
+			case i18n.Many:
+				b.WriteString("других записей")
+			default:
+				b.WriteString("других записей")
+			}
+			b.WriteString(" будут добавлены к нему, их пароли попадут в его историю паролей, а сами записи переместятся в корзину, откуда их можно восстановить. Вложения и Passkey не копируются.")
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			b.WriteString("“")
+			b.WriteString(name)
+			b.WriteString("”将被保留，连同其密码。其他")
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 项")
+			}
+			b.WriteString("的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。")
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			b.WriteString("「")
+			b.WriteString(name)
+			b.WriteString("」將被保留，連同其密碼。其他")
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 項")
+			}
+			b.WriteString("的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。")
+			return b.String()
+		}
+	}
 }
 
 // MergeDuplicatesDone says "{count, plural, one {# login merged into one} other {# logins merged into one}}"
@@ -35111,6 +35017,15 @@ func ExpiredDocument(cx *core.Scope) string { return For(cx).ExpiredDocument() }
 
 // ExpiredDocument is the package's ExpiredDocument in the language of msgs.
 func (msgs Messages) ExpiredDocument() string { return msgs.text(textExpiredDocument) }
+
+// Expired says "Expired"
+// in the language the app shows under cx.
+//
+// Badge in an item's detail header when its card, passport or driver's license has expired.
+func Expired(cx *core.Scope) string { return For(cx).Expired() }
+
+// Expired is the package's Expired in the language of msgs.
+func (msgs Messages) Expired() string { return msgs.text(textExpired) }
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {

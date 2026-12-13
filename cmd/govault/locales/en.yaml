@@ -1360,6 +1360,69 @@ bulkMoveStopped:
 bulkMoveMaybePartial:
   message: "{reason} Some items may already be in the folder."
   description: Detail of a move of selected items that failed partway; reason is the error.
+retry:
+  message: Retry
+  description: A button that tries a failed step again, such as moving merged items to Trash.
+mergeDuplicatesKeptNewest:
+  message: Kept · newest
+  description: Badge on the Vault Health duplicate row that merging would keep, because it changed most recently.
+mergeDuplicatesDifferentPassword:
+  message: Different password → history
+  description: Hint on a duplicate login whose password differs from the kept item's; merging puts it in the kept item's password history.
+mergeDuplicatesAddsPassword:
+  message: Adds its password
+  description: Hint on a duplicate login whose password the kept item lacks; merging adopts it as the kept item's password.
+mergeDuplicatesPasskeyNotCopied:
+  message: Passkey not copied
+  description: Hint on a duplicate login with a passkey; merging does not copy the passkey to the kept item.
+mergeDuplicatesAttachmentsNotCopied:
+  message: "{count, plural, one {# attachment not copied} other {# attachments not copied}}"
+  description: Hint on a duplicate login with attachments; merging does not copy them to the kept item. count is how many attachments it has.
+mergeDuplicatesKeepHeading:
+  message: Keep one item
+  description: Heading of the choice of which duplicate login merging keeps in the merge dialog.
+mergeDuplicatesPasswordHeading:
+  message: Password to keep
+  description: Heading of the choice of which password merging keeps active in the merge dialog, when the duplicates have different passwords.
+mergeDuplicatesKeeperKeeps:
+  message: The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it.
+  description: Note in the merge dialog explaining what stays with the kept item instead of being combined.
+mergeDuplicatesAddsWebsites:
+  message: "{count, plural, one {Adds 1 website} other {Adds # websites}}"
+  description: One change merging makes for a duplicate login, listed in the merge dialog. count is how many websites it adds to the kept item.
+mergeDuplicatesAddsNotes:
+  message: Adds its notes
+  description: One change merging makes for a duplicate login, listed in the merge dialog.
+mergeDuplicatesAddsFields:
+  message: "{count, plural, one {Adds 1 custom field} other {Adds # custom fields}}"
+  description: One change merging makes for a duplicate login, listed in the merge dialog. count is how many custom fields it adds to the kept item.
+mergeDuplicatesPasswordStaysActive:
+  message: Its password stays active
+  description: What merging does with a duplicate login's password, listed in the merge dialog, when the user chose it as the password to keep.
+mergeDuplicatesPasswordToHistory:
+  message: Its password goes to history
+  description: What merging does with a duplicate login's password, listed in the merge dialog, when another password stays active.
+mergeDuplicatesAddsAuthenticator:
+  message: Adds its authenticator key
+  description: One change merging makes for a duplicate login, listed in the merge dialog, when the kept item has no authenticator key.
+mergeDuplicatesAuthenticatorToField:
+  message: Its authenticator key goes to a hidden field
+  description: What merging does with a duplicate login's authenticator key, listed in the merge dialog, when it differs from the kept item's.
+mergeDuplicatesNothingAdded:
+  message: Nothing new to add
+  description: What merging does with a duplicate login that adds nothing the kept item lacks, listed in the merge dialog.
+mergeDuplicatesNotCopiedHeading:
+  message: Not copied
+  description: Heading of the merge dialog section listing attachments and passkeys that merging leaves behind.
+mergeDuplicatesReasonHidden:
+  message: A password hidden by an organization cannot merge.
+  description: Caption under a Vault Health duplicate group that cannot merge because an organization hides a password.
+mergeDuplicatesReasonUnavailable:
+  message: Merging is unavailable right now.
+  description: Caption under a Vault Health duplicate group that cannot merge for a temporary reason, such as only the local copy being available.
+mergeDuplicatesReasonBusy:
+  message: Merging in progress…
+  description: Caption under a Vault Health duplicate group while a merge is running.
 mergeDuplicates:
   message: Merge…
   description: Button in a Vault Health duplicate group that opens a dialog to merge the group's logins into one, picking which item is kept.
