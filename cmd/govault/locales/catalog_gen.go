@@ -2526,6 +2526,7 @@ const (
 	textSwitchHTTPSDone
 	textExpiredCard
 	textExpiredDocument
+	textExpired
 	numTexts
 )
 
@@ -3240,6 +3241,7 @@ var keyOfText = [numTexts]string{
 	"switchHTTPSDone",
 	"expiredCard",
 	"expiredDocument",
+	"expired",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3951,7 +3953,8 @@ var textsEn = i18n.NewTexts(""+
 	"Switch to HTTPS?"+
 	"Switched to HTTPS"+
 	"Expired card"+
-	"Expired document",
+	"Expired document"+
+	"Expired",
 	[]uint16{
 		25,
 		15,
@@ -4661,6 +4664,7 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		12,
 		16,
+		7,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -5372,7 +5376,8 @@ var textsDe = i18n.NewTexts(""+
 	"Auf HTTPS umstellen?"+
 	"Auf HTTPS umgestellt"+
 	"Abgelaufene Karte"+
-	"Abgelaufenes Dokument",
+	"Abgelaufenes Dokument"+
+	"Abgelaufen",
 	[]uint16{
 		42,
 		23,
@@ -6082,6 +6087,7 @@ var textsDe = i18n.NewTexts(""+
 		20,
 		17,
 		21,
+		10,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6793,7 +6799,8 @@ var textsEs = i18n.NewTexts(""+
 	"¿Cambiar a HTTPS?"+
 	"Cambiado a HTTPS"+
 	"Tarjeta caducada"+
-	"Documento caducado",
+	"Documento caducado"+
+	"Caducado",
 	[]uint16{
 		35,
 		12,
@@ -7503,6 +7510,7 @@ var textsEs = i18n.NewTexts(""+
 		16,
 		16,
 		18,
+		8,
 	})
 
 // textsFr are the messages without arguments in fr.
@@ -8214,7 +8222,8 @@ var textsFr = i18n.NewTexts(""+
 	"Passer en HTTPS ?"+
 	"Passage en HTTPS effectué"+
 	"Carte expirée"+
-	"Document expiré",
+	"Document expiré"+
+	"Expiré",
 	[]uint16{
 		41,
 		24,
@@ -8924,6 +8933,7 @@ var textsFr = i18n.NewTexts(""+
 		26,
 		14,
 		16,
+		7,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -9635,7 +9645,8 @@ var textsJa = i18n.NewTexts(""+
 	"HTTPSに切り替えますか？"+
 	"HTTPSに切り替えました"+
 	"期限切れのカード"+
-	"期限切れの文書",
+	"期限切れの文書"+
+	"期限切れ",
 	[]uint16{
 		57,
 		30,
@@ -10345,6 +10356,7 @@ var textsJa = i18n.NewTexts(""+
 		29,
 		24,
 		21,
+		12,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -11056,7 +11068,8 @@ var textsKo = i18n.NewTexts(""+
 	"HTTPS로 전환할까요?"+
 	"HTTPS로 전환했습니다"+
 	"만료된 카드"+
-	"만료된 문서",
+	"만료된 문서"+
+	"만료됨",
 	[]uint16{
 		37,
 		16,
@@ -11766,6 +11779,7 @@ var textsKo = i18n.NewTexts(""+
 		27,
 		16,
 		16,
+		9,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -12477,7 +12491,8 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mudar para HTTPS?"+
 	"Mudança para HTTPS concluída"+
 	"Cartão expirado"+
-	"Documento expirado",
+	"Documento expirado"+
+	"Vencido",
 	[]uint16{
 		37,
 		13,
@@ -13187,6 +13202,7 @@ var textsPtBR = i18n.NewTexts(""+
 		30,
 		16,
 		18,
+		7,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -13898,7 +13914,8 @@ var textsRu = i18n.NewTexts(""+
 	"Переключить на HTTPS?"+
 	"Переключено на HTTPS"+
 	"Карта с истёкшим сроком"+
-	"Документ с истёкшим сроком",
+	"Документ с истёкшим сроком"+
+	"Истёк",
 	[]uint16{
 		86,
 		35,
@@ -14608,6 +14625,7 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		43,
 		49,
+		10,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -15319,7 +15337,8 @@ var textsZhHans = i18n.NewTexts(""+
 	"切换到 HTTPS？"+
 	"已切换到 HTTPS"+
 	"已过期的卡片"+
-	"已过期的文档",
+	"已过期的文档"+
+	"已过期",
 	[]uint16{
 		39,
 		15,
@@ -16029,6 +16048,7 @@ var textsZhHans = i18n.NewTexts(""+
 		18,
 		18,
 		18,
+		9,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
@@ -16740,7 +16760,8 @@ var textsZhHant = i18n.NewTexts(""+
 	"切換到 HTTPS？"+
 	"已切換到 HTTPS"+
 	"已過期的卡片"+
-	"已過期的文件",
+	"已過期的文件"+
+	"已過期",
 	[]uint16{
 		39,
 		15,
@@ -17450,6 +17471,7 @@ var textsZhHant = i18n.NewTexts(""+
 		18,
 		18,
 		18,
+		9,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -34819,6 +34841,15 @@ func ExpiredDocument(cx *core.Scope) string { return For(cx).ExpiredDocument() }
 
 // ExpiredDocument is the package's ExpiredDocument in the language of msgs.
 func (msgs Messages) ExpiredDocument() string { return msgs.text(textExpiredDocument) }
+
+// Expired says "Expired"
+// in the language the app shows under cx.
+//
+// Badge in an item's detail header when its card, passport or driver's license has expired.
+func Expired(cx *core.Scope) string { return For(cx).Expired() }
+
+// Expired is the package's Expired in the language of msgs.
+func (msgs Messages) Expired() string { return msgs.text(textExpired) }
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {

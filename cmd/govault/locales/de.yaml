@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, one {# Eintrag im Papierkorb wird bald endg√
 weakPasswordDetail: "Schwaches Passwort: {reason}"
 expiredCard: Abgelaufene Karte
 expiredDocument: Abgelaufenes Dokument
+expired: Abgelaufen
 
 # NSGo catalogs
 

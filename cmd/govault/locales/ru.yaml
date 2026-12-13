@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, one {# элемент в корзине ск
 weakPasswordDetail: "Слабый пароль: {reason}"
 expiredCard: Карта с истёкшим сроком
 expiredDocument: Документ с истёкшим сроком
+expired: Истёк
 
 # NSGo catalogs
 

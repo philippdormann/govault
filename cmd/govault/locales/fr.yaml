@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, one {# élément dans la corbeille sera bien
 weakPasswordDetail: "Mot de passe faible : {reason}"
 expiredCard: Carte expirée
 expiredDocument: Document expiré
+expired: Expiré
 
 # NSGo catalogs
 

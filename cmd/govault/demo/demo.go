@@ -705,6 +705,17 @@ func seedCiphers() []*state.Cipher {
 			CreationDate: ago(1800 * day), RevisionDate: ago(300 * day),
 		},
 		{
+			ID: "c-license-old", Type: api.CipherTypeDriversLicense, Name: "Old Driver's License",
+			FolderID: folder("f-personal"),
+			DriversLicense: &state.DriversLicense{
+				FirstName: "Alex", LastName: "Morgan", DateOfBirth: "1992-04-18",
+				LicenseNumber: "D87654321", IssuingCountry: "US", IssuingState: "CA",
+				IssueDate: "2009-06-01", ExpirationDate: "2019-06-01",
+				IssuingAuthority: "California DMV", LicenseClass: "C",
+			},
+			CreationDate: ago(2400 * day), RevisionDate: ago(900 * day),
+		},
+		{
 			ID: "c-passport", Type: api.CipherTypePassport, Name: "Passport",
 			FolderID: folder("f-personal"),
 			Passport: &state.Passport{
@@ -715,6 +726,18 @@ func seedCiphers() []*state.Cipher {
 				IssueDate:        "2015-03-10", ExpirationDate: "2025-03-09",
 			},
 			CreationDate: ago(1700 * day), RevisionDate: ago(60 * day),
+		},
+		{
+			ID: "c-passport-renewed", Type: api.CipherTypePassport, Name: "Renewed Passport",
+			FolderID: folder("f-personal"),
+			Passport: &state.Passport{
+				Surname: "Morgan", GivenName: "Alex", DateOfBirth: "1992-04-18", Sex: "M",
+				BirthPlace: "San Francisco, CA", Nationality: "USA", IssuingCountry: "US",
+				PassportNumber: "C92014763", PassportType: "P",
+				IssuingAuthority: "U.S. Department of State",
+				IssueDate:        "2025-03-10", ExpirationDate: "2035-03-09",
+			},
+			CreationDate: ago(500 * day), RevisionDate: ago(20 * day),
 		},
 		{
 			ID: "c-myspace", Type: api.CipherTypeLogin, Name: "Myspace",

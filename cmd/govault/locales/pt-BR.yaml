@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, one {# item na lixeira será excluído perma
 weakPasswordDetail: "Senha fraca: {reason}"
 expiredCard: Cartão expirado
 expiredDocument: Documento expirado
+expired: Vencido
 
 # NSGo catalogs
 

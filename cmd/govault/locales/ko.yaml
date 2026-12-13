@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, other {휴지통의 항목 #개가 곧 완�
 weakPasswordDetail: "약한 비밀번호: {reason}"
 expiredCard: 만료된 카드
 expiredDocument: 만료된 문서
+expired: 만료됨
 
 # NSGo catalogs
 

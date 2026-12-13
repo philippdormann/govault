@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/health"
 	"github.com/txchen/govault/internal/vaultcore/state"
 )
@@ -58,5 +59,30 @@ func TestSeedShowsOtherHealthChecks(t *testing.T) {
 	}
 	if !expired {
 		t.Fatalf("Cards = %+v", r.Cards)
+	}
+}
+
+// The seed shows both sides of document expiry, so the list marker, the
+// detail badge and the health category can all be tried with --demo.
+func TestSeedHasExpiredAndValidDocuments(t *testing.T) {
+	svc := NewService(state.StatusUnlocked)
+	type count struct{ expired, valid int }
+	counts := map[api.CipherType]count{}
+	for _, c := range svc.AllCiphers() {
+		switch c.Type {
+		case api.CipherTypePassport, api.CipherTypeDriversLicense:
+			n := counts[c.Type]
+			if state.DocumentExpired(c) {
+				n.expired++
+			} else {
+				n.valid++
+			}
+			counts[c.Type] = n
+		}
+	}
+	for _, typ := range []api.CipherType{api.CipherTypePassport, api.CipherTypeDriversLicense} {
+		if got := counts[typ]; got != (count{1, 1}) {
+			t.Errorf("%v expired/valid = %+v, want {1 1}", typ, got)
+		}
 	}
 }

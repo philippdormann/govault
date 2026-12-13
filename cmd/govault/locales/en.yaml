@@ -1505,3 +1505,6 @@ expiredCard:
 expiredDocument:
   message: Expired document
   description: Accessibility name of the small calendar icon on a vault list row whose passport or driver's license has expired.
+expired:
+  message: Expired
+  description: Badge in an item's detail header when its card, passport or driver's license has expired.

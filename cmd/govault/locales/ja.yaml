@@ -885,6 +885,7 @@ trashExpiringSoon: "{count, plural, other {ゴミ箱の#件はまもなく完全
 weakPasswordDetail: "弱いパスワード：{reason}"
 expiredCard: 期限切れのカード
 expiredDocument: 期限切れの文書
+expired: 期限切れ
 
 # NSGo catalogs
 
