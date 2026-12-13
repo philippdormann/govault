@@ -3,12 +3,8 @@
 package locales
 
 import (
-	baselocales "github.com/nsgo-dev/nsgo/base/locales"
-	textviewlocales "github.com/nsgo-dev/nsgo/base/textview/locales"
 	"github.com/nsgo-dev/nsgo/core"
-	desktoplocales "github.com/nsgo-dev/nsgo/desktop/locales"
 	"github.com/nsgo-dev/nsgo/i18n"
-	updaterlocales "github.com/nsgo-dev/nsgo/updater/locales"
 	"strings"
 	"time"
 )
@@ -22,1501 +18,6 @@ var Catalog = i18n.NewCatalog("en", "de", "es", "fr", "ja", "ko", "pt-BR", "ru",
 // The catalog's languages are the app's: those it shows.
 func init() {
 	i18n.SetApp(Catalog)
-}
-
-// The messages this package supplies to others.
-func init() {
-	baselocales.Supply("de", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "Alle aufklappen",
-			"diffStage":                 "Bereitstellen",
-			"diffDiscardChanges":        "Änderungen verwerfen…",
-			"collapseMerge":             "Merge zuklappen",
-			"expandMerge":               "Merge aufklappen",
-			"colorHue":                  "Farbton",
-			"colorAlpha":                "Deckkraft",
-			"colorSaturationBrightness": "Sättigung und Helligkeit",
-			"colorHex":                  "Hex-Farbe",
-			"colorEyeDropper":           "Farbe vom Bildschirm aufnehmen",
-			"colorFormat":               "Farbformat",
-			"colorCopy":                 "Farbe kopieren",
-			"colorRed":                  "Rot",
-			"colorGreen":                "Grün",
-			"colorBlue":                 "Blau",
-			"colorHueDegrees":           "Farbton in Grad",
-			"colorSaturationPercent":    "Sättigung in Prozent",
-			"colorBrightnessPercent":    "Helligkeit in Prozent",
-			"colorLightnessPercent":     "Lichtwert in Prozent",
-			"colorOpacityPercent":       "Deckkraft in Prozent",
-			"calendarPrevious":          "Vorheriger Monat",
-			"calendarNext":              "Nächster Monat",
-			"listClear":                 "Leeren",
-			"listNothingFound":          "Nichts gefunden",
-			"listSearch":                "Suchen",
-			"commandSearch":             "Befehle suchen",
-			"commandSearchPlaceholder":  "Befehle suchen…",
-			"commandNoMatches":          "Keine passenden Befehle",
-			"commandLoading":            "Laden…",
-			"commandList":               "Befehle",
-			"breadcrumbsMore":           "Mehr",
-		},
-		SortBy: func(column string) string {
-			return "Nach " + column + " sortieren"
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("de", float64(n)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(n)))
-				b.WriteString(" unveränderte Zeile")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(n)))
-				b.WriteString(" unveränderte Zeilen")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("de", float64(nodes)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(nodes)))
-				b.WriteString(" Knoten")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(nodes)))
-				b.WriteString(" Knoten")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("de", float64(edges)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(edges)))
-				b.WriteString(" Kante")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(edges)))
-				b.WriteString(" Kanten")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("es", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "Expandir todo",
-			"diffStage":                 "Preparar",
-			"diffDiscardChanges":        "Descartar cambios…",
-			"collapseMerge":             "Contraer fusión",
-			"expandMerge":               "Expandir fusión",
-			"colorHue":                  "Tono",
-			"colorAlpha":                "Opacidad",
-			"colorSaturationBrightness": "Saturación y brillo",
-			"colorHex":                  "Color hexadecimal",
-			"colorEyeDropper":           "Seleccionar un color de la pantalla",
-			"colorFormat":               "Formato de color",
-			"colorCopy":                 "Copiar color",
-			"colorRed":                  "Rojo",
-			"colorGreen":                "Verde",
-			"colorBlue":                 "Azul",
-			"colorHueDegrees":           "Grados de tono",
-			"colorSaturationPercent":    "Porcentaje de saturación",
-			"colorBrightnessPercent":    "Porcentaje de brillo",
-			"colorLightnessPercent":     "Porcentaje de luminosidad",
-			"colorOpacityPercent":       "Porcentaje de opacidad",
-			"calendarPrevious":          "Mes anterior",
-			"calendarNext":              "Mes siguiente",
-			"listClear":                 "Borrar",
-			"listNothingFound":          "No se encontró nada",
-			"listSearch":                "Buscar",
-			"commandSearch":             "Buscar comandos",
-			"commandSearchPlaceholder":  "Buscar comandos…",
-			"commandNoMatches":          "No hay comandos coincidentes",
-			"commandLoading":            "Cargando…",
-			"commandList":               "Comandos",
-			"breadcrumbsMore":           "Más",
-		},
-		SortBy: func(column string) string {
-			return "Ordenar por " + column
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("es", float64(n)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(n)))
-				b.WriteString(" línea sin cambios")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(n)))
-				b.WriteString(" líneas sin cambios")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("es", float64(nodes)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(nodes)))
-				b.WriteString(" nodo")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(nodes)))
-				b.WriteString(" nodos")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("es", float64(edges)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(edges)))
-				b.WriteString(" arista")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(edges)))
-				b.WriteString(" aristas")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("fr", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "Tout développer",
-			"diffStage":                 "Indexer",
-			"diffDiscardChanges":        "Ignorer les modifications…",
-			"collapseMerge":             "Réduire la fusion",
-			"expandMerge":               "Développer la fusion",
-			"colorHue":                  "Teinte",
-			"colorAlpha":                "Opacité",
-			"colorSaturationBrightness": "Saturation et luminosité",
-			"colorHex":                  "Couleur hexadécimale",
-			"colorEyeDropper":           "Choisir une couleur à l’écran",
-			"colorFormat":               "Format de couleur",
-			"colorCopy":                 "Copier la couleur",
-			"colorRed":                  "Rouge",
-			"colorGreen":                "Vert",
-			"colorBlue":                 "Bleu",
-			"colorHueDegrees":           "Teinte en degrés",
-			"colorSaturationPercent":    "Saturation en pourcentage",
-			"colorBrightnessPercent":    "Luminosité en pourcentage",
-			"colorLightnessPercent":     "Clarté en pourcentage",
-			"colorOpacityPercent":       "Opacité en pourcentage",
-			"calendarPrevious":          "Mois précédent",
-			"calendarNext":              "Mois suivant",
-			"listClear":                 "Effacer",
-			"listNothingFound":          "Aucun résultat",
-			"listSearch":                "Rechercher",
-			"commandSearch":             "Rechercher des commandes",
-			"commandSearchPlaceholder":  "Rechercher des commandes…",
-			"commandNoMatches":          "Aucune commande correspondante",
-			"commandLoading":            "Chargement…",
-			"commandList":               "Commandes",
-			"breadcrumbsMore":           "Plus",
-		},
-		SortBy: func(column string) string {
-			return "Trier par " + column
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("fr", float64(n)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(n)))
-				b.WriteString(" ligne inchangée")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(n)))
-				b.WriteString(" lignes inchangées")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("fr", float64(nodes)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(nodes)))
-				b.WriteString(" nœud")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(nodes)))
-				b.WriteString(" nœuds")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("fr", float64(edges)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(edges)))
-				b.WriteString(" arête")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(edges)))
-				b.WriteString(" arêtes")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("ja", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "すべて展開",
-			"diffStage":                 "ステージ",
-			"diffDiscardChanges":        "変更を破棄…",
-			"collapseMerge":             "マージを折りたたむ",
-			"expandMerge":               "マージを展開",
-			"colorHue":                  "色相",
-			"colorAlpha":                "不透明度",
-			"colorSaturationBrightness": "彩度と明度",
-			"colorHex":                  "16進カラー",
-			"colorEyeDropper":           "画面から色を取得",
-			"colorFormat":               "カラー形式",
-			"colorCopy":                 "色をコピー",
-			"colorRed":                  "赤",
-			"colorGreen":                "緑",
-			"colorBlue":                 "青",
-			"colorHueDegrees":           "色相角度",
-			"colorSaturationPercent":    "彩度パーセント",
-			"colorBrightnessPercent":    "明度パーセント",
-			"colorLightnessPercent":     "輝度パーセント",
-			"colorOpacityPercent":       "不透明度パーセント",
-			"calendarPrevious":          "前月",
-			"calendarNext":              "翌月",
-			"listClear":                 "クリア",
-			"listNothingFound":          "見つかりません",
-			"listSearch":                "検索",
-			"commandSearch":             "コマンドを検索",
-			"commandSearchPlaceholder":  "コマンドを検索…",
-			"commandNoMatches":          "一致するコマンドがありません",
-			"commandLoading":            "読み込み中…",
-			"commandList":               "コマンド",
-			"breadcrumbsMore":           "その他",
-		},
-		SortBy: func(column string) string {
-			return column + " で並べ替え"
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ja", float64(n)) {
-			default:
-				b.WriteString("変更なしの ")
-				b.WriteString(i18n.FormatNumber("ja", float64(n)))
-				b.WriteString(" 行")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ja", float64(nodes)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(nodes)))
-				b.WriteString(" 個のノード")
-			}
-			b.WriteString("、")
-			switch i18n.Cardinal("ja", float64(edges)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(edges)))
-				b.WriteString(" 本のエッジ")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("ko", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "모두 펼치기",
-			"diffStage":                 "스테이지",
-			"diffDiscardChanges":        "변경 사항 버리기…",
-			"collapseMerge":             "병합 접기",
-			"expandMerge":               "병합 펼치기",
-			"colorHue":                  "색조",
-			"colorAlpha":                "불투명도",
-			"colorSaturationBrightness": "채도 및 밝기",
-			"colorHex":                  "16진수 색상",
-			"colorEyeDropper":           "화면에서 색상 선택",
-			"colorFormat":               "색상 형식",
-			"colorCopy":                 "색상 복사",
-			"colorRed":                  "빨강",
-			"colorGreen":                "초록",
-			"colorBlue":                 "파랑",
-			"colorHueDegrees":           "색조 각도",
-			"colorSaturationPercent":    "채도 백분율",
-			"colorBrightnessPercent":    "밝기 백분율",
-			"colorLightnessPercent":     "명도 백분율",
-			"colorOpacityPercent":       "불투명도 백분율",
-			"calendarPrevious":          "이전 달",
-			"calendarNext":              "다음 달",
-			"listClear":                 "지우기",
-			"listNothingFound":          "결과 없음",
-			"listSearch":                "검색",
-			"commandSearch":             "명령 검색",
-			"commandSearchPlaceholder":  "명령 검색…",
-			"commandNoMatches":          "일치하는 명령 없음",
-			"commandLoading":            "불러오는 중…",
-			"commandList":               "명령",
-			"breadcrumbsMore":           "더 보기",
-		},
-		SortBy: func(column string) string {
-			return column + " 기준 정렬"
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ko", float64(n)) {
-			default:
-				b.WriteString("변경되지 않은 ")
-				b.WriteString(i18n.FormatNumber("ko", float64(n)))
-				b.WriteString("줄")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ko", float64(nodes)) {
-			default:
-				b.WriteString("노드 ")
-				b.WriteString(i18n.FormatNumber("ko", float64(nodes)))
-				b.WriteString("개")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("ko", float64(edges)) {
-			default:
-				b.WriteString("간선 ")
-				b.WriteString(i18n.FormatNumber("ko", float64(edges)))
-				b.WriteString("개")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("pt-BR", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "Expandir tudo",
-			"diffStage":                 "Preparar",
-			"diffDiscardChanges":        "Descartar alterações…",
-			"collapseMerge":             "Recolher mesclagem",
-			"expandMerge":               "Expandir mesclagem",
-			"colorHue":                  "Matiz",
-			"colorAlpha":                "Opacidade",
-			"colorSaturationBrightness": "Saturação e brilho",
-			"colorHex":                  "Cor hexadecimal",
-			"colorEyeDropper":           "Capturar cor da tela",
-			"colorFormat":               "Formato de cor",
-			"colorCopy":                 "Copiar cor",
-			"colorRed":                  "Vermelho",
-			"colorGreen":                "Verde",
-			"colorBlue":                 "Azul",
-			"colorHueDegrees":           "Graus de matiz",
-			"colorSaturationPercent":    "Porcentagem de saturação",
-			"colorBrightnessPercent":    "Porcentagem de brilho",
-			"colorLightnessPercent":     "Porcentagem de luminosidade",
-			"colorOpacityPercent":       "Porcentagem de opacidade",
-			"calendarPrevious":          "Mês anterior",
-			"calendarNext":              "Próximo mês",
-			"listClear":                 "Limpar",
-			"listNothingFound":          "Nada encontrado",
-			"listSearch":                "Buscar",
-			"commandSearch":             "Buscar comandos",
-			"commandSearchPlaceholder":  "Buscar comandos…",
-			"commandNoMatches":          "Nenhum comando correspondente",
-			"commandLoading":            "Carregando…",
-			"commandList":               "Comandos",
-			"breadcrumbsMore":           "Mais",
-		},
-		SortBy: func(column string) string {
-			return "Ordenar por " + column
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("pt-BR", float64(n)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
-				b.WriteString(" linha inalterada")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
-				b.WriteString(" linhas inalteradas")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("pt-BR", float64(nodes)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(nodes)))
-				b.WriteString(" nó")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(nodes)))
-				b.WriteString(" nós")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("pt-BR", float64(edges)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(edges)))
-				b.WriteString(" aresta")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(edges)))
-				b.WriteString(" arestas")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("ru", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "Развернуть все",
-			"diffStage":                 "Индексировать",
-			"diffDiscardChanges":        "Отменить изменения…",
-			"collapseMerge":             "Свернуть слияние",
-			"expandMerge":               "Развернуть слияние",
-			"colorHue":                  "Оттенок",
-			"colorAlpha":                "Непрозрачность",
-			"colorSaturationBrightness": "Насыщенность и яркость",
-			"colorHex":                  "HEX-цвет",
-			"colorEyeDropper":           "Выбрать цвет с экрана",
-			"colorFormat":               "Формат цвета",
-			"colorCopy":                 "Копировать цвет",
-			"colorRed":                  "Красный",
-			"colorGreen":                "Зелёный",
-			"colorBlue":                 "Синий",
-			"colorHueDegrees":           "Оттенок в градусах",
-			"colorSaturationPercent":    "Насыщенность в процентах",
-			"colorBrightnessPercent":    "Яркость в процентах",
-			"colorLightnessPercent":     "Светлота в процентах",
-			"colorOpacityPercent":       "Непрозрачность в процентах",
-			"calendarPrevious":          "Предыдущий месяц",
-			"calendarNext":              "Следующий месяц",
-			"listClear":                 "Очистить",
-			"listNothingFound":          "Ничего не найдено",
-			"listSearch":                "Поиск",
-			"commandSearch":             "Поиск команд",
-			"commandSearchPlaceholder":  "Поиск команд…",
-			"commandNoMatches":          "Подходящих команд нет",
-			"commandLoading":            "Загрузка…",
-			"commandList":               "Команды",
-			"breadcrumbsMore":           "Ещё",
-		},
-		SortBy: func(column string) string {
-			return "Сортировать по: " + column
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ru", float64(n)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(n)))
-				b.WriteString(" неизменённая строка")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(n)))
-				b.WriteString(" неизменённые строки")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(n)))
-				b.WriteString(" неизменённых строк")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(n)))
-				b.WriteString(" неизменённой строки")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("ru", float64(nodes)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
-				b.WriteString(" узел")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
-				b.WriteString(" узла")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
-				b.WriteString(" узлов")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
-				b.WriteString(" узла")
-			}
-			b.WriteString(", ")
-			switch i18n.Cardinal("ru", float64(edges)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
-				b.WriteString(" ребро")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
-				b.WriteString(" ребра")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
-				b.WriteString(" рёбер")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
-				b.WriteString(" ребра")
-			}
-			return b.String()
-		},
-	})
-	baselocales.Supply("zh-Hant", baselocales.Translation{
-		Texts: map[string]string{
-			"diffExpandAll":             "全部展開",
-			"diffStage":                 "暫存",
-			"diffDiscardChanges":        "捨棄變更…",
-			"collapseMerge":             "收合合併",
-			"expandMerge":               "展開合併",
-			"colorHue":                  "色相",
-			"colorAlpha":                "不透明度",
-			"colorSaturationBrightness": "飽和度與亮度",
-			"colorHex":                  "十六進位色碼",
-			"colorEyeDropper":           "從螢幕取色",
-			"colorFormat":               "色彩格式",
-			"colorCopy":                 "複製色彩",
-			"colorRed":                  "紅",
-			"colorGreen":                "綠",
-			"colorBlue":                 "藍",
-			"colorHueDegrees":           "色相角度",
-			"colorSaturationPercent":    "飽和度百分比",
-			"colorBrightnessPercent":    "亮度百分比",
-			"colorLightnessPercent":     "明度百分比",
-			"colorOpacityPercent":       "不透明度百分比",
-			"calendarPrevious":          "上個月",
-			"calendarNext":              "下個月",
-			"listClear":                 "清除",
-			"listNothingFound":          "找不到結果",
-			"listSearch":                "搜尋",
-			"commandSearch":             "搜尋指令",
-			"commandSearchPlaceholder":  "搜尋指令…",
-			"commandNoMatches":          "沒有符合的指令",
-			"commandLoading":            "載入中…",
-			"commandList":               "指令",
-			"breadcrumbsMore":           "更多",
-		},
-		SortBy: func(column string) string {
-			return "依 " + column + " 排序"
-		},
-		DiffUnchangedLines: func(n int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hant", float64(n)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(n)))
-				b.WriteString(" 行未變更")
-			}
-			return b.String()
-		},
-		CalendarMonth: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "yMMMM"})
-		},
-		CalendarMonthName: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "MMM"})
-		},
-		CalendarWeekday: func(hc string, d time.Time) string {
-			msgs := Messages{hc: hc}
-			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "EEEEE"})
-		},
-		FlowLabel: func(nodes int, edges int) string {
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hant", float64(nodes)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(nodes)))
-				b.WriteString(" 個節點")
-			}
-			b.WriteString("、")
-			switch i18n.Cardinal("zh-Hant", float64(edges)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(edges)))
-				b.WriteString(" 條連線")
-			}
-			return b.String()
-		},
-	})
-	textviewlocales.Supply("de", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "Hinweis",
-			"alertTip":       "Tipp",
-			"alertImportant": "Wichtig",
-			"alertWarning":   "Warnung",
-			"alertCaution":   "Vorsicht",
-		},
-	})
-	textviewlocales.Supply("es", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "Nota",
-			"alertTip":       "Consejo",
-			"alertImportant": "Importante",
-			"alertWarning":   "Advertencia",
-			"alertCaution":   "Precaución",
-		},
-	})
-	textviewlocales.Supply("fr", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "Note",
-			"alertTip":       "Conseil",
-			"alertImportant": "Important",
-			"alertWarning":   "Avertissement",
-			"alertCaution":   "Prudence",
-		},
-	})
-	textviewlocales.Supply("ja", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "注記",
-			"alertTip":       "ヒント",
-			"alertImportant": "重要",
-			"alertWarning":   "警告",
-			"alertCaution":   "注意",
-		},
-	})
-	textviewlocales.Supply("ko", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "참고",
-			"alertTip":       "팁",
-			"alertImportant": "중요",
-			"alertWarning":   "경고",
-			"alertCaution":   "주의",
-		},
-	})
-	textviewlocales.Supply("pt-BR", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "Nota",
-			"alertTip":       "Dica",
-			"alertImportant": "Importante",
-			"alertWarning":   "Aviso",
-			"alertCaution":   "Cuidado",
-		},
-	})
-	textviewlocales.Supply("ru", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "Примечание",
-			"alertTip":       "Совет",
-			"alertImportant": "Важно",
-			"alertWarning":   "Предупреждение",
-			"alertCaution":   "Внимание",
-		},
-	})
-	textviewlocales.Supply("zh-Hant", textviewlocales.Translation{
-		Texts: map[string]string{
-			"alertNote":      "備註",
-			"alertTip":       "提示",
-			"alertImportant": "重要",
-			"alertWarning":   "警告",
-			"alertCaution":   "注意",
-		},
-	})
-	desktoplocales.Supply("de", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "Bearbeiten",
-			"window":                         "Fenster",
-			"about":                          "Über",
-			"hide":                           "Ausblenden",
-			"hideOthers":                     "Andere ausblenden",
-			"showAll":                        "Alle einblenden",
-			"quit":                           "Beenden",
-			"undo":                           "Widerrufen",
-			"redo":                           "Wiederholen",
-			"cut":                            "Ausschneiden",
-			"copy":                           "Kopieren",
-			"paste":                          "Einsetzen",
-			"delete":                         "Löschen",
-			"selectAll":                      "Alles auswählen",
-			"minimize":                       "Im Dock ablegen",
-			"zoom":                           "Zoomen",
-			"toggleFullScreen":               "Vollbild umschalten",
-			"enterFullScreen":                "Vollbild ein",
-			"exitFullScreen":                 "Vollbild aus",
-			"close":                          "Schließen",
-			"guideDragHint":                  "Ziehen",
-			"permissionAccessibility":        "Bedienungshilfen",
-			"permissionDeviceControl":        "Gerätesteuerung und Datenzugriff",
-			"permissionScreenRecording":      "Bildschirmaufnahme",
-			"permissionScreenAudioRecording": "Bildschirm- & Systemaudioaufnahme",
-			"permissionInputMonitoring":      "Eingabeüberwachung",
-			"permissionFullDiskAccess":       "Festplattenvollzugriff",
-			"permissionAppManagement":        "App-Verwaltung",
-			"permissionDeveloperTools":       "Entwicklerwerkzeuge",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "Medien & Apple Music",
-			"authSessionDone":                "Du kannst diese Seite schließen und zur App zurückkehren.",
-			"pasteAndMatchStyle":             "Einsetzen und Stil anpassen",
-			"startSpeaking":                  "Sprachausgabe starten",
-			"stopSpeaking":                   "Sprachausgabe stoppen",
-			"bringAllToFront":                "Alle nach vorne bringen",
-			"services":                       "Dienste",
-			"help":                           "Hilfe",
-			"roleLink":                       "Link",
-			"roleTab":                        "Tab",
-			"roleSearchBox":                  "Suchfeld",
-			"roleStatus":                     "Status",
-			"roleMenu":                       "Menü",
-			"roleMenuItem":                   "Menüpunkt",
-			"roleDialog":                     "Dialog",
-			"roleAlert":                      "Hinweis",
-			"roleTable":                      "Tabelle",
-			"roleGrid":                       "Raster",
-			"roleRow":                        "Zeile",
-			"roleColumnHeader":               "Spaltenkopf",
-			"roleCell":                       "Zelle",
-			"statePartiallyChecked":          "teilweise ausgewählt",
-			"stateExpanded":                  "aufgeklappt",
-			"stateCollapsed":                 "zugeklappt",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return "Über " + app
-		},
-		HideApp: func(app string) string {
-			return app + " ausblenden"
-		},
-		QuitApp: func(app string) string {
-			return app + " beenden"
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "Ziehe " + app + " in die Liste oben, um „" + permission + "“ zu erlauben."
-		},
-	})
-	desktoplocales.Supply("es", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "Edición",
-			"window":                         "Ventana",
-			"about":                          "Acerca de",
-			"hide":                           "Ocultar",
-			"hideOthers":                     "Ocultar otros",
-			"showAll":                        "Mostrar todo",
-			"quit":                           "Salir",
-			"undo":                           "Deshacer",
-			"redo":                           "Rehacer",
-			"cut":                            "Cortar",
-			"copy":                           "Copiar",
-			"paste":                          "Pegar",
-			"delete":                         "Eliminar",
-			"selectAll":                      "Seleccionar todo",
-			"minimize":                       "Minimizar",
-			"zoom":                           "Zoom",
-			"toggleFullScreen":               "Pantalla completa",
-			"enterFullScreen":                "Usar pantalla completa",
-			"exitFullScreen":                 "Salir de pantalla completa",
-			"close":                          "Cerrar",
-			"guideDragHint":                  "Arrastrar",
-			"permissionAccessibility":        "Accesibilidad",
-			"permissionDeviceControl":        "Control del dispositivo y acceso a datos",
-			"permissionScreenRecording":      "Grabación de pantalla",
-			"permissionScreenAudioRecording": "Grabación de pantalla y audio del sistema",
-			"permissionInputMonitoring":      "Monitorización de entrada",
-			"permissionFullDiskAccess":       "Acceso total al disco",
-			"permissionAppManagement":        "Gestión de apps",
-			"permissionDeveloperTools":       "Herramientas para desarrolladores",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "Contenido multimedia y Apple Music",
-			"authSessionDone":                "Puedes cerrar esta página y volver a la app.",
-			"pasteAndMatchStyle":             "Pegar con el mismo estilo",
-			"startSpeaking":                  "Iniciar locución",
-			"stopSpeaking":                   "Detener locución",
-			"bringAllToFront":                "Traer todo al frente",
-			"services":                       "Servicios",
-			"help":                           "Ayuda",
-			"roleLink":                       "enlace",
-			"roleTab":                        "pestaña",
-			"roleSearchBox":                  "cuadro de búsqueda",
-			"roleStatus":                     "estado",
-			"roleMenu":                       "menú",
-			"roleMenuItem":                   "elemento de menú",
-			"roleDialog":                     "cuadro de diálogo",
-			"roleAlert":                      "alerta",
-			"roleTable":                      "tabla",
-			"roleGrid":                       "cuadrícula",
-			"roleRow":                        "fila",
-			"roleColumnHeader":               "encabezado de columna",
-			"roleCell":                       "celda",
-			"statePartiallyChecked":          "parcialmente marcado",
-			"stateExpanded":                  "desplegado",
-			"stateCollapsed":                 "contraído",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return "Acerca de " + app
-		},
-		HideApp: func(app string) string {
-			return "Ocultar " + app
-		},
-		QuitApp: func(app string) string {
-			return "Salir de " + app
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "Arrastra " + app + " a la lista de arriba para permitir “" + permission + "”."
-		},
-	})
-	desktoplocales.Supply("fr", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "Édition",
-			"window":                         "Fenêtre",
-			"about":                          "À propos",
-			"hide":                           "Masquer",
-			"hideOthers":                     "Masquer les autres",
-			"showAll":                        "Tout afficher",
-			"quit":                           "Quitter",
-			"undo":                           "Annuler",
-			"redo":                           "Rétablir",
-			"cut":                            "Couper",
-			"copy":                           "Copier",
-			"paste":                          "Coller",
-			"delete":                         "Supprimer",
-			"selectAll":                      "Tout sélectionner",
-			"minimize":                       "Réduire",
-			"zoom":                           "Agrandir",
-			"toggleFullScreen":               "Mode plein écran",
-			"enterFullScreen":                "Activer le mode plein écran",
-			"exitFullScreen":                 "Quitter le mode plein écran",
-			"close":                          "Fermer",
-			"guideDragHint":                  "Glisser",
-			"permissionAccessibility":        "Accessibilité",
-			"permissionDeviceControl":        "Contrôle de l’appareil et accès aux données",
-			"permissionScreenRecording":      "Enregistrement de l’écran",
-			"permissionScreenAudioRecording": "Enregistrement de l’écran et audio système",
-			"permissionInputMonitoring":      "Surveillance de l’entrée",
-			"permissionFullDiskAccess":       "Accès complet au disque",
-			"permissionAppManagement":        "Gestion d’apps",
-			"permissionDeveloperTools":       "Outils de développement",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "Multimédia et Apple Music",
-			"authSessionDone":                "Vous pouvez fermer cette page et revenir à l’application.",
-			"pasteAndMatchStyle":             "Coller et adapter le style",
-			"startSpeaking":                  "Commencer la lecture",
-			"stopSpeaking":                   "Arrêter la lecture",
-			"bringAllToFront":                "Tout ramener au premier plan",
-			"services":                       "Services",
-			"help":                           "Aide",
-			"roleLink":                       "lien",
-			"roleTab":                        "onglet",
-			"roleSearchBox":                  "champ de recherche",
-			"roleStatus":                     "état",
-			"roleMenu":                       "menu",
-			"roleMenuItem":                   "élément de menu",
-			"roleDialog":                     "boîte de dialogue",
-			"roleAlert":                      "alerte",
-			"roleTable":                      "tableau",
-			"roleGrid":                       "grille",
-			"roleRow":                        "ligne",
-			"roleColumnHeader":               "en-tête de colonne",
-			"roleCell":                       "cellule",
-			"statePartiallyChecked":          "partiellement coché",
-			"stateExpanded":                  "développé",
-			"stateCollapsed":                 "réduit",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return "À propos de " + app
-		},
-		HideApp: func(app string) string {
-			return "Masquer " + app
-		},
-		QuitApp: func(app string) string {
-			return "Quitter " + app
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "Faites glisser " + app + " dans la liste ci-dessus pour autoriser « " + permission + " »."
-		},
-	})
-	desktoplocales.Supply("ja", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "編集",
-			"window":                         "ウインドウ",
-			"about":                          "について",
-			"hide":                           "非表示",
-			"hideOthers":                     "ほかを非表示",
-			"showAll":                        "すべてを表示",
-			"quit":                           "終了",
-			"undo":                           "取り消す",
-			"redo":                           "やり直す",
-			"cut":                            "カット",
-			"copy":                           "コピー",
-			"paste":                          "ペースト",
-			"delete":                         "削除",
-			"selectAll":                      "すべてを選択",
-			"minimize":                       "しまう",
-			"zoom":                           "拡大/縮小",
-			"toggleFullScreen":               "フルスクリーンを切り替え",
-			"enterFullScreen":                "フルスクリーンにする",
-			"exitFullScreen":                 "フルスクリーンを解除",
-			"close":                          "閉じる",
-			"guideDragHint":                  "ドラッグ",
-			"permissionAccessibility":        "アクセシビリティ",
-			"permissionDeviceControl":        "デバイス制御とデータアクセス",
-			"permissionScreenRecording":      "画面収録",
-			"permissionScreenAudioRecording": "画面収録とシステムオーディオ録音",
-			"permissionInputMonitoring":      "入力監視",
-			"permissionFullDiskAccess":       "フルディスクアクセス",
-			"permissionAppManagement":        "アプリ管理",
-			"permissionDeveloperTools":       "デベロッパツール",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "メディアと Apple Music",
-			"authSessionDone":                "このページを閉じてアプリに戻ることができます。",
-			"pasteAndMatchStyle":             "ペーストしてスタイルを合わせる",
-			"startSpeaking":                  "読み上げを開始",
-			"stopSpeaking":                   "読み上げを停止",
-			"bringAllToFront":                "すべてを手前に移動",
-			"services":                       "サービス",
-			"help":                           "ヘルプ",
-			"roleLink":                       "リンク",
-			"roleTab":                        "タブ",
-			"roleSearchBox":                  "検索フィールド",
-			"roleStatus":                     "ステータス",
-			"roleMenu":                       "メニュー",
-			"roleMenuItem":                   "メニュー項目",
-			"roleDialog":                     "ダイアログ",
-			"roleAlert":                      "警告",
-			"roleTable":                      "テーブル",
-			"roleGrid":                       "グリッド",
-			"roleRow":                        "行",
-			"roleColumnHeader":               "列ヘッダー",
-			"roleCell":                       "セル",
-			"statePartiallyChecked":          "一部選択",
-			"stateExpanded":                  "展開済み",
-			"stateCollapsed":                 "折りたたみ済み",
-			"spokenSeparator":                "、",
-		},
-		AboutApp: func(app string) string {
-			return app + " について"
-		},
-		HideApp: func(app string) string {
-			return app + " を非表示"
-		},
-		QuitApp: func(app string) string {
-			return app + " を終了"
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "「" + permission + "」を許可するには、" + app + " を上のリストにドラッグしてください。"
-		},
-	})
-	desktoplocales.Supply("ko", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "편집",
-			"window":                         "윈도우",
-			"about":                          "정보",
-			"hide":                           "가리기",
-			"hideOthers":                     "기타 가리기",
-			"showAll":                        "모두 보기",
-			"quit":                           "종료",
-			"undo":                           "실행 취소",
-			"redo":                           "실행 복귀",
-			"cut":                            "오려두기",
-			"copy":                           "복사하기",
-			"paste":                          "붙여넣기",
-			"delete":                         "삭제",
-			"selectAll":                      "전체 선택",
-			"minimize":                       "최소화",
-			"zoom":                           "확대/축소",
-			"toggleFullScreen":               "전체 화면 전환",
-			"enterFullScreen":                "전체 화면 시작",
-			"exitFullScreen":                 "전체 화면 종료",
-			"close":                          "닫기",
-			"guideDragHint":                  "드래그",
-			"permissionAccessibility":        "손쉬운 사용",
-			"permissionDeviceControl":        "기기 제어 및 데이터 접근",
-			"permissionScreenRecording":      "화면 기록",
-			"permissionScreenAudioRecording": "화면 및 시스템 오디오 녹음",
-			"permissionInputMonitoring":      "입력 모니터링",
-			"permissionFullDiskAccess":       "전체 디스크 접근 권한",
-			"permissionAppManagement":        "앱 관리",
-			"permissionDeveloperTools":       "개발자 도구",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "미디어 및 Apple Music",
-			"authSessionDone":                "이제 이 페이지를 닫고 앱으로 돌아갈 수 있습니다.",
-			"pasteAndMatchStyle":             "붙여넣고 스타일 일치시키기",
-			"startSpeaking":                  "말하기 시작",
-			"stopSpeaking":                   "말하기 중단",
-			"bringAllToFront":                "모두 앞으로 가져오기",
-			"services":                       "서비스",
-			"help":                           "도움말",
-			"roleLink":                       "링크",
-			"roleTab":                        "탭",
-			"roleSearchBox":                  "검색 상자",
-			"roleStatus":                     "상태",
-			"roleMenu":                       "메뉴",
-			"roleMenuItem":                   "메뉴 항목",
-			"roleDialog":                     "대화 상자",
-			"roleAlert":                      "알림",
-			"roleTable":                      "표",
-			"roleGrid":                       "그리드",
-			"roleRow":                        "행",
-			"roleColumnHeader":               "열 머리글",
-			"roleCell":                       "셀",
-			"statePartiallyChecked":          "부분 선택됨",
-			"stateExpanded":                  "펼쳐짐",
-			"stateCollapsed":                 "접힘",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return app + "에 관하여"
-		},
-		HideApp: func(app string) string {
-			return app + " 가리기"
-		},
-		QuitApp: func(app string) string {
-			return app + " 종료"
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "“" + permission + "”을(를) 허용하려면 " + app + "을(를) 위 목록으로 드래그하세요."
-		},
-	})
-	desktoplocales.Supply("pt-BR", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "Editar",
-			"window":                         "Janela",
-			"about":                          "Sobre",
-			"hide":                           "Ocultar",
-			"hideOthers":                     "Ocultar Outros",
-			"showAll":                        "Mostrar Tudo",
-			"quit":                           "Encerrar",
-			"undo":                           "Desfazer",
-			"redo":                           "Refazer",
-			"cut":                            "Cortar",
-			"copy":                           "Copiar",
-			"paste":                          "Colar",
-			"delete":                         "Apagar",
-			"selectAll":                      "Selecionar Tudo",
-			"minimize":                       "Minimizar",
-			"zoom":                           "Ampliar/Reduzir",
-			"toggleFullScreen":               "Tela Cheia",
-			"enterFullScreen":                "Entrar em Tela Cheia",
-			"exitFullScreen":                 "Sair da Tela Cheia",
-			"close":                          "Fechar",
-			"guideDragHint":                  "Arrastar",
-			"permissionAccessibility":        "Acessibilidade",
-			"permissionDeviceControl":        "Controle de Dispositivo e Acesso a Dados",
-			"permissionScreenRecording":      "Gravação de Tela",
-			"permissionScreenAudioRecording": "Gravação de Tela e Áudio do Sistema",
-			"permissionInputMonitoring":      "Monitoramento de Entrada",
-			"permissionFullDiskAccess":       "Acesso Total ao Disco",
-			"permissionAppManagement":        "Gerenciamento de Apps",
-			"permissionDeveloperTools":       "Ferramentas de Desenvolvedor",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "Mídia e Apple Music",
-			"authSessionDone":                "Você pode fechar esta página e voltar ao aplicativo.",
-			"pasteAndMatchStyle":             "Colar e Combinar Estilo",
-			"startSpeaking":                  "Iniciar Fala",
-			"stopSpeaking":                   "Parar Fala",
-			"bringAllToFront":                "Trazer Todas para a Frente",
-			"services":                       "Serviços",
-			"help":                           "Ajuda",
-			"roleLink":                       "link",
-			"roleTab":                        "aba",
-			"roleSearchBox":                  "campo de busca",
-			"roleStatus":                     "status",
-			"roleMenu":                       "menu",
-			"roleMenuItem":                   "item de menu",
-			"roleDialog":                     "caixa de diálogo",
-			"roleAlert":                      "alerta",
-			"roleTable":                      "tabela",
-			"roleGrid":                       "grade",
-			"roleRow":                        "linha",
-			"roleColumnHeader":               "cabeçalho de coluna",
-			"roleCell":                       "célula",
-			"statePartiallyChecked":          "parcialmente marcado",
-			"stateExpanded":                  "expandido",
-			"stateCollapsed":                 "recolhido",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return "Sobre " + app
-		},
-		HideApp: func(app string) string {
-			return "Ocultar " + app
-		},
-		QuitApp: func(app string) string {
-			return "Encerrar " + app
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "Arraste " + app + " para a lista acima para permitir “" + permission + "”."
-		},
-	})
-	desktoplocales.Supply("ru", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "Правка",
-			"window":                         "Окно",
-			"about":                          "О программе",
-			"hide":                           "Скрыть",
-			"hideOthers":                     "Скрыть остальные",
-			"showAll":                        "Показать все",
-			"quit":                           "Завершить",
-			"undo":                           "Отменить",
-			"redo":                           "Повторить",
-			"cut":                            "Вырезать",
-			"copy":                           "Скопировать",
-			"paste":                          "Вставить",
-			"delete":                         "Удалить",
-			"selectAll":                      "Выбрать все",
-			"minimize":                       "Свернуть",
-			"zoom":                           "Изменить масштаб",
-			"toggleFullScreen":               "Полноэкранный режим",
-			"enterFullScreen":                "Перейти в полноэкранный режим",
-			"exitFullScreen":                 "Выйти из полноэкранного режима",
-			"close":                          "Закрыть",
-			"guideDragHint":                  "Перетащить",
-			"permissionAccessibility":        "Универсальный доступ",
-			"permissionDeviceControl":        "Управление устройством и доступ к данным",
-			"permissionScreenRecording":      "Запись экрана",
-			"permissionScreenAudioRecording": "Запись экрана и системного аудио",
-			"permissionInputMonitoring":      "Мониторинг ввода",
-			"permissionFullDiskAccess":       "Доступ ко всему диску",
-			"permissionAppManagement":        "Управление приложениями",
-			"permissionDeveloperTools":       "Инструменты разработчика",
-			"permissionBluetooth":            "Bluetooth",
-			"permissionMediaLibrary":         "Медиатека и Apple Music",
-			"authSessionDone":                "Вы можете закрыть эту страницу и вернуться в приложение.",
-			"pasteAndMatchStyle":             "Вставить и согласовать стиль",
-			"startSpeaking":                  "Начать чтение",
-			"stopSpeaking":                   "Остановить чтение",
-			"bringAllToFront":                "Все окна — на передний план",
-			"services":                       "Службы",
-			"help":                           "Справка",
-			"roleLink":                       "ссылка",
-			"roleTab":                        "вкладка",
-			"roleSearchBox":                  "поле поиска",
-			"roleStatus":                     "статус",
-			"roleMenu":                       "меню",
-			"roleMenuItem":                   "пункт меню",
-			"roleDialog":                     "диалог",
-			"roleAlert":                      "оповещение",
-			"roleTable":                      "таблица",
-			"roleGrid":                       "сетка",
-			"roleRow":                        "строка",
-			"roleColumnHeader":               "заголовок столбца",
-			"roleCell":                       "ячейка",
-			"statePartiallyChecked":          "частично выбрано",
-			"stateExpanded":                  "развёрнуто",
-			"stateCollapsed":                 "свёрнуто",
-			"spokenSeparator":                ", ",
-		},
-		AboutApp: func(app string) string {
-			return "О " + app
-		},
-		HideApp: func(app string) string {
-			return "Скрыть " + app
-		},
-		QuitApp: func(app string) string {
-			return "Завершить " + app
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "Перетащите " + app + " в список выше, чтобы разрешить «" + permission + "»."
-		},
-	})
-	desktoplocales.Supply("zh-Hant", desktoplocales.Translation{
-		Texts: map[string]string{
-			"edit":                           "編輯",
-			"window":                         "視窗",
-			"about":                          "關於",
-			"hide":                           "隱藏",
-			"hideOthers":                     "隱藏其他",
-			"showAll":                        "全部顯示",
-			"quit":                           "結束",
-			"undo":                           "還原",
-			"redo":                           "重做",
-			"cut":                            "剪下",
-			"copy":                           "拷貝",
-			"paste":                          "貼上",
-			"delete":                         "刪除",
-			"selectAll":                      "全選",
-			"minimize":                       "縮到最小",
-			"zoom":                           "縮放",
-			"toggleFullScreen":               "切換全螢幕",
-			"enterFullScreen":                "進入全螢幕",
-			"exitFullScreen":                 "離開全螢幕",
-			"close":                          "關閉",
-			"guideDragHint":                  "拖移",
-			"permissionAccessibility":        "輔助使用",
-			"permissionDeviceControl":        "裝置控制與資料取用",
-			"permissionScreenRecording":      "螢幕錄製",
-			"permissionScreenAudioRecording": "螢幕與系統音訊錄製",
-			"permissionInputMonitoring":      "輸入監控",
-			"permissionFullDiskAccess":       "完全取用磁碟",
-			"permissionAppManagement":        "App 管理",
-			"permissionDeveloperTools":       "開發者工具",
-			"permissionBluetooth":            "藍牙",
-			"permissionMediaLibrary":         "媒體與 Apple Music",
-			"authSessionDone":                "現在可以關閉此頁面並返回應用程式。",
-			"pasteAndMatchStyle":             "貼上並符合樣式",
-			"startSpeaking":                  "開始朗讀",
-			"stopSpeaking":                   "停止朗讀",
-			"bringAllToFront":                "將此程式所有視窗移至最前",
-			"services":                       "服務",
-			"help":                           "輔助說明",
-			"roleLink":                       "連結",
-			"roleTab":                        "分頁",
-			"roleSearchBox":                  "搜尋欄位",
-			"roleStatus":                     "狀態",
-			"roleMenu":                       "選單",
-			"roleMenuItem":                   "選單項目",
-			"roleDialog":                     "對話框",
-			"roleAlert":                      "提示",
-			"roleTable":                      "表格",
-			"roleGrid":                       "格線",
-			"roleRow":                        "列",
-			"roleColumnHeader":               "欄標題",
-			"roleCell":                       "儲存格",
-			"statePartiallyChecked":          "部分勾選",
-			"stateExpanded":                  "已展開",
-			"stateCollapsed":                 "已收合",
-			"spokenSeparator":                "、",
-		},
-		AboutApp: func(app string) string {
-			return "關於 " + app
-		},
-		HideApp: func(app string) string {
-			return "隱藏 " + app
-		},
-		QuitApp: func(app string) string {
-			return "結束 " + app
-		},
-		GuideDrag: func(app string, permission string) string {
-			return "將 " + app + " 拖移至上方列表以允許「" + permission + "」。"
-		},
-	})
-	updaterlocales.Supply("de", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "Aktualisieren",
-			"later":              "Später",
-			"upToDate":           "Auf dem neuesten Stand",
-			"updateError":        "Update-Prüfung fehlgeschlagen",
-			"updateErrorMessage": "Beim Prüfen auf Updates ist ein Fehler aufgetreten. Versuche es später erneut.",
-			"installError":       "Update konnte nicht installiert werden",
-			"openPage":           "Seite öffnen",
-			"ok":                 "OK",
-		},
-		UpdateAvailable: func(app string) string {
-			return "Eine neue Version von " + app + " ist verfügbar"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " ist verfügbar. Du hast " + current + "."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " ist die neueste verfügbare Version."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return app + " " + version + " konnte nicht geladen oder installiert werden. Du kannst es stattdessen von der Website laden."
-		},
-	})
-	updaterlocales.Supply("es", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "Actualizar",
-			"later":              "Más tarde",
-			"upToDate":           "Estás al día",
-			"updateError":        "No se pueden buscar actualizaciones",
-			"updateErrorMessage": "Se produjo un error al buscar actualizaciones. Inténtalo más tarde.",
-			"installError":       "No se puede instalar la actualización",
-			"openPage":           "Abrir página",
-			"ok":                 "Aceptar",
-		},
-		UpdateAvailable: func(app string) string {
-			return "Hay una nueva versión de " + app + " disponible"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " está disponible. Tienes " + current + "."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " es la versión más reciente disponible."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return "No se pudo descargar o instalar " + app + " " + version + ". Puedes obtenerlo desde su página."
-		},
-	})
-	updaterlocales.Supply("fr", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "Mettre à jour",
-			"later":              "Plus tard",
-			"upToDate":           "Vous êtes à jour",
-			"updateError":        "Vérification impossible",
-			"updateErrorMessage": "Une erreur s’est produite lors de la recherche de mises à jour. Réessayez plus tard.",
-			"installError":       "Installation impossible",
-			"openPage":           "Ouvrir la page",
-			"ok":                 "OK",
-		},
-		UpdateAvailable: func(app string) string {
-			return "Une nouvelle version de " + app + " est disponible"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " est disponible. Vous disposez de " + current + "."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " est la version la plus récente."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return app + " " + version + " n’a pas pu être téléchargé ou installé. Vous pouvez l’obtenir depuis sa page."
-		},
-	})
-	updaterlocales.Supply("ja", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "アップデート",
-			"later":              "あとで",
-			"upToDate":           "最新バージョンです",
-			"updateError":        "アップデートを確認できません",
-			"updateErrorMessage": "アップデートの確認中にエラーが発生しました。あとでもう一度お試しください。",
-			"installError":       "アップデートをインストールできません",
-			"openPage":           "ページを開く",
-			"ok":                 "OK",
-		},
-		UpdateAvailable: func(app string) string {
-			return app + " の新しいバージョンが利用可能です"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " が利用可能です。現在のバージョンは " + current + " です。"
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " は最新のバージョンです。"
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return app + " " + version + " をダウンロードまたはインストールできませんでした。ページから直接入手できます。"
-		},
-	})
-	updaterlocales.Supply("ko", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "업데이트",
-			"later":              "나중에",
-			"upToDate":           "최신 버전입니다",
-			"updateError":        "업데이트를 확인할 수 없습니다",
-			"updateErrorMessage": "업데이트를 확인하는 중 문제가 발생했습니다. 나중에 다시 시도하세요.",
-			"installError":       "업데이트를 설치할 수 없습니다",
-			"openPage":           "페이지 열기",
-			"ok":                 "확인",
-		},
-		UpdateAvailable: func(app string) string {
-			return app + "의 새 버전을 사용할 수 있습니다"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " 버전을 사용할 수 있습니다. 현재 버전은 " + current + "입니다."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " 버전이 최신 버전입니다."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return app + " " + version + " 버전을 다운로드하거나 설치할 수 없습니다. 대신 해당 페이지에서 받을 수 있습니다."
-		},
-	})
-	updaterlocales.Supply("pt-BR", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "Atualizar",
-			"later":              "Mais tarde",
-			"upToDate":           "Você está atualizado",
-			"updateError":        "Não foi possível verificar atualizações",
-			"updateErrorMessage": "Algo deu errado ao verificar atualizações. Tente novamente mais tarde.",
-			"installError":       "Não foi possível instalar a atualização",
-			"openPage":           "Abrir página",
-			"ok":                 "OK",
-		},
-		UpdateAvailable: func(app string) string {
-			return "Uma nova versão do " + app + " está disponível"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " está disponível. Você tem " + current + "."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " é a versão mais recente disponível."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return "Não foi possível baixar ou instalar " + app + " " + version + ". Você pode obtê-lo na página do app."
-		},
-	})
-	updaterlocales.Supply("ru", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "Обновить",
-			"later":              "Позже",
-			"upToDate":           "Установлена последняя версия",
-			"updateError":        "Не удалось проверить обновления",
-			"updateErrorMessage": "При проверке обновлений произошла ошибка. Попробуйте позже.",
-			"installError":       "Не удалось установить обновление",
-			"openPage":           "Открыть страницу",
-			"ok":                 "ОК",
-		},
-		UpdateAvailable: func(app string) string {
-			return "Доступна новая версия " + app
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return "Доступна версия " + app + " " + version + ". У вас установлена " + current + "."
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " — самая новая доступная версия."
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return "Не удалось загрузить или установить " + app + " " + version + ". Вы можете скачать его со страницы приложения."
-		},
-	})
-	updaterlocales.Supply("zh-Hant", updaterlocales.Translation{
-		Texts: map[string]string{
-			"update":             "更新",
-			"later":              "稍後",
-			"upToDate":           "已是最新版本",
-			"updateError":        "無法檢查更新",
-			"updateErrorMessage": "檢查更新時發生錯誤，請稍後再試。",
-			"installError":       "無法安裝更新",
-			"openPage":           "開啟頁面",
-			"ok":                 "好",
-		},
-		UpdateAvailable: func(app string) string {
-			return app + " 有新版本可用"
-		},
-		UpdateAvailableMessage: func(app string, version string, current string) string {
-			return app + " " + version + " 現已推出，您目前的版本是 " + current + "。"
-		},
-		UpToDateMessage: func(app string, version string) string {
-			return app + " " + version + " 是目前最新的版本。"
-		},
-		InstallErrorMessage: func(app string, version string) string {
-			return app + " " + version + " 下載或安裝失敗，您可以改從其頁面取得。"
-		},
-	})
 }
 
 // Messages say the messages in one language, their times in the hour
@@ -1544,136 +45,124 @@ func For(cx *core.Scope) Messages {
 // its method, for the TSX declarations of the messages
 // (tsx.RegisterMessages).
 var Parameters = map[string][]string{
-	"TwoFactorEnterEmailCodeTo":           {"email"},
-	"TwoFactorOtherProvider":              {"number"},
-	"TwoFactorUnsupported":                {"methods"},
-	"TwoFactorEmailFailed":                {"reason"},
-	"TwoFactorEmailSentTo":                {"email"},
-	"NewDeviceEnterCodeTo":                {"email"},
-	"UnlockWith":                          {"method"},
-	"BiometricEnableReason":               {"method"},
-	"BiometricDisabled":                   {"method"},
-	"BiometricEnabled":                    {"method"},
-	"BiometricEnabledDetail":              {"method"},
-	"LogOutSecretsLeft":                   {"reason"},
-	"SyncedWhen":                          {"when"},
-	"MinutesAgo":                          {"count"},
-	"HoursAgo":                            {"count"},
-	"DaysAgo":                             {"count"},
-	"ShortDate":                           {"date"},
-	"ItemCount":                           {"count"},
-	"SearchIn":                            {"section"},
-	"SearchOnlyIn":                        {"section"},
-	"NothingInSectionMatches":             {"section", "query"},
-	"NothingMatches":                      {"query"},
-	"WebsiteNumbered":                     {"number"},
-	"RevealField":                         {"field"},
-	"CopyField":                           {"field"},
-	"PasswordHistory":                     {"count"},
-	"UsedUntil":                           {"date"},
-	"SecondsLeft":                         {"seconds"},
-	"UpdatedOn":                           {"date"},
-	"CreatedOn":                           {"date"},
-	"DeletedWhen":                         {"when"},
-	"Copied":                              {"field"},
-	"ClearsInConcealed":                   {"seconds"},
-	"ClearsIn":                            {"seconds"},
-	"RepromptPrompt":                      {"action"},
-	"RepromptBiometricReason":             {"action"},
-	"DeletePermanentlyMessage":            {"name"},
-	"EmptyTrashMessage":                   {"count"},
-	"TrashReadOnlyKept":                   {"count"},
-	"TrashChangedKept":                    {"count"},
-	"TrashPartlyDeleted":                  {"count"},
-	"TrashSomeNotDeleted":                 {"reason"},
-	"CloneName":                           {"name"},
-	"DeleteFolderMessage":                 {"name"},
-	"NewItemOfType":                       {"kind"},
-	"EditItemOfType":                      {"kind"},
-	"SshKeyGenerateFailed":                {"reason"},
-	"PasskeySiteCreated":                  {"site", "date"},
-	"PasskeyCreated":                      {"date"},
-	"DownloadFile":                        {"file"},
-	"DeleteFile":                          {"file"},
-	"DeleteAttachmentMessage":             {"file"},
-	"Bytes":                               {"count"},
-	"Kilobytes":                           {"size"},
-	"Megabytes":                           {"size"},
-	"Gigabytes":                           {"size"},
-	"Terabytes":                           {"size"},
-	"EntropyBits":                         {"bits"},
-	"OpenItem":                            {"name"},
-	"UsedInItems":                         {"count"},
-	"WeakShort":                           {"count"},
-	"CardExpired":                         {"expiry"},
-	"CardExpires":                         {"expiry"},
-	"DocumentExpired":                     {"expiry"},
-	"DocumentExpires":                     {"expiry"},
-	"BackupPasswordTooShort":              {"count"},
-	"BackupIncomplete":                    {"count"},
-	"BackupFileTooLarge":                  {"size"},
-	"ImportResult":                        {"created", "updated"},
-	"ImportSomeFailed":                    {"count", "reason"},
-	"ImportSkipped":                       {"count"},
-	"ImportSummary":                       {"file", "added", "changed", "identical"},
-	"ImportGroupChanged":                  {"count"},
-	"ImportGroupNew":                      {"count"},
-	"ImportGroupIdentical":                {"count"},
-	"ImportApply":                         {"create", "update", "skip"},
-	"SharedVaultOf":                       {"organization"},
-	"OrganizationCollections":             {"organization", "collections"},
-	"ShowIdentical":                       {"count"},
-	"HideIdentical":                       {"count"},
-	"ImportDiffers":                       {"fields", "destination"},
-	"ImportAlreadyIn":                     {"destination"},
-	"KdfArgon2id":                         {"memory", "iterations", "threads"},
-	"KdfPBKDF2":                           {"iterations"},
-	"LastSyncAt":                          {"date"},
-	"AfterMinutes":                        {"count"},
-	"AfterHours":                          {"count"},
-	"AfterSeconds":                        {"count"},
-	"AppVersion":                          {"version"},
-	"DevelopmentVersion":                  {"version"},
-	"SshAgentUnavailable":                 {"reason"},
-	"CommandLineToolInstalled":            {"path"},
-	"CommandLineToolHomebrew":             {"path"},
-	"CommandLineToolBroken":               {"path"},
-	"CommandLineToolOtherCopy":            {"path"},
-	"CommandLineToolForeign":              {"path"},
-	"CommandLineToolShadowed":             {"path"},
-	"CommandLineToolOtherOnPath":          {"path"},
-	"BiometricAppGated":                   {"method"},
-	"PromptAutomaticallyDetail":           {"method"},
-	"ErrorServer":                         {"status", "detail"},
-	"ErrorWithDetail":                     {"detail"},
-	"DuplicateGroup":                      {"site", "username", "count"},
-	"DuplicateGroupNoUsername":            {"site", "count"},
-	"ItemsSelected":                       {"count"},
-	"BulkTrashTitle":                      {"count"},
-	"BulkDeleteTitle":                     {"count"},
-	"BulkMoveTitle":                       {"count"},
-	"BulkAlreadyInFolder":                 {"count"},
-	"BulkSkipped":                         {"count"},
-	"BulkItemFailed":                      {"name", "reason"},
-	"BulkDeleteKept":                      {"count"},
-	"BulkNotDone":                         {"count", "details"},
-	"BulkTrashedCount":                    {"count"},
-	"BulkRestoredCount":                   {"count"},
-	"BulkArchivedCount":                   {"count"},
-	"BulkUnarchivedCount":                 {"count"},
-	"BulkDeletedCount":                    {"count"},
-	"BulkMovedCount":                      {"count"},
-	"BulkMoveMaybePartial":                {"reason"},
-	"MergeDuplicatesMessage":              {"name", "count"},
-	"MergeDuplicatesAttachmentsNotCopied": {"count"},
-	"MergeDuplicatesAddsWebsites":         {"count"},
-	"MergeDuplicatesAddsFields":           {"count"},
-	"MergeDuplicatesDone":                 {"count"},
-	"MergeDuplicatesPartial":              {"count"},
-	"StaleSince":                          {"year"},
-	"SwitchHTTPSMessage":                  {"name", "new_", "old"},
-	"TrashExpiringSoon":                   {"count"},
-	"WeakPasswordDetail":                  {"reason"},
+	"TwoFactorEnterEmailCodeTo":  {"email"},
+	"TwoFactorOtherProvider":     {"number"},
+	"TwoFactorUnsupported":       {"methods"},
+	"TwoFactorEmailFailed":       {"reason"},
+	"TwoFactorEmailSentTo":       {"email"},
+	"NewDeviceEnterCodeTo":       {"email"},
+	"UnlockWith":                 {"method"},
+	"BiometricEnableReason":      {"method"},
+	"BiometricDisabled":          {"method"},
+	"BiometricEnabled":           {"method"},
+	"BiometricEnabledDetail":     {"method"},
+	"LogOutSecretsLeft":          {"reason"},
+	"SyncedWhen":                 {"when"},
+	"MinutesAgo":                 {"count"},
+	"HoursAgo":                   {"count"},
+	"DaysAgo":                    {"count"},
+	"ShortDate":                  {"date"},
+	"ItemCount":                  {"count"},
+	"SearchIn":                   {"section"},
+	"SearchOnlyIn":               {"section"},
+	"NothingInSectionMatches":    {"section", "query"},
+	"NothingMatches":             {"query"},
+	"WebsiteNumbered":            {"number"},
+	"RevealField":                {"field"},
+	"CopyField":                  {"field"},
+	"PasswordHistory":            {"count"},
+	"UsedUntil":                  {"date"},
+	"SecondsLeft":                {"seconds"},
+	"UpdatedOn":                  {"date"},
+	"CreatedOn":                  {"date"},
+	"DeletedWhen":                {"when"},
+	"Copied":                     {"field"},
+	"ClearsInConcealed":          {"seconds"},
+	"ClearsIn":                   {"seconds"},
+	"RepromptPrompt":             {"action"},
+	"RepromptBiometricReason":    {"action"},
+	"DeletePermanentlyMessage":   {"name"},
+	"EmptyTrashMessage":          {"count"},
+	"TrashReadOnlyKept":          {"count"},
+	"TrashChangedKept":           {"count"},
+	"TrashPartlyDeleted":         {"count"},
+	"TrashSomeNotDeleted":        {"reason"},
+	"CloneName":                  {"name"},
+	"DeleteFolderMessage":        {"name"},
+	"NewItemOfType":              {"kind"},
+	"EditItemOfType":             {"kind"},
+	"SshKeyGenerateFailed":       {"reason"},
+	"PasskeySiteCreated":         {"site", "date"},
+	"PasskeyCreated":             {"date"},
+	"DownloadFile":               {"file"},
+	"DeleteFile":                 {"file"},
+	"DeleteAttachmentMessage":    {"file"},
+	"Bytes":                      {"count"},
+	"Kilobytes":                  {"size"},
+	"Megabytes":                  {"size"},
+	"Gigabytes":                  {"size"},
+	"Terabytes":                  {"size"},
+	"EntropyBits":                {"bits"},
+	"OpenItem":                   {"name"},
+	"UsedInItems":                {"count"},
+	"WeakShort":                  {"count"},
+	"CardExpired":                {"expiry"},
+	"CardExpires":                {"expiry"},
+	"BackupPasswordTooShort":     {"count"},
+	"BackupIncomplete":           {"count"},
+	"BackupFileTooLarge":         {"size"},
+	"ImportResult":               {"created", "updated"},
+	"ImportSomeFailed":           {"count", "reason"},
+	"ImportSkipped":              {"count"},
+	"ImportSummary":              {"file", "added", "changed", "identical"},
+	"ImportGroupChanged":         {"count"},
+	"ImportGroupNew":             {"count"},
+	"ImportGroupIdentical":       {"count"},
+	"ImportApply":                {"create", "update", "skip"},
+	"SharedVaultOf":              {"organization"},
+	"OrganizationCollections":    {"organization", "collections"},
+	"ShowIdentical":              {"count"},
+	"HideIdentical":              {"count"},
+	"ImportDiffers":              {"fields", "destination"},
+	"ImportAlreadyIn":            {"destination"},
+	"KdfArgon2id":                {"memory", "iterations", "threads"},
+	"KdfPBKDF2":                  {"iterations"},
+	"LastSyncAt":                 {"date"},
+	"AfterMinutes":               {"count"},
+	"AfterHours":                 {"count"},
+	"AfterSeconds":               {"count"},
+	"AppVersion":                 {"version"},
+	"DevelopmentVersion":         {"version"},
+	"SshAgentUnavailable":        {"reason"},
+	"CommandLineToolInstalled":   {"path"},
+	"CommandLineToolHomebrew":    {"path"},
+	"CommandLineToolBroken":      {"path"},
+	"CommandLineToolOtherCopy":   {"path"},
+	"CommandLineToolForeign":     {"path"},
+	"CommandLineToolShadowed":    {"path"},
+	"CommandLineToolOtherOnPath": {"path"},
+	"BiometricAppGated":          {"method"},
+	"PromptAutomaticallyDetail":  {"method"},
+	"ErrorServer":                {"status", "detail"},
+	"ErrorWithDetail":            {"detail"},
+	"DuplicateGroup":             {"site", "username", "count"},
+	"DuplicateGroupNoUsername":   {"site", "count"},
+	"ItemsSelected":              {"count"},
+	"BulkTrashTitle":             {"count"},
+	"BulkDeleteTitle":            {"count"},
+	"BulkMoveTitle":              {"count"},
+	"BulkAlreadyInFolder":        {"count"},
+	"BulkSkipped":                {"count"},
+	"BulkItemFailed":             {"name", "reason"},
+	"BulkDeleteKept":             {"count"},
+	"BulkNotDone":                {"count", "details"},
+	"BulkTrashedCount":           {"count"},
+	"BulkRestoredCount":          {"count"},
+	"BulkArchivedCount":          {"count"},
+	"BulkUnarchivedCount":        {"count"},
+	"BulkDeletedCount":           {"count"},
+	"BulkMovedCount":             {"count"},
+	"BulkMoveMaybePartial":       {"reason"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -1681,137 +170,125 @@ var Parameters = map[string][]string{
 // of the others; a key or a field left out leaves the message to the
 // catalog.
 type Translation struct {
-	Texts                               map[string]string
-	TwoFactorEnterEmailCodeTo           func(email string) string
-	TwoFactorOtherProvider              func(number int) string
-	TwoFactorUnsupported                func(methods string) string
-	TwoFactorEmailFailed                func(reason string) string
-	TwoFactorEmailSentTo                func(email string) string
-	NewDeviceEnterCodeTo                func(email string) string
-	UnlockWith                          func(method string) string
-	BiometricEnableReason               func(method string) string
-	BiometricDisabled                   func(method string) string
-	BiometricEnabled                    func(method string) string
-	BiometricEnabledDetail              func(method string) string
-	LogOutSecretsLeft                   func(reason string) string
-	SyncedWhen                          func(when string) string
-	MinutesAgo                          func(count int) string
-	HoursAgo                            func(count int) string
-	DaysAgo                             func(count int) string
-	ShortDate                           func(hc string, date time.Time) string
-	ItemCount                           func(count int) string
-	SearchIn                            func(section string) string
-	SearchOnlyIn                        func(section string) string
-	NothingInSectionMatches             func(section string, query string) string
-	NothingMatches                      func(query string) string
-	WebsiteNumbered                     func(number int) string
-	RevealField                         func(field string) string
-	CopyField                           func(field string) string
-	PasswordHistory                     func(count int) string
-	UsedUntil                           func(hc string, date time.Time) string
-	SecondsLeft                         func(seconds int) string
-	UpdatedOn                           func(hc string, date time.Time) string
-	CreatedOn                           func(hc string, date time.Time) string
-	DeletedWhen                         func(when string) string
-	Copied                              func(field string) string
-	ClearsInConcealed                   func(seconds int) string
-	ClearsIn                            func(seconds int) string
-	RepromptPrompt                      func(action string) string
-	RepromptBiometricReason             func(action string) string
-	DeletePermanentlyMessage            func(name string) string
-	EmptyTrashMessage                   func(count int) string
-	TrashReadOnlyKept                   func(count int) string
-	TrashChangedKept                    func(count int) string
-	TrashPartlyDeleted                  func(count int) string
-	TrashSomeNotDeleted                 func(reason string) string
-	CloneName                           func(name string) string
-	DeleteFolderMessage                 func(name string) string
-	NewItemOfType                       func(kind string) string
-	EditItemOfType                      func(kind string) string
-	SshKeyGenerateFailed                func(reason string) string
-	PasskeySiteCreated                  func(hc string, site string, date time.Time) string
-	PasskeyCreated                      func(hc string, date time.Time) string
-	DownloadFile                        func(file string) string
-	DeleteFile                          func(file string) string
-	DeleteAttachmentMessage             func(file string) string
-	Bytes                               func(count int) string
-	Kilobytes                           func(size float64) string
-	Megabytes                           func(size float64) string
-	Gigabytes                           func(size float64) string
-	Terabytes                           func(size float64) string
-	EntropyBits                         func(bits int) string
-	OpenItem                            func(name string) string
-	UsedInItems                         func(count int) string
-	WeakShort                           func(count int) string
-	CardExpired                         func(expiry string) string
-	CardExpires                         func(expiry string) string
-	DocumentExpired                     func(expiry string) string
-	DocumentExpires                     func(expiry string) string
-	BackupPasswordTooShort              func(count int) string
-	BackupIncomplete                    func(count int) string
-	BackupFileTooLarge                  func(size int) string
-	ImportResult                        func(created int, updated int) string
-	ImportSomeFailed                    func(count int, reason string) string
-	ImportSkipped                       func(count int) string
-	ImportSummary                       func(file string, added int, changed int, identical int) string
-	ImportGroupChanged                  func(count int) string
-	ImportGroupNew                      func(count int) string
-	ImportGroupIdentical                func(count int) string
-	ImportApply                         func(create int, update int, skip int) string
-	SharedVaultOf                       func(organization string) string
-	OrganizationCollections             func(organization string, collections string) string
-	ShowIdentical                       func(count int) string
-	HideIdentical                       func(count int) string
-	ImportDiffers                       func(fields string, destination string) string
-	ImportAlreadyIn                     func(destination string) string
-	KdfArgon2id                         func(memory int, iterations int, threads int) string
-	KdfPBKDF2                           func(iterations int) string
-	LastSyncAt                          func(hc string, date time.Time) string
-	AfterMinutes                        func(count int) string
-	AfterHours                          func(count int) string
-	AfterSeconds                        func(count int) string
-	AppVersion                          func(version string) string
-	DevelopmentVersion                  func(version string) string
-	SshAgentUnavailable                 func(reason string) string
-	CommandLineToolInstalled            func(path string) string
-	CommandLineToolHomebrew             func(path string) string
-	CommandLineToolBroken               func(path string) string
-	CommandLineToolOtherCopy            func(path string) string
-	CommandLineToolForeign              func(path string) string
-	CommandLineToolShadowed             func(path string) string
-	CommandLineToolOtherOnPath          func(path string) string
-	BiometricAppGated                   func(method string) string
-	PromptAutomaticallyDetail           func(method string) string
-	ErrorServer                         func(status string, detail string) string
-	ErrorWithDetail                     func(detail string) string
-	DuplicateGroup                      func(site string, username string, count int) string
-	DuplicateGroupNoUsername            func(site string, count int) string
-	ItemsSelected                       func(count int) string
-	BulkTrashTitle                      func(count int) string
-	BulkDeleteTitle                     func(count int) string
-	BulkMoveTitle                       func(count int) string
-	BulkAlreadyInFolder                 func(count int) string
-	BulkSkipped                         func(count int) string
-	BulkItemFailed                      func(name string, reason string) string
-	BulkDeleteKept                      func(count int) string
-	BulkNotDone                         func(count int, details string) string
-	BulkTrashedCount                    func(count int) string
-	BulkRestoredCount                   func(count int) string
-	BulkArchivedCount                   func(count int) string
-	BulkUnarchivedCount                 func(count int) string
-	BulkDeletedCount                    func(count int) string
-	BulkMovedCount                      func(count int) string
-	BulkMoveMaybePartial                func(reason string) string
-	MergeDuplicatesMessage              func(name string, count int) string
-	MergeDuplicatesAttachmentsNotCopied func(count int) string
-	MergeDuplicatesAddsWebsites         func(count int) string
-	MergeDuplicatesAddsFields           func(count int) string
-	MergeDuplicatesDone                 func(count int) string
-	MergeDuplicatesPartial              func(count int) string
-	StaleSince                          func(year string) string
-	SwitchHTTPSMessage                  func(name string, new_ string, old string) string
-	TrashExpiringSoon                   func(count int) string
-	WeakPasswordDetail                  func(reason string) string
+	Texts                      map[string]string
+	TwoFactorEnterEmailCodeTo  func(email string) string
+	TwoFactorOtherProvider     func(number int) string
+	TwoFactorUnsupported       func(methods string) string
+	TwoFactorEmailFailed       func(reason string) string
+	TwoFactorEmailSentTo       func(email string) string
+	NewDeviceEnterCodeTo       func(email string) string
+	UnlockWith                 func(method string) string
+	BiometricEnableReason      func(method string) string
+	BiometricDisabled          func(method string) string
+	BiometricEnabled           func(method string) string
+	BiometricEnabledDetail     func(method string) string
+	LogOutSecretsLeft          func(reason string) string
+	SyncedWhen                 func(when string) string
+	MinutesAgo                 func(count int) string
+	HoursAgo                   func(count int) string
+	DaysAgo                    func(count int) string
+	ShortDate                  func(hc string, date time.Time) string
+	ItemCount                  func(count int) string
+	SearchIn                   func(section string) string
+	SearchOnlyIn               func(section string) string
+	NothingInSectionMatches    func(section string, query string) string
+	NothingMatches             func(query string) string
+	WebsiteNumbered            func(number int) string
+	RevealField                func(field string) string
+	CopyField                  func(field string) string
+	PasswordHistory            func(count int) string
+	UsedUntil                  func(hc string, date time.Time) string
+	SecondsLeft                func(seconds int) string
+	UpdatedOn                  func(hc string, date time.Time) string
+	CreatedOn                  func(hc string, date time.Time) string
+	DeletedWhen                func(when string) string
+	Copied                     func(field string) string
+	ClearsInConcealed          func(seconds int) string
+	ClearsIn                   func(seconds int) string
+	RepromptPrompt             func(action string) string
+	RepromptBiometricReason    func(action string) string
+	DeletePermanentlyMessage   func(name string) string
+	EmptyTrashMessage          func(count int) string
+	TrashReadOnlyKept          func(count int) string
+	TrashChangedKept           func(count int) string
+	TrashPartlyDeleted         func(count int) string
+	TrashSomeNotDeleted        func(reason string) string
+	CloneName                  func(name string) string
+	DeleteFolderMessage        func(name string) string
+	NewItemOfType              func(kind string) string
+	EditItemOfType             func(kind string) string
+	SshKeyGenerateFailed       func(reason string) string
+	PasskeySiteCreated         func(hc string, site string, date time.Time) string
+	PasskeyCreated             func(hc string, date time.Time) string
+	DownloadFile               func(file string) string
+	DeleteFile                 func(file string) string
+	DeleteAttachmentMessage    func(file string) string
+	Bytes                      func(count int) string
+	Kilobytes                  func(size float64) string
+	Megabytes                  func(size float64) string
+	Gigabytes                  func(size float64) string
+	Terabytes                  func(size float64) string
+	EntropyBits                func(bits int) string
+	OpenItem                   func(name string) string
+	UsedInItems                func(count int) string
+	WeakShort                  func(count int) string
+	CardExpired                func(expiry string) string
+	CardExpires                func(expiry string) string
+	BackupPasswordTooShort     func(count int) string
+	BackupIncomplete           func(count int) string
+	BackupFileTooLarge         func(size int) string
+	ImportResult               func(created int, updated int) string
+	ImportSomeFailed           func(count int, reason string) string
+	ImportSkipped              func(count int) string
+	ImportSummary              func(file string, added int, changed int, identical int) string
+	ImportGroupChanged         func(count int) string
+	ImportGroupNew             func(count int) string
+	ImportGroupIdentical       func(count int) string
+	ImportApply                func(create int, update int, skip int) string
+	SharedVaultOf              func(organization string) string
+	OrganizationCollections    func(organization string, collections string) string
+	ShowIdentical              func(count int) string
+	HideIdentical              func(count int) string
+	ImportDiffers              func(fields string, destination string) string
+	ImportAlreadyIn            func(destination string) string
+	KdfArgon2id                func(memory int, iterations int, threads int) string
+	KdfPBKDF2                  func(iterations int) string
+	LastSyncAt                 func(hc string, date time.Time) string
+	AfterMinutes               func(count int) string
+	AfterHours                 func(count int) string
+	AfterSeconds               func(count int) string
+	AppVersion                 func(version string) string
+	DevelopmentVersion         func(version string) string
+	SshAgentUnavailable        func(reason string) string
+	CommandLineToolInstalled   func(path string) string
+	CommandLineToolHomebrew    func(path string) string
+	CommandLineToolBroken      func(path string) string
+	CommandLineToolOtherCopy   func(path string) string
+	CommandLineToolForeign     func(path string) string
+	CommandLineToolShadowed    func(path string) string
+	CommandLineToolOtherOnPath func(path string) string
+	BiometricAppGated          func(method string) string
+	PromptAutomaticallyDetail  func(method string) string
+	ErrorServer                func(status string, detail string) string
+	ErrorWithDetail            func(detail string) string
+	DuplicateGroup             func(site string, username string, count int) string
+	DuplicateGroupNoUsername   func(site string, count int) string
+	ItemsSelected              func(count int) string
+	BulkTrashTitle             func(count int) string
+	BulkDeleteTitle            func(count int) string
+	BulkMoveTitle              func(count int) string
+	BulkAlreadyInFolder        func(count int) string
+	BulkSkipped                func(count int) string
+	BulkItemFailed             func(name string, reason string) string
+	BulkDeleteKept             func(count int) string
+	BulkNotDone                func(count int, details string) string
+	BulkTrashedCount           func(count int) string
+	BulkRestoredCount          func(count int) string
+	BulkArchivedCount          func(count int) string
+	BulkUnarchivedCount        func(count int) string
+	BulkDeletedCount           func(count int) string
+	BulkMovedCount             func(count int) string
+	BulkMoveMaybePartial       func(reason string) string
 }
 
 var supplied = map[string]Translation{}
@@ -1833,7 +310,6 @@ const (
 	textVerify
 	textCopy
 	textUndo
-	textRetry
 	textNever
 	textNotAvailable
 	textTypeLogin
@@ -1841,18 +317,12 @@ const (
 	textTypeCard
 	textTypeIdentity
 	textTypeSSHKey
-	textTypeBankAccount
-	textTypeDriversLicense
-	textTypePassport
 	textTypeItem
 	textTypeLogins
 	textTypeCards
 	textTypeIdentities
 	textTypeSecureNotes
 	textTypeSSHKeys
-	textTypeBankAccounts
-	textTypeDriversLicenses
-	textTypePassports
 	textSignInTitle
 	textSignInSubtitle
 	textServerURL
@@ -2041,31 +511,6 @@ const (
 	textPassportNumber
 	textCopyPassportNumber
 	textLicenseNumber
-	textBankName
-	textNameOnAccount
-	textAccountType
-	textAccountNumber
-	textRoutingNumber
-	textBranchNumber
-	textPin
-	textSwiftCode
-	textIban
-	textBankContactPhone
-	textMiddleName
-	textDateOfBirth
-	textIssuingCountry
-	textIssuingState
-	textIssueDate
-	textExpirationDate
-	textIssuingAuthority
-	textLicenseClass
-	textSurname
-	textGivenName
-	textSex
-	textBirthPlace
-	textNationality
-	textPassportType
-	textNationalIdentificationNumber
 	textCopyLicenseNumber
 	textDocuments
 	textCustomFields
@@ -2259,7 +704,6 @@ const (
 	textHealthReused
 	textHealthWeak
 	textHealthExpiringCards
-	textHealthExpiringDocuments
 	textHealthUnsecured
 	textHealthFilterEmpty
 	textHealthAllClear
@@ -2490,42 +934,6 @@ const (
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
-	textMergeDuplicates
-	textMergeDuplicatesConfirm
-	textMergeDuplicatesTitle
-	textMergeDuplicatesKeptNewest
-	textMergeDuplicatesDifferentPassword
-	textMergeDuplicatesAddsPassword
-	textMergeDuplicatesPasskeyNotCopied
-	textMergeDuplicatesKeepHeading
-	textMergeDuplicatesPasswordHeading
-	textMergeDuplicatesKeeperKeeps
-	textMergeDuplicatesAddsNotes
-	textMergeDuplicatesPasswordStaysActive
-	textMergeDuplicatesPasswordToHistory
-	textMergeDuplicatesAddsAuthenticator
-	textMergeDuplicatesAuthenticatorToField
-	textMergeDuplicatesNothingAdded
-	textMergeDuplicatesNotCopiedHeading
-	textMergeDuplicatesReasonHidden
-	textMergeDuplicatesReasonUnavailable
-	textMergeDuplicatesReasonBusy
-	textMergeDuplicatesFailed
-	textMergedAuthenticatorKey
-	textHealthNoAuthenticator
-	textHealthIncomplete
-	textHealthStale
-	textWeaknessPersonal
-	textIncompleteNoPassword
-	textIncompleteNoWebsite
-	textIncompleteNoPasswordOrWebsite
-	textHealthNewPassword
-	textSwitchToHTTPS
-	textSwitchToHTTPSConfirm
-	textSwitchHTTPSTitle
-	textSwitchHTTPSDone
-	textExpiredCard
-	textExpiredDocument
 	numTexts
 )
 
@@ -2547,7 +955,6 @@ var keyOfText = [numTexts]string{
 	"verify",
 	"copy",
 	"undo",
-	"retry",
 	"never",
 	"notAvailable",
 	"typeLogin",
@@ -2555,18 +962,12 @@ var keyOfText = [numTexts]string{
 	"typeCard",
 	"typeIdentity",
 	"typeSSHKey",
-	"typeBankAccount",
-	"typeDriversLicense",
-	"typePassport",
 	"typeItem",
 	"typeLogins",
 	"typeCards",
 	"typeIdentities",
 	"typeSecureNotes",
 	"typeSSHKeys",
-	"typeBankAccounts",
-	"typeDriversLicenses",
-	"typePassports",
 	"signInTitle",
 	"signInSubtitle",
 	"serverURL",
@@ -2755,31 +1156,6 @@ var keyOfText = [numTexts]string{
 	"passportNumber",
 	"copyPassportNumber",
 	"licenseNumber",
-	"bankName",
-	"nameOnAccount",
-	"accountType",
-	"accountNumber",
-	"routingNumber",
-	"branchNumber",
-	"pin",
-	"swiftCode",
-	"iban",
-	"bankContactPhone",
-	"middleName",
-	"dateOfBirth",
-	"issuingCountry",
-	"issuingState",
-	"issueDate",
-	"expirationDate",
-	"issuingAuthority",
-	"licenseClass",
-	"surname",
-	"givenName",
-	"sex",
-	"birthPlace",
-	"nationality",
-	"passportType",
-	"nationalIdentificationNumber",
 	"copyLicenseNumber",
 	"documents",
 	"customFields",
@@ -2973,7 +1349,6 @@ var keyOfText = [numTexts]string{
 	"healthReused",
 	"healthWeak",
 	"healthExpiringCards",
-	"healthExpiringDocuments",
 	"healthUnsecured",
 	"healthFilterEmpty",
 	"healthAllClear",
@@ -3204,42 +1579,6 @@ var keyOfText = [numTexts]string{
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
-	"mergeDuplicates",
-	"mergeDuplicatesConfirm",
-	"mergeDuplicatesTitle",
-	"mergeDuplicatesKeptNewest",
-	"mergeDuplicatesDifferentPassword",
-	"mergeDuplicatesAddsPassword",
-	"mergeDuplicatesPasskeyNotCopied",
-	"mergeDuplicatesKeepHeading",
-	"mergeDuplicatesPasswordHeading",
-	"mergeDuplicatesKeeperKeeps",
-	"mergeDuplicatesAddsNotes",
-	"mergeDuplicatesPasswordStaysActive",
-	"mergeDuplicatesPasswordToHistory",
-	"mergeDuplicatesAddsAuthenticator",
-	"mergeDuplicatesAuthenticatorToField",
-	"mergeDuplicatesNothingAdded",
-	"mergeDuplicatesNotCopiedHeading",
-	"mergeDuplicatesReasonHidden",
-	"mergeDuplicatesReasonUnavailable",
-	"mergeDuplicatesReasonBusy",
-	"mergeDuplicatesFailed",
-	"mergedAuthenticatorKey",
-	"healthNoAuthenticator",
-	"healthIncomplete",
-	"healthStale",
-	"weaknessPersonal",
-	"incompleteNoPassword",
-	"incompleteNoWebsite",
-	"incompleteNoPasswordOrWebsite",
-	"healthNewPassword",
-	"switchToHTTPS",
-	"switchToHTTPSConfirm",
-	"switchHTTPSTitle",
-	"switchHTTPSDone",
-	"expiredCard",
-	"expiredDocument",
 }
 
 // textsEn are the messages without arguments in en.
@@ -3259,7 +1598,6 @@ var textsEn = i18n.NewTexts(""+
 	"Verify"+
 	"Copy"+
 	"Undo"+
-	"Retry"+
 	"Never"+
 	"—"+
 	"Login"+
@@ -3267,18 +1605,12 @@ var textsEn = i18n.NewTexts(""+
 	"Card"+
 	"Identity"+
 	"SSH Key"+
-	"Bank Account"+
-	"Driver’s License"+
-	"Passport"+
 	"Item"+
 	"Logins"+
 	"Cards"+
 	"Identities"+
 	"Secure Notes"+
 	"SSH Keys"+
-	"Bank Accounts"+
-	"Driver’s Licenses"+
-	"Passports"+
 	"Sign in to GoVault"+
 	"Connect to your Bitwarden or Vaultwarden server."+
 	"Server URL"+
@@ -3467,31 +1799,6 @@ var textsEn = i18n.NewTexts(""+
 	"Passport Number"+
 	"Copy passport number"+
 	"License Number"+
-	"Bank Name"+
-	"Name on Account"+
-	"Account Type"+
-	"Account Number"+
-	"Routing Number"+
-	"Branch Number"+
-	"PIN"+
-	"SWIFT Code"+
-	"IBAN"+
-	"Bank Contact Phone"+
-	"Middle"+
-	"Date of Birth"+
-	"Issuing Country"+
-	"Issuing State"+
-	"Issue Date"+
-	"Expiration Date"+
-	"Issuing Authority"+
-	"License Class"+
-	"Surname"+
-	"Given Name"+
-	"Sex"+
-	"Birth Place"+
-	"Nationality"+
-	"Passport Type"+
-	"National Identification Number"+
 	"Copy license number"+
 	"Documents"+
 	"Custom Fields"+
@@ -3685,7 +1992,6 @@ var textsEn = i18n.NewTexts(""+
 	"Reused"+
 	"Weak"+
 	"Expiring Cards"+
-	"Expiring Documents"+
 	"Unsecured HTTP"+
 	"No issues in this category."+
 	"All clear"+
@@ -3915,43 +2221,7 @@ var textsEn = i18n.NewTexts(""+
 	"Offline. Reconnect to change these items."+
 	"Vault items"+
 	"Duplicates"+
-	"The move did not finish"+
-	"Merge…"+
-	"Merge"+
-	"Merge duplicates into one?"+
-	"Kept · newest"+
-	"Different password → history"+
-	"Adds its password"+
-	"Passkey not copied"+
-	"Keep one item"+
-	"Password to keep"+
-	"The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it."+
-	"Adds its notes"+
-	"Its password stays active"+
-	"Its password goes to history"+
-	"Adds its authenticator key"+
-	"Its authenticator key goes to a hidden field"+
-	"Nothing new to add"+
-	"Not copied"+
-	"A password hidden by an organization cannot merge."+
-	"Merging is unavailable right now."+
-	"Merging in progress…"+
-	"Merge failed"+
-	"Merged authenticator key"+
-	"No authenticator key"+
-	"Incomplete logins"+
-	"Stale passwords"+
-	"Contains the username or website"+
-	"No password"+
-	"No website"+
-	"No password or website"+
-	"New password"+
-	"Switch to HTTPS…"+
-	"Switch to HTTPS"+
-	"Switch to HTTPS?"+
-	"Switched to HTTPS"+
-	"Expired card"+
-	"Expired document",
+	"The move did not finish",
 	[]uint16{
 		25,
 		15,
@@ -3969,25 +2239,18 @@ var textsEn = i18n.NewTexts(""+
 		4,
 		4,
 		5,
-		5,
 		3,
 		5,
 		11,
 		4,
 		8,
 		7,
-		12,
-		18,
-		8,
 		4,
 		6,
 		5,
 		10,
 		12,
 		8,
-		13,
-		19,
-		9,
 		18,
 		48,
 		10,
@@ -4176,31 +2439,6 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		20,
 		14,
-		9,
-		15,
-		12,
-		14,
-		14,
-		13,
-		3,
-		10,
-		4,
-		18,
-		6,
-		13,
-		15,
-		13,
-		10,
-		15,
-		17,
-		13,
-		7,
-		10,
-		3,
-		11,
-		11,
-		13,
-		30,
 		19,
 		9,
 		13,
@@ -4394,7 +2632,6 @@ var textsEn = i18n.NewTexts(""+
 		6,
 		4,
 		14,
-		18,
 		14,
 		27,
 		9,
@@ -4625,42 +2862,6 @@ var textsEn = i18n.NewTexts(""+
 		11,
 		10,
 		23,
-		8,
-		5,
-		26,
-		14,
-		30,
-		17,
-		18,
-		13,
-		16,
-		102,
-		14,
-		25,
-		28,
-		26,
-		44,
-		18,
-		10,
-		50,
-		33,
-		22,
-		12,
-		24,
-		20,
-		17,
-		15,
-		32,
-		11,
-		10,
-		22,
-		12,
-		18,
-		15,
-		16,
-		17,
-		12,
-		16,
 	})
 
 // textsDe are the messages without arguments in de.
@@ -4680,7 +2881,6 @@ var textsDe = i18n.NewTexts(""+
 	"Prüfen"+
 	"Kopieren"+
 	"Rückgängig"+
-	""+
 	"Nie"+
 	"—"+
 	"Zugangsdaten"+
@@ -4688,18 +2888,12 @@ var textsDe = i18n.NewTexts(""+
 	"Karte"+
 	"Identität"+
 	"SSH-Schlüssel"+
-	"Bankkonto"+
-	"Führerschein"+
-	"Reisepass"+
 	"Eintrag"+
 	"Zugangsdaten"+
 	"Karten"+
 	"Identitäten"+
 	"Sichere Notizen"+
 	"SSH-Schlüssel"+
-	"Bankkonten"+
-	"Führerscheine"+
-	"Reisepässe"+
 	"Bei GoVault anmelden"+
 	"Mit deinem Bitwarden- oder Vaultwarden-Server verbinden."+
 	"Server-URL"+
@@ -4888,31 +3082,6 @@ var textsDe = i18n.NewTexts(""+
 	"Reisepassnummer"+
 	"Reisepassnummer kopieren"+
 	"Führerscheinnummer"+
-	"Name der Bank"+
-	"Name auf dem Konto"+
-	"Kontotyp"+
-	"Kontonummer"+
-	"Bankleitzahl"+
-	"Filialnummer"+
-	"PIN"+
-	"SWIFT-Code"+
-	"IBAN"+
-	"Telefonnummer der Bank"+
-	"Zweiter Vorname"+
-	"Geburtsdatum"+
-	"Ausstellendes Land"+
-	"Ausstellender Bundesstaat"+
-	"Ausstellungsdatum"+
-	"Ablaufdatum"+
-	"Ausstellende Behörde"+
-	"Führerscheinklasse"+
-	"Nachname"+
-	"Vorname"+
-	"Geschlecht"+
-	"Geburtsort"+
-	"Staatsangehörigkeit"+
-	"Passart"+
-	"Nationale Identifikationsnummer"+
 	"Führerscheinnummer kopieren"+
 	"Dokumente"+
 	"Benutzerdefinierte Felder"+
@@ -5106,7 +3275,6 @@ var textsDe = i18n.NewTexts(""+
 	"Wiederverwendet"+
 	"Schwach"+
 	"Ablaufende Karten"+
-	"Ablaufende Dokumente"+
 	"Unsicheres HTTP"+
 	"Keine Probleme in dieser Kategorie."+
 	"Alles in Ordnung"+
@@ -5336,43 +3504,7 @@ var textsDe = i18n.NewTexts(""+
 	"Offline. Verbinde dich erneut, um diese Einträge zu ändern."+
 	"Tresoreinträge"+
 	"Duplikate"+
-	"Verschieben nicht abgeschlossen"+
-	"Zusammenführen…"+
-	"Zusammenführen"+
-	"Duplikate zu einem Eintrag zusammenführen?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"Zusammenführen fehlgeschlagen"+
-	"Zusammengeführter Authenticator-Schlüssel"+
-	"Kein Authenticator-Schlüssel"+
-	"Unvollständige Zugangsdaten"+
-	"Veraltete Passwörter"+
-	"Enthält den Nutzernamen oder die Website"+
-	"Kein Passwort"+
-	"Keine Website"+
-	"Kein Passwort und keine Website"+
-	"Neues Passwort"+
-	"Auf HTTPS umstellen…"+
-	"Auf HTTPS umstellen"+
-	"Auf HTTPS umstellen?"+
-	"Auf HTTPS umgestellt"+
-	"Abgelaufene Karte"+
-	"Abgelaufenes Dokument",
+	"Verschieben nicht abgeschlossen",
 	[]uint16{
 		42,
 		23,
@@ -5389,7 +3521,6 @@ var textsDe = i18n.NewTexts(""+
 		7,
 		8,
 		12,
-		0,
 		3,
 		3,
 		12,
@@ -5397,18 +3528,12 @@ var textsDe = i18n.NewTexts(""+
 		5,
 		10,
 		14,
-		9,
-		13,
-		9,
 		7,
 		12,
 		6,
 		12,
 		15,
 		14,
-		10,
-		14,
-		11,
 		20,
 		56,
 		10,
@@ -5597,31 +3722,6 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		24,
 		19,
-		13,
-		18,
-		8,
-		11,
-		12,
-		12,
-		3,
-		10,
-		4,
-		22,
-		15,
-		12,
-		18,
-		25,
-		17,
-		11,
-		21,
-		19,
-		8,
-		7,
-		10,
-		10,
-		20,
-		7,
-		31,
 		28,
 		9,
 		25,
@@ -5815,7 +3915,6 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		7,
 		17,
-		20,
 		15,
 		35,
 		16,
@@ -6046,42 +4145,6 @@ var textsDe = i18n.NewTexts(""+
 		15,
 		9,
 		31,
-		18,
-		15,
-		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		30,
-		43,
-		29,
-		28,
-		21,
-		41,
-		13,
-		13,
-		31,
-		14,
-		22,
-		19,
-		20,
-		20,
-		17,
-		21,
 	})
 
 // textsEs are the messages without arguments in es.
@@ -6101,7 +4164,6 @@ var textsEs = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Deshacer"+
-	""+
 	"Nunca"+
 	"—"+
 	"Entrada"+
@@ -6109,18 +4171,12 @@ var textsEs = i18n.NewTexts(""+
 	"Tarjeta"+
 	"Identidad"+
 	"Clave SSH"+
-	"Cuenta bancaria"+
-	"Licencia de conducir"+
-	"Pasaporte"+
 	"Elemento"+
 	"Entradas"+
 	"Tarjetas"+
 	"Identidades"+
 	"Notas seguras"+
 	"Claves SSH"+
-	"Cuentas bancarias"+
-	"Licencias de conducir"+
-	"Pasaportes"+
 	"Iniciar sesión en GoVault"+
 	"Conéctate a tu servidor Bitwarden o Vaultwarden."+
 	"URL del servidor"+
@@ -6309,31 +4365,6 @@ var textsEs = i18n.NewTexts(""+
 	"Nº de pasaporte"+
 	"Copiar nº de pasaporte"+
 	"Número de licencia"+
-	"Nombre del banco"+
-	"Nombre en la cuenta"+
-	"Tipo de cuenta"+
-	"Número de cuenta"+
-	"Número de ruta"+
-	"Número de sucursal"+
-	"PIN"+
-	"Código SWIFT"+
-	"IBAN"+
-	"Teléfono del banco"+
-	"Segundo nombre"+
-	"Fecha de nacimiento"+
-	"País emisor"+
-	"Estado emisor"+
-	"Fecha de emisión"+
-	"Fecha de vencimiento"+
-	"Autoridad emisora"+
-	"Clase de licencia"+
-	"Apellido"+
-	"Nombre"+
-	"Sexo"+
-	"Lugar de nacimiento"+
-	"Nacionalidad"+
-	"Tipo de pasaporte"+
-	"Número de identificación nacional"+
 	"Copiar número de licencia"+
 	"Documentos"+
 	"Campos personalizados"+
@@ -6527,7 +4558,6 @@ var textsEs = i18n.NewTexts(""+
 	"Reutilizadas"+
 	"Débiles"+
 	"Tarjetas por caducar"+
-	"Documentos por caducar"+
 	"HTTP inseguro"+
 	"No hay problemas en esta categoría."+
 	"Todo correcto"+
@@ -6757,43 +4787,7 @@ var textsEs = i18n.NewTexts(""+
 	"Sin conexión. Vuelve a conectarte para cambiar estos elementos."+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
-	"El traslado no finalizó"+
-	"Combinar…"+
-	"Combinar"+
-	"¿Combinar duplicados en uno solo?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"No se pudo combinar"+
-	"Clave de autenticación combinada"+
-	"Sin clave de autenticación"+
-	"Inicios de sesión incompletos"+
-	"Contraseñas antiguas"+
-	"Contiene el usuario o el sitio web"+
-	"Sin contraseña"+
-	"Sin sitio web"+
-	"Sin contraseña ni sitio web"+
-	"Nueva contraseña"+
-	"Cambiar a HTTPS…"+
-	"Cambiar a HTTPS"+
-	"¿Cambiar a HTTPS?"+
-	"Cambiado a HTTPS"+
-	"Tarjeta caducada"+
-	"Documento caducado",
+	"El traslado no finalizó",
 	[]uint16{
 		35,
 		12,
@@ -6810,7 +4804,6 @@ var textsEs = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
 		5,
 		3,
 		7,
@@ -6818,17 +4811,11 @@ var textsEs = i18n.NewTexts(""+
 		7,
 		9,
 		9,
-		15,
-		20,
-		9,
 		8,
 		8,
 		8,
 		11,
 		13,
-		10,
-		17,
-		21,
 		10,
 		26,
 		49,
@@ -7018,31 +5005,6 @@ var textsEs = i18n.NewTexts(""+
 		16,
 		23,
 		19,
-		16,
-		19,
-		14,
-		17,
-		15,
-		19,
-		3,
-		13,
-		4,
-		19,
-		14,
-		19,
-		12,
-		13,
-		17,
-		20,
-		17,
-		17,
-		8,
-		6,
-		4,
-		19,
-		12,
-		17,
-		35,
 		26,
 		10,
 		21,
@@ -7236,7 +5198,6 @@ var textsEs = i18n.NewTexts(""+
 		12,
 		8,
 		20,
-		22,
 		13,
 		36,
 		13,
@@ -7467,42 +5428,6 @@ var textsEs = i18n.NewTexts(""+
 		27,
 		10,
 		24,
-		11,
-		8,
-		34,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		19,
-		33,
-		27,
-		30,
-		21,
-		34,
-		15,
-		13,
-		28,
-		17,
-		18,
-		15,
-		18,
-		16,
-		16,
-		18,
 	})
 
 // textsFr are the messages without arguments in fr.
@@ -7522,7 +5447,6 @@ var textsFr = i18n.NewTexts(""+
 	"Vérifier"+
 	"Copier"+
 	"Annuler"+
-	""+
 	"Jamais"+
 	"—"+
 	"Identifiant"+
@@ -7530,18 +5454,12 @@ var textsFr = i18n.NewTexts(""+
 	"Carte"+
 	"Identité"+
 	"Clé SSH"+
-	"Compte bancaire"+
-	"Permis de conduire"+
-	"Passeport"+
 	"Élément"+
 	"Identifiants"+
 	"Cartes"+
 	"Identités"+
 	"Notes sécurisées"+
 	"Clés SSH"+
-	"Comptes bancaires"+
-	"Permis de conduire"+
-	"Passeports"+
 	"Se connecter à GoVault"+
 	"Connectez-vous à votre serveur Bitwarden ou Vaultwarden."+
 	"URL du serveur"+
@@ -7730,31 +5648,6 @@ var textsFr = i18n.NewTexts(""+
 	"Numéro de passeport"+
 	"Copier le numéro de passeport"+
 	"Numéro de permis"+
-	"Nom de la banque"+
-	"Nom sur le compte"+
-	"Type de compte"+
-	"Numéro de compte"+
-	"Code d’acheminement"+
-	"Numéro d’agence"+
-	"PIN"+
-	"Code SWIFT"+
-	"IBAN"+
-	"Téléphone de la banque"+
-	"Deuxième prénom"+
-	"Date de naissance"+
-	"Pays émetteur"+
-	"État émetteur"+
-	"Date de délivrance"+
-	"Date d’expiration"+
-	"Autorité émettrice"+
-	"Catégorie du permis"+
-	"Nom de famille"+
-	"Prénom"+
-	"Sexe"+
-	"Lieu de naissance"+
-	"Nationalité"+
-	"Type de passeport"+
-	"Numéro d’identification national"+
 	"Copier le numéro de permis"+
 	"Documents"+
 	"Champs personnalisés"+
@@ -7948,7 +5841,6 @@ var textsFr = i18n.NewTexts(""+
 	"Réutilisés"+
 	"Faibles"+
 	"Cartes expirant bientôt"+
-	"Documents expirant bientôt"+
 	"HTTP non sécurisé"+
 	"Aucun problème dans cette catégorie."+
 	"Tout est en ordre"+
@@ -8178,43 +6070,7 @@ var textsFr = i18n.NewTexts(""+
 	"Hors ligne. Reconnectez-vous pour modifier ces éléments."+
 	"Éléments du coffre"+
 	"Doublons"+
-	"Le déplacement ne s’est pas terminé"+
-	"Fusionner…"+
-	"Fusionner"+
-	"Fusionner les doublons en un seul ?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"Échec de la fusion"+
-	"Clé d’authentification fusionnée"+
-	"Aucune clé d’authentification"+
-	"Identifiants incomplets"+
-	"Mots de passe anciens"+
-	"Contient le nom d’utilisateur ou le site web"+
-	"Aucun mot de passe"+
-	"Aucun site web"+
-	"Ni mot de passe ni site web"+
-	"Nouveau mot de passe"+
-	"Passer en HTTPS…"+
-	"Passer en HTTPS"+
-	"Passer en HTTPS ?"+
-	"Passage en HTTPS effectué"+
-	"Carte expirée"+
-	"Document expiré",
+	"Le déplacement ne s’est pas terminé",
 	[]uint16{
 		41,
 		24,
@@ -8231,7 +6087,6 @@ var textsFr = i18n.NewTexts(""+
 		9,
 		6,
 		7,
-		0,
 		6,
 		3,
 		11,
@@ -8239,18 +6094,12 @@ var textsFr = i18n.NewTexts(""+
 		5,
 		9,
 		8,
-		15,
-		18,
-		9,
 		9,
 		12,
 		6,
 		10,
 		18,
 		9,
-		17,
-		18,
-		10,
 		23,
 		57,
 		14,
@@ -8439,31 +6288,6 @@ var textsFr = i18n.NewTexts(""+
 		20,
 		30,
 		17,
-		16,
-		17,
-		14,
-		17,
-		21,
-		18,
-		3,
-		10,
-		4,
-		24,
-		17,
-		17,
-		14,
-		15,
-		19,
-		19,
-		20,
-		20,
-		14,
-		7,
-		4,
-		17,
-		12,
-		17,
-		35,
 		27,
 		9,
 		21,
@@ -8657,7 +6481,6 @@ var textsFr = i18n.NewTexts(""+
 		12,
 		7,
 		24,
-		27,
 		19,
 		38,
 		17,
@@ -8888,42 +6711,6 @@ var textsFr = i18n.NewTexts(""+
 		20,
 		8,
 		39,
-		12,
-		9,
-		35,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		19,
-		36,
-		32,
-		23,
-		21,
-		46,
-		18,
-		14,
-		27,
-		20,
-		18,
-		15,
-		17,
-		26,
-		14,
-		16,
 	})
 
 // textsJa are the messages without arguments in ja.
@@ -8943,7 +6730,6 @@ var textsJa = i18n.NewTexts(""+
 	"確認"+
 	"コピー"+
 	"取り消す"+
-	""+
 	"しない"+
 	"—"+
 	"ログイン"+
@@ -8951,18 +6737,12 @@ var textsJa = i18n.NewTexts(""+
 	"カード"+
 	"ID"+
 	"SSH キー"+
-	"銀行口座"+
-	"運転免許証"+
-	"パスポート"+
 	"アイテム"+
 	"ログイン"+
 	"カード"+
 	"ID"+
 	"セキュアメモ"+
 	"SSH キー"+
-	"銀行口座"+
-	"運転免許証"+
-	"パスポート"+
 	"GoVault にログイン"+
 	"Bitwarden または Vaultwarden サーバーに接続します。"+
 	"サーバー URL"+
@@ -9151,31 +6931,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスポート番号"+
 	"パスポート番号をコピー"+
 	"免許証番号"+
-	"銀行名"+
-	"口座名義人"+
-	"口座種別"+
-	"口座番号"+
-	"ルーティング番号"+
-	"支店番号"+
-	"PIN"+
-	"SWIFTコード"+
-	"IBAN"+
-	"銀行の電話番号"+
-	"ミドルネーム"+
-	"生年月日"+
-	"発行国"+
-	"発行州"+
-	"発行日"+
-	"有効期限"+
-	"発行機関"+
-	"免許区分"+
-	"姓"+
-	"名"+
-	"性別"+
-	"出生地"+
-	"国籍"+
-	"パスポートの種類"+
-	"国民識別番号"+
 	"免許証番号をコピー"+
 	"身分証明書"+
 	"カスタムフィールド"+
@@ -9369,7 +7124,6 @@ var textsJa = i18n.NewTexts(""+
 	"使い回し"+
 	"弱いパスワード"+
 	"期限切れ間近のカード"+
-	"期限切れ間近の文書"+
 	"安全でない HTTP"+
 	"このカテゴリーに問題はありません。"+
 	"問題ありません"+
@@ -9599,43 +7353,7 @@ var textsJa = i18n.NewTexts(""+
 	"オフラインです。アイテムを変更するには再接続してください。"+
 	"保管庫のアイテム"+
 	"重複"+
-	"移動が完了しませんでした"+
-	"統合…"+
-	"統合"+
-	"重複を1つに統合しますか？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"統合に失敗しました"+
-	"統合された認証キー"+
-	"認証キーなし"+
-	"不完全なログイン"+
-	"古いパスワード"+
-	"ユーザー名またはウェブサイトを含む"+
-	"パスワードなし"+
-	"ウェブサイトなし"+
-	"パスワードもウェブサイトもなし"+
-	"新しいパスワード"+
-	"HTTPSに切り替え…"+
-	"HTTPSに切り替え"+
-	"HTTPSに切り替えますか？"+
-	"HTTPSに切り替えました"+
-	"期限切れのカード"+
-	"期限切れの文書",
+	"移動が完了しませんでした",
 	[]uint16{
 		57,
 		30,
@@ -9652,7 +7370,6 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		9,
 		12,
-		0,
 		9,
 		3,
 		12,
@@ -9661,17 +7378,11 @@ var textsJa = i18n.NewTexts(""+
 		2,
 		10,
 		12,
-		15,
-		15,
-		12,
 		12,
 		9,
 		2,
 		18,
 		10,
-		12,
-		15,
-		15,
 		23,
 		65,
 		16,
@@ -9860,31 +7571,6 @@ var textsJa = i18n.NewTexts(""+
 		21,
 		33,
 		15,
-		9,
-		15,
-		12,
-		12,
-		24,
-		12,
-		3,
-		14,
-		4,
-		21,
-		18,
-		12,
-		9,
-		9,
-		9,
-		12,
-		12,
-		12,
-		3,
-		3,
-		6,
-		9,
-		6,
-		24,
-		18,
 		27,
 		15,
 		27,
@@ -10078,7 +7764,6 @@ var textsJa = i18n.NewTexts(""+
 		12,
 		21,
 		30,
-		27,
 		20,
 		51,
 		21,
@@ -10309,42 +7994,6 @@ var textsJa = i18n.NewTexts(""+
 		24,
 		6,
 		36,
-		9,
-		6,
-		37,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		27,
-		27,
-		18,
-		24,
-		21,
-		51,
-		21,
-		24,
-		45,
-		24,
-		23,
-		20,
-		32,
-		29,
-		24,
-		21,
 	})
 
 // textsKo are the messages without arguments in ko.
@@ -10364,7 +8013,6 @@ var textsKo = i18n.NewTexts(""+
 	"확인"+
 	"복사"+
 	"실행 취소"+
-	""+
 	"안 함"+
 	"—"+
 	"로그인"+
@@ -10372,18 +8020,12 @@ var textsKo = i18n.NewTexts(""+
 	"카드"+
 	"신원"+
 	"SSH 키"+
-	"은행 계좌"+
-	"운전면허증"+
-	"여권"+
 	"항목"+
 	"로그인"+
 	"카드"+
 	"신원"+
 	"보안 메모"+
 	"SSH 키"+
-	"은행 계좌"+
-	"운전면허증"+
-	"여권"+
 	"GoVault 로그인"+
 	"Bitwarden 또는 Vaultwarden 서버에 연결합니다."+
 	"서버 URL"+
@@ -10572,31 +8214,6 @@ var textsKo = i18n.NewTexts(""+
 	"여권 번호"+
 	"여권 번호 복사"+
 	"면허 번호"+
-	"은행명"+
-	"계좌 명의자"+
-	"계좌 유형"+
-	"계좌 번호"+
-	"라우팅 번호"+
-	"지점 번호"+
-	"PIN"+
-	"SWIFT 코드"+
-	"IBAN"+
-	"은행 전화번호"+
-	"중간 이름"+
-	"생년월일"+
-	"발급 국가"+
-	"발급 주"+
-	"발급일"+
-	"만료일"+
-	"발급 기관"+
-	"면허 종류"+
-	"성"+
-	"이름"+
-	"성별"+
-	"출생지"+
-	"국적"+
-	"여권 유형"+
-	"국가 식별 번호"+
 	"면허 번호 복사"+
 	"신분증"+
 	"사용자 지정 필드"+
@@ -10790,7 +8407,6 @@ var textsKo = i18n.NewTexts(""+
 	"중복 사용"+
 	"취약한 비밀번호"+
 	"만료 예정 카드"+
-	"만료 예정 문서"+
 	"안전하지 않은 HTTP"+
 	"이 카테고리에 문제가 없습니다."+
 	"모두 안전함"+
@@ -11020,43 +8636,7 @@ var textsKo = i18n.NewTexts(""+
 	"오프라인 상태입니다. 항목을 변경하려면 다시 연결하세요."+
 	"보관함 항목"+
 	"중복"+
-	"이동이 완료되지 않음"+
-	"병합…"+
-	"병합"+
-	"중복 항목을 하나로 병합할까요?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"병합 실패"+
-	"병합된 인증기"+
-	"인증기 없음"+
-	"불완전한 로그인"+
-	"오래된 비밀번호"+
-	"사용자 이름 또는 웹사이트 포함"+
-	"비밀번호 없음"+
-	"웹사이트 없음"+
-	"비밀번호도 웹사이트도 없음"+
-	"새 비밀번호"+
-	"HTTPS로 전환…"+
-	"HTTPS로 전환"+
-	"HTTPS로 전환할까요?"+
-	"HTTPS로 전환했습니다"+
-	"만료된 카드"+
-	"만료된 문서",
+	"이동이 완료되지 않음",
 	[]uint16{
 		37,
 		16,
@@ -11073,7 +8653,6 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		13,
-		0,
 		7,
 		3,
 		9,
@@ -11081,18 +8660,12 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		7,
-		13,
-		15,
-		6,
 		6,
 		9,
 		6,
 		6,
 		13,
 		7,
-		13,
-		15,
-		6,
 		17,
 		55,
 		10,
@@ -11281,31 +8854,6 @@ var textsKo = i18n.NewTexts(""+
 		13,
 		20,
 		13,
-		9,
-		16,
-		13,
-		13,
-		16,
-		13,
-		3,
-		12,
-		4,
-		19,
-		13,
-		12,
-		13,
-		10,
-		9,
-		9,
-		13,
-		13,
-		3,
-		6,
-		6,
-		9,
-		6,
-		13,
-		20,
 		20,
 		9,
 		23,
@@ -11498,7 +9046,6 @@ var textsKo = i18n.NewTexts(""+
 		27,
 		13,
 		22,
-		20,
 		20,
 		24,
 		43,
@@ -11730,42 +9277,6 @@ var textsKo = i18n.NewTexts(""+
 		16,
 		6,
 		29,
-		9,
-		6,
-		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		13,
-		19,
-		16,
-		22,
-		22,
-		43,
-		19,
-		19,
-		38,
-		16,
-		18,
-		15,
-		25,
-		27,
-		16,
-		16,
 	})
 
 // textsPtBR are the messages without arguments in pt-BR.
@@ -11785,7 +9296,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Desfazer"+
-	""+
 	"Nunca"+
 	"—"+
 	"Credencial"+
@@ -11793,18 +9303,12 @@ var textsPtBR = i18n.NewTexts(""+
 	"Cartão"+
 	"Identidade"+
 	"Chave SSH"+
-	"Conta bancária"+
-	"Carteira de motorista"+
-	"Passaporte"+
 	"Item"+
 	"Credenciais"+
 	"Cartões"+
 	"Identidades"+
 	"Anotações seguras"+
 	"Chaves SSH"+
-	"Contas bancárias"+
-	"Carteiras de motorista"+
-	"Passaportes"+
 	"Entrar no GoVault"+
 	"Conecte-se ao seu servidor Bitwarden ou Vaultwarden."+
 	"URL do servidor"+
@@ -11993,31 +9497,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Número do passaporte"+
 	"Copiar número do passaporte"+
 	"Número da CNH"+
-	"Nome do banco"+
-	"Nome na conta"+
-	"Tipo de conta"+
-	"Número da conta"+
-	"Número de roteamento"+
-	"Número da agência"+
-	"PIN"+
-	"Código SWIFT"+
-	"IBAN"+
-	"Telefone do banco"+
-	"Nome do meio"+
-	"Data de nascimento"+
-	"País emissor"+
-	"Estado emissor"+
-	"Data de emissão"+
-	"Data de validade"+
-	"Autoridade emissora"+
-	"Categoria da carteira"+
-	"Sobrenome"+
-	"Nome"+
-	"Sexo"+
-	"Local de nascimento"+
-	"Nacionalidade"+
-	"Tipo de passaporte"+
-	"Número de identificação nacional"+
 	"Copiar número da CNH"+
 	"Documentos"+
 	"Campos personalizados"+
@@ -12211,7 +9690,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Reutilizadas"+
 	"Fracas"+
 	"Cartões vencendo"+
-	"Documentos vencendo"+
 	"HTTP inseguro"+
 	"Nenhum problema nesta categoria."+
 	"Tudo certo"+
@@ -12441,43 +9919,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Offline. Reconecte-se para alterar estes itens."+
 	"Itens do cofre"+
 	"Duplicados"+
-	"A movimentação não terminou"+
-	"Mesclar…"+
-	"Mesclar"+
-	"Mesclar duplicados em um só?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"A mesclagem falhou"+
-	"Chave de autenticação mesclada"+
-	"Sem chave de autenticação"+
-	"Logins incompletos"+
-	"Senhas antigas"+
-	"Contém o nome de usuário ou o site"+
-	"Sem senha"+
-	"Sem site"+
-	"Sem senha nem site"+
-	"Nova senha"+
-	"Mudar para HTTPS…"+
-	"Mudar para HTTPS"+
-	"Mudar para HTTPS?"+
-	"Mudança para HTTPS concluída"+
-	"Cartão expirado"+
-	"Documento expirado",
+	"A movimentação não terminou",
 	[]uint16{
 		37,
 		13,
@@ -12494,7 +9936,6 @@ var textsPtBR = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
 		5,
 		3,
 		10,
@@ -12502,18 +9943,12 @@ var textsPtBR = i18n.NewTexts(""+
 		7,
 		10,
 		9,
-		15,
-		21,
-		10,
 		4,
 		11,
 		8,
 		11,
 		19,
 		10,
-		17,
-		22,
-		11,
 		17,
 		52,
 		15,
@@ -12702,31 +10137,6 @@ var textsPtBR = i18n.NewTexts(""+
 		21,
 		28,
 		14,
-		13,
-		13,
-		13,
-		16,
-		21,
-		19,
-		3,
-		13,
-		4,
-		17,
-		12,
-		18,
-		13,
-		14,
-		16,
-		16,
-		19,
-		21,
-		9,
-		4,
-		4,
-		19,
-		13,
-		18,
-		35,
 		21,
 		10,
 		21,
@@ -12920,7 +10330,6 @@ var textsPtBR = i18n.NewTexts(""+
 		12,
 		6,
 		17,
-		19,
 		13,
 		32,
 		10,
@@ -13151,42 +10560,6 @@ var textsPtBR = i18n.NewTexts(""+
 		14,
 		10,
 		30,
-		10,
-		7,
-		29,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		18,
-		32,
-		27,
-		18,
-		14,
-		36,
-		9,
-		8,
-		18,
-		10,
-		19,
-		16,
-		17,
-		30,
-		16,
-		18,
 	})
 
 // textsRu are the messages without arguments in ru.
@@ -13206,7 +10579,6 @@ var textsRu = i18n.NewTexts(""+
 	"Подтвердить"+
 	"Копировать"+
 	"Отменить"+
-	""+
 	"Никогда"+
 	"—"+
 	"Логин"+
@@ -13214,18 +10586,12 @@ var textsRu = i18n.NewTexts(""+
 	"Карта"+
 	"Личные данные"+
 	"Ключ SSH"+
-	"Банковский счёт"+
-	"Водительское удостоверение"+
-	"Загранпаспорт"+
 	"Элемент"+
 	"Логины"+
 	"Карты"+
 	"Личные данные"+
 	"Заметки"+
 	"Ключи SSH"+
-	"Банковские счета"+
-	"Водительские удостоверения"+
-	"Загранпаспорта"+
 	"Вход в GoVault"+
 	"Подключитесь к серверу Bitwarden или Vaultwarden."+
 	"URL сервера"+
@@ -13414,31 +10780,6 @@ var textsRu = i18n.NewTexts(""+
 	"Номер паспорта"+
 	"Копировать номер паспорта"+
 	"Водительское удостоверение"+
-	"Название банка"+
-	"Имя на счёте"+
-	"Тип счёта"+
-	"Номер счёта"+
-	"Маршрутный номер"+
-	"Номер отделения"+
-	"PIN"+
-	"Код SWIFT"+
-	"IBAN"+
-	"Телефон банка"+
-	"Второе имя"+
-	"Дата рождения"+
-	"Страна выдачи"+
-	"Регион выдачи"+
-	"Дата выдачи"+
-	"Срок действия"+
-	"Орган, выдавший документ"+
-	"Категория прав"+
-	"Фамилия"+
-	"Имя"+
-	"Пол"+
-	"Место рождения"+
-	"Гражданство"+
-	"Тип паспорта"+
-	"Национальный идентификационный номер"+
 	"Копировать номер прав"+
 	"Документы"+
 	"Пользовательские поля"+
@@ -13632,7 +10973,6 @@ var textsRu = i18n.NewTexts(""+
 	"Повторы"+
 	"Слабые"+
 	"Истекающие карты"+
-	"Истекающие документы"+
 	"Небезопасный HTTP"+
 	"В этой категории проблем нет."+
 	"Всё в порядке"+
@@ -13862,43 +11202,7 @@ var textsRu = i18n.NewTexts(""+
 	"Офлайн. Подключитесь снова, чтобы изменить эти элементы."+
 	"Элементы хранилища"+
 	"Дубликаты"+
-	"Перемещение не завершено"+
-	"Объединить…"+
-	"Объединить"+
-	"Объединить дубликаты в одну запись?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"Не удалось объединить"+
-	"Объединённый ключ аутентификатора"+
-	"Нет ключа аутентификатора"+
-	"Неполные логины"+
-	"Устаревшие пароли"+
-	"Содержит имя пользователя или сайт"+
-	"Нет пароля"+
-	"Нет сайта"+
-	"Нет ни пароля, ни сайта"+
-	"Новый пароль"+
-	"Переключить на HTTPS…"+
-	"Переключить на HTTPS"+
-	"Переключить на HTTPS?"+
-	"Переключено на HTTPS"+
-	"Карта с истёкшим сроком"+
-	"Документ с истёкшим сроком",
+	"Перемещение не завершено",
 	[]uint16{
 		86,
 		35,
@@ -13915,7 +11219,6 @@ var textsRu = i18n.NewTexts(""+
 		22,
 		20,
 		16,
-		0,
 		14,
 		3,
 		10,
@@ -13923,18 +11226,12 @@ var textsRu = i18n.NewTexts(""+
 		10,
 		25,
 		12,
-		29,
-		51,
-		26,
 		14,
 		12,
 		10,
 		25,
 		14,
 		14,
-		31,
-		51,
-		28,
 		19,
 		72,
 		18,
@@ -14123,31 +11420,6 @@ var textsRu = i18n.NewTexts(""+
 		27,
 		48,
 		51,
-		27,
-		22,
-		17,
-		21,
-		31,
-		29,
-		3,
-		12,
-		4,
-		25,
-		19,
-		25,
-		25,
-		25,
-		21,
-		25,
-		45,
-		27,
-		14,
-		6,
-		6,
-		27,
-		22,
-		23,
-		70,
 		40,
 		18,
 		41,
@@ -14341,7 +11613,6 @@ var textsRu = i18n.NewTexts(""+
 		14,
 		12,
 		31,
-		39,
 		29,
 		53,
 		24,
@@ -14572,42 +11843,6 @@ var textsRu = i18n.NewTexts(""+
 		35,
 		18,
 		46,
-		23,
-		20,
-		65,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		40,
-		64,
-		48,
-		29,
-		33,
-		64,
-		19,
-		17,
-		41,
-		23,
-		36,
-		33,
-		34,
-		33,
-		43,
-		49,
 	})
 
 // textsZhHans are the messages without arguments in zh-Hans.
@@ -14627,7 +11862,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"验证"+
 	"复制"+
 	"撤销"+
-	""+
 	"从不"+
 	"—"+
 	"登录"+
@@ -14635,18 +11869,12 @@ var textsZhHans = i18n.NewTexts(""+
 	"支付卡"+
 	"身份"+
 	"SSH 密钥"+
-	"银行账户"+
-	"驾驶执照"+
-	"护照"+
 	"项目"+
 	"登录"+
 	"支付卡"+
 	"身份"+
 	"安全笔记"+
 	"SSH 密钥"+
-	"银行账户"+
-	"驾驶执照"+
-	"护照"+
 	"登录 GoVault"+
 	"连接到你的 Bitwarden 或 Vaultwarden 服务器。"+
 	"服务器 URL"+
@@ -14835,31 +12063,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"护照号码"+
 	"复制护照号码"+
 	"驾驶证号码"+
-	"银行名称"+
-	"账户持有人姓名"+
-	"账户类型"+
-	"账号"+
-	"路由号码"+
-	"支行号"+
-	"PIN"+
-	"SWIFT 代码"+
-	"IBAN"+
-	"银行联系电话"+
-	"中间名"+
-	"出生日期"+
-	"签发国家"+
-	"签发州"+
-	"签发日期"+
-	"到期日期"+
-	"签发机构"+
-	"执照类别"+
-	"姓"+
-	"名"+
-	"性别"+
-	"出生地"+
-	"国籍"+
-	"护照类型"+
-	"国家身份证号"+
 	"复制驾驶证号码"+
 	"证件"+
 	"自定义字段"+
@@ -15053,7 +12256,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"重复使用"+
 	"弱密码"+
 	"即将过期的支付卡"+
-	"即将过期的文档"+
 	"不安全的 HTTP"+
 	"此类别中没有问题。"+
 	"一切正常"+
@@ -15283,43 +12485,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"离线。请重新连接以更改这些项目。"+
 	"密码库项目"+
 	"重复项"+
-	"移动未完成"+
-	"合并…"+
-	"合并"+
-	"将重复项合并为一项？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"合并失败"+
-	"合并的验证器密钥"+
-	"无验证器密钥"+
-	"不完整的登录"+
-	"陈旧密码"+
-	"包含用户名或网站"+
-	"无密码"+
-	"无网站"+
-	"无密码也无网站"+
-	"新密码"+
-	"切换到 HTTPS…"+
-	"切换到 HTTPS"+
-	"切换到 HTTPS？"+
-	"已切换到 HTTPS"+
-	"已过期的卡片"+
-	"已过期的文档",
+	"移动未完成",
 	[]uint16{
 		39,
 		15,
@@ -15336,7 +12502,6 @@ var textsZhHans = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
 		6,
 		3,
 		6,
@@ -15344,18 +12509,12 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		6,
 		10,
-		12,
-		12,
-		6,
 		6,
 		6,
 		9,
 		6,
 		12,
 		10,
-		12,
-		12,
-		6,
 		14,
 		54,
 		13,
@@ -15544,31 +12703,6 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		18,
 		15,
-		12,
-		21,
-		12,
-		6,
-		12,
-		9,
-		3,
-		12,
-		4,
-		18,
-		9,
-		12,
-		12,
-		9,
-		12,
-		12,
-		12,
-		12,
-		3,
-		3,
-		6,
-		9,
-		6,
-		12,
-		18,
 		21,
 		6,
 		15,
@@ -15762,7 +12896,6 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		9,
 		24,
-		21,
 		17,
 		27,
 		12,
@@ -15993,42 +13126,6 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		9,
 		15,
-		9,
-		6,
-		30,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		12,
-		24,
-		18,
-		18,
-		12,
-		24,
-		9,
-		9,
-		21,
-		9,
-		18,
-		15,
-		18,
-		18,
-		18,
-		18,
 	})
 
 // textsZhHant are the messages without arguments in zh-Hant.
@@ -16048,7 +13145,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"驗證"+
 	"複製"+
 	"復原"+
-	""+
 	"永不"+
 	"—"+
 	"登入"+
@@ -16056,18 +13152,12 @@ var textsZhHant = i18n.NewTexts(""+
 	"付款卡"+
 	"身分"+
 	"SSH 金鑰"+
-	"銀行帳戶"+
-	"駕駛執照"+
-	"護照"+
 	"項目"+
 	"登入"+
 	"付款卡"+
 	"身分"+
 	"安全筆記"+
 	"SSH 金鑰"+
-	"銀行帳戶"+
-	"駕駛執照"+
-	"護照"+
 	"登入 GoVault"+
 	"連線至您的 Bitwarden 或 Vaultwarden 伺服器。"+
 	"伺服器 URL"+
@@ -16256,31 +13346,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"護照號碼"+
 	"複製護照號碼"+
 	"駕照號碼"+
-	"銀行名稱"+
-	"帳戶持有人姓名"+
-	"帳戶類型"+
-	"帳號"+
-	"路由號碼"+
-	"分行號"+
-	"PIN"+
-	"SWIFT 代碼"+
-	"IBAN"+
-	"銀行聯絡電話"+
-	"中間名"+
-	"出生日期"+
-	"簽發國家"+
-	"簽發州"+
-	"簽發日期"+
-	"到期日期"+
-	"簽發機構"+
-	"執照類別"+
-	"姓"+
-	"名"+
-	"性別"+
-	"出生地"+
-	"國籍"+
-	"護照類型"+
-	"國家身分證號"+
 	"複製駕照號碼"+
 	"證件"+
 	"自訂欄位"+
@@ -16474,7 +13539,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"重複使用"+
 	"弱密碼"+
 	"即將到期的付款卡"+
-	"即將到期的文件"+
 	"不安全的 HTTP"+
 	"此類別中沒有問題。"+
 	"一切正常"+
@@ -16704,43 +13768,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"離線。請重新連線以變更這些項目。"+
 	"密碼庫項目"+
 	"重複項目"+
-	"移動未完成"+
-	"合併…"+
-	"合併"+
-	"將重複項目合併為一項？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	"合併失敗"+
-	"合併的驗證器金鑰"+
-	"無驗證器金鑰"+
-	"不完整的登入"+
-	"陳舊密碼"+
-	"包含使用者名稱或網站"+
-	"無密碼"+
-	"無網站"+
-	"無密碼也無網站"+
-	"新密碼"+
-	"切換到 HTTPS…"+
-	"切換到 HTTPS"+
-	"切換到 HTTPS？"+
-	"已切換到 HTTPS"+
-	"已過期的卡片"+
-	"已過期的文件",
+	"移動未完成",
 	[]uint16{
 		39,
 		15,
@@ -16757,7 +13785,6 @@ var textsZhHant = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
 		6,
 		3,
 		6,
@@ -16765,18 +13792,12 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		6,
 		10,
-		12,
-		12,
-		6,
 		6,
 		6,
 		9,
 		6,
 		12,
 		10,
-		12,
-		12,
-		6,
 		14,
 		54,
 		13,
@@ -16965,31 +13986,6 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		18,
 		12,
-		12,
-		21,
-		12,
-		6,
-		12,
-		9,
-		3,
-		12,
-		4,
-		18,
-		9,
-		12,
-		12,
-		9,
-		12,
-		12,
-		12,
-		12,
-		3,
-		3,
-		6,
-		9,
-		6,
-		12,
-		18,
 		18,
 		6,
 		12,
@@ -17183,7 +14179,6 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		9,
 		24,
-		21,
 		17,
 		27,
 		12,
@@ -17414,42 +14409,6 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		12,
 		15,
-		9,
-		6,
-		33,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		12,
-		24,
-		18,
-		18,
-		12,
-		30,
-		9,
-		9,
-		21,
-		9,
-		18,
-		15,
-		18,
-		18,
-		18,
-		18,
 	})
 
 // texts returns the messages without arguments in lang, nil for a
@@ -17711,12 +14670,6 @@ func Supply(lang string, t Translation) {
 	if t.CardExpires != nil {
 		s.CardExpires = t.CardExpires
 	}
-	if t.DocumentExpired != nil {
-		s.DocumentExpired = t.DocumentExpired
-	}
-	if t.DocumentExpires != nil {
-		s.DocumentExpires = t.DocumentExpires
-	}
 	if t.BackupPasswordTooShort != nil {
 		s.BackupPasswordTooShort = t.BackupPasswordTooShort
 	}
@@ -17882,36 +14835,6 @@ func Supply(lang string, t Translation) {
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
 	}
-	if t.MergeDuplicatesMessage != nil {
-		s.MergeDuplicatesMessage = t.MergeDuplicatesMessage
-	}
-	if t.MergeDuplicatesAttachmentsNotCopied != nil {
-		s.MergeDuplicatesAttachmentsNotCopied = t.MergeDuplicatesAttachmentsNotCopied
-	}
-	if t.MergeDuplicatesAddsWebsites != nil {
-		s.MergeDuplicatesAddsWebsites = t.MergeDuplicatesAddsWebsites
-	}
-	if t.MergeDuplicatesAddsFields != nil {
-		s.MergeDuplicatesAddsFields = t.MergeDuplicatesAddsFields
-	}
-	if t.MergeDuplicatesDone != nil {
-		s.MergeDuplicatesDone = t.MergeDuplicatesDone
-	}
-	if t.MergeDuplicatesPartial != nil {
-		s.MergeDuplicatesPartial = t.MergeDuplicatesPartial
-	}
-	if t.StaleSince != nil {
-		s.StaleSince = t.StaleSince
-	}
-	if t.SwitchHTTPSMessage != nil {
-		s.SwitchHTTPSMessage = t.SwitchHTTPSMessage
-	}
-	if t.TrashExpiringSoon != nil {
-		s.TrashExpiringSoon = t.TrashExpiringSoon
-	}
-	if t.WeakPasswordDetail != nil {
-		s.WeakPasswordDetail = t.WeakPasswordDetail
-	}
 	supplied[lang] = s
 	Catalog.Add(lang)
 }
@@ -18040,15 +14963,6 @@ func Undo(cx *core.Scope) string { return For(cx).Undo() }
 // Undo is the package's Undo in the language of msgs.
 func (msgs Messages) Undo() string { return msgs.text(textUndo) }
 
-// Retry says "Retry"
-// in the language the app shows under cx.
-//
-// A button that tries a failed step again, such as moving merged items to Trash.
-func Retry(cx *core.Scope) string { return For(cx).Retry() }
-
-// Retry is the package's Retry in the language of msgs.
-func (msgs Messages) Retry() string { return msgs.text(textRetry) }
-
 // Never says "Never"
 // in the language the app shows under cx.
 //
@@ -18101,27 +15015,6 @@ func TypeSSHKey(cx *core.Scope) string { return For(cx).TypeSSHKey() }
 
 // TypeSSHKey is the package's TypeSSHKey in the language of msgs.
 func (msgs Messages) TypeSSHKey() string { return msgs.text(textTypeSSHKey) }
-
-// TypeBankAccount says "Bank Account"
-// in the language the app shows under cx.
-func TypeBankAccount(cx *core.Scope) string { return For(cx).TypeBankAccount() }
-
-// TypeBankAccount is the package's TypeBankAccount in the language of msgs.
-func (msgs Messages) TypeBankAccount() string { return msgs.text(textTypeBankAccount) }
-
-// TypeDriversLicense says "Driver’s License"
-// in the language the app shows under cx.
-func TypeDriversLicense(cx *core.Scope) string { return For(cx).TypeDriversLicense() }
-
-// TypeDriversLicense is the package's TypeDriversLicense in the language of msgs.
-func (msgs Messages) TypeDriversLicense() string { return msgs.text(textTypeDriversLicense) }
-
-// TypePassport says "Passport"
-// in the language the app shows under cx.
-func TypePassport(cx *core.Scope) string { return For(cx).TypePassport() }
-
-// TypePassport is the package's TypePassport in the language of msgs.
-func (msgs Messages) TypePassport() string { return msgs.text(textTypePassport) }
 
 // TypeItem says "Item"
 // in the language the app shows under cx.
@@ -18176,33 +15069,6 @@ func TypeSSHKeys(cx *core.Scope) string { return For(cx).TypeSSHKeys() }
 
 // TypeSSHKeys is the package's TypeSSHKeys in the language of msgs.
 func (msgs Messages) TypeSSHKeys() string { return msgs.text(textTypeSSHKeys) }
-
-// TypeBankAccounts says "Bank Accounts"
-// in the language the app shows under cx.
-//
-// The sidebar category listing every bank account.
-func TypeBankAccounts(cx *core.Scope) string { return For(cx).TypeBankAccounts() }
-
-// TypeBankAccounts is the package's TypeBankAccounts in the language of msgs.
-func (msgs Messages) TypeBankAccounts() string { return msgs.text(textTypeBankAccounts) }
-
-// TypeDriversLicenses says "Driver’s Licenses"
-// in the language the app shows under cx.
-//
-// The sidebar category listing every driver's license.
-func TypeDriversLicenses(cx *core.Scope) string { return For(cx).TypeDriversLicenses() }
-
-// TypeDriversLicenses is the package's TypeDriversLicenses in the language of msgs.
-func (msgs Messages) TypeDriversLicenses() string { return msgs.text(textTypeDriversLicenses) }
-
-// TypePassports says "Passports"
-// in the language the app shows under cx.
-//
-// The sidebar category listing every passport.
-func TypePassports(cx *core.Scope) string { return For(cx).TypePassports() }
-
-// TypePassports is the package's TypePassports in the language of msgs.
-func (msgs Messages) TypePassports() string { return msgs.text(textTypePassports) }
 
 // SignInTitle says "Sign in to GoVault"
 // in the language the app shows under cx.
@@ -20953,187 +17819,6 @@ func LicenseNumber(cx *core.Scope) string { return For(cx).LicenseNumber() }
 
 // LicenseNumber is the package's LicenseNumber in the language of msgs.
 func (msgs Messages) LicenseNumber() string { return msgs.text(textLicenseNumber) }
-
-// BankName says "Bank Name"
-// in the language the app shows under cx.
-func BankName(cx *core.Scope) string { return For(cx).BankName() }
-
-// BankName is the package's BankName in the language of msgs.
-func (msgs Messages) BankName() string { return msgs.text(textBankName) }
-
-// NameOnAccount says "Name on Account"
-// in the language the app shows under cx.
-func NameOnAccount(cx *core.Scope) string { return For(cx).NameOnAccount() }
-
-// NameOnAccount is the package's NameOnAccount in the language of msgs.
-func (msgs Messages) NameOnAccount() string { return msgs.text(textNameOnAccount) }
-
-// AccountType says "Account Type"
-// in the language the app shows under cx.
-func AccountType(cx *core.Scope) string { return For(cx).AccountType() }
-
-// AccountType is the package's AccountType in the language of msgs.
-func (msgs Messages) AccountType() string { return msgs.text(textAccountType) }
-
-// AccountNumber says "Account Number"
-// in the language the app shows under cx.
-func AccountNumber(cx *core.Scope) string { return For(cx).AccountNumber() }
-
-// AccountNumber is the package's AccountNumber in the language of msgs.
-func (msgs Messages) AccountNumber() string { return msgs.text(textAccountNumber) }
-
-// RoutingNumber says "Routing Number"
-// in the language the app shows under cx.
-func RoutingNumber(cx *core.Scope) string { return For(cx).RoutingNumber() }
-
-// RoutingNumber is the package's RoutingNumber in the language of msgs.
-func (msgs Messages) RoutingNumber() string { return msgs.text(textRoutingNumber) }
-
-// BranchNumber says "Branch Number"
-// in the language the app shows under cx.
-func BranchNumber(cx *core.Scope) string { return For(cx).BranchNumber() }
-
-// BranchNumber is the package's BranchNumber in the language of msgs.
-func (msgs Messages) BranchNumber() string { return msgs.text(textBranchNumber) }
-
-// Pin says "PIN"
-// in the language the app shows under cx.
-//
-// A bank account's PIN.
-func Pin(cx *core.Scope) string { return For(cx).Pin() }
-
-// Pin is the package's Pin in the language of msgs.
-func (msgs Messages) Pin() string { return msgs.text(textPin) }
-
-// SwiftCode says "SWIFT Code"
-// in the language the app shows under cx.
-func SwiftCode(cx *core.Scope) string { return For(cx).SwiftCode() }
-
-// SwiftCode is the package's SwiftCode in the language of msgs.
-func (msgs Messages) SwiftCode() string { return msgs.text(textSwiftCode) }
-
-// Iban says "IBAN"
-// in the language the app shows under cx.
-func Iban(cx *core.Scope) string { return For(cx).Iban() }
-
-// Iban is the package's Iban in the language of msgs.
-func (msgs Messages) Iban() string { return msgs.text(textIban) }
-
-// BankContactPhone says "Bank Contact Phone"
-// in the language the app shows under cx.
-func BankContactPhone(cx *core.Scope) string { return For(cx).BankContactPhone() }
-
-// BankContactPhone is the package's BankContactPhone in the language of msgs.
-func (msgs Messages) BankContactPhone() string { return msgs.text(textBankContactPhone) }
-
-// MiddleName says "Middle"
-// in the language the app shows under cx.
-func MiddleName(cx *core.Scope) string { return For(cx).MiddleName() }
-
-// MiddleName is the package's MiddleName in the language of msgs.
-func (msgs Messages) MiddleName() string { return msgs.text(textMiddleName) }
-
-// DateOfBirth says "Date of Birth"
-// in the language the app shows under cx.
-func DateOfBirth(cx *core.Scope) string { return For(cx).DateOfBirth() }
-
-// DateOfBirth is the package's DateOfBirth in the language of msgs.
-func (msgs Messages) DateOfBirth() string { return msgs.text(textDateOfBirth) }
-
-// IssuingCountry says "Issuing Country"
-// in the language the app shows under cx.
-func IssuingCountry(cx *core.Scope) string { return For(cx).IssuingCountry() }
-
-// IssuingCountry is the package's IssuingCountry in the language of msgs.
-func (msgs Messages) IssuingCountry() string { return msgs.text(textIssuingCountry) }
-
-// IssuingState says "Issuing State"
-// in the language the app shows under cx.
-func IssuingState(cx *core.Scope) string { return For(cx).IssuingState() }
-
-// IssuingState is the package's IssuingState in the language of msgs.
-func (msgs Messages) IssuingState() string { return msgs.text(textIssuingState) }
-
-// IssueDate says "Issue Date"
-// in the language the app shows under cx.
-func IssueDate(cx *core.Scope) string { return For(cx).IssueDate() }
-
-// IssueDate is the package's IssueDate in the language of msgs.
-func (msgs Messages) IssueDate() string { return msgs.text(textIssueDate) }
-
-// ExpirationDate says "Expiration Date"
-// in the language the app shows under cx.
-func ExpirationDate(cx *core.Scope) string { return For(cx).ExpirationDate() }
-
-// ExpirationDate is the package's ExpirationDate in the language of msgs.
-func (msgs Messages) ExpirationDate() string { return msgs.text(textExpirationDate) }
-
-// IssuingAuthority says "Issuing Authority"
-// in the language the app shows under cx.
-func IssuingAuthority(cx *core.Scope) string { return For(cx).IssuingAuthority() }
-
-// IssuingAuthority is the package's IssuingAuthority in the language of msgs.
-func (msgs Messages) IssuingAuthority() string { return msgs.text(textIssuingAuthority) }
-
-// LicenseClass says "License Class"
-// in the language the app shows under cx.
-func LicenseClass(cx *core.Scope) string { return For(cx).LicenseClass() }
-
-// LicenseClass is the package's LicenseClass in the language of msgs.
-func (msgs Messages) LicenseClass() string { return msgs.text(textLicenseClass) }
-
-// Surname says "Surname"
-// in the language the app shows under cx.
-func Surname(cx *core.Scope) string { return For(cx).Surname() }
-
-// Surname is the package's Surname in the language of msgs.
-func (msgs Messages) Surname() string { return msgs.text(textSurname) }
-
-// GivenName says "Given Name"
-// in the language the app shows under cx.
-func GivenName(cx *core.Scope) string { return For(cx).GivenName() }
-
-// GivenName is the package's GivenName in the language of msgs.
-func (msgs Messages) GivenName() string { return msgs.text(textGivenName) }
-
-// Sex says "Sex"
-// in the language the app shows under cx.
-func Sex(cx *core.Scope) string { return For(cx).Sex() }
-
-// Sex is the package's Sex in the language of msgs.
-func (msgs Messages) Sex() string { return msgs.text(textSex) }
-
-// BirthPlace says "Birth Place"
-// in the language the app shows under cx.
-func BirthPlace(cx *core.Scope) string { return For(cx).BirthPlace() }
-
-// BirthPlace is the package's BirthPlace in the language of msgs.
-func (msgs Messages) BirthPlace() string { return msgs.text(textBirthPlace) }
-
-// Nationality says "Nationality"
-// in the language the app shows under cx.
-func Nationality(cx *core.Scope) string { return For(cx).Nationality() }
-
-// Nationality is the package's Nationality in the language of msgs.
-func (msgs Messages) Nationality() string { return msgs.text(textNationality) }
-
-// PassportType says "Passport Type"
-// in the language the app shows under cx.
-func PassportType(cx *core.Scope) string { return For(cx).PassportType() }
-
-// PassportType is the package's PassportType in the language of msgs.
-func (msgs Messages) PassportType() string { return msgs.text(textPassportType) }
-
-// NationalIdentificationNumber says "National Identification Number"
-// in the language the app shows under cx.
-func NationalIdentificationNumber(cx *core.Scope) string {
-	return For(cx).NationalIdentificationNumber()
-}
-
-// NationalIdentificationNumber is the package's NationalIdentificationNumber in the language of msgs.
-func (msgs Messages) NationalIdentificationNumber() string {
-	return msgs.text(textNationalIdentificationNumber)
-}
 
 // CopyLicenseNumber says "Copy license number"
 // in the language the app shows under cx.
@@ -26326,13 +23011,6 @@ func HealthExpiringCards(cx *core.Scope) string { return For(cx).HealthExpiringC
 // HealthExpiringCards is the package's HealthExpiringCards in the language of msgs.
 func (msgs Messages) HealthExpiringCards() string { return msgs.text(textHealthExpiringCards) }
 
-// HealthExpiringDocuments says "Expiring Documents"
-// in the language the app shows under cx.
-func HealthExpiringDocuments(cx *core.Scope) string { return For(cx).HealthExpiringDocuments() }
-
-// HealthExpiringDocuments is the package's HealthExpiringDocuments in the language of msgs.
-func (msgs Messages) HealthExpiringDocuments() string { return msgs.text(textHealthExpiringDocuments) }
-
 // HealthUnsecured says "Unsecured HTTP"
 // in the language the app shows under cx.
 //
@@ -26788,86 +23466,6 @@ func (msgs Messages) CardExpires(expiry string) string {
 	}
 	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
 		if f := supplied[lang].CardExpires; f != nil {
-			return f(expiry)
-		}
-		switch lang {
-		case "", "en":
-			return "Expires " + msgs.arg(expiry)
-		case "de":
-			return "Läuft ab " + expiry
-		case "es":
-			return "Caduca " + expiry
-		case "fr":
-			return "Expire " + expiry
-		case "ja":
-			return expiry + " に期限切れ予定"
-		case "ko":
-			return expiry + " 만료 예정"
-		case "pt-BR":
-			return "Vence " + expiry
-		case "ru":
-			return "Истекает " + expiry
-		case "zh-Hans":
-			return "将于 " + expiry + " 过期"
-		case "zh-Hant":
-			return "將於 " + expiry + " 到期"
-		}
-	}
-}
-
-// DocumentExpired says "Expired {expiry}"
-// in the language the app shows under cx.
-//
-// A passport or driver's license that expired; expiry is its expiration date as written on the item.
-func DocumentExpired(cx *core.Scope, expiry string) string { return For(cx).DocumentExpired(expiry) }
-
-// DocumentExpired is the package's DocumentExpired in the language of msgs.
-func (msgs Messages) DocumentExpired(expiry string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.DocumentExpired(expiry))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].DocumentExpired; f != nil {
-			return f(expiry)
-		}
-		switch lang {
-		case "", "en":
-			return "Expired " + msgs.arg(expiry)
-		case "de":
-			return "Abgelaufen " + expiry
-		case "es":
-			return "Caducado " + expiry
-		case "fr":
-			return "Expiré " + expiry
-		case "ja":
-			return expiry + " に期限切れ"
-		case "ko":
-			return expiry + " 만료됨"
-		case "pt-BR":
-			return "Vencido " + expiry
-		case "ru":
-			return "Истёк " + expiry
-		case "zh-Hans":
-			return "已于 " + expiry + " 过期"
-		case "zh-Hant":
-			return "已於 " + expiry + " 過期"
-		}
-	}
-}
-
-// DocumentExpires says "Expires {expiry}"
-// in the language the app shows under cx.
-//
-// A passport or driver's license that expires soon; expiry is its expiration date as written on the item.
-func DocumentExpires(cx *core.Scope, expiry string) string { return For(cx).DocumentExpires(expiry) }
-
-// DocumentExpires is the package's DocumentExpires in the language of msgs.
-func (msgs Messages) DocumentExpires(expiry string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.DocumentExpires(expiry))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].DocumentExpires; f != nil {
 			return f(expiry)
 		}
 		switch lang {
@@ -33684,1141 +30282,6 @@ func (msgs Messages) BulkMoveMaybePartial(reason string) string {
 		}
 	}
 }
-
-// MergeDuplicates says "Merge…"
-// in the language the app shows under cx.
-//
-// Button in a Vault Health duplicate group that opens a dialog to merge the group's logins into one, picking which item is kept.
-func MergeDuplicates(cx *core.Scope) string { return For(cx).MergeDuplicates() }
-
-// MergeDuplicates is the package's MergeDuplicates in the language of msgs.
-func (msgs Messages) MergeDuplicates() string { return msgs.text(textMergeDuplicates) }
-
-// MergeDuplicatesConfirm says "Merge"
-// in the language the app shows under cx.
-//
-// Button that confirms merging a Vault Health duplicate group into one login.
-func MergeDuplicatesConfirm(cx *core.Scope) string { return For(cx).MergeDuplicatesConfirm() }
-
-// MergeDuplicatesConfirm is the package's MergeDuplicatesConfirm in the language of msgs.
-func (msgs Messages) MergeDuplicatesConfirm() string { return msgs.text(textMergeDuplicatesConfirm) }
-
-// MergeDuplicatesTitle says "Merge duplicates into one?"
-// in the language the app shows under cx.
-//
-// Title of the dialog before merging a group of duplicate logins into one.
-func MergeDuplicatesTitle(cx *core.Scope) string { return For(cx).MergeDuplicatesTitle() }
-
-// MergeDuplicatesTitle is the package's MergeDuplicatesTitle in the language of msgs.
-func (msgs Messages) MergeDuplicatesTitle() string { return msgs.text(textMergeDuplicatesTitle) }
-
-// MergeDuplicatesMessage says "“{name}” is kept, with its password. Websites, notes and custom fields from the other {count, plural, one {item} other {items}} are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied."
-// in the language the app shows under cx.
-//
-// Summary at the top of the merge dialog. name is the kept item's name; count is how many other items merge into it and move to Trash.
-func MergeDuplicatesMessage(cx *core.Scope, name string, count int) string {
-	return For(cx).MergeDuplicatesMessage(name, count)
-}
-
-// MergeDuplicatesMessage is the package's MergeDuplicatesMessage in the language of msgs.
-func (msgs Messages) MergeDuplicatesMessage(name string, count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesMessage(name, count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesMessage; f != nil {
-			return f(name, count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(msgs.arg(name))
-			b.WriteString("” is kept, with its password. Websites, notes and custom fields from the other ")
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("item")
-			default:
-				b.WriteString("items")
-			}
-			b.WriteString(" are added to it, their passwords go into its password history, and they move to Trash, where they can be restored. Attachments and passkeys are not copied.")
-			return b.String()
-		case "de":
-			var b strings.Builder
-			b.WriteString("„")
-			b.WriteString(name)
-			b.WriteString("“ wird mit seinem Passwort behalten. Websites, Notizen und benutzerdefinierte Felder ")
-			switch i18n.Cardinal("de", float64(count)) {
-			case i18n.One:
-				b.WriteString("des anderen Eintrags")
-			default:
-				b.WriteString("der anderen Einträge")
-			}
-			b.WriteString(" werden zu ihm hinzugefügt, ihre Passwörter kommen in seinen Passwortverlauf, und sie wandern in den Papierkorb, aus dem sie wiederhergestellt werden können. Anhänge und Passkeys werden nicht kopiert.")
-			return b.String()
-		case "es":
-			var b strings.Builder
-			b.WriteString("«")
-			b.WriteString(name)
-			b.WriteString("» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de ")
-			switch i18n.Cardinal("es", float64(count)) {
-			case i18n.One:
-				b.WriteString("la otra entrada")
-			default:
-				b.WriteString("las demás entradas")
-			}
-			b.WriteString(" se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.")
-			return b.String()
-		case "fr":
-			var b strings.Builder
-			b.WriteString("« ")
-			b.WriteString(name)
-			b.WriteString(" » est conservé, avec son mot de passe. Les sites web, notes et champs personnalisés de ")
-			switch i18n.Cardinal("fr", float64(count)) {
-			case i18n.One:
-				b.WriteString("l’autre élément")
-			default:
-				b.WriteString("les autres éléments")
-			}
-			b.WriteString(" lui sont ajoutés, leurs mots de passe rejoignent son historique de mots de passe, et ils passent à la corbeille, d’où ils peuvent être restaurés. Les pièces jointes et les clés d’accès ne sont pas copiées.")
-			return b.String()
-		case "ja":
-			var b strings.Builder
-			b.WriteString("「")
-			b.WriteString(name)
-			b.WriteString("」がパスワードとともに保持されます。他の")
-			switch i18n.Cardinal("ja", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(count)))
-				b.WriteString(" 件")
-			}
-			b.WriteString("のウェブサイト、メモ、カスタムフィールドが追加され、それらのパスワードはパスワード履歴に入り、アイテム自体はゴミ箱に移動します。ゴミ箱からは復元できます。添付ファイルとパスキーはコピーされません。")
-			return b.String()
-		case "ko":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("”은(는) 비밀번호와 함께 유지됩니다. 다른 ")
-			switch i18n.Cardinal("ko", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ko", float64(count)))
-				b.WriteString("개")
-			}
-			b.WriteString(" 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.")
-			return b.String()
-		case "pt-BR":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("” é mantido, com sua senha. Os sites, notas e campos personalizados de ")
-			switch i18n.Cardinal("pt-BR", float64(count)) {
-			case i18n.One:
-				b.WriteString("o outro item")
-			default:
-				b.WriteString("os outros itens")
-			}
-			b.WriteString(" são adicionados a ele, suas senhas vão para o histórico de senhas dele e eles vão para a lixeira, de onde podem ser restaurados. Anexos e chaves de acesso não são copiados.")
-			return b.String()
-		case "ru":
-			var b strings.Builder
-			b.WriteString("«")
-			b.WriteString(name)
-			b.WriteString("» останется, со своим паролем. Сайты, заметки и пользовательские поля из ")
-			switch i18n.Cardinal("ru", float64(count)) {
-			case i18n.One:
-				b.WriteString("другой записи")
-			case i18n.Few:
-				b.WriteString("других записей")
-			case i18n.Many:
-				b.WriteString("других записей")
-			default:
-				b.WriteString("других записей")
-			}
-			b.WriteString(" будут добавлены к нему, их пароли попадут в его историю паролей, а сами записи переместятся в корзину, откуда их можно восстановить. Вложения и Passkey не копируются.")
-			return b.String()
-		case "zh-Hans":
-			var b strings.Builder
-			b.WriteString("“")
-			b.WriteString(name)
-			b.WriteString("”将被保留，连同其密码。其他")
-			switch i18n.Cardinal("zh-Hans", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
-				b.WriteString(" 项")
-			}
-			b.WriteString("的网站、备注和自定义字段将添加到其中，它们的密码将进入其密码历史，而这些项将被移到回收站，可随时恢复。附件和通行密钥不会被复制。")
-			return b.String()
-		case "zh-Hant":
-			var b strings.Builder
-			b.WriteString("「")
-			b.WriteString(name)
-			b.WriteString("」將被保留，連同其密碼。其他")
-			switch i18n.Cardinal("zh-Hant", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
-				b.WriteString(" 項")
-			}
-			b.WriteString("的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。")
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesKeptNewest says "Kept · newest"
-// in the language the app shows under cx.
-//
-// Badge on the Vault Health duplicate row that merging would keep, because it changed most recently.
-func MergeDuplicatesKeptNewest(cx *core.Scope) string { return For(cx).MergeDuplicatesKeptNewest() }
-
-// MergeDuplicatesKeptNewest is the package's MergeDuplicatesKeptNewest in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeptNewest() string {
-	return msgs.text(textMergeDuplicatesKeptNewest)
-}
-
-// MergeDuplicatesDifferentPassword says "Different password → history"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login whose password differs from the kept item's; merging puts it in the kept item's password history.
-func MergeDuplicatesDifferentPassword(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesDifferentPassword()
-}
-
-// MergeDuplicatesDifferentPassword is the package's MergeDuplicatesDifferentPassword in the language of msgs.
-func (msgs Messages) MergeDuplicatesDifferentPassword() string {
-	return msgs.text(textMergeDuplicatesDifferentPassword)
-}
-
-// MergeDuplicatesAddsPassword says "Adds its password"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login whose password the kept item lacks; merging adopts it as the kept item's password.
-func MergeDuplicatesAddsPassword(cx *core.Scope) string { return For(cx).MergeDuplicatesAddsPassword() }
-
-// MergeDuplicatesAddsPassword is the package's MergeDuplicatesAddsPassword in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsPassword() string {
-	return msgs.text(textMergeDuplicatesAddsPassword)
-}
-
-// MergeDuplicatesPasskeyNotCopied says "Passkey not copied"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login with a passkey; merging does not copy the passkey to the kept item.
-func MergeDuplicatesPasskeyNotCopied(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasskeyNotCopied()
-}
-
-// MergeDuplicatesPasskeyNotCopied is the package's MergeDuplicatesPasskeyNotCopied in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasskeyNotCopied() string {
-	return msgs.text(textMergeDuplicatesPasskeyNotCopied)
-}
-
-// MergeDuplicatesAttachmentsNotCopied says "{count, plural, one {# attachment not copied} other {# attachments not copied}}"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login with attachments; merging does not copy them to the kept item. count is how many attachments it has.
-func MergeDuplicatesAttachmentsNotCopied(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAttachmentsNotCopied(count)
-}
-
-// MergeDuplicatesAttachmentsNotCopied is the package's MergeDuplicatesAttachmentsNotCopied in the language of msgs.
-func (msgs Messages) MergeDuplicatesAttachmentsNotCopied(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAttachmentsNotCopied(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAttachmentsNotCopied; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" attachment not copied")
-			default:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" attachments not copied")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesKeepHeading says "Keep one item"
-// in the language the app shows under cx.
-//
-// Heading of the choice of which duplicate login merging keeps in the merge dialog.
-func MergeDuplicatesKeepHeading(cx *core.Scope) string { return For(cx).MergeDuplicatesKeepHeading() }
-
-// MergeDuplicatesKeepHeading is the package's MergeDuplicatesKeepHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeepHeading() string {
-	return msgs.text(textMergeDuplicatesKeepHeading)
-}
-
-// MergeDuplicatesPasswordHeading says "Password to keep"
-// in the language the app shows under cx.
-//
-// Heading of the choice of which password merging keeps active in the merge dialog, when the duplicates have different passwords.
-func MergeDuplicatesPasswordHeading(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordHeading()
-}
-
-// MergeDuplicatesPasswordHeading is the package's MergeDuplicatesPasswordHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordHeading() string {
-	return msgs.text(textMergeDuplicatesPasswordHeading)
-}
-
-// MergeDuplicatesKeeperKeeps says "The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it."
-// in the language the app shows under cx.
-//
-// Note in the merge dialog explaining what stays with the kept item instead of being combined.
-func MergeDuplicatesKeeperKeeps(cx *core.Scope) string { return For(cx).MergeDuplicatesKeeperKeeps() }
-
-// MergeDuplicatesKeeperKeeps is the package's MergeDuplicatesKeeperKeeps in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeeperKeeps() string {
-	return msgs.text(textMergeDuplicatesKeeperKeeps)
-}
-
-// MergeDuplicatesAddsWebsites says "{count, plural, one {Adds 1 website} other {Adds # websites}}"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog. count is how many websites it adds to the kept item.
-func MergeDuplicatesAddsWebsites(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAddsWebsites(count)
-}
-
-// MergeDuplicatesAddsWebsites is the package's MergeDuplicatesAddsWebsites in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsWebsites(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAddsWebsites(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAddsWebsites; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("Adds 1 website")
-			default:
-				b.WriteString("Adds ")
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" websites")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesAddsNotes says "Adds its notes"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog.
-func MergeDuplicatesAddsNotes(cx *core.Scope) string { return For(cx).MergeDuplicatesAddsNotes() }
-
-// MergeDuplicatesAddsNotes is the package's MergeDuplicatesAddsNotes in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsNotes() string {
-	return msgs.text(textMergeDuplicatesAddsNotes)
-}
-
-// MergeDuplicatesAddsFields says "{count, plural, one {Adds 1 custom field} other {Adds # custom fields}}"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog. count is how many custom fields it adds to the kept item.
-func MergeDuplicatesAddsFields(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAddsFields(count)
-}
-
-// MergeDuplicatesAddsFields is the package's MergeDuplicatesAddsFields in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsFields(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAddsFields(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAddsFields; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("Adds 1 custom field")
-			default:
-				b.WriteString("Adds ")
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" custom fields")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesPasswordStaysActive says "Its password stays active"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's password, listed in the merge dialog, when the user chose it as the password to keep.
-func MergeDuplicatesPasswordStaysActive(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordStaysActive()
-}
-
-// MergeDuplicatesPasswordStaysActive is the package's MergeDuplicatesPasswordStaysActive in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordStaysActive() string {
-	return msgs.text(textMergeDuplicatesPasswordStaysActive)
-}
-
-// MergeDuplicatesPasswordToHistory says "Its password goes to history"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's password, listed in the merge dialog, when another password stays active.
-func MergeDuplicatesPasswordToHistory(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordToHistory()
-}
-
-// MergeDuplicatesPasswordToHistory is the package's MergeDuplicatesPasswordToHistory in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordToHistory() string {
-	return msgs.text(textMergeDuplicatesPasswordToHistory)
-}
-
-// MergeDuplicatesAddsAuthenticator says "Adds its authenticator key"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog, when the kept item has no authenticator key.
-func MergeDuplicatesAddsAuthenticator(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesAddsAuthenticator()
-}
-
-// MergeDuplicatesAddsAuthenticator is the package's MergeDuplicatesAddsAuthenticator in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsAuthenticator() string {
-	return msgs.text(textMergeDuplicatesAddsAuthenticator)
-}
-
-// MergeDuplicatesAuthenticatorToField says "Its authenticator key goes to a hidden field"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's authenticator key, listed in the merge dialog, when it differs from the kept item's.
-func MergeDuplicatesAuthenticatorToField(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesAuthenticatorToField()
-}
-
-// MergeDuplicatesAuthenticatorToField is the package's MergeDuplicatesAuthenticatorToField in the language of msgs.
-func (msgs Messages) MergeDuplicatesAuthenticatorToField() string {
-	return msgs.text(textMergeDuplicatesAuthenticatorToField)
-}
-
-// MergeDuplicatesNothingAdded says "Nothing new to add"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login that adds nothing the kept item lacks, listed in the merge dialog.
-func MergeDuplicatesNothingAdded(cx *core.Scope) string { return For(cx).MergeDuplicatesNothingAdded() }
-
-// MergeDuplicatesNothingAdded is the package's MergeDuplicatesNothingAdded in the language of msgs.
-func (msgs Messages) MergeDuplicatesNothingAdded() string {
-	return msgs.text(textMergeDuplicatesNothingAdded)
-}
-
-// MergeDuplicatesNotCopiedHeading says "Not copied"
-// in the language the app shows under cx.
-//
-// Heading of the merge dialog section listing attachments and passkeys that merging leaves behind.
-func MergeDuplicatesNotCopiedHeading(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesNotCopiedHeading()
-}
-
-// MergeDuplicatesNotCopiedHeading is the package's MergeDuplicatesNotCopiedHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesNotCopiedHeading() string {
-	return msgs.text(textMergeDuplicatesNotCopiedHeading)
-}
-
-// MergeDuplicatesReasonHidden says "A password hidden by an organization cannot merge."
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group that cannot merge because an organization hides a password.
-func MergeDuplicatesReasonHidden(cx *core.Scope) string { return For(cx).MergeDuplicatesReasonHidden() }
-
-// MergeDuplicatesReasonHidden is the package's MergeDuplicatesReasonHidden in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonHidden() string {
-	return msgs.text(textMergeDuplicatesReasonHidden)
-}
-
-// MergeDuplicatesReasonUnavailable says "Merging is unavailable right now."
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group that cannot merge for a temporary reason, such as only the local copy being available.
-func MergeDuplicatesReasonUnavailable(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesReasonUnavailable()
-}
-
-// MergeDuplicatesReasonUnavailable is the package's MergeDuplicatesReasonUnavailable in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonUnavailable() string {
-	return msgs.text(textMergeDuplicatesReasonUnavailable)
-}
-
-// MergeDuplicatesReasonBusy says "Merging in progress…"
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group while a merge is running.
-func MergeDuplicatesReasonBusy(cx *core.Scope) string { return For(cx).MergeDuplicatesReasonBusy() }
-
-// MergeDuplicatesReasonBusy is the package's MergeDuplicatesReasonBusy in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonBusy() string {
-	return msgs.text(textMergeDuplicatesReasonBusy)
-}
-
-// MergeDuplicatesDone says "{count, plural, one {# login merged into one} other {# logins merged into one}}"
-// in the language the app shows under cx.
-//
-// Result of merging a group of duplicate logins into one. count is how many logins the group had.
-func MergeDuplicatesDone(cx *core.Scope, count int) string { return For(cx).MergeDuplicatesDone(count) }
-
-// MergeDuplicatesDone is the package's MergeDuplicatesDone in the language of msgs.
-func (msgs Messages) MergeDuplicatesDone(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesDone(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesDone; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" login merged into one")
-			default:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" logins merged into one")
-			}
-			return b.String()
-		case "de":
-			var b strings.Builder
-			switch i18n.Cardinal("de", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Eintrag in einen zusammengeführt")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Einträge in einen zusammengeführt")
-			}
-			return b.String()
-		case "es":
-			var b strings.Builder
-			switch i18n.Cardinal("es", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" inicio de sesión combinado en uno")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" inicios de sesión combinados en uno")
-			}
-			return b.String()
-		case "fr":
-			var b strings.Builder
-			switch i18n.Cardinal("fr", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" identifiant fusionné en un seul")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" identifiants fusionnés en un seul")
-			}
-			return b.String()
-		case "ja":
-			var b strings.Builder
-			switch i18n.Cardinal("ja", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(count)))
-				b.WriteString(" 件のログインを1つに統合")
-			}
-			return b.String()
-		case "ko":
-			var b strings.Builder
-			switch i18n.Cardinal("ko", float64(count)) {
-			default:
-				b.WriteString("로그인 ")
-				b.WriteString(i18n.FormatNumber("ko", float64(count)))
-				b.WriteString("개를 하나로 병합")
-			}
-			return b.String()
-		case "pt-BR":
-			var b strings.Builder
-			switch i18n.Cardinal("pt-BR", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" login mesclado em um só")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" logins mesclados em um só")
-			}
-			return b.String()
-		case "ru":
-			var b strings.Builder
-			switch i18n.Cardinal("ru", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" запись объединена в одну")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записи объединены в одну")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записей объединено в одну")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записи объединены в одну")
-			}
-			return b.String()
-		case "zh-Hans":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hans", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
-				b.WriteString(" 个登录项已合并为一项")
-			}
-			return b.String()
-		case "zh-Hant":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hant", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
-				b.WriteString(" 個登入項目已合併為一項")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesFailed says "Merge failed"
-// in the language the app shows under cx.
-//
-// Title of the result when merging duplicate logins could not save the kept item, so nothing changed.
-func MergeDuplicatesFailed(cx *core.Scope) string { return For(cx).MergeDuplicatesFailed() }
-
-// MergeDuplicatesFailed is the package's MergeDuplicatesFailed in the language of msgs.
-func (msgs Messages) MergeDuplicatesFailed() string { return msgs.text(textMergeDuplicatesFailed) }
-
-// MergeDuplicatesPartial says "{count, plural, one {# item} other {# items}} could not move to Trash"
-// in the language the app shows under cx.
-//
-// Title of the result when merging duplicate logins saved the kept item but some other items could not move to Trash.
-func MergeDuplicatesPartial(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesPartial(count)
-}
-
-// MergeDuplicatesPartial is the package's MergeDuplicatesPartial in the language of msgs.
-func (msgs Messages) MergeDuplicatesPartial(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesPartial(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesPartial; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" item")
-			default:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" items")
-			}
-			b.WriteString(" could not move to Trash")
-			return b.String()
-		case "de":
-			var b strings.Builder
-			switch i18n.Cardinal("de", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Eintrag konnte nicht in den Papierkorb verschoben werden")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Einträge konnten nicht in den Papierkorb verschoben werden")
-			}
-			return b.String()
-		case "es":
-			var b strings.Builder
-			switch i18n.Cardinal("es", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" elemento no pudo moverse a la papelera")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" elementos no pudieron moverse a la papelera")
-			}
-			return b.String()
-		case "fr":
-			var b strings.Builder
-			switch i18n.Cardinal("fr", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" élément n’a pas pu passer à la corbeille")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" éléments n’ont pas pu passer à la corbeille")
-			}
-			return b.String()
-		case "ja":
-			var b strings.Builder
-			switch i18n.Cardinal("ja", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ja", float64(count)))
-				b.WriteString(" 件をゴミ箱に移動できませんでした")
-			}
-			return b.String()
-		case "ko":
-			var b strings.Builder
-			switch i18n.Cardinal("ko", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("ko", float64(count)))
-				b.WriteString("개를 휴지통으로 이동하지 못했습니다")
-			}
-			return b.String()
-		case "pt-BR":
-			var b strings.Builder
-			switch i18n.Cardinal("pt-BR", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" item não pôde ir para a lixeira")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" itens não puderam ir para a lixeira")
-			}
-			return b.String()
-		case "ru":
-			var b strings.Builder
-			switch i18n.Cardinal("ru", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" запись не удалось переместить в корзину")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записи не удалось переместить в корзину")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записей не удалось переместить в корзину")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" записи не удалось переместить в корзину")
-			}
-			return b.String()
-		case "zh-Hans":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hans", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
-				b.WriteString(" 项无法移到回收站")
-			}
-			return b.String()
-		case "zh-Hant":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hant", float64(count)) {
-			default:
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
-				b.WriteString(" 項無法移至垃圾桶")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergedAuthenticatorKey says "Merged authenticator key"
-// in the language the app shows under cx.
-//
-// Name of the hidden custom field that holds the authenticator key of a duplicate login merged into another item that already had a different one. It becomes part of the item's text in the vault.
-func MergedAuthenticatorKey(cx *core.Scope) string { return For(cx).MergedAuthenticatorKey() }
-
-// MergedAuthenticatorKey is the package's MergedAuthenticatorKey in the language of msgs.
-func (msgs Messages) MergedAuthenticatorKey() string { return msgs.text(textMergedAuthenticatorKey) }
-
-// HealthNoAuthenticator says "No authenticator key"
-// in the language the app shows under cx.
-//
-// Vault Health tile and section listing logins with neither an authenticator key (TOTP) nor a passkey; keep it short like the other tiles.
-func HealthNoAuthenticator(cx *core.Scope) string { return For(cx).HealthNoAuthenticator() }
-
-// HealthNoAuthenticator is the package's HealthNoAuthenticator in the language of msgs.
-func (msgs Messages) HealthNoAuthenticator() string { return msgs.text(textHealthNoAuthenticator) }
-
-// HealthIncomplete says "Incomplete logins"
-// in the language the app shows under cx.
-//
-// Vault Health tile and section listing logins with no password, no website, or neither.
-func HealthIncomplete(cx *core.Scope) string { return For(cx).HealthIncomplete() }
-
-// HealthIncomplete is the package's HealthIncomplete in the language of msgs.
-func (msgs Messages) HealthIncomplete() string { return msgs.text(textHealthIncomplete) }
-
-// HealthStale says "Stale passwords"
-// in the language the app shows under cx.
-//
-// Vault Health tile and section listing logins whose password has not changed for five or more years.
-func HealthStale(cx *core.Scope) string { return For(cx).HealthStale() }
-
-// HealthStale is the package's HealthStale in the language of msgs.
-func (msgs Messages) HealthStale() string { return msgs.text(textHealthStale) }
-
-// WeaknessPersonal says "Contains the username or website"
-// in the language the app shows under cx.
-//
-// Why a password is weak in Vault Health — it contains the login's username, part of it, or the site's name.
-func WeaknessPersonal(cx *core.Scope) string { return For(cx).WeaknessPersonal() }
-
-// WeaknessPersonal is the package's WeaknessPersonal in the language of msgs.
-func (msgs Messages) WeaknessPersonal() string { return msgs.text(textWeaknessPersonal) }
-
-// IncompleteNoPassword says "No password"
-// in the language the app shows under cx.
-//
-// Detail of an incomplete login in Vault Health that has a website but no password.
-func IncompleteNoPassword(cx *core.Scope) string { return For(cx).IncompleteNoPassword() }
-
-// IncompleteNoPassword is the package's IncompleteNoPassword in the language of msgs.
-func (msgs Messages) IncompleteNoPassword() string { return msgs.text(textIncompleteNoPassword) }
-
-// IncompleteNoWebsite says "No website"
-// in the language the app shows under cx.
-//
-// Detail of an incomplete login in Vault Health that has a password but no website.
-func IncompleteNoWebsite(cx *core.Scope) string { return For(cx).IncompleteNoWebsite() }
-
-// IncompleteNoWebsite is the package's IncompleteNoWebsite in the language of msgs.
-func (msgs Messages) IncompleteNoWebsite() string { return msgs.text(textIncompleteNoWebsite) }
-
-// IncompleteNoPasswordOrWebsite says "No password or website"
-// in the language the app shows under cx.
-//
-// Detail of an incomplete login in Vault Health that has neither a password nor a website.
-func IncompleteNoPasswordOrWebsite(cx *core.Scope) string {
-	return For(cx).IncompleteNoPasswordOrWebsite()
-}
-
-// IncompleteNoPasswordOrWebsite is the package's IncompleteNoPasswordOrWebsite in the language of msgs.
-func (msgs Messages) IncompleteNoPasswordOrWebsite() string {
-	return msgs.text(textIncompleteNoPasswordOrWebsite)
-}
-
-// StaleSince says "Unchanged since {year}"
-// in the language the app shows under cx.
-//
-// Detail of a stale password in Vault Health. year is the year the password was last set.
-func StaleSince(cx *core.Scope, year string) string { return For(cx).StaleSince(year) }
-
-// StaleSince is the package's StaleSince in the language of msgs.
-func (msgs Messages) StaleSince(year string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.StaleSince(year))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].StaleSince; f != nil {
-			return f(year)
-		}
-		switch lang {
-		case "", "en":
-			return "Unchanged since " + msgs.arg(year)
-		case "de":
-			return "Seit " + year + " unverändert"
-		case "es":
-			return "Sin cambios desde " + year
-		case "fr":
-			return "Inchangé depuis " + year
-		case "ja":
-			return year + "年から変更なし"
-		case "ko":
-			return year + "년 이후 변경 없음"
-		case "pt-BR":
-			return "Sem alterações desde " + year
-		case "ru":
-			return "Не менялся с " + year + " года"
-		case "zh-Hans":
-			return "自 " + year + " 年以来未更改"
-		case "zh-Hant":
-			return "自 " + year + " 年以來未變更"
-		}
-	}
-}
-
-// HealthNewPassword says "New password"
-// in the language the app shows under cx.
-//
-// Button on a Vault Health row for a weak, reused or stale login. It opens the editor with a newly generated password filled in.
-func HealthNewPassword(cx *core.Scope) string { return For(cx).HealthNewPassword() }
-
-// HealthNewPassword is the package's HealthNewPassword in the language of msgs.
-func (msgs Messages) HealthNewPassword() string { return msgs.text(textHealthNewPassword) }
-
-// SwitchToHTTPS says "Switch to HTTPS…"
-// in the language the app shows under cx.
-//
-// Button on an unsecured login in Vault Health. It opens a confirmation to change the login's websites from http to https.
-func SwitchToHTTPS(cx *core.Scope) string { return For(cx).SwitchToHTTPS() }
-
-// SwitchToHTTPS is the package's SwitchToHTTPS in the language of msgs.
-func (msgs Messages) SwitchToHTTPS() string { return msgs.text(textSwitchToHTTPS) }
-
-// SwitchToHTTPSConfirm says "Switch to HTTPS"
-// in the language the app shows under cx.
-//
-// Button that confirms changing an unsecured login's websites from http to https.
-func SwitchToHTTPSConfirm(cx *core.Scope) string { return For(cx).SwitchToHTTPSConfirm() }
-
-// SwitchToHTTPSConfirm is the package's SwitchToHTTPSConfirm in the language of msgs.
-func (msgs Messages) SwitchToHTTPSConfirm() string { return msgs.text(textSwitchToHTTPSConfirm) }
-
-// SwitchHTTPSTitle says "Switch to HTTPS?"
-// in the language the app shows under cx.
-//
-// Title of the confirmation before changing an unsecured login's websites to HTTPS.
-func SwitchHTTPSTitle(cx *core.Scope) string { return For(cx).SwitchHTTPSTitle() }
-
-// SwitchHTTPSTitle is the package's SwitchHTTPSTitle in the language of msgs.
-func (msgs Messages) SwitchHTTPSTitle() string { return msgs.text(textSwitchHTTPSTitle) }
-
-// SwitchHTTPSMessage says "“{name}” will use {new} instead of {old}. If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
-// in the language the app shows under cx.
-//
-// Confirmation before switching an unsecured login to HTTPS. name is the item's name; old and new are its insecure website and the HTTPS version.
-func SwitchHTTPSMessage(cx *core.Scope, name string, new_ string, old string) string {
-	return For(cx).SwitchHTTPSMessage(name, new_, old)
-}
-
-// SwitchHTTPSMessage is the package's SwitchHTTPSMessage in the language of msgs.
-func (msgs Messages) SwitchHTTPSMessage(name string, new_ string, old string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SwitchHTTPSMessage(name, new_, old))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].SwitchHTTPSMessage; f != nil {
-			return f(name, new_, old)
-		}
-		switch lang {
-		case "", "en":
-			return "“" + msgs.arg(name) + "” will use " + msgs.arg(new_) + " instead of " + msgs.arg(old) + ". If the site does not offer HTTPS, signing in there may stop working. You can change it back in the editor at any time."
-		case "de":
-			return "„" + name + "“ wird " + new_ + " anstelle von " + old + " verwenden. Wenn die Website kein HTTPS anbietet, funktioniert die Anmeldung dort möglicherweise nicht mehr. Du kannst dies jederzeit im Editor zurückändern."
-		case "es":
-			return "«" + name + "» usará " + new_ + " en lugar de " + old + ". Si el sitio no ofrece HTTPS, es posible que el inicio de sesión deje de funcionar. Puedes revertirlo en el editor cuando quieras."
-		case "fr":
-			return "« " + name + " » utilisera " + new_ + " au lieu de " + old + ". Si le site ne propose pas HTTPS, la connexion risque de ne plus fonctionner. Vous pourrez revenir en arrière dans l’éditeur à tout moment."
-		case "ja":
-			return "「" + name + "」は" + old + "の代わりに" + new_ + "を使用します。ウェブサイトがHTTPSに対応していない場合、ログインできなくなることがあります。エディターでいつでも元に戻せます。"
-		case "ko":
-			return "“" + name + "”은(는) " + old + " 대신 " + new_ + "을(를) 사용합니다. 웹사이트가 HTTPS를 제공하지 않으면 로그인이 중단될 수 있습니다. 편집기에서 언제든 되돌릴 수 있습니다."
-		case "pt-BR":
-			return "“" + name + "” usará " + new_ + " em vez de " + old + ". Se o site não oferecer HTTPS, o login poderá parar de funcionar. Você pode reverter no editor quando quiser."
-		case "ru":
-			return "«" + name + "» будет использовать " + new_ + " вместо " + old + ". Если сайт не поддерживает HTTPS, вход на него может перестать работать. В любой момент можно вернуть как было в редакторе."
-		case "zh-Hans":
-			return "“" + name + "”将使用 " + new_ + " 而非 " + old + "。如果该网站不支持 HTTPS，登录可能失效。您可以随时在编辑器中改回。"
-		case "zh-Hant":
-			return "「" + name + "」將使用 " + new_ + " 而非 " + old + "。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。"
-		}
-	}
-}
-
-// SwitchHTTPSDone says "Switched to HTTPS"
-// in the language the app shows under cx.
-//
-// Result of switching an unsecured login's websites to HTTPS.
-func SwitchHTTPSDone(cx *core.Scope) string { return For(cx).SwitchHTTPSDone() }
-
-// SwitchHTTPSDone is the package's SwitchHTTPSDone in the language of msgs.
-func (msgs Messages) SwitchHTTPSDone() string { return msgs.text(textSwitchHTTPSDone) }
-
-// TrashExpiringSoon says "{count, plural, one {# item in Trash will be deleted permanently soon} other {# items in Trash will be deleted permanently soon}}"
-// in the language the app shows under cx.
-//
-// Notice in the Trash list when items have sat in Trash long enough that the server will delete them permanently within days. count is how many items that covers.
-func TrashExpiringSoon(cx *core.Scope, count int) string { return For(cx).TrashExpiringSoon(count) }
-
-// TrashExpiringSoon is the package's TrashExpiringSoon in the language of msgs.
-func (msgs Messages) TrashExpiringSoon(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TrashExpiringSoon(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].TrashExpiringSoon; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" item in Trash will be deleted permanently soon")
-			default:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" items in Trash will be deleted permanently soon")
-			}
-			return b.String()
-		case "de":
-			var b strings.Builder
-			switch i18n.Cardinal("de", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Eintrag im Papierkorb wird bald endgültig gelöscht")
-			default:
-				b.WriteString(i18n.FormatNumber("de", float64(count)))
-				b.WriteString(" Einträge im Papierkorb werden bald endgültig gelöscht")
-			}
-			return b.String()
-		case "es":
-			var b strings.Builder
-			switch i18n.Cardinal("es", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" elemento en la papelera se eliminará permanentemente pronto")
-			default:
-				b.WriteString(i18n.FormatNumber("es", float64(count)))
-				b.WriteString(" elementos en la papelera se eliminarán permanentemente pronto")
-			}
-			return b.String()
-		case "fr":
-			var b strings.Builder
-			switch i18n.Cardinal("fr", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" élément dans la corbeille sera bientôt supprimé définitivement")
-			default:
-				b.WriteString(i18n.FormatNumber("fr", float64(count)))
-				b.WriteString(" éléments dans la corbeille seront bientôt supprimés définitivement")
-			}
-			return b.String()
-		case "ja":
-			var b strings.Builder
-			switch i18n.Cardinal("ja", float64(count)) {
-			default:
-				b.WriteString("ゴミ箱の")
-				b.WriteString(i18n.FormatNumber("ja", float64(count)))
-				b.WriteString("件はまもなく完全に削除されます")
-			}
-			return b.String()
-		case "ko":
-			var b strings.Builder
-			switch i18n.Cardinal("ko", float64(count)) {
-			default:
-				b.WriteString("휴지통의 항목 ")
-				b.WriteString(i18n.FormatNumber("ko", float64(count)))
-				b.WriteString("개가 곧 완전히 삭제됩니다")
-			}
-			return b.String()
-		case "pt-BR":
-			var b strings.Builder
-			switch i18n.Cardinal("pt-BR", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" item na lixeira será excluído permanentemente em breve")
-			default:
-				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
-				b.WriteString(" itens na lixeira serão excluídos permanentemente em breve")
-			}
-			return b.String()
-		case "ru":
-			var b strings.Builder
-			switch i18n.Cardinal("ru", float64(count)) {
-			case i18n.One:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" элемент в корзине скоро будет удалён окончательно")
-			case i18n.Few:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" элемента в корзине скоро будут удалены окончательно")
-			case i18n.Many:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" элементов в корзине скоро будут удалены окончательно")
-			default:
-				b.WriteString(i18n.FormatNumber("ru", float64(count)))
-				b.WriteString(" элемента в корзине скоро будут удалены окончательно")
-			}
-			return b.String()
-		case "zh-Hans":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hans", float64(count)) {
-			default:
-				b.WriteString("回收站中的 ")
-				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
-				b.WriteString(" 项将很快被永久删除")
-			}
-			return b.String()
-		case "zh-Hant":
-			var b strings.Builder
-			switch i18n.Cardinal("zh-Hant", float64(count)) {
-			default:
-				b.WriteString("垃圾桶中的 ")
-				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
-				b.WriteString(" 項將很快被永久刪除")
-			}
-			return b.String()
-		}
-	}
-}
-
-// WeakPasswordDetail says "Weak password: {reason}"
-// in the language the app shows under cx.
-//
-// Warning under a login's password in its detail pane when the password is weak. reason says why, such as a weakness reason from Vault Health; it never holds the password itself.
-func WeakPasswordDetail(cx *core.Scope, reason string) string {
-	return For(cx).WeakPasswordDetail(reason)
-}
-
-// WeakPasswordDetail is the package's WeakPasswordDetail in the language of msgs.
-func (msgs Messages) WeakPasswordDetail(reason string) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.WeakPasswordDetail(reason))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].WeakPasswordDetail; f != nil {
-			return f(reason)
-		}
-		switch lang {
-		case "", "en":
-			return "Weak password: " + msgs.arg(reason)
-		case "de":
-			return "Schwaches Passwort: " + reason
-		case "es":
-			return "Contraseña débil: " + reason
-		case "fr":
-			return "Mot de passe faible : " + reason
-		case "ja":
-			return "弱いパスワード：" + reason
-		case "ko":
-			return "약한 비밀번호: " + reason
-		case "pt-BR":
-			return "Senha fraca: " + reason
-		case "ru":
-			return "Слабый пароль: " + reason
-		case "zh-Hans":
-			return "弱密码：" + reason
-		case "zh-Hant":
-			return "弱密碼：" + reason
-		}
-	}
-}
-
-// ExpiredCard says "Expired card"
-// in the language the app shows under cx.
-//
-// Accessibility name of the small calendar icon on a vault list row whose card has expired.
-func ExpiredCard(cx *core.Scope) string { return For(cx).ExpiredCard() }
-
-// ExpiredCard is the package's ExpiredCard in the language of msgs.
-func (msgs Messages) ExpiredCard() string { return msgs.text(textExpiredCard) }
-
-// ExpiredDocument says "Expired document"
-// in the language the app shows under cx.
-//
-// Accessibility name of the small calendar icon on a vault list row whose passport or driver's license has expired.
-func ExpiredDocument(cx *core.Scope) string { return For(cx).ExpiredDocument() }
-
-// ExpiredDocument is the package's ExpiredDocument in the language of msgs.
-func (msgs Messages) ExpiredDocument() string { return msgs.text(textExpiredDocument) }
 
 // dated is lang with the hour cycle the user set, which times take.
 func (msgs Messages) dated(lang string) string {

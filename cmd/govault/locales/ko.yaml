@@ -27,21 +27,12 @@ typeSecureNote: 보안 메모
 typeCard: 카드
 typeIdentity: 신원
 typeSSHKey: SSH 키
-typeBankAccount: 은행 계좌
-typeDriversLicense: 운전면허증
-typePassport: 여권
 typeItem: 항목
 typeLogins: 로그인
 typeCards: 카드
 typeIdentities: 신원
 typeSecureNotes: 보안 메모
 typeSSHKeys: SSH 키
-typeBankAccounts: 은행 계좌
-typeDriversLicenses: 운전면허증
-typePassports: 여권
-
-# Sign in
-
 signInTitle: GoVault 로그인
 signInSubtitle: Bitwarden 또는 Vaultwarden 서버에 연결합니다.
 serverURL: 서버 URL
@@ -277,31 +268,6 @@ socialSecurityNumber: 주민등록번호
 passportNumber: 여권 번호
 copyPassportNumber: 여권 번호 복사
 licenseNumber: 면허 번호
-bankName: 은행명
-nameOnAccount: 계좌 명의자
-accountType: 계좌 유형
-accountNumber: 계좌 번호
-routingNumber: 라우팅 번호
-branchNumber: 지점 번호
-pin: PIN
-swiftCode: SWIFT 코드
-iban: IBAN
-bankContactPhone: 은행 전화번호
-middleName: 중간 이름
-dateOfBirth: 생년월일
-issuingCountry: 발급 국가
-issuingState: 발급 주
-issueDate: 발급일
-expirationDate: 만료일
-issuingAuthority: 발급 기관
-licenseClass: 면허 종류
-surname: 성
-givenName: 이름
-sex: 성별
-birthPlace: 출생지
-nationality: 국적
-passportType: 여권 유형
-nationalIdentificationNumber: 국가 식별 번호
 copyLicenseNumber: 면허 번호 복사
 documents: 신분증
 customFields: 사용자 지정 필드
@@ -554,7 +520,6 @@ useUsername: 이 사용자 이름 사용
 healthReused: 중복 사용
 healthWeak: 취약한 비밀번호
 healthExpiringCards: 만료 예정 카드
-healthExpiringDocuments: 만료 예정 문서
 healthUnsecured: 안전하지 않은 HTTP
 healthFilterEmpty: 이 카테고리에 문제가 없습니다.
 healthAllClear: 모두 안전함
@@ -572,11 +537,6 @@ weakOneClass: 한 가지 문자 유형만 사용
 weakGuessable: 추측하기 쉬움
 cardExpired: "{expiry} 만료됨"
 cardExpires: "{expiry} 만료 예정"
-documentExpired: "{expiry} 만료됨"
-documentExpires: "{expiry} 만료 예정"
-
-# Backup and import
-
 backupPasswordTitle: 백업 비밀번호
 protectBackupTitle: 백업 보호
 backupPasswordPrompt: 이 백업을 내보낼 때 설정한 비밀번호를 입력하세요.
@@ -859,152 +819,3 @@ vaultItems: 보관함 항목
 healthDuplicates: 중복
 bulkMoveStopped: 이동이 완료되지 않음
 bulkMoveMaybePartial: "{reason} 일부 항목은 이미 폴더에 있을 수 있습니다."
-mergeDuplicates: 병합…
-mergeDuplicatesConfirm: 병합
-mergeDuplicatesTitle: 중복 항목을 하나로 병합할까요?
-mergeDuplicatesMessage: “{name}”은(는) 비밀번호와 함께 유지됩니다. 다른 {count, plural, other {#개}} 항목의 웹사이트, 메모, 사용자 지정 필드가 추가되고, 해당 비밀번호는 비밀번호 기록으로 이동하며, 항목은 휴지통으로 이동합니다. 휴지통에서는 복원할 수 있습니다. 첨부 파일과 패스키는 복사되지 않습니다.
-mergeDuplicatesDone: "{count, plural, other {로그인 #개를 하나로 병합}}"
-mergeDuplicatesFailed: 병합 실패
-mergeDuplicatesPartial: "{count, plural, other {#개를 휴지통으로 이동하지 못했습니다}}"
-mergedAuthenticatorKey: 병합된 인증기
-healthNoAuthenticator: 인증기 없음
-healthIncomplete: 불완전한 로그인
-healthStale: 오래된 비밀번호
-weaknessPersonal: 사용자 이름 또는 웹사이트 포함
-incompleteNoPassword: 비밀번호 없음
-incompleteNoWebsite: 웹사이트 없음
-incompleteNoPasswordOrWebsite: 비밀번호도 웹사이트도 없음
-staleSince: "{year}년 이후 변경 없음"
-healthNewPassword: 새 비밀번호
-switchToHTTPS: HTTPS로 전환…
-switchToHTTPSConfirm: HTTPS로 전환
-switchHTTPSTitle: HTTPS로 전환할까요?
-switchHTTPSMessage: “{name}”은(는) {old} 대신 {new}을(를) 사용합니다. 웹사이트가 HTTPS를 제공하지 않으면 로그인이 중단될 수 있습니다. 편집기에서 언제든 되돌릴 수 있습니다.
-switchHTTPSDone: HTTPS로 전환했습니다
-trashExpiringSoon: "{count, plural, other {휴지통의 항목 #개가 곧 완전히 삭제됩니다}}"
-weakPasswordDetail: "약한 비밀번호: {reason}"
-expiredCard: 만료된 카드
-expiredDocument: 만료된 문서
-
-# NSGo catalogs
-
-github.com/nsgo-dev/nsgo/desktop/locales:
-  edit: 편집
-  window: 윈도우
-  about: 정보
-  aboutApp: "{app}에 관하여"
-  hide: 가리기
-  hideApp: "{app} 가리기"
-  hideOthers: 기타 가리기
-  showAll: 모두 보기
-  quit: 종료
-  quitApp: "{app} 종료"
-  undo: 실행 취소
-  redo: 실행 복귀
-  cut: 오려두기
-  copy: 복사하기
-  paste: 붙여넣기
-  delete: 삭제
-  selectAll: 전체 선택
-  minimize: 최소화
-  zoom: 확대/축소
-  toggleFullScreen: 전체 화면 전환
-  enterFullScreen: 전체 화면 시작
-  exitFullScreen: 전체 화면 종료
-  close: 닫기
-  guideDrag: "“{permission}”을(를) 허용하려면 {app}을(를) 위 목록으로 드래그하세요."
-  guideDragHint: 드래그
-  permissionAccessibility: 손쉬운 사용
-  permissionDeviceControl: 기기 제어 및 데이터 접근
-  permissionScreenRecording: 화면 기록
-  permissionScreenAudioRecording: 화면 및 시스템 오디오 녹음
-  permissionInputMonitoring: 입력 모니터링
-  permissionFullDiskAccess: 전체 디스크 접근 권한
-  permissionAppManagement: 앱 관리
-  permissionDeveloperTools: 개발자 도구
-  permissionBluetooth: Bluetooth
-  permissionMediaLibrary: 미디어 및 Apple Music
-  authSessionDone: 이제 이 페이지를 닫고 앱으로 돌아갈 수 있습니다.
-  pasteAndMatchStyle: 붙여넣고 스타일 일치시키기
-  startSpeaking: 말하기 시작
-  stopSpeaking: 말하기 중단
-  bringAllToFront: 모두 앞으로 가져오기
-  services: 서비스
-  help: 도움말
-  roleLink: 링크
-  roleTab: 탭
-  roleSearchBox: 검색 상자
-  roleStatus: 상태
-  roleMenu: 메뉴
-  roleMenuItem: 메뉴 항목
-  roleDialog: 대화 상자
-  roleAlert: 알림
-  roleTable: 표
-  roleGrid: 그리드
-  roleRow: 행
-  roleColumnHeader: 열 머리글
-  roleCell: 셀
-  statePartiallyChecked: 부분 선택됨
-  stateExpanded: 펼쳐짐
-  stateCollapsed: 접힘
-  spokenSeparator: ", "
-
-github.com/nsgo-dev/nsgo/updater/locales:
-  updateAvailable: "{app}의 새 버전을 사용할 수 있습니다"
-  updateAvailableMessage: "{app} {version} 버전을 사용할 수 있습니다. 현재 버전은 {current}입니다."
-  update: 업데이트
-  later: 나중에
-  upToDate: 최신 버전입니다
-  upToDateMessage: "{app} {version} 버전이 최신 버전입니다."
-  updateError: 업데이트를 확인할 수 없습니다
-  updateErrorMessage: 업데이트를 확인하는 중 문제가 발생했습니다. 나중에 다시 시도하세요.
-  installError: 업데이트를 설치할 수 없습니다
-  installErrorMessage: "{app} {version} 버전을 다운로드하거나 설치할 수 없습니다. 대신 해당 페이지에서 받을 수 있습니다."
-  openPage: 페이지 열기
-  ok: 확인
-
-github.com/nsgo-dev/nsgo/base/locales:
-  sortBy: "{column} 기준 정렬"
-  diffUnchangedLines: "{n, plural, other {변경되지 않은 #줄}}"
-  diffExpandAll: 모두 펼치기
-  diffStage: 스테이지
-  diffDiscardChanges: 변경 사항 버리기…
-  collapseMerge: 병합 접기
-  expandMerge: 병합 펼치기
-  colorHue: 색조
-  colorAlpha: 불투명도
-  colorSaturationBrightness: 채도 및 밝기
-  colorHex: 16진수 색상
-  colorEyeDropper: 화면에서 색상 선택
-  colorFormat: 색상 형식
-  colorCopy: 색상 복사
-  colorRed: 빨강
-  colorGreen: 초록
-  colorBlue: 파랑
-  colorHueDegrees: 색조 각도
-  colorSaturationPercent: 채도 백분율
-  colorBrightnessPercent: 밝기 백분율
-  colorLightnessPercent: 명도 백분율
-  colorOpacityPercent: 불투명도 백분율
-  calendarPrevious: 이전 달
-  calendarNext: 다음 달
-  listClear: 지우기
-  listNothingFound: 결과 없음
-  listSearch: 검색
-  commandSearch: 명령 검색
-  commandSearchPlaceholder: 명령 검색…
-  commandNoMatches: 일치하는 명령 없음
-  commandLoading: 불러오는 중…
-  commandList: 명령
-  calendarMonth: "{d, date, ::yMMMM}"
-  calendarMonthName: "{d, date, ::MMM}"
-  calendarWeekday: "{d, date, ::EEEEE}"
-  breadcrumbsMore: 더 보기
-  flowLabel: "{nodes, plural, other {노드 #개}}, {edges, plural, other {간선 #개}}"
-
-github.com/nsgo-dev/nsgo/base/textview/locales:
-  alertNote: 참고
-  alertTip: 팁
-  alertImportant: 중요
-  alertWarning: 경고
-  alertCaution: 주의

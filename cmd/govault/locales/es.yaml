@@ -27,21 +27,12 @@ typeSecureNote: Nota segura
 typeCard: Tarjeta
 typeIdentity: Identidad
 typeSSHKey: Clave SSH
-typeBankAccount: Cuenta bancaria
-typeDriversLicense: Licencia de conducir
-typePassport: Pasaporte
 typeItem: Elemento
 typeLogins: Entradas
 typeCards: Tarjetas
 typeIdentities: Identidades
 typeSecureNotes: Notas seguras
 typeSSHKeys: Claves SSH
-typeBankAccounts: Cuentas bancarias
-typeDriversLicenses: Licencias de conducir
-typePassports: Pasaportes
-
-# Sign in
-
 signInTitle: Iniciar sesión en GoVault
 signInSubtitle: Conéctate a tu servidor Bitwarden o Vaultwarden.
 serverURL: URL del servidor
@@ -277,31 +268,6 @@ socialSecurityNumber: Nº de seguridad social
 passportNumber: Nº de pasaporte
 copyPassportNumber: Copiar nº de pasaporte
 licenseNumber: Número de licencia
-bankName: Nombre del banco
-nameOnAccount: Nombre en la cuenta
-accountType: Tipo de cuenta
-accountNumber: Número de cuenta
-routingNumber: Número de ruta
-branchNumber: Número de sucursal
-pin: PIN
-swiftCode: Código SWIFT
-iban: IBAN
-bankContactPhone: Teléfono del banco
-middleName: Segundo nombre
-dateOfBirth: Fecha de nacimiento
-issuingCountry: País emisor
-issuingState: Estado emisor
-issueDate: Fecha de emisión
-expirationDate: Fecha de vencimiento
-issuingAuthority: Autoridad emisora
-licenseClass: Clase de licencia
-surname: Apellido
-givenName: Nombre
-sex: Sexo
-birthPlace: Lugar de nacimiento
-nationality: Nacionalidad
-passportType: Tipo de pasaporte
-nationalIdentificationNumber: Número de identificación nacional
 copyLicenseNumber: Copiar número de licencia
 documents: Documentos
 customFields: Campos personalizados
@@ -554,7 +520,6 @@ useUsername: Usar nombre de usuario
 healthReused: Reutilizadas
 healthWeak: Débiles
 healthExpiringCards: Tarjetas por caducar
-healthExpiringDocuments: Documentos por caducar
 healthUnsecured: HTTP inseguro
 healthFilterEmpty: No hay problemas en esta categoría.
 healthAllClear: Todo correcto
@@ -572,11 +537,6 @@ weakOneClass: Usa un solo tipo de carácter
 weakGuessable: Fácil de adivinar
 cardExpired: "Caducada {expiry}"
 cardExpires: "Caduca {expiry}"
-documentExpired: "Caducado {expiry}"
-documentExpires: "Caduca {expiry}"
-
-# Backup and import
-
 backupPasswordTitle: Contraseña de copia
 protectBackupTitle: Proteger tu copia de seguridad
 backupPasswordPrompt: Introduce la contraseña con la que se exportó esta copia de seguridad.
@@ -859,152 +819,3 @@ vaultItems: Elementos de la caja fuerte
 healthDuplicates: Duplicados
 bulkMoveStopped: El traslado no finalizó
 bulkMoveMaybePartial: "{reason} Algunos elementos pueden estar ya en la carpeta."
-mergeDuplicates: Combinar…
-mergeDuplicatesConfirm: Combinar
-mergeDuplicatesTitle: ¿Combinar duplicados en uno solo?
-mergeDuplicatesMessage: «{name}» se conserva, con su contraseña. Los sitios web, las notas y los campos personalizados de {count, plural, one {la otra entrada} other {las demás entradas}} se añaden a ella, sus contraseñas pasan a su historial de contraseñas y las entradas pasan a la papelera, desde donde pueden restaurarse. Los archivos adjuntos y las claves de acceso no se copian.
-mergeDuplicatesDone: "{count, plural, one {# inicio de sesión combinado en uno} other {# inicios de sesión combinados en uno}}"
-mergeDuplicatesFailed: No se pudo combinar
-mergeDuplicatesPartial: "{count, plural, one {# elemento no pudo moverse a la papelera} other {# elementos no pudieron moverse a la papelera}}"
-mergedAuthenticatorKey: Clave de autenticación combinada
-healthNoAuthenticator: Sin clave de autenticación
-healthIncomplete: Inicios de sesión incompletos
-healthStale: Contraseñas antiguas
-weaknessPersonal: Contiene el usuario o el sitio web
-incompleteNoPassword: Sin contraseña
-incompleteNoWebsite: Sin sitio web
-incompleteNoPasswordOrWebsite: Sin contraseña ni sitio web
-staleSince: "Sin cambios desde {year}"
-healthNewPassword: Nueva contraseña
-switchToHTTPS: Cambiar a HTTPS…
-switchToHTTPSConfirm: Cambiar a HTTPS
-switchHTTPSTitle: ¿Cambiar a HTTPS?
-switchHTTPSMessage: «{name}» usará {new} en lugar de {old}. Si el sitio no ofrece HTTPS, es posible que el inicio de sesión deje de funcionar. Puedes revertirlo en el editor cuando quieras.
-switchHTTPSDone: Cambiado a HTTPS
-trashExpiringSoon: "{count, plural, one {# elemento en la papelera se eliminará permanentemente pronto} other {# elementos en la papelera se eliminarán permanentemente pronto}}"
-weakPasswordDetail: "Contraseña débil: {reason}"
-expiredCard: Tarjeta caducada
-expiredDocument: Documento caducado
-
-# NSGo catalogs
-
-github.com/nsgo-dev/nsgo/desktop/locales:
-  edit: Edición
-  window: Ventana
-  about: Acerca de
-  aboutApp: "Acerca de {app}"
-  hide: Ocultar
-  hideApp: "Ocultar {app}"
-  hideOthers: Ocultar otros
-  showAll: Mostrar todo
-  quit: Salir
-  quitApp: "Salir de {app}"
-  undo: Deshacer
-  redo: Rehacer
-  cut: Cortar
-  copy: Copiar
-  paste: Pegar
-  delete: Eliminar
-  selectAll: Seleccionar todo
-  minimize: Minimizar
-  zoom: Zoom
-  toggleFullScreen: Pantalla completa
-  enterFullScreen: Usar pantalla completa
-  exitFullScreen: Salir de pantalla completa
-  close: Cerrar
-  guideDrag: "Arrastra {app} a la lista de arriba para permitir “{permission}”."
-  guideDragHint: Arrastrar
-  permissionAccessibility: Accesibilidad
-  permissionDeviceControl: Control del dispositivo y acceso a datos
-  permissionScreenRecording: Grabación de pantalla
-  permissionScreenAudioRecording: Grabación de pantalla y audio del sistema
-  permissionInputMonitoring: Monitorización de entrada
-  permissionFullDiskAccess: Acceso total al disco
-  permissionAppManagement: Gestión de apps
-  permissionDeveloperTools: Herramientas para desarrolladores
-  permissionBluetooth: Bluetooth
-  permissionMediaLibrary: Contenido multimedia y Apple Music
-  authSessionDone: Puedes cerrar esta página y volver a la app.
-  pasteAndMatchStyle: Pegar con el mismo estilo
-  startSpeaking: Iniciar locución
-  stopSpeaking: Detener locución
-  bringAllToFront: Traer todo al frente
-  services: Servicios
-  help: Ayuda
-  roleLink: enlace
-  roleTab: pestaña
-  roleSearchBox: cuadro de búsqueda
-  roleStatus: estado
-  roleMenu: menú
-  roleMenuItem: elemento de menú
-  roleDialog: cuadro de diálogo
-  roleAlert: alerta
-  roleTable: tabla
-  roleGrid: cuadrícula
-  roleRow: fila
-  roleColumnHeader: encabezado de columna
-  roleCell: celda
-  statePartiallyChecked: parcialmente marcado
-  stateExpanded: desplegado
-  stateCollapsed: contraído
-  spokenSeparator: ", "
-
-github.com/nsgo-dev/nsgo/updater/locales:
-  updateAvailable: "Hay una nueva versión de {app} disponible"
-  updateAvailableMessage: "{app} {version} está disponible. Tienes {current}."
-  update: Actualizar
-  later: Más tarde
-  upToDate: Estás al día
-  upToDateMessage: "{app} {version} es la versión más reciente disponible."
-  updateError: No se pueden buscar actualizaciones
-  updateErrorMessage: Se produjo un error al buscar actualizaciones. Inténtalo más tarde.
-  installError: No se puede instalar la actualización
-  installErrorMessage: "No se pudo descargar o instalar {app} {version}. Puedes obtenerlo desde su página."
-  openPage: Abrir página
-  ok: Aceptar
-
-github.com/nsgo-dev/nsgo/base/locales:
-  sortBy: "Ordenar por {column}"
-  diffUnchangedLines: "{n, plural, one {# línea sin cambios} other {# líneas sin cambios}}"
-  diffExpandAll: Expandir todo
-  diffStage: Preparar
-  diffDiscardChanges: Descartar cambios…
-  collapseMerge: Contraer fusión
-  expandMerge: Expandir fusión
-  colorHue: Tono
-  colorAlpha: Opacidad
-  colorSaturationBrightness: Saturación y brillo
-  colorHex: Color hexadecimal
-  colorEyeDropper: Seleccionar un color de la pantalla
-  colorFormat: Formato de color
-  colorCopy: Copiar color
-  colorRed: Rojo
-  colorGreen: Verde
-  colorBlue: Azul
-  colorHueDegrees: Grados de tono
-  colorSaturationPercent: Porcentaje de saturación
-  colorBrightnessPercent: Porcentaje de brillo
-  colorLightnessPercent: Porcentaje de luminosidad
-  colorOpacityPercent: Porcentaje de opacidad
-  calendarPrevious: Mes anterior
-  calendarNext: Mes siguiente
-  listClear: Borrar
-  listNothingFound: No se encontró nada
-  listSearch: Buscar
-  commandSearch: Buscar comandos
-  commandSearchPlaceholder: Buscar comandos…
-  commandNoMatches: No hay comandos coincidentes
-  commandLoading: Cargando…
-  commandList: Comandos
-  calendarMonth: "{d, date, ::yMMMM}"
-  calendarMonthName: "{d, date, ::MMM}"
-  calendarWeekday: "{d, date, ::EEEEE}"
-  breadcrumbsMore: Más
-  flowLabel: "{nodes, plural, one {# nodo} other {# nodos}}, {edges, plural, one {# arista} other {# aristas}}"
-
-github.com/nsgo-dev/nsgo/base/textview/locales:
-  alertNote: Nota
-  alertTip: Consejo
-  alertImportant: Importante
-  alertWarning: Advertencia
-  alertCaution: Precaución

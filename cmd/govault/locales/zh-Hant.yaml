@@ -27,21 +27,12 @@ typeSecureNote: 安全筆記
 typeCard: 付款卡
 typeIdentity: 身分
 typeSSHKey: SSH 金鑰
-typeBankAccount: 銀行帳戶
-typeDriversLicense: 駕駛執照
-typePassport: 護照
 typeItem: 項目
 typeLogins: 登入
 typeCards: 付款卡
 typeIdentities: 身分
 typeSecureNotes: 安全筆記
 typeSSHKeys: SSH 金鑰
-typeBankAccounts: 銀行帳戶
-typeDriversLicenses: 駕駛執照
-typePassports: 護照
-
-# Sign in
-
 signInTitle: 登入 GoVault
 signInSubtitle: 連線至您的 Bitwarden 或 Vaultwarden 伺服器。
 serverURL: 伺服器 URL
@@ -277,31 +268,6 @@ socialSecurityNumber: 社會保險號碼
 passportNumber: 護照號碼
 copyPassportNumber: 複製護照號碼
 licenseNumber: 駕照號碼
-bankName: 銀行名稱
-nameOnAccount: 帳戶持有人姓名
-accountType: 帳戶類型
-accountNumber: 帳號
-routingNumber: 路由號碼
-branchNumber: 分行號
-pin: PIN
-swiftCode: SWIFT 代碼
-iban: IBAN
-bankContactPhone: 銀行聯絡電話
-middleName: 中間名
-dateOfBirth: 出生日期
-issuingCountry: 簽發國家
-issuingState: 簽發州
-issueDate: 簽發日期
-expirationDate: 到期日期
-issuingAuthority: 簽發機構
-licenseClass: 執照類別
-surname: 姓
-givenName: 名
-sex: 性別
-birthPlace: 出生地
-nationality: 國籍
-passportType: 護照類型
-nationalIdentificationNumber: 國家身分證號
 copyLicenseNumber: 複製駕照號碼
 documents: 證件
 customFields: 自訂欄位
@@ -554,7 +520,6 @@ useUsername: 使用此使用者名稱
 healthReused: 重複使用
 healthWeak: 弱密碼
 healthExpiringCards: 即將到期的付款卡
-healthExpiringDocuments: 即將到期的文件
 healthUnsecured: 不安全的 HTTP
 healthFilterEmpty: 此類別中沒有問題。
 healthAllClear: 一切正常
@@ -572,11 +537,6 @@ weakOneClass: 僅使用一種字元類型
 weakGuessable: 容易被猜到
 cardExpired: "已於 {expiry} 過期"
 cardExpires: "將於 {expiry} 到期"
-documentExpired: "已於 {expiry} 過期"
-documentExpires: "將於 {expiry} 到期"
-
-# Backup and import
-
 backupPasswordTitle: 備份密碼
 protectBackupTitle: 保護您的備份
 backupPasswordPrompt: 請輸入匯出此備份時設定的密碼。
@@ -859,152 +819,3 @@ vaultItems: 密碼庫項目
 healthDuplicates: 重複項目
 bulkMoveStopped: 移動未完成
 bulkMoveMaybePartial: "{reason} 部分項目可能已在資料夾中。"
-mergeDuplicates: 合併…
-mergeDuplicatesConfirm: 合併
-mergeDuplicatesTitle: 將重複項目合併為一項？
-mergeDuplicatesMessage: 「{name}」將被保留，連同其密碼。其他{count, plural, other {# 項}}的網站、備註和自訂欄位將新增至其中，它們的密碼將進入其密碼歷史記錄，而這些項目將移至垃圾桶，可隨時復原。附件和密碼金鑰不會被複製。
-mergeDuplicatesDone: "{count, plural, other {# 個登入項目已合併為一項}}"
-mergeDuplicatesFailed: 合併失敗
-mergeDuplicatesPartial: "{count, plural, other {# 項無法移至垃圾桶}}"
-mergedAuthenticatorKey: 合併的驗證器金鑰
-healthNoAuthenticator: 無驗證器金鑰
-healthIncomplete: 不完整的登入
-healthStale: 陳舊密碼
-weaknessPersonal: 包含使用者名稱或網站
-incompleteNoPassword: 無密碼
-incompleteNoWebsite: 無網站
-incompleteNoPasswordOrWebsite: 無密碼也無網站
-staleSince: "自 {year} 年以來未變更"
-healthNewPassword: 新密碼
-switchToHTTPS: 切換到 HTTPS…
-switchToHTTPSConfirm: 切換到 HTTPS
-switchHTTPSTitle: 切換到 HTTPS？
-switchHTTPSMessage: 「{name}」將使用 {new} 而非 {old}。如果該網站不支援 HTTPS，登入可能失效。您可以隨時在編輯器中改回。
-switchHTTPSDone: 已切換到 HTTPS
-trashExpiringSoon: "{count, plural, other {垃圾桶中的 # 項將很快被永久刪除}}"
-weakPasswordDetail: "弱密碼：{reason}"
-expiredCard: 已過期的卡片
-expiredDocument: 已過期的文件
-
-# NSGo catalogs
-
-github.com/nsgo-dev/nsgo/desktop/locales:
-  edit: 編輯
-  window: 視窗
-  about: 關於
-  aboutApp: "關於 {app}"
-  hide: 隱藏
-  hideApp: "隱藏 {app}"
-  hideOthers: 隱藏其他
-  showAll: 全部顯示
-  quit: 結束
-  quitApp: "結束 {app}"
-  undo: 還原
-  redo: 重做
-  cut: 剪下
-  copy: 拷貝
-  paste: 貼上
-  delete: 刪除
-  selectAll: 全選
-  minimize: 縮到最小
-  zoom: 縮放
-  toggleFullScreen: 切換全螢幕
-  enterFullScreen: 進入全螢幕
-  exitFullScreen: 離開全螢幕
-  close: 關閉
-  guideDrag: "將 {app} 拖移至上方列表以允許「{permission}」。"
-  guideDragHint: 拖移
-  permissionAccessibility: 輔助使用
-  permissionDeviceControl: 裝置控制與資料取用
-  permissionScreenRecording: 螢幕錄製
-  permissionScreenAudioRecording: 螢幕與系統音訊錄製
-  permissionInputMonitoring: 輸入監控
-  permissionFullDiskAccess: 完全取用磁碟
-  permissionAppManagement: App 管理
-  permissionDeveloperTools: 開發者工具
-  permissionBluetooth: 藍牙
-  permissionMediaLibrary: 媒體與 Apple Music
-  authSessionDone: 現在可以關閉此頁面並返回應用程式。
-  pasteAndMatchStyle: 貼上並符合樣式
-  startSpeaking: 開始朗讀
-  stopSpeaking: 停止朗讀
-  bringAllToFront: 將此程式所有視窗移至最前
-  services: 服務
-  help: 輔助說明
-  roleLink: 連結
-  roleTab: 分頁
-  roleSearchBox: 搜尋欄位
-  roleStatus: 狀態
-  roleMenu: 選單
-  roleMenuItem: 選單項目
-  roleDialog: 對話框
-  roleAlert: 提示
-  roleTable: 表格
-  roleGrid: 格線
-  roleRow: 列
-  roleColumnHeader: 欄標題
-  roleCell: 儲存格
-  statePartiallyChecked: 部分勾選
-  stateExpanded: 已展開
-  stateCollapsed: 已收合
-  spokenSeparator: "、"
-
-github.com/nsgo-dev/nsgo/updater/locales:
-  updateAvailable: "{app} 有新版本可用"
-  updateAvailableMessage: "{app} {version} 現已推出，您目前的版本是 {current}。"
-  update: 更新
-  later: 稍後
-  upToDate: 已是最新版本
-  upToDateMessage: "{app} {version} 是目前最新的版本。"
-  updateError: 無法檢查更新
-  updateErrorMessage: 檢查更新時發生錯誤，請稍後再試。
-  installError: 無法安裝更新
-  installErrorMessage: "{app} {version} 下載或安裝失敗，您可以改從其頁面取得。"
-  openPage: 開啟頁面
-  ok: 好
-
-github.com/nsgo-dev/nsgo/base/locales:
-  sortBy: "依 {column} 排序"
-  diffUnchangedLines: "{n, plural, other {# 行未變更}}"
-  diffExpandAll: 全部展開
-  diffStage: 暫存
-  diffDiscardChanges: 捨棄變更…
-  collapseMerge: 收合合併
-  expandMerge: 展開合併
-  colorHue: 色相
-  colorAlpha: 不透明度
-  colorSaturationBrightness: 飽和度與亮度
-  colorHex: 十六進位色碼
-  colorEyeDropper: 從螢幕取色
-  colorFormat: 色彩格式
-  colorCopy: 複製色彩
-  colorRed: 紅
-  colorGreen: 綠
-  colorBlue: 藍
-  colorHueDegrees: 色相角度
-  colorSaturationPercent: 飽和度百分比
-  colorBrightnessPercent: 亮度百分比
-  colorLightnessPercent: 明度百分比
-  colorOpacityPercent: 不透明度百分比
-  calendarPrevious: 上個月
-  calendarNext: 下個月
-  listClear: 清除
-  listNothingFound: 找不到結果
-  listSearch: 搜尋
-  commandSearch: 搜尋指令
-  commandSearchPlaceholder: 搜尋指令…
-  commandNoMatches: 沒有符合的指令
-  commandLoading: 載入中…
-  commandList: 指令
-  calendarMonth: "{d, date, ::yMMMM}"
-  calendarMonthName: "{d, date, ::MMM}"
-  calendarWeekday: "{d, date, ::EEEEE}"
-  breadcrumbsMore: 更多
-  flowLabel: "{nodes, plural, other {# 個節點}}、{edges, plural, other {# 條連線}}"
-
-github.com/nsgo-dev/nsgo/base/textview/locales:
-  alertNote: 備註
-  alertTip: 提示
-  alertImportant: 重要
-  alertWarning: 警告
-  alertCaution: 注意
