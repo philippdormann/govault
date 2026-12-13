@@ -374,6 +374,7 @@ func (m *mockVaultService) Search(query string, filter state.SearchFilter) []sta
 			Subtitle:    sub,
 			HasTOTP:     hasTOTP,
 			CardExpired: state.CardExpired(c),
+			DocExpired:  state.DocumentExpired(c),
 			Reprompt:    c.Reprompt,
 			URIs:        loginURIs(c),
 

@@ -237,6 +237,32 @@ func TestListShowsExpiredCardIcon(t *testing.T) {
 	}
 }
 
+func TestHealthExpiringDocuments(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{ID: "pass-expired", Type: api.CipherTypePassport, Name: "Passport",
+		Passport: &state.Passport{GivenName: "Alex", Surname: "Doe", ExpirationDate: "2024-03-09"}})
+	add(&state.Cipher{ID: "lic-expired", Type: api.CipherTypeDriversLicense, Name: "License",
+		DriversLicense: &state.DriversLicense{FirstName: "Alex", LastName: "Doe", ExpirationDate: "2025-06-01"}})
+	add(&state.Cipher{ID: "pass-valid", Type: api.CipherTypePassport, Name: "New Passport",
+		Passport: &state.Passport{GivenName: "Alex", Surname: "Doe", ExpirationDate: "2032-03-09"}})
+
+	app, _, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.WaitFor("id:vault-row-document-expired >> nth=0", 2*time.Second)
+	app.Find("id:vault-row-document-expired >> nth=1")
+	if app.Exists("id:vault-row-document-expired >> nth=2") {
+		t.Fatal("more than two expired document icons in the list")
+	}
+
+	app.Press("id:sidebar-health")
+	app.WaitFor("id:health-view", 2*time.Second)
+	app.Find("id:health-count-documents >> text:2")
+	app.Find("id:health-view >> text:Expired 2024-03-09")
+}
+
 func TestTrashExpiringSoonNotice(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	old := time.Now().Add(-26 * 24 * time.Hour)

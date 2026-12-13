@@ -712,7 +712,7 @@ func seedCiphers() []*state.Cipher {
 				BirthPlace: "San Francisco, CA", Nationality: "USA", IssuingCountry: "US",
 				PassportNumber: "C79481352", PassportType: "P",
 				IssuingAuthority: "U.S. Department of State",
-				IssueDate:        "2022-03-10", ExpirationDate: "2032-03-09",
+				IssueDate:        "2015-03-10", ExpirationDate: "2025-03-09",
 			},
 			CreationDate: ago(1700 * day), RevisionDate: ago(60 * day),
 		},
