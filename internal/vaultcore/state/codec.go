@@ -910,6 +910,48 @@ func cloneCipher(c *Cipher) *Cipher {
 	return &cp
 }
 
+// DocumentExpiry is when a passport or driver's license stops being
+// valid: the end of its expiration date, as written by clients that send
+// an ISO date (2006-01-02), a year-month, or a full timestamp. The second
+// result is false when the item is neither or its date does not parse.
+func DocumentExpiry(c *Cipher) (time.Time, bool) {
+	if c == nil {
+		return time.Time{}, false
+	}
+	var v string
+	switch {
+	case c.Passport != nil:
+		v = c.Passport.ExpirationDate
+	case c.DriversLicense != nil:
+		v = c.DriversLicense.ExpirationDate
+	default:
+		return time.Time{}, false
+	}
+	v = strings.TrimSpace(v)
+	if v == "" {
+		return time.Time{}, false
+	}
+	if t, err := time.Parse(time.RFC3339Nano, v); err == nil {
+		return t, true
+	}
+	if t, err := time.Parse("2006-01-02", v); err == nil {
+		// Valid through that day.
+		return t.AddDate(0, 0, 1), true
+	}
+	if t, err := time.Parse("2006-01", v); err == nil {
+		// Valid through that month.
+		return t.AddDate(0, 1, 0), true
+	}
+	return time.Time{}, false
+}
+
+// DocumentExpired reports whether c is a passport or driver's license
+// past its expiration date.
+func DocumentExpired(c *Cipher) bool {
+	end, ok := DocumentExpiry(c)
+	return ok && !time.Now().Before(end)
+}
+
 // CardExpired reports whether c is a card whose expiry month has passed.
 func CardExpired(c *Cipher) bool {
 	if c == nil || c.Card == nil {
@@ -935,7 +977,7 @@ func CardExpired(c *Cipher) bool {
 
 func summarizeCipher(c *Cipher) CipherSummary {
 	subtitle := ""
-	hasTOTP, hasPasskey, cardExpired := false, false, false
+	hasTOTP, hasPasskey, cardExpired, docExpired := false, false, false, false
 	var uris []string
 	switch c.Type {
 	case api.CipherTypeLogin:
@@ -972,6 +1014,7 @@ func summarizeCipher(c *Cipher) CipherSummary {
 		}
 	case api.CipherTypeDriversLicense:
 		if l := c.DriversLicense; l != nil {
+			docExpired = DocumentExpired(c)
 			name := strings.TrimSpace(l.FirstName + " " + l.LastName)
 			switch {
 			case name != "" && l.IssuingState != "":
@@ -984,6 +1027,7 @@ func summarizeCipher(c *Cipher) CipherSummary {
 		}
 	case api.CipherTypePassport:
 		if p := c.Passport; p != nil {
+			docExpired = DocumentExpired(c)
 			name := strings.TrimSpace(p.GivenName + " " + p.Surname)
 			if name != "" && p.IssuingCountry != "" {
 				subtitle = name + ", " + p.IssuingCountry
@@ -1005,6 +1049,7 @@ func summarizeCipher(c *Cipher) CipherSummary {
 
 		HasPasskey:  hasPasskey,
 		CardExpired: cardExpired,
+		DocExpired:  docExpired,
 
 		RevisionDate: cloneTimePtr(c.RevisionDate),
 		Reprompt:     c.Reprompt,
