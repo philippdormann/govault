@@ -8,6 +8,7 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/health"
+	"github.com/txchen/govault/internal/vaultcore/state"
 )
 
 func HealthView(cx *core.Scope, m *AppModel) core.Node {
@@ -165,26 +166,51 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 					for _, it := range g.Items {
 						ids = append(ids, it.CipherID)
 					}
-					blocks = append(blocks, section(title, core.View{
-						TestID: "health-duplicate-group",
-						Class:  "gap-1.5",
-						Children: []core.Node{
-							core.View{
-								Class: "flex-row items-center gap-2 px-1",
-								Children: []core.Node{
-									core.Text{MaxLines: 1, Class: "flex-1 text-[12px] text-gv-fg2", Content: header},
-									ui.Button{
-										TestID:   "health-merge-duplicates",
-										Text:     locales.MergeDuplicates(cx),
-										Icon:     lucide.Merge,
-										Variant:  ui.ButtonSecondary,
-										Disabled: func() bool { return !m.canMergeDuplicates(ids) },
-										OnPress:  func() { m.MergeDuplicates(cx, group) },
-									},
+					ciphers := m.duplicateCiphers(ids)
+					var keeper *state.Cipher
+					if len(ciphers) > 0 {
+						keeper, _ = pickMergeKeeper(ciphers)
+					}
+					hints := make(map[string]string, len(ciphers))
+					for _, c := range ciphers {
+						if keeper != nil && c.ID == keeper.ID {
+							hint := locales.MergeDuplicatesKeptNewest(cx)
+							if rev := cipherRevisionTime(c); !rev.IsZero() {
+								hint += " · " + formatRelativeTime(cx, rev)
+							}
+							hints[c.ID] = hint
+						} else {
+							hints[c.ID] = mergeRowHint(cx, keeper, c)
+						}
+					}
+					children := []core.Node{
+						core.View{
+							Class: "flex-row items-center gap-2 px-1",
+							Children: []core.Node{
+								core.Text{MaxLines: 1, Class: "flex-1 text-[12px] text-gv-fg2", Content: header},
+								ui.Button{
+									TestID:   "health-merge-duplicates",
+									Text:     locales.MergeDuplicates(cx),
+									Icon:     lucide.Merge,
+									Variant:  ui.ButtonSecondary,
+									Disabled: func() bool { return !m.canMergeDuplicates(ids) },
+									OnPress:  func() { m.MergeDuplicates(cx, group) },
 								},
 							},
-							healthList(cx, m, g.Items, func(int, health.Issue) string { return "" }, nil),
 						},
+					}
+					if reason := m.mergeBlockReason(ids); reason != "" {
+						children = append(children, core.Text{
+							TestID:  "health-merge-reason",
+							Class:   "px-1 text-[11.5px] text-gv-fg3",
+							Content: reason,
+						})
+					}
+					children = append(children, healthList(cx, m, g.Items, func(_ int, it health.Issue) string { return hints[it.CipherID] }, nil))
+					blocks = append(blocks, section(title, core.View{
+						TestID:   "health-duplicate-group",
+						Class:    "gap-1.5",
+						Children: children,
 					}))
 				}
 				blocks = append(blocks, core.Text{

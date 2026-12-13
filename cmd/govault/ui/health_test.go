@@ -98,8 +98,6 @@ func TestHealthMergeDuplicates(t *testing.T) {
 	}
 
 	app, _, _ := startSecurityApp(t, svc, PlatformHooks{})
-	answers := []int{0, 1}
-	app.OnAlert = func(core.AlertConfig) int { a := answers[0]; answers = answers[1:]; return a }
 
 	app.Press("id:sidebar-health")
 	app.WaitFor("id:health-view", 2*time.Second)
@@ -110,15 +108,27 @@ func TestHealthMergeDuplicates(t *testing.T) {
 	if app.Enabled("id:health-merge-duplicates >> nth=1") {
 		t.Fatal("merge button enabled for a read-only duplicate group")
 	}
+	// The newest row is badged as kept, the other shows its differing
+	// password, and the read-only group says why it cannot merge.
+	app.Find("id:health-view >> text:Kept · newest >> nth=0")
+	app.Find("id:health-view >> text:Different password")
+	app.Find("id:health-view >> text:This item is read-only.")
 
-	// Cancelling the confirmation changes nothing.
+	// Cancelling the preview changes nothing.
 	app.Press("id:health-merge-duplicates >> nth=0")
+	app.WaitFor("id:merge-dialog", 2*time.Second)
+	if !app.Exists("id:merge-dialog >> text:Its password goes to history") {
+		t.Fatal("merge preview does not say where the other password goes")
+	}
+	app.Press("id:merge-cancel")
 	app.Settle()
 	if c, _ := svc.GetCipher("dup-old"); c.DeletedDate != nil {
 		t.Fatal("cancelled merge still trashed the other login")
 	}
 
 	app.Press("id:health-merge-duplicates >> nth=0")
+	app.WaitFor("id:merge-confirm", 2*time.Second)
+	app.Press("id:merge-confirm")
 	app.WaitUntil(2*time.Second, func() bool {
 		c, err := svc.GetCipher("dup-old")
 		return err == nil && c.DeletedDate != nil
@@ -145,6 +155,131 @@ func TestHealthMergeDuplicates(t *testing.T) {
 	}
 	app.WaitUntil(2*time.Second, func() bool {
 		return !app.Exists("id:health-view >> text:Example (old)")
+	})
+}
+
+func TestHealthMergeDialogChoicesAndUndo(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	older := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	newer := older.Add(24 * time.Hour)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{
+		ID: "dup-old", Type: api.CipherTypeLogin, Name: "Example (old)", Notes: "old note",
+		RevisionDate: &older,
+		Attachments:  []state.Attachment{{ID: "att-1", FileName: "keys.txt"}},
+		Login: &state.Login{
+			Username: "sam@example.com", Password: "x7#Kq9!vLm2@Other8#Rt", TOTP: "old-totp-secret",
+			URIs: []state.LoginURI{{URI: "https://example.com"}, {URI: "https://gist.example.com"}},
+		},
+	})
+	add(&state.Cipher{
+		ID: "dup-new", Type: api.CipherTypeLogin, Name: "Example", Notes: "new note",
+		RevisionDate: &newer,
+		Login: &state.Login{
+			Username: "sam@example.com", Password: "K7#vLm2@Pz4wKeeper9!", TOTP: "new-totp-secret",
+			URIs: []state.LoginURI{{URI: "https://example.com"}},
+		},
+	})
+	snapshot, err := svc.GetCipher("dup-old")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	app, model, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.Press("id:sidebar-health")
+	app.WaitFor("id:health-merge-duplicates >> nth=0", 2*time.Second)
+	app.Press("id:health-merge-duplicates >> nth=0")
+	app.WaitFor("id:merge-dialog", 2*time.Second)
+	// The older item's attachment is not copied and says so in the preview.
+	app.Find("id:merge-dialog >> text:1 attachment not copied")
+
+	// Keep the older item, but keep the newer password active.
+	app.Press("id:merge-keeper-dup-old")
+	app.WaitUntil(2*time.Second, func() bool {
+		d := model.MergeDialog.Get()
+		return d != nil && d.KeeperID == "dup-old" && d.PasswordID == "dup-old"
+	})
+	app.Press("id:merge-password-dup-new")
+	app.WaitUntil(2*time.Second, func() bool {
+		d := model.MergeDialog.Get()
+		return d != nil && d.PasswordID == "dup-new"
+	})
+	app.Press("id:merge-confirm")
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("dup-new")
+		return err == nil && c.DeletedDate != nil
+	})
+
+	keeper, err := svc.GetCipher("dup-old")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if keeper.Login.Password != "K7#vLm2@Pz4wKeeper9!" {
+		t.Fatalf("merged password = %q, want the chosen newer one", keeper.Login.Password)
+	}
+	if keeper.Login.TOTP != "old-totp-secret" {
+		t.Fatalf("kept authenticator key = %q", keeper.Login.TOTP)
+	}
+	foundField, foundHistory := false, false
+	for _, f := range keeper.Fields {
+		foundField = foundField || f.Value == "new-totp-secret"
+	}
+	for _, h := range keeper.PasswordHistory {
+		foundHistory = foundHistory || h.Password == "x7#Kq9!vLm2@Other8#Rt"
+	}
+	if !foundField || !foundHistory {
+		t.Fatalf("merged fields=%+v history=%+v", keeper.Fields, keeper.PasswordHistory)
+	}
+	if len(keeper.Attachments) != 1 {
+		t.Fatalf("keeper attachments = %+v, want its own kept", keeper.Attachments)
+	}
+
+	// Undo restores the other item and the keeper as it was.
+	app.Post(func() { model.undoMerge(snapshot, []string{"dup-new"}) })
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("dup-new")
+		return err == nil && c.DeletedDate == nil
+	})
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("dup-old")
+		return err == nil && c.Login.Password == "x7#Kq9!vLm2@Other8#Rt" && c.Notes == "old note"
+	})
+}
+
+func TestHealthMergeRepromptAfterPreview(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{
+		ID: "dup-a", Type: api.CipherTypeLogin, Name: "Example A", Reprompt: 1,
+		Login: &state.Login{Username: "sam", Password: "x7#Kq9!vLm2@Other8#Rt",
+			URIs: []state.LoginURI{{URI: "https://example.com"}}},
+	})
+	add(&state.Cipher{
+		ID: "dup-b", Type: api.CipherTypeLogin, Name: "Example B",
+		Login: &state.Login{Username: "sam", Password: "K7#vLm2@Pz4wKeeper9!",
+			URIs: []state.LoginURI{{URI: "https://example.com"}}},
+	})
+
+	app, model, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.Press("id:sidebar-health")
+	app.WaitFor("id:health-merge-duplicates >> nth=0", 2*time.Second)
+	app.Press("id:health-merge-duplicates >> nth=0")
+	app.WaitFor("id:merge-dialog", 2*time.Second)
+	if model.Reprompt.Get().Open {
+		t.Fatal("master password asked before the merge preview")
+	}
+	app.Press("id:merge-confirm")
+	verifyReprompt(app, model)
+	// Neither item has a revision date, so the first stays keeper.
+	app.WaitUntil(2*time.Second, func() bool {
+		c, err := svc.GetCipher("dup-b")
+		return err == nil && c.DeletedDate != nil
 	})
 }
 

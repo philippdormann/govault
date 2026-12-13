@@ -535,9 +535,11 @@ type AppModel struct {
 	HealthActionBusy                *core.Signal[bool]
 	BulkDialog                      *core.Signal[*BulkDialog]
 	BulkFolder                      *core.Signal[string]
-	ActiveCipher                    *core.Signal[*state.Cipher]
-	RevealPW                        *core.Signal[bool]
-	RevealCard                      *core.Signal[bool]
+	// MergeDialog is the open merge-duplicates preview, if any (merge.go).
+	MergeDialog  *core.Signal[*MergeDialogState]
+	ActiveCipher *core.Signal[*state.Cipher]
+	RevealPW     *core.Signal[bool]
+	RevealCard   *core.Signal[bool]
 	// TOTPRevealedID is the item whose protected TOTP code was revealed.
 	TOTPRevealedID *core.Signal[string]
 
@@ -795,6 +797,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.HealthActionBusy = core.NewSignal(app, false)
 	m.BulkDialog = core.NewSignal[*BulkDialog](app, nil)
 	m.BulkFolder = core.NewSignal(app, "")
+	m.MergeDialog = core.NewSignal[*MergeDialogState](app, nil)
 	// The list shows the item SelectedID opens, however it was opened; a
 	// selection of several leaves SelectedID empty and stays.
 	app.Effect(func() {
@@ -962,6 +965,23 @@ func (m *AppModel) ShowToast(kind ui.ToastType, title, desc string) {
 		Title:       title,
 		Description: desc,
 		Duration:    3 * time.Second,
+	})
+}
+
+// ShowToastAction shows a toast with one action button; pressing the
+// toast itself runs onPress, when set.
+func (m *AppModel) ShowToastAction(kind ui.ToastType, title, desc, action string, onAction, onPress func(), duration time.Duration) {
+	if m.Toaster == nil {
+		return
+	}
+	m.Toaster.Show(ui.ToastContent{
+		Type:        kind,
+		Title:       title,
+		Description: desc,
+		Action:      action,
+		OnAction:    onAction,
+		OnPress:     onPress,
+		Duration:    duration,
 	})
 }
 
@@ -2337,6 +2357,7 @@ func (m *AppModel) clearUnlockedUI() {
 	m.LockAutoFired = true
 	m.ClearSelection()
 	m.BulkDialog.Set(nil)
+	m.MergeDialog.Set(nil)
 	m.ActiveCipher.Set(nil)
 	m.SelectedID.Set("")
 	m.EditMode.Set(false)
