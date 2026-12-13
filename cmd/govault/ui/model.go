@@ -270,9 +270,42 @@ type EditDraft struct {
 	SSHPrivate string
 	SSHPublic  string
 	SSHFinger  string
-	Fields     []EditFieldDraft
-	Revision   *time.Time
-	Source     *state.Cipher
+	// Bank account fields.
+	BankName      string
+	NameOnAccount string
+	AccountType   string
+	AccountNumber string
+	RoutingNumber string
+	BranchNumber  string
+	BankPin       string
+	SwiftCode     string
+	IBAN          string
+	BankPhone     string
+	// Driver's license fields that are not the name and license number
+	// the identity fields above already hold.
+	LicDateOfBirth      string
+	LicIssuingCountry   string
+	LicIssuingState     string
+	LicIssueDate        string
+	LicExpirationDate   string
+	LicIssuingAuthority string
+	LicLicenseClass     string
+	// Passport fields besides the passport number above.
+	PassSurname          string
+	PassGivenName        string
+	PassDateOfBirth      string
+	PassSex              string
+	PassBirthPlace       string
+	PassNationality      string
+	PassIssuingCountry   string
+	PassType             string
+	PassNationalID       string
+	PassIssuingAuthority string
+	PassIssueDate        string
+	PassExpirationDate   string
+	Fields               []EditFieldDraft
+	Revision             *time.Time
+	Source               *state.Cipher
 	// session identifies one opening of the editor; edits keep it, so a
 	// save that finishes late knows whether its draft is still open.
 	session uint64
@@ -623,17 +656,20 @@ func (m *AppModel) publishIfUnlocked(gen uint64, publish func() error) (bool, er
 }
 
 type VaultCounts struct {
-	All        int
-	Favorites  int
-	Trash      int
-	Archive    int
-	NoFolder   int
-	Login      int
-	Card       int
-	Identity   int
-	SecureNote int
-	SSHKey     int
-	ByFolder   map[string]int
+	All            int
+	Favorites      int
+	Trash          int
+	Archive        int
+	NoFolder       int
+	Login          int
+	Card           int
+	Identity       int
+	SecureNote     int
+	SSHKey         int
+	BankAccount    int
+	DriversLicense int
+	Passport       int
+	ByFolder       map[string]int
 
 	ByCollection map[string]int
 }
@@ -2524,6 +2560,12 @@ func (m *AppModel) recomputeCounts() {
 			counts.SecureNote++
 		case api.CipherTypeSSHKey:
 			counts.SSHKey++
+		case api.CipherTypeBankAccount:
+			counts.BankAccount++
+		case api.CipherTypeDriversLicense:
+			counts.DriversLicense++
+		case api.CipherTypePassport:
+			counts.Passport++
 		}
 	}
 	m.AllCounts.Set(counts)
@@ -3484,6 +3526,49 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		d.SSHPublic = c.SSHKey.PublicKey
 		d.SSHFinger = c.SSHKey.KeyFingerprint
 	}
+	if c.BankAccount != nil {
+		b := c.BankAccount
+		d.BankName = b.BankName
+		d.NameOnAccount = b.NameOnAccount
+		d.AccountType = b.AccountType
+		d.AccountNumber = b.AccountNumber
+		d.RoutingNumber = b.RoutingNumber
+		d.BranchNumber = b.BranchNumber
+		d.BankPin = b.Pin
+		d.SwiftCode = b.SwiftCode
+		d.IBAN = b.IBAN
+		d.BankPhone = b.BankContactPhone
+	}
+	if c.DriversLicense != nil {
+		l := c.DriversLicense
+		d.FirstName = l.FirstName
+		d.MiddleName = l.MiddleName
+		d.LastName = l.LastName
+		d.License = l.LicenseNumber
+		d.LicDateOfBirth = l.DateOfBirth
+		d.LicIssuingCountry = l.IssuingCountry
+		d.LicIssuingState = l.IssuingState
+		d.LicIssueDate = l.IssueDate
+		d.LicExpirationDate = l.ExpirationDate
+		d.LicIssuingAuthority = l.IssuingAuthority
+		d.LicLicenseClass = l.LicenseClass
+	}
+	if c.Passport != nil {
+		p := c.Passport
+		d.PassSurname = p.Surname
+		d.PassGivenName = p.GivenName
+		d.PassDateOfBirth = p.DateOfBirth
+		d.PassSex = p.Sex
+		d.PassBirthPlace = p.BirthPlace
+		d.PassNationality = p.Nationality
+		d.PassIssuingCountry = p.IssuingCountry
+		d.Passport = p.PassportNumber
+		d.PassType = p.PassportType
+		d.PassNationalID = p.NationalIdentificationNumber
+		d.PassIssuingAuthority = p.IssuingAuthority
+		d.PassIssueDate = p.IssueDate
+		d.PassExpirationDate = p.ExpirationDate
+	}
 	for _, f := range c.Fields {
 		orig := f
 		d.Fields = append(d.Fields, EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
@@ -3536,6 +3621,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 	base.Card = nil
 	base.Identity = nil
 	base.SSHKey = nil
+	base.BankAccount = nil
+	base.DriversLicense = nil
+	base.Passport = nil
 
 	switch d.Type {
 	case api.CipherTypeLogin:
@@ -3632,6 +3720,61 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		key.PublicKey = strings.TrimSpace(d.SSHPublic)
 		key.KeyFingerprint = strings.TrimSpace(d.SSHFinger)
 		base.SSHKey = key
+	case api.CipherTypeBankAccount:
+		bank := &state.BankAccount{}
+		if src != nil && src.BankAccount != nil {
+			cp := *src.BankAccount
+			bank = &cp
+		}
+		bank.BankName = strings.TrimSpace(d.BankName)
+		bank.NameOnAccount = strings.TrimSpace(d.NameOnAccount)
+		bank.AccountType = strings.TrimSpace(d.AccountType)
+		bank.AccountNumber = strings.TrimSpace(d.AccountNumber)
+		bank.RoutingNumber = strings.TrimSpace(d.RoutingNumber)
+		bank.BranchNumber = strings.TrimSpace(d.BranchNumber)
+		bank.Pin = strings.TrimSpace(d.BankPin)
+		bank.SwiftCode = strings.TrimSpace(d.SwiftCode)
+		bank.IBAN = strings.TrimSpace(d.IBAN)
+		bank.BankContactPhone = strings.TrimSpace(d.BankPhone)
+		base.BankAccount = bank
+	case api.CipherTypeDriversLicense:
+		lic := &state.DriversLicense{}
+		if src != nil && src.DriversLicense != nil {
+			cp := *src.DriversLicense
+			lic = &cp
+		}
+		lic.FirstName = strings.TrimSpace(d.FirstName)
+		lic.MiddleName = strings.TrimSpace(d.MiddleName)
+		lic.LastName = strings.TrimSpace(d.LastName)
+		lic.DateOfBirth = strings.TrimSpace(d.LicDateOfBirth)
+		lic.LicenseNumber = strings.TrimSpace(d.License)
+		lic.IssuingCountry = strings.TrimSpace(d.LicIssuingCountry)
+		lic.IssuingState = strings.TrimSpace(d.LicIssuingState)
+		lic.IssueDate = strings.TrimSpace(d.LicIssueDate)
+		lic.ExpirationDate = strings.TrimSpace(d.LicExpirationDate)
+		lic.IssuingAuthority = strings.TrimSpace(d.LicIssuingAuthority)
+		lic.LicenseClass = strings.TrimSpace(d.LicLicenseClass)
+		base.DriversLicense = lic
+	case api.CipherTypePassport:
+		pass := &state.Passport{}
+		if src != nil && src.Passport != nil {
+			cp := *src.Passport
+			pass = &cp
+		}
+		pass.Surname = strings.TrimSpace(d.PassSurname)
+		pass.GivenName = strings.TrimSpace(d.PassGivenName)
+		pass.DateOfBirth = strings.TrimSpace(d.PassDateOfBirth)
+		pass.Sex = strings.TrimSpace(d.PassSex)
+		pass.BirthPlace = strings.TrimSpace(d.PassBirthPlace)
+		pass.Nationality = strings.TrimSpace(d.PassNationality)
+		pass.IssuingCountry = strings.TrimSpace(d.PassIssuingCountry)
+		pass.PassportNumber = strings.TrimSpace(d.Passport)
+		pass.PassportType = strings.TrimSpace(d.PassType)
+		pass.NationalIdentificationNumber = strings.TrimSpace(d.PassNationalID)
+		pass.IssuingAuthority = strings.TrimSpace(d.PassIssuingAuthority)
+		pass.IssueDate = strings.TrimSpace(d.PassIssueDate)
+		pass.ExpirationDate = strings.TrimSpace(d.PassExpirationDate)
+		base.Passport = pass
 	}
 
 	base.Fields = nil
