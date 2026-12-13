@@ -283,6 +283,75 @@ func TestHealthMergeRepromptAfterPreview(t *testing.T) {
 	})
 }
 
+func TestMergeDialogRevealsSecrets(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	add := func(c *state.Cipher) {
+		svc.ciphers[c.ID] = c
+		svc.order = append(svc.order, c.ID)
+	}
+	add(&state.Cipher{
+		ID: "dup-a", Type: api.CipherTypeLogin, Name: "Example A", Reprompt: 1,
+		Login: &state.Login{Username: "sam", Password: "x7#Kq9!vLm2@Other8#Rt", TOTP: "JBSWY3DPEHPK3PXP",
+			URIs: []state.LoginURI{{URI: "https://example.com"}}},
+	})
+	add(&state.Cipher{
+		ID: "dup-b", Type: api.CipherTypeLogin, Name: "Example B",
+		Login: &state.Login{Username: "sam", Password: "K7#vLm2@Pz4wKeeper9!", TOTP: "KRSXG5CTMVRXEZLUKN2XAZLSKRUGS3TH",
+			URIs: []state.LoginURI{{URI: "https://example.com"}}},
+	})
+
+	app, model, _ := startSecurityApp(t, svc, PlatformHooks{})
+	app.Press("id:sidebar-health")
+	app.WaitFor("id:health-merge-duplicates >> nth=0", 2*time.Second)
+	app.Press("id:health-merge-duplicates >> nth=0")
+	app.WaitFor("id:merge-dialog", 2*time.Second)
+
+	// An unprotected password reveals at once, no reprompt.
+	if app.Exists("id:merge-dialog >> text:K7#vLm2@Pz4wKeeper9!") {
+		t.Fatal("password shown before its reveal")
+	}
+	app.Press("id:merge-reveal-password-dup-b")
+	app.WaitUntil(2*time.Second, func() bool {
+		return app.Exists("id:merge-dialog >> text:K7#vLm2@Pz4wKeeper9!")
+	})
+	if model.Reprompt.Get().Open {
+		t.Fatal("unprotected reveal asked for the master password")
+	}
+
+	// A protected password stays masked until the reprompt allows it.
+	if app.Exists("id:merge-dialog >> text:x7#Kq9!vLm2@Other8#Rt") {
+		t.Fatal("protected password shown before the reprompt")
+	}
+	app.Press("id:merge-reveal-password-dup-a")
+	verifyReprompt(app, model)
+	app.WaitUntil(2*time.Second, func() bool {
+		return app.Exists("id:merge-dialog >> text:x7#Kq9!vLm2@Other8#Rt")
+	})
+
+	// The unprotected item's live code is already showing; the
+	// protected item's stays masked until its own reveal.
+	codeOf := func(id string) string {
+		c, err := svc.GetCipher(id)
+		if err != nil {
+			return ""
+		}
+		return mergeTOTPCode(c)
+	}
+	app.WaitUntil(2*time.Second, func() bool {
+		code := codeOf("dup-b")
+		return code != "" && app.Exists("id:merge-dialog >> text:"+code)
+	})
+	if app.Exists("id:merge-dialog >> text:" + codeOf("dup-a")) {
+		t.Fatal("protected authenticator code shown before its reveal")
+	}
+	app.Press("id:merge-reveal-totp-dup-a")
+	verifyReprompt(app, model)
+	app.WaitUntil(2*time.Second, func() bool {
+		code := codeOf("dup-a")
+		return code != "" && app.Exists("id:merge-dialog >> text:"+code)
+	})
+}
+
 func TestHealthFixActions(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	add := func(c *state.Cipher) {

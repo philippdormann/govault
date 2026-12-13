@@ -14,6 +14,7 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/health"
 	"github.com/txchen/govault/internal/vaultcore/state"
+	"github.com/txchen/govault/internal/vaultcore/totp"
 )
 
 // Merging duplicate logins from Vault Health: one item of a group is
@@ -29,11 +30,15 @@ import (
 
 // MergeDialogState is the merge preview open for one duplicate group:
 // its logins in group order, the chosen keeper and the login whose
-// password stays active.
+// password stays active, which secrets the user revealed in the dialog
+// ("password:<id>", "totp:<id>"), and a tick the live authenticator
+// codes follow while it is open.
 type MergeDialogState struct {
 	Ciphers    []*state.Cipher
 	KeeperID   string
 	PasswordID string
+	Revealed   map[string]bool
+	Tick       *core.Signal[int]
 }
 
 // canMergeDuplicates reports whether the logins with ids may merge now.
@@ -135,12 +140,134 @@ func (m *AppModel) MergeDuplicates(cx *core.Scope, g health.DuplicateGroup) {
 	m.ResetIdleTimer()
 	m.GuardDirty(cx, func() {
 		keeper, _ := pickMergeKeeper(ciphers)
+		tick := core.NewSignal(m.Scope, 0)
 		m.MergeDialog.Set(&MergeDialogState{
 			Ciphers:    ciphers,
 			KeeperID:   keeper.ID,
 			PasswordID: defaultPasswordID(ciphers, keeper),
+			Revealed:   map[string]bool{},
+			Tick:       tick,
 		})
+		m.startMergeTicker(tick, m.LockGeneration())
 	})
+}
+
+// startMergeTicker advances tick once a second so the dialog's live
+// authenticator codes stay current. It ends itself when the dialog
+// closes or the vault locks.
+func (m *AppModel) startMergeTicker(tick *core.Signal[int], gen uint64) {
+	done := make(chan struct{})
+	go func() {
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-done:
+				return
+			case <-ticker.C:
+				m.Scope.Post(func() {
+					cur := m.MergeDialog.Get()
+					if !m.StillUnlocked(gen) || cur == nil || cur.Tick != tick {
+						select {
+						case <-done:
+						default:
+							close(done)
+						}
+						return
+					}
+					tick.Set(tick.Get() + 1)
+				})
+			}
+		}
+	}()
+}
+
+// mergeRevealed reports whether the dialog shows the secret kind of id.
+func (m *AppModel) mergeRevealed(kind, id string) bool {
+	d := m.MergeDialog.Get()
+	return d != nil && d.Revealed[kind+":"+id]
+}
+
+func (m *AppModel) setMergeRevealed(kind, id string, on bool) {
+	m.updateMergeDialog(func(d *MergeDialogState) {
+		next := make(map[string]bool, len(d.Revealed)+1)
+		for k, v := range d.Revealed {
+			next[k] = v
+		}
+		next[kind+":"+id] = on
+		d.Revealed = next
+	})
+}
+
+// mergeRevealButton is the eye toggle beside a secret in the dialog,
+// as on the detail pane.
+func mergeRevealButton(cx *core.Scope, testID, label string, revealed bool, onPress func()) ui.Button {
+	return ui.Button{
+		TestID:   testID,
+		Icon:     func() *core.SVG { return eyeIcon(revealed) },
+		Label:    label,
+		Variant:  ui.ButtonGhost,
+		Side:     28,
+		IconSize: 14,
+		Tint:     func() core.Color { return themeColor(cx, "gv-fg2") },
+		OnPress:  onPress,
+	}
+}
+
+// mergeTOTPCodeNode shows c's live authenticator code beside its
+// keeper radio, so which item holds the enrolled key can be checked
+// against the authenticator app. A protected item's code stays masked
+// until revealed through the reprompt, as in the detail pane.
+func mergeTOTPCodeNode(cx *core.Scope, m *AppModel, c *state.Cipher) []core.Node {
+	if c.Login == nil || strings.TrimSpace(c.Login.TOTP) == "" {
+		return nil
+	}
+	nodes := []core.Node{core.Text{
+		TestID: "merge-totp-" + c.ID,
+		Class:  "text-[13px] font-mono font-semibold tracking-[1px] text-gv-accent tabular-nums",
+		ContentFunc: func() string {
+			if d := m.MergeDialog.Get(); d != nil && d.Tick != nil {
+				d.Tick.Get()
+			}
+			if c.Reprompt == 1 && !m.mergeRevealed("totp", c.ID) {
+				return "••••••"
+			}
+			if code := mergeTOTPCode(c); code != "" {
+				return code
+			}
+			return "––– –––"
+		},
+	}}
+	if c.Reprompt == 1 {
+		nodes = append(nodes, mergeRevealButton(cx, "merge-reveal-totp-"+c.ID, locales.RevealVerificationCode(cx), m.mergeRevealed("totp", c.ID), func() {
+			if m.mergeRevealed("totp", c.ID) {
+				m.setMergeRevealed("totp", c.ID, false)
+				return
+			}
+			id := c.ID
+			m.GateReprompt(cx, c, RepromptRevealTOTP, func() {
+				m.setMergeRevealed("totp", id, true)
+			})
+		}))
+	}
+	return nodes
+}
+
+// mergeTOTPCode is c's current authenticator code, formatted as the
+// detail pane shows it, or "" when it has none that parses.
+func mergeTOTPCode(c *state.Cipher) string {
+	if c == nil || c.Login == nil {
+		return ""
+	}
+	cfg, err := totp.ParseTOTP(strings.TrimSpace(c.Login.TOTP))
+	if err != nil {
+		return ""
+	}
+	code, _, _, err := totp.Generate(cfg, time.Now())
+	if err != nil {
+		return ""
+	}
+	return FormatTOTPCode(code)
 }
 
 // pickKeeperByID returns the cipher with id, when it is in ciphers.
@@ -329,17 +456,20 @@ func mergeDialogBody(cx *core.Scope, m *AppModel, d *MergeDialogState) core.Node
 		if rev := cipherRevisionTime(c); !rev.IsZero() {
 			hint = formatRelativeTime(cx, rev)
 		}
-		keepers = append(keepers, ui.Radio{
+		row := []core.Node{ui.Radio{
 			TestID:  "merge-keeper-" + c.ID,
 			Text:    c.Name,
 			Hint:    hint,
+			Style:   core.Style{FlexGrow: 1},
 			Checked: func() bool { cur := m.MergeDialog.Get(); return cur != nil && cur.KeeperID == c.ID },
 			OnChange: func(checked bool) {
 				if checked {
 					m.setMergeKeeper(c.ID)
 				}
 			},
-		})
+		}}
+		row = append(row, mergeTOTPCodeNode(cx, m, c)...)
+		keepers = append(keepers, core.View{Class: "flex-row items-center gap-2", Children: row})
 	}
 	body = append(body, ui.RadioGroup{
 		TestID:   "merge-keeper-group",
@@ -365,17 +495,42 @@ func mergeDialogBody(cx *core.Scope, m *AppModel, d *MergeDialogState) core.Node
 			if !when.IsZero() {
 				hint = formatRelativeTime(cx, when)
 			}
-			passwords = append(passwords, ui.Radio{
-				TestID:  "merge-password-" + c.ID,
-				Text:    c.Name,
-				Hint:    hint,
-				Checked: func() bool { cur := m.MergeDialog.Get(); return cur != nil && cur.PasswordID == c.ID },
-				OnChange: func(checked bool) {
-					if checked {
-						m.setMergePassword(c.ID)
-					}
+			row := []core.Node{
+				ui.Radio{
+					TestID:  "merge-password-" + c.ID,
+					Text:    c.Name,
+					Hint:    hint,
+					Style:   core.Style{FlexGrow: 1},
+					Checked: func() bool { cur := m.MergeDialog.Get(); return cur != nil && cur.PasswordID == c.ID },
+					OnChange: func(checked bool) {
+						if checked {
+							m.setMergePassword(c.ID)
+						}
+					},
 				},
-			})
+				core.Text{
+					TestID:   "merge-password-value-" + c.ID,
+					MaxLines: 1,
+					Class:    "flex-1 text-right text-[12px] font-mono text-gv-fg2",
+					ContentFunc: func() string {
+						if m.mergeRevealed("password", c.ID) {
+							return c.Login.Password
+						}
+						return maskedDots(len(c.Login.Password))
+					},
+				},
+				mergeRevealButton(cx, "merge-reveal-password-"+c.ID, locales.RevealPassword(cx), m.mergeRevealed("password", c.ID), func() {
+					if m.mergeRevealed("password", c.ID) {
+						m.setMergeRevealed("password", c.ID, false)
+						return
+					}
+					id := c.ID
+					m.GateReprompt(cx, c, RepromptRevealPassword, func() {
+						m.setMergeRevealed("password", id, true)
+					})
+				}),
+			}
+			passwords = append(passwords, core.View{Class: "flex-row items-center gap-2", Children: row})
 		}
 		body = append(body, ui.RadioGroup{
 			TestID:   "merge-password-group",
