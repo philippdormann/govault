@@ -1544,136 +1544,133 @@ func For(cx *core.Scope) Messages {
 // its method, for the TSX declarations of the messages
 // (tsx.RegisterMessages).
 var Parameters = map[string][]string{
-	"TwoFactorEnterEmailCodeTo":           {"email"},
-	"TwoFactorOtherProvider":              {"number"},
-	"TwoFactorUnsupported":                {"methods"},
-	"TwoFactorEmailFailed":                {"reason"},
-	"TwoFactorEmailSentTo":                {"email"},
-	"NewDeviceEnterCodeTo":                {"email"},
-	"UnlockWith":                          {"method"},
-	"BiometricEnableReason":               {"method"},
-	"BiometricDisabled":                   {"method"},
-	"BiometricEnabled":                    {"method"},
-	"BiometricEnabledDetail":              {"method"},
-	"LogOutSecretsLeft":                   {"reason"},
-	"SyncedWhen":                          {"when"},
-	"MinutesAgo":                          {"count"},
-	"HoursAgo":                            {"count"},
-	"DaysAgo":                             {"count"},
-	"ShortDate":                           {"date"},
-	"ItemCount":                           {"count"},
-	"SearchIn":                            {"section"},
-	"SearchOnlyIn":                        {"section"},
-	"NothingInSectionMatches":             {"section", "query"},
-	"NothingMatches":                      {"query"},
-	"WebsiteNumbered":                     {"number"},
-	"RevealField":                         {"field"},
-	"CopyField":                           {"field"},
-	"PasswordHistory":                     {"count"},
-	"UsedUntil":                           {"date"},
-	"SecondsLeft":                         {"seconds"},
-	"UpdatedOn":                           {"date"},
-	"CreatedOn":                           {"date"},
-	"DeletedWhen":                         {"when"},
-	"Copied":                              {"field"},
-	"ClearsInConcealed":                   {"seconds"},
-	"ClearsIn":                            {"seconds"},
-	"RepromptPrompt":                      {"action"},
-	"RepromptBiometricReason":             {"action"},
-	"DeletePermanentlyMessage":            {"name"},
-	"EmptyTrashMessage":                   {"count"},
-	"TrashReadOnlyKept":                   {"count"},
-	"TrashChangedKept":                    {"count"},
-	"TrashPartlyDeleted":                  {"count"},
-	"TrashSomeNotDeleted":                 {"reason"},
-	"CloneName":                           {"name"},
-	"DeleteFolderMessage":                 {"name"},
-	"NewItemOfType":                       {"kind"},
-	"EditItemOfType":                      {"kind"},
-	"SshKeyGenerateFailed":                {"reason"},
-	"PasskeySiteCreated":                  {"site", "date"},
-	"PasskeyCreated":                      {"date"},
-	"DownloadFile":                        {"file"},
-	"DeleteFile":                          {"file"},
-	"DeleteAttachmentMessage":             {"file"},
-	"Bytes":                               {"count"},
-	"Kilobytes":                           {"size"},
-	"Megabytes":                           {"size"},
-	"Gigabytes":                           {"size"},
-	"Terabytes":                           {"size"},
-	"EntropyBits":                         {"bits"},
-	"OpenItem":                            {"name"},
-	"UsedInItems":                         {"count"},
-	"WeakShort":                           {"count"},
-	"CardExpired":                         {"expiry"},
-	"CardExpires":                         {"expiry"},
-	"DocumentExpired":                     {"expiry"},
-	"DocumentExpires":                     {"expiry"},
-	"BackupPasswordTooShort":              {"count"},
-	"BackupIncomplete":                    {"count"},
-	"BackupFileTooLarge":                  {"size"},
-	"ImportResult":                        {"created", "updated"},
-	"ImportSomeFailed":                    {"count", "reason"},
-	"ImportSkipped":                       {"count"},
-	"ImportSummary":                       {"file", "added", "changed", "identical"},
-	"ImportGroupChanged":                  {"count"},
-	"ImportGroupNew":                      {"count"},
-	"ImportGroupIdentical":                {"count"},
-	"ImportApply":                         {"create", "update", "skip"},
-	"SharedVaultOf":                       {"organization"},
-	"OrganizationCollections":             {"organization", "collections"},
-	"ShowIdentical":                       {"count"},
-	"HideIdentical":                       {"count"},
-	"ImportDiffers":                       {"fields", "destination"},
-	"ImportAlreadyIn":                     {"destination"},
-	"KdfArgon2id":                         {"memory", "iterations", "threads"},
-	"KdfPBKDF2":                           {"iterations"},
-	"LastSyncAt":                          {"date"},
-	"AfterMinutes":                        {"count"},
-	"AfterHours":                          {"count"},
-	"AfterSeconds":                        {"count"},
-	"AppVersion":                          {"version"},
-	"DevelopmentVersion":                  {"version"},
-	"SshAgentUnavailable":                 {"reason"},
-	"CommandLineToolInstalled":            {"path"},
-	"CommandLineToolHomebrew":             {"path"},
-	"CommandLineToolBroken":               {"path"},
-	"CommandLineToolOtherCopy":            {"path"},
-	"CommandLineToolForeign":              {"path"},
-	"CommandLineToolShadowed":             {"path"},
-	"CommandLineToolOtherOnPath":          {"path"},
-	"BiometricAppGated":                   {"method"},
-	"PromptAutomaticallyDetail":           {"method"},
-	"ErrorServer":                         {"status", "detail"},
-	"ErrorWithDetail":                     {"detail"},
-	"DuplicateGroup":                      {"site", "username", "count"},
-	"DuplicateGroupNoUsername":            {"site", "count"},
-	"ItemsSelected":                       {"count"},
-	"BulkTrashTitle":                      {"count"},
-	"BulkDeleteTitle":                     {"count"},
-	"BulkMoveTitle":                       {"count"},
-	"BulkAlreadyInFolder":                 {"count"},
-	"BulkSkipped":                         {"count"},
-	"BulkItemFailed":                      {"name", "reason"},
-	"BulkDeleteKept":                      {"count"},
-	"BulkNotDone":                         {"count", "details"},
-	"BulkTrashedCount":                    {"count"},
-	"BulkRestoredCount":                   {"count"},
-	"BulkArchivedCount":                   {"count"},
-	"BulkUnarchivedCount":                 {"count"},
-	"BulkDeletedCount":                    {"count"},
-	"BulkMovedCount":                      {"count"},
-	"BulkMoveMaybePartial":                {"reason"},
-	"MergeDuplicatesMessage":              {"name", "count"},
-	"MergeDuplicatesAttachmentsNotCopied": {"count"},
-	"MergeDuplicatesAddsWebsites":         {"count"},
-	"MergeDuplicatesAddsFields":           {"count"},
-	"MergeDuplicatesDone":                 {"count"},
-	"MergeDuplicatesPartial":              {"count"},
-	"StaleSince":                          {"year"},
-	"SwitchHTTPSMessage":                  {"name", "new_", "old"},
-	"TrashExpiringSoon":                   {"count"},
-	"WeakPasswordDetail":                  {"reason"},
+	"TwoFactorEnterEmailCodeTo":  {"email"},
+	"TwoFactorOtherProvider":     {"number"},
+	"TwoFactorUnsupported":       {"methods"},
+	"TwoFactorEmailFailed":       {"reason"},
+	"TwoFactorEmailSentTo":       {"email"},
+	"NewDeviceEnterCodeTo":       {"email"},
+	"UnlockWith":                 {"method"},
+	"BiometricEnableReason":      {"method"},
+	"BiometricDisabled":          {"method"},
+	"BiometricEnabled":           {"method"},
+	"BiometricEnabledDetail":     {"method"},
+	"LogOutSecretsLeft":          {"reason"},
+	"SyncedWhen":                 {"when"},
+	"MinutesAgo":                 {"count"},
+	"HoursAgo":                   {"count"},
+	"DaysAgo":                    {"count"},
+	"ShortDate":                  {"date"},
+	"ItemCount":                  {"count"},
+	"SearchIn":                   {"section"},
+	"SearchOnlyIn":               {"section"},
+	"NothingInSectionMatches":    {"section", "query"},
+	"NothingMatches":             {"query"},
+	"WebsiteNumbered":            {"number"},
+	"RevealField":                {"field"},
+	"CopyField":                  {"field"},
+	"PasswordHistory":            {"count"},
+	"UsedUntil":                  {"date"},
+	"SecondsLeft":                {"seconds"},
+	"UpdatedOn":                  {"date"},
+	"CreatedOn":                  {"date"},
+	"DeletedWhen":                {"when"},
+	"Copied":                     {"field"},
+	"ClearsInConcealed":          {"seconds"},
+	"ClearsIn":                   {"seconds"},
+	"RepromptPrompt":             {"action"},
+	"RepromptBiometricReason":    {"action"},
+	"DeletePermanentlyMessage":   {"name"},
+	"EmptyTrashMessage":          {"count"},
+	"TrashReadOnlyKept":          {"count"},
+	"TrashChangedKept":           {"count"},
+	"TrashPartlyDeleted":         {"count"},
+	"TrashSomeNotDeleted":        {"reason"},
+	"CloneName":                  {"name"},
+	"DeleteFolderMessage":        {"name"},
+	"NewItemOfType":              {"kind"},
+	"EditItemOfType":             {"kind"},
+	"SshKeyGenerateFailed":       {"reason"},
+	"PasskeySiteCreated":         {"site", "date"},
+	"PasskeyCreated":             {"date"},
+	"DownloadFile":               {"file"},
+	"DeleteFile":                 {"file"},
+	"DeleteAttachmentMessage":    {"file"},
+	"Bytes":                      {"count"},
+	"Kilobytes":                  {"size"},
+	"Megabytes":                  {"size"},
+	"Gigabytes":                  {"size"},
+	"Terabytes":                  {"size"},
+	"EntropyBits":                {"bits"},
+	"OpenItem":                   {"name"},
+	"UsedInItems":                {"count"},
+	"WeakShort":                  {"count"},
+	"CardExpired":                {"expiry"},
+	"CardExpires":                {"expiry"},
+	"DocumentExpired":            {"expiry"},
+	"DocumentExpires":            {"expiry"},
+	"BackupPasswordTooShort":     {"count"},
+	"BackupIncomplete":           {"count"},
+	"BackupFileTooLarge":         {"size"},
+	"ImportResult":               {"created", "updated"},
+	"ImportSomeFailed":           {"count", "reason"},
+	"ImportSkipped":              {"count"},
+	"ImportSummary":              {"file", "added", "changed", "identical"},
+	"ImportGroupChanged":         {"count"},
+	"ImportGroupNew":             {"count"},
+	"ImportGroupIdentical":       {"count"},
+	"ImportApply":                {"create", "update", "skip"},
+	"SharedVaultOf":              {"organization"},
+	"OrganizationCollections":    {"organization", "collections"},
+	"ShowIdentical":              {"count"},
+	"HideIdentical":              {"count"},
+	"ImportDiffers":              {"fields", "destination"},
+	"ImportAlreadyIn":            {"destination"},
+	"KdfArgon2id":                {"memory", "iterations", "threads"},
+	"KdfPBKDF2":                  {"iterations"},
+	"LastSyncAt":                 {"date"},
+	"AfterMinutes":               {"count"},
+	"AfterHours":                 {"count"},
+	"AfterSeconds":               {"count"},
+	"AppVersion":                 {"version"},
+	"DevelopmentVersion":         {"version"},
+	"SshAgentUnavailable":        {"reason"},
+	"CommandLineToolInstalled":   {"path"},
+	"CommandLineToolHomebrew":    {"path"},
+	"CommandLineToolBroken":      {"path"},
+	"CommandLineToolOtherCopy":   {"path"},
+	"CommandLineToolForeign":     {"path"},
+	"CommandLineToolShadowed":    {"path"},
+	"CommandLineToolOtherOnPath": {"path"},
+	"BiometricAppGated":          {"method"},
+	"PromptAutomaticallyDetail":  {"method"},
+	"ErrorServer":                {"status", "detail"},
+	"ErrorWithDetail":            {"detail"},
+	"DuplicateGroup":             {"site", "username", "count"},
+	"DuplicateGroupNoUsername":   {"site", "count"},
+	"ItemsSelected":              {"count"},
+	"BulkTrashTitle":             {"count"},
+	"BulkDeleteTitle":            {"count"},
+	"BulkMoveTitle":              {"count"},
+	"BulkAlreadyInFolder":        {"count"},
+	"BulkSkipped":                {"count"},
+	"BulkItemFailed":             {"name", "reason"},
+	"BulkDeleteKept":             {"count"},
+	"BulkNotDone":                {"count", "details"},
+	"BulkTrashedCount":           {"count"},
+	"BulkRestoredCount":          {"count"},
+	"BulkArchivedCount":          {"count"},
+	"BulkUnarchivedCount":        {"count"},
+	"BulkDeletedCount":           {"count"},
+	"BulkMovedCount":             {"count"},
+	"BulkMoveMaybePartial":       {"reason"},
+	"MergeDuplicatesMessage":     {"name", "count"},
+	"MergeDuplicatesDone":        {"count"},
+	"MergeDuplicatesPartial":     {"count"},
+	"StaleSince":                 {"year"},
+	"SwitchHTTPSMessage":         {"name", "new_", "old"},
+	"TrashExpiringSoon":          {"count"},
+	"WeakPasswordDetail":         {"reason"},
 }
 
 // Translation is a language's messages another package supplies:
@@ -1681,137 +1678,134 @@ var Parameters = map[string][]string{
 // of the others; a key or a field left out leaves the message to the
 // catalog.
 type Translation struct {
-	Texts                               map[string]string
-	TwoFactorEnterEmailCodeTo           func(email string) string
-	TwoFactorOtherProvider              func(number int) string
-	TwoFactorUnsupported                func(methods string) string
-	TwoFactorEmailFailed                func(reason string) string
-	TwoFactorEmailSentTo                func(email string) string
-	NewDeviceEnterCodeTo                func(email string) string
-	UnlockWith                          func(method string) string
-	BiometricEnableReason               func(method string) string
-	BiometricDisabled                   func(method string) string
-	BiometricEnabled                    func(method string) string
-	BiometricEnabledDetail              func(method string) string
-	LogOutSecretsLeft                   func(reason string) string
-	SyncedWhen                          func(when string) string
-	MinutesAgo                          func(count int) string
-	HoursAgo                            func(count int) string
-	DaysAgo                             func(count int) string
-	ShortDate                           func(hc string, date time.Time) string
-	ItemCount                           func(count int) string
-	SearchIn                            func(section string) string
-	SearchOnlyIn                        func(section string) string
-	NothingInSectionMatches             func(section string, query string) string
-	NothingMatches                      func(query string) string
-	WebsiteNumbered                     func(number int) string
-	RevealField                         func(field string) string
-	CopyField                           func(field string) string
-	PasswordHistory                     func(count int) string
-	UsedUntil                           func(hc string, date time.Time) string
-	SecondsLeft                         func(seconds int) string
-	UpdatedOn                           func(hc string, date time.Time) string
-	CreatedOn                           func(hc string, date time.Time) string
-	DeletedWhen                         func(when string) string
-	Copied                              func(field string) string
-	ClearsInConcealed                   func(seconds int) string
-	ClearsIn                            func(seconds int) string
-	RepromptPrompt                      func(action string) string
-	RepromptBiometricReason             func(action string) string
-	DeletePermanentlyMessage            func(name string) string
-	EmptyTrashMessage                   func(count int) string
-	TrashReadOnlyKept                   func(count int) string
-	TrashChangedKept                    func(count int) string
-	TrashPartlyDeleted                  func(count int) string
-	TrashSomeNotDeleted                 func(reason string) string
-	CloneName                           func(name string) string
-	DeleteFolderMessage                 func(name string) string
-	NewItemOfType                       func(kind string) string
-	EditItemOfType                      func(kind string) string
-	SshKeyGenerateFailed                func(reason string) string
-	PasskeySiteCreated                  func(hc string, site string, date time.Time) string
-	PasskeyCreated                      func(hc string, date time.Time) string
-	DownloadFile                        func(file string) string
-	DeleteFile                          func(file string) string
-	DeleteAttachmentMessage             func(file string) string
-	Bytes                               func(count int) string
-	Kilobytes                           func(size float64) string
-	Megabytes                           func(size float64) string
-	Gigabytes                           func(size float64) string
-	Terabytes                           func(size float64) string
-	EntropyBits                         func(bits int) string
-	OpenItem                            func(name string) string
-	UsedInItems                         func(count int) string
-	WeakShort                           func(count int) string
-	CardExpired                         func(expiry string) string
-	CardExpires                         func(expiry string) string
-	DocumentExpired                     func(expiry string) string
-	DocumentExpires                     func(expiry string) string
-	BackupPasswordTooShort              func(count int) string
-	BackupIncomplete                    func(count int) string
-	BackupFileTooLarge                  func(size int) string
-	ImportResult                        func(created int, updated int) string
-	ImportSomeFailed                    func(count int, reason string) string
-	ImportSkipped                       func(count int) string
-	ImportSummary                       func(file string, added int, changed int, identical int) string
-	ImportGroupChanged                  func(count int) string
-	ImportGroupNew                      func(count int) string
-	ImportGroupIdentical                func(count int) string
-	ImportApply                         func(create int, update int, skip int) string
-	SharedVaultOf                       func(organization string) string
-	OrganizationCollections             func(organization string, collections string) string
-	ShowIdentical                       func(count int) string
-	HideIdentical                       func(count int) string
-	ImportDiffers                       func(fields string, destination string) string
-	ImportAlreadyIn                     func(destination string) string
-	KdfArgon2id                         func(memory int, iterations int, threads int) string
-	KdfPBKDF2                           func(iterations int) string
-	LastSyncAt                          func(hc string, date time.Time) string
-	AfterMinutes                        func(count int) string
-	AfterHours                          func(count int) string
-	AfterSeconds                        func(count int) string
-	AppVersion                          func(version string) string
-	DevelopmentVersion                  func(version string) string
-	SshAgentUnavailable                 func(reason string) string
-	CommandLineToolInstalled            func(path string) string
-	CommandLineToolHomebrew             func(path string) string
-	CommandLineToolBroken               func(path string) string
-	CommandLineToolOtherCopy            func(path string) string
-	CommandLineToolForeign              func(path string) string
-	CommandLineToolShadowed             func(path string) string
-	CommandLineToolOtherOnPath          func(path string) string
-	BiometricAppGated                   func(method string) string
-	PromptAutomaticallyDetail           func(method string) string
-	ErrorServer                         func(status string, detail string) string
-	ErrorWithDetail                     func(detail string) string
-	DuplicateGroup                      func(site string, username string, count int) string
-	DuplicateGroupNoUsername            func(site string, count int) string
-	ItemsSelected                       func(count int) string
-	BulkTrashTitle                      func(count int) string
-	BulkDeleteTitle                     func(count int) string
-	BulkMoveTitle                       func(count int) string
-	BulkAlreadyInFolder                 func(count int) string
-	BulkSkipped                         func(count int) string
-	BulkItemFailed                      func(name string, reason string) string
-	BulkDeleteKept                      func(count int) string
-	BulkNotDone                         func(count int, details string) string
-	BulkTrashedCount                    func(count int) string
-	BulkRestoredCount                   func(count int) string
-	BulkArchivedCount                   func(count int) string
-	BulkUnarchivedCount                 func(count int) string
-	BulkDeletedCount                    func(count int) string
-	BulkMovedCount                      func(count int) string
-	BulkMoveMaybePartial                func(reason string) string
-	MergeDuplicatesMessage              func(name string, count int) string
-	MergeDuplicatesAttachmentsNotCopied func(count int) string
-	MergeDuplicatesAddsWebsites         func(count int) string
-	MergeDuplicatesAddsFields           func(count int) string
-	MergeDuplicatesDone                 func(count int) string
-	MergeDuplicatesPartial              func(count int) string
-	StaleSince                          func(year string) string
-	SwitchHTTPSMessage                  func(name string, new_ string, old string) string
-	TrashExpiringSoon                   func(count int) string
-	WeakPasswordDetail                  func(reason string) string
+	Texts                      map[string]string
+	TwoFactorEnterEmailCodeTo  func(email string) string
+	TwoFactorOtherProvider     func(number int) string
+	TwoFactorUnsupported       func(methods string) string
+	TwoFactorEmailFailed       func(reason string) string
+	TwoFactorEmailSentTo       func(email string) string
+	NewDeviceEnterCodeTo       func(email string) string
+	UnlockWith                 func(method string) string
+	BiometricEnableReason      func(method string) string
+	BiometricDisabled          func(method string) string
+	BiometricEnabled           func(method string) string
+	BiometricEnabledDetail     func(method string) string
+	LogOutSecretsLeft          func(reason string) string
+	SyncedWhen                 func(when string) string
+	MinutesAgo                 func(count int) string
+	HoursAgo                   func(count int) string
+	DaysAgo                    func(count int) string
+	ShortDate                  func(hc string, date time.Time) string
+	ItemCount                  func(count int) string
+	SearchIn                   func(section string) string
+	SearchOnlyIn               func(section string) string
+	NothingInSectionMatches    func(section string, query string) string
+	NothingMatches             func(query string) string
+	WebsiteNumbered            func(number int) string
+	RevealField                func(field string) string
+	CopyField                  func(field string) string
+	PasswordHistory            func(count int) string
+	UsedUntil                  func(hc string, date time.Time) string
+	SecondsLeft                func(seconds int) string
+	UpdatedOn                  func(hc string, date time.Time) string
+	CreatedOn                  func(hc string, date time.Time) string
+	DeletedWhen                func(when string) string
+	Copied                     func(field string) string
+	ClearsInConcealed          func(seconds int) string
+	ClearsIn                   func(seconds int) string
+	RepromptPrompt             func(action string) string
+	RepromptBiometricReason    func(action string) string
+	DeletePermanentlyMessage   func(name string) string
+	EmptyTrashMessage          func(count int) string
+	TrashReadOnlyKept          func(count int) string
+	TrashChangedKept           func(count int) string
+	TrashPartlyDeleted         func(count int) string
+	TrashSomeNotDeleted        func(reason string) string
+	CloneName                  func(name string) string
+	DeleteFolderMessage        func(name string) string
+	NewItemOfType              func(kind string) string
+	EditItemOfType             func(kind string) string
+	SshKeyGenerateFailed       func(reason string) string
+	PasskeySiteCreated         func(hc string, site string, date time.Time) string
+	PasskeyCreated             func(hc string, date time.Time) string
+	DownloadFile               func(file string) string
+	DeleteFile                 func(file string) string
+	DeleteAttachmentMessage    func(file string) string
+	Bytes                      func(count int) string
+	Kilobytes                  func(size float64) string
+	Megabytes                  func(size float64) string
+	Gigabytes                  func(size float64) string
+	Terabytes                  func(size float64) string
+	EntropyBits                func(bits int) string
+	OpenItem                   func(name string) string
+	UsedInItems                func(count int) string
+	WeakShort                  func(count int) string
+	CardExpired                func(expiry string) string
+	CardExpires                func(expiry string) string
+	DocumentExpired            func(expiry string) string
+	DocumentExpires            func(expiry string) string
+	BackupPasswordTooShort     func(count int) string
+	BackupIncomplete           func(count int) string
+	BackupFileTooLarge         func(size int) string
+	ImportResult               func(created int, updated int) string
+	ImportSomeFailed           func(count int, reason string) string
+	ImportSkipped              func(count int) string
+	ImportSummary              func(file string, added int, changed int, identical int) string
+	ImportGroupChanged         func(count int) string
+	ImportGroupNew             func(count int) string
+	ImportGroupIdentical       func(count int) string
+	ImportApply                func(create int, update int, skip int) string
+	SharedVaultOf              func(organization string) string
+	OrganizationCollections    func(organization string, collections string) string
+	ShowIdentical              func(count int) string
+	HideIdentical              func(count int) string
+	ImportDiffers              func(fields string, destination string) string
+	ImportAlreadyIn            func(destination string) string
+	KdfArgon2id                func(memory int, iterations int, threads int) string
+	KdfPBKDF2                  func(iterations int) string
+	LastSyncAt                 func(hc string, date time.Time) string
+	AfterMinutes               func(count int) string
+	AfterHours                 func(count int) string
+	AfterSeconds               func(count int) string
+	AppVersion                 func(version string) string
+	DevelopmentVersion         func(version string) string
+	SshAgentUnavailable        func(reason string) string
+	CommandLineToolInstalled   func(path string) string
+	CommandLineToolHomebrew    func(path string) string
+	CommandLineToolBroken      func(path string) string
+	CommandLineToolOtherCopy   func(path string) string
+	CommandLineToolForeign     func(path string) string
+	CommandLineToolShadowed    func(path string) string
+	CommandLineToolOtherOnPath func(path string) string
+	BiometricAppGated          func(method string) string
+	PromptAutomaticallyDetail  func(method string) string
+	ErrorServer                func(status string, detail string) string
+	ErrorWithDetail            func(detail string) string
+	DuplicateGroup             func(site string, username string, count int) string
+	DuplicateGroupNoUsername   func(site string, count int) string
+	ItemsSelected              func(count int) string
+	BulkTrashTitle             func(count int) string
+	BulkDeleteTitle            func(count int) string
+	BulkMoveTitle              func(count int) string
+	BulkAlreadyInFolder        func(count int) string
+	BulkSkipped                func(count int) string
+	BulkItemFailed             func(name string, reason string) string
+	BulkDeleteKept             func(count int) string
+	BulkNotDone                func(count int, details string) string
+	BulkTrashedCount           func(count int) string
+	BulkRestoredCount          func(count int) string
+	BulkArchivedCount          func(count int) string
+	BulkUnarchivedCount        func(count int) string
+	BulkDeletedCount           func(count int) string
+	BulkMovedCount             func(count int) string
+	BulkMoveMaybePartial       func(reason string) string
+	MergeDuplicatesMessage     func(name string, count int) string
+	MergeDuplicatesDone        func(count int) string
+	MergeDuplicatesPartial     func(count int) string
+	StaleSince                 func(year string) string
+	SwitchHTTPSMessage         func(name string, new_ string, old string) string
+	TrashExpiringSoon          func(count int) string
+	WeakPasswordDetail         func(reason string) string
 }
 
 var supplied = map[string]Translation{}
@@ -1833,7 +1827,6 @@ const (
 	textVerify
 	textCopy
 	textUndo
-	textRetry
 	textNever
 	textNotAvailable
 	textTypeLogin
@@ -2091,9 +2084,6 @@ const (
 	textPasswordCopied
 	textUsernameCopied
 	textVerificationCodeCopied
-	textShowTotpQR
-	textHideTotpQR
-	textTotpQRHint
 	textPublicKeyCopied
 	textWebsiteCopied
 	textCardholderNameCopied
@@ -2172,7 +2162,6 @@ const (
 	textGeneratePassword
 	textAuthenticatorKey
 	textAuthenticatorKeyPlaceholder
-	textEditorTotpQRHint
 	textRemoveWebsite
 	textAddWebsite
 	textCardholder
@@ -2493,23 +2482,6 @@ const (
 	textMergeDuplicates
 	textMergeDuplicatesConfirm
 	textMergeDuplicatesTitle
-	textMergeDuplicatesKeptNewest
-	textMergeDuplicatesDifferentPassword
-	textMergeDuplicatesAddsPassword
-	textMergeDuplicatesPasskeyNotCopied
-	textMergeDuplicatesKeepHeading
-	textMergeDuplicatesPasswordHeading
-	textMergeDuplicatesKeeperKeeps
-	textMergeDuplicatesAddsNotes
-	textMergeDuplicatesPasswordStaysActive
-	textMergeDuplicatesPasswordToHistory
-	textMergeDuplicatesAddsAuthenticator
-	textMergeDuplicatesAuthenticatorToField
-	textMergeDuplicatesNothingAdded
-	textMergeDuplicatesNotCopiedHeading
-	textMergeDuplicatesReasonHidden
-	textMergeDuplicatesReasonUnavailable
-	textMergeDuplicatesReasonBusy
 	textMergeDuplicatesFailed
 	textMergedAuthenticatorKey
 	textHealthNoAuthenticator
@@ -2548,7 +2520,6 @@ var keyOfText = [numTexts]string{
 	"verify",
 	"copy",
 	"undo",
-	"retry",
 	"never",
 	"notAvailable",
 	"typeLogin",
@@ -2806,9 +2777,6 @@ var keyOfText = [numTexts]string{
 	"passwordCopied",
 	"usernameCopied",
 	"verificationCodeCopied",
-	"showTotpQR",
-	"hideTotpQR",
-	"totpQRHint",
 	"publicKeyCopied",
 	"websiteCopied",
 	"cardholderNameCopied",
@@ -2887,7 +2855,6 @@ var keyOfText = [numTexts]string{
 	"generatePassword",
 	"authenticatorKey",
 	"authenticatorKeyPlaceholder",
-	"editorTotpQRHint",
 	"removeWebsite",
 	"addWebsite",
 	"cardholder",
@@ -3208,23 +3175,6 @@ var keyOfText = [numTexts]string{
 	"mergeDuplicates",
 	"mergeDuplicatesConfirm",
 	"mergeDuplicatesTitle",
-	"mergeDuplicatesKeptNewest",
-	"mergeDuplicatesDifferentPassword",
-	"mergeDuplicatesAddsPassword",
-	"mergeDuplicatesPasskeyNotCopied",
-	"mergeDuplicatesKeepHeading",
-	"mergeDuplicatesPasswordHeading",
-	"mergeDuplicatesKeeperKeeps",
-	"mergeDuplicatesAddsNotes",
-	"mergeDuplicatesPasswordStaysActive",
-	"mergeDuplicatesPasswordToHistory",
-	"mergeDuplicatesAddsAuthenticator",
-	"mergeDuplicatesAuthenticatorToField",
-	"mergeDuplicatesNothingAdded",
-	"mergeDuplicatesNotCopiedHeading",
-	"mergeDuplicatesReasonHidden",
-	"mergeDuplicatesReasonUnavailable",
-	"mergeDuplicatesReasonBusy",
 	"mergeDuplicatesFailed",
 	"mergedAuthenticatorKey",
 	"healthNoAuthenticator",
@@ -3261,7 +3211,6 @@ var textsEn = i18n.NewTexts(""+
 	"Verify"+
 	"Copy"+
 	"Undo"+
-	"Retry"+
 	"Never"+
 	"—"+
 	"Login"+
@@ -3519,9 +3468,6 @@ var textsEn = i18n.NewTexts(""+
 	"Password copied"+
 	"Username copied"+
 	"Verification code copied"+
-	"Show QR Code"+
-	"Hide QR Code"+
-	"Scan with your authenticator app to add this verification code."+
 	"Public key copied"+
 	"Website copied"+
 	"Cardholder name copied"+
@@ -3600,7 +3546,6 @@ var textsEn = i18n.NewTexts(""+
 	"Generate password"+
 	"Authenticator"+
 	"otpauth:// URI or setup key"+
-	"Enter a valid authenticator key to see its QR code and current code."+
 	"Remove website"+
 	"Add Website"+
 	"Cardholder"+
@@ -3921,23 +3866,6 @@ var textsEn = i18n.NewTexts(""+
 	"Merge…"+
 	"Merge"+
 	"Merge duplicates into one?"+
-	"Kept · newest"+
-	"Different password → history"+
-	"Adds its password"+
-	"Passkey not copied"+
-	"Keep one item"+
-	"Password to keep"+
-	"The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it."+
-	"Adds its notes"+
-	"Its password stays active"+
-	"Its password goes to history"+
-	"Adds its authenticator key"+
-	"Its authenticator key goes to a hidden field"+
-	"Nothing new to add"+
-	"Not copied"+
-	"A password hidden by an organization cannot merge."+
-	"Merging is unavailable right now."+
-	"Merging in progress…"+
 	"Merge failed"+
 	"Merged authenticator key"+
 	"No authenticator key"+
@@ -3971,7 +3899,6 @@ var textsEn = i18n.NewTexts(""+
 		6,
 		4,
 		4,
-		5,
 		5,
 		3,
 		5,
@@ -4229,9 +4156,6 @@ var textsEn = i18n.NewTexts(""+
 		15,
 		15,
 		24,
-		12,
-		12,
-		63,
 		17,
 		14,
 		22,
@@ -4310,7 +4234,6 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		13,
 		27,
-		68,
 		14,
 		11,
 		10,
@@ -4631,23 +4554,6 @@ var textsEn = i18n.NewTexts(""+
 		8,
 		5,
 		26,
-		14,
-		30,
-		17,
-		18,
-		13,
-		16,
-		102,
-		14,
-		25,
-		28,
-		26,
-		44,
-		18,
-		10,
-		50,
-		33,
-		22,
 		12,
 		24,
 		20,
@@ -4684,7 +4590,6 @@ var textsDe = i18n.NewTexts(""+
 	"Prüfen"+
 	"Kopieren"+
 	"Rückgängig"+
-	""+
 	"Nie"+
 	"—"+
 	"Zugangsdaten"+
@@ -4942,9 +4847,6 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort kopiert"+
 	"Nutzername kopiert"+
 	"Verifizierungscode kopiert"+
-	"QR-Code anzeigen"+
-	"QR-Code ausblenden"+
-	"Scanne den Code mit deiner Authenticator-App, um diesen Verifizierungscode hinzuzufügen."+
 	"Öffentlicher Schlüssel kopiert"+
 	"Website kopiert"+
 	"Karteninhaber kopiert"+
@@ -5023,7 +4925,6 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort generieren"+
 	"Authenticator"+
 	"otpauth://-URI oder Einrichtungsschlüssel"+
-	"Gib einen gültigen Authenticator-Schlüssel ein, um seinen QR-Code und den aktuellen Code zu sehen."+
 	"Website entfernen"+
 	"Website hinzufügen"+
 	"Karteninhaber"+
@@ -5344,23 +5245,6 @@ var textsDe = i18n.NewTexts(""+
 	"Zusammenführen…"+
 	"Zusammenführen"+
 	"Duplikate zu einem Eintrag zusammenführen?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"Zusammenführen fehlgeschlagen"+
 	"Zusammengeführter Authenticator-Schlüssel"+
 	"Kein Authenticator-Schlüssel"+
@@ -5394,7 +5278,6 @@ var textsDe = i18n.NewTexts(""+
 		7,
 		8,
 		12,
-		0,
 		3,
 		3,
 		12,
@@ -5652,9 +5535,6 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		18,
 		26,
-		16,
-		18,
-		89,
 		32,
 		15,
 		21,
@@ -5733,7 +5613,6 @@ var textsDe = i18n.NewTexts(""+
 		19,
 		13,
 		42,
-		100,
 		17,
 		19,
 		13,
@@ -6054,23 +5933,6 @@ var textsDe = i18n.NewTexts(""+
 		18,
 		15,
 		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		30,
 		43,
 		29,
@@ -6107,7 +5969,6 @@ var textsEs = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Deshacer"+
-	""+
 	"Nunca"+
 	"—"+
 	"Entrada"+
@@ -6365,9 +6226,6 @@ var textsEs = i18n.NewTexts(""+
 	"Contraseña copiada"+
 	"Usuario copiado"+
 	"Código de verificación copiado"+
-	"Mostrar código QR"+
-	"Ocultar código QR"+
-	"Escanea con tu aplicación de autenticación para agregar este código de verificación."+
 	"Clave pública copiada"+
 	"Sitio web copiado"+
 	"Titular copiado"+
@@ -6446,7 +6304,6 @@ var textsEs = i18n.NewTexts(""+
 	"Generar contraseña"+
 	"Autenticador"+
 	"URI otpauth:// o clave de configuración"+
-	"Introduce una clave de autenticación válida para ver su código QR y el código actual."+
 	"Quitar sitio web"+
 	"Añadir sitio web"+
 	"Titular"+
@@ -6767,23 +6624,6 @@ var textsEs = i18n.NewTexts(""+
 	"Combinar…"+
 	"Combinar"+
 	"¿Combinar duplicados en uno solo?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"No se pudo combinar"+
 	"Clave de autenticación combinada"+
 	"Sin clave de autenticación"+
@@ -6817,7 +6657,6 @@ var textsEs = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
 		5,
 		3,
 		7,
@@ -7075,9 +6914,6 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		15,
 		32,
-		18,
-		18,
-		88,
 		22,
 		17,
 		15,
@@ -7156,7 +6992,6 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		12,
 		40,
-		89,
 		16,
 		17,
 		7,
@@ -7477,23 +7312,6 @@ var textsEs = i18n.NewTexts(""+
 		11,
 		8,
 		34,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		19,
 		33,
 		27,
@@ -7530,7 +7348,6 @@ var textsFr = i18n.NewTexts(""+
 	"Vérifier"+
 	"Copier"+
 	"Annuler"+
-	""+
 	"Jamais"+
 	"—"+
 	"Identifiant"+
@@ -7788,9 +7605,6 @@ var textsFr = i18n.NewTexts(""+
 	"Mot de passe copié"+
 	"Nom d’utilisateur copié"+
 	"Code de vérification copié"+
-	"Afficher le QR code"+
-	"Masquer le QR code"+
-	"Scannez avec votre application d’authentification pour ajouter ce code de vérification."+
 	"Clé publique copiée"+
 	"Site web copié"+
 	"Titulaire copié"+
@@ -7869,7 +7683,6 @@ var textsFr = i18n.NewTexts(""+
 	"Générer un mot de passe"+
 	"Authentificateur"+
 	"URI otpauth:// ou clé de configuration"+
-	"Saisissez une clé d’authentification valide pour voir son QR code et le code actuel."+
 	"Retirer le site web"+
 	"Ajouter un site web"+
 	"Titulaire"+
@@ -8190,23 +8003,6 @@ var textsFr = i18n.NewTexts(""+
 	"Fusionner…"+
 	"Fusionner"+
 	"Fusionner les doublons en un seul ?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"Échec de la fusion"+
 	"Clé d’authentification fusionnée"+
 	"Aucune clé d’authentification"+
@@ -8240,7 +8036,6 @@ var textsFr = i18n.NewTexts(""+
 		9,
 		6,
 		7,
-		0,
 		6,
 		3,
 		11,
@@ -8498,9 +8293,6 @@ var textsFr = i18n.NewTexts(""+
 		19,
 		26,
 		28,
-		19,
-		18,
-		90,
 		21,
 		15,
 		16,
@@ -8579,7 +8371,6 @@ var textsFr = i18n.NewTexts(""+
 		25,
 		16,
 		39,
-		87,
 		19,
 		19,
 		9,
@@ -8900,23 +8691,6 @@ var textsFr = i18n.NewTexts(""+
 		12,
 		9,
 		35,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		19,
 		36,
 		32,
@@ -8953,7 +8727,6 @@ var textsJa = i18n.NewTexts(""+
 	"確認"+
 	"コピー"+
 	"取り消す"+
-	""+
 	"しない"+
 	"—"+
 	"ログイン"+
@@ -9211,9 +8984,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードをコピーしました"+
 	"ユーザー名をコピーしました"+
 	"認証コードをコピーしました"+
-	"QRコードを表示"+
-	"QRコードを非表示"+
-	"認証アプリでスキャンして、この確認コードを追加します。"+
 	"公開鍵をコピーしました"+
 	"ウェブサイトをコピーしました"+
 	"名義人名をコピーしました"+
@@ -9292,7 +9062,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードを生成"+
 	"認証キー"+
 	"otpauth:// URI またはセットアップキー"+
-	"有効な認証キーを入力すると、QRコードと現在のコードが表示されます。"+
 	"ウェブサイトを削除"+
 	"ウェブサイトを追加"+
 	"名義人"+
@@ -9613,23 +9382,6 @@ var textsJa = i18n.NewTexts(""+
 	"統合…"+
 	"統合"+
 	"重複を1つに統合しますか？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"統合に失敗しました"+
 	"統合された認証キー"+
 	"認証キーなし"+
@@ -9663,7 +9415,6 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		9,
 		12,
-		0,
 		9,
 		3,
 		12,
@@ -9921,9 +9672,6 @@ var textsJa = i18n.NewTexts(""+
 		39,
 		39,
 		39,
-		20,
-		23,
-		81,
 		33,
 		42,
 		36,
@@ -10002,7 +9750,6 @@ var textsJa = i18n.NewTexts(""+
 		24,
 		12,
 		48,
-		98,
 		27,
 		27,
 		9,
@@ -10323,23 +10070,6 @@ var textsJa = i18n.NewTexts(""+
 		9,
 		6,
 		37,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		27,
 		27,
 		18,
@@ -10376,7 +10106,6 @@ var textsKo = i18n.NewTexts(""+
 	"확인"+
 	"복사"+
 	"실행 취소"+
-	""+
 	"안 함"+
 	"—"+
 	"로그인"+
@@ -10634,9 +10363,6 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 복사됨"+
 	"사용자 이름 복사됨"+
 	"인증 코드 복사됨"+
-	"QR 코드 표시"+
-	"QR 코드 숨기기"+
-	"인증 앱으로 스캔하여 이 인증 코드를 추가하세요."+
 	"공개 키 복사됨"+
 	"웹사이트 복사됨"+
 	"카드 소유자 이름 복사됨"+
@@ -10715,7 +10441,6 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 생성"+
 	"인증기"+
 	"otpauth:// URI 또는 설정 키"+
-	"유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다."+
 	"웹사이트 제거"+
 	"웹사이트 추가"+
 	"카드 소유자"+
@@ -11036,23 +10761,6 @@ var textsKo = i18n.NewTexts(""+
 	"병합…"+
 	"병합"+
 	"중복 항목을 하나로 병합할까요?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"병합 실패"+
 	"병합된 인증기"+
 	"인증기 없음"+
@@ -11086,7 +10794,6 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		13,
-		0,
 		7,
 		3,
 		9,
@@ -11344,9 +11051,6 @@ var textsKo = i18n.NewTexts(""+
 		22,
 		26,
 		23,
-		16,
-		19,
-		67,
 		20,
 		22,
 		33,
@@ -11425,7 +11129,6 @@ var textsKo = i18n.NewTexts(""+
 		19,
 		9,
 		32,
-		88,
 		19,
 		19,
 		16,
@@ -11746,23 +11449,6 @@ var textsKo = i18n.NewTexts(""+
 		9,
 		6,
 		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		13,
 		19,
 		16,
@@ -11799,7 +11485,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Desfazer"+
-	""+
 	"Nunca"+
 	"—"+
 	"Credencial"+
@@ -12057,9 +11742,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Senha copiada"+
 	"Nome de usuário copiado"+
 	"Código de verificação copiado"+
-	"Mostrar código QR"+
-	"Ocultar código QR"+
-	"Escaneie com seu aplicativo autenticador para adicionar este código de verificação."+
 	"Chave pública copiada"+
 	"Site copiado"+
 	"Titular copiado"+
@@ -12138,7 +11820,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Gerar senha"+
 	"Autenticador"+
 	"URI otpauth:// ou chave de configuração"+
-	"Digite uma chave de autenticador válida para ver seu código QR e o código atual."+
 	"Remover site"+
 	"Adicionar site"+
 	"Titular"+
@@ -12459,23 +12140,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mesclar…"+
 	"Mesclar"+
 	"Mesclar duplicados em um só?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"A mesclagem falhou"+
 	"Chave de autenticação mesclada"+
 	"Sem chave de autenticação"+
@@ -12509,7 +12173,6 @@ var textsPtBR = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
 		5,
 		3,
 		10,
@@ -12767,9 +12430,6 @@ var textsPtBR = i18n.NewTexts(""+
 		13,
 		24,
 		32,
-		18,
-		18,
-		86,
 		22,
 		12,
 		15,
@@ -12848,7 +12508,6 @@ var textsPtBR = i18n.NewTexts(""+
 		11,
 		12,
 		41,
-		83,
 		12,
 		14,
 		7,
@@ -13169,23 +12828,6 @@ var textsPtBR = i18n.NewTexts(""+
 		10,
 		7,
 		29,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		18,
 		32,
 		27,
@@ -13222,7 +12864,6 @@ var textsRu = i18n.NewTexts(""+
 	"Подтвердить"+
 	"Копировать"+
 	"Отменить"+
-	""+
 	"Никогда"+
 	"—"+
 	"Логин"+
@@ -13480,9 +13121,6 @@ var textsRu = i18n.NewTexts(""+
 	"Пароль скопирован"+
 	"Имя пользователя скопировано"+
 	"Код подтверждения скопирован"+
-	"Показать QR-код"+
-	"Скрыть QR-код"+
-	"Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения."+
 	"Публичный ключ скопирован"+
 	"Веб-сайт скопирован"+
 	"Владелец скопирован"+
@@ -13561,7 +13199,6 @@ var textsRu = i18n.NewTexts(""+
 	"Сгенерировать пароль"+
 	"Аутентификатор"+
 	"URI otpauth:// или ключ настройки"+
-	"Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код."+
 	"Удалить сайт"+
 	"Добавить сайт"+
 	"Владелец"+
@@ -13882,23 +13519,6 @@ var textsRu = i18n.NewTexts(""+
 	"Объединить…"+
 	"Объединить"+
 	"Объединить дубликаты в одну запись?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"Не удалось объединить"+
 	"Объединённый ключ аутентификатора"+
 	"Нет ключа аутентификатора"+
@@ -13932,7 +13552,6 @@ var textsRu = i18n.NewTexts(""+
 		22,
 		20,
 		16,
-		0,
 		14,
 		3,
 		10,
@@ -14190,9 +13809,6 @@ var textsRu = i18n.NewTexts(""+
 		33,
 		54,
 		54,
-		26,
-		22,
-		152,
 		48,
 		36,
 		37,
@@ -14271,7 +13887,6 @@ var textsRu = i18n.NewTexts(""+
 		39,
 		28,
 		49,
-		153,
 		23,
 		25,
 		16,
@@ -14592,23 +14207,6 @@ var textsRu = i18n.NewTexts(""+
 		23,
 		20,
 		65,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		40,
 		64,
 		48,
@@ -14645,7 +14243,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"验证"+
 	"复制"+
 	"撤销"+
-	""+
 	"从不"+
 	"—"+
 	"登录"+
@@ -14903,9 +14500,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"已复制密码"+
 	"已复制用户名"+
 	"已复制验证码"+
-	"显示 QR 码"+
-	"隐藏 QR 码"+
-	"使用你的验证器应用扫描以添加此验证码。"+
 	"已复制公钥"+
 	"已复制网站"+
 	"已复制持卡人姓名"+
@@ -14984,7 +14578,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"生成密码"+
 	"验证器"+
 	"otpauth:// URI 或设置密钥"+
-	"输入有效的验证器密钥即可查看其二维码和当前验证码。"+
 	"移除网站"+
 	"添加网站"+
 	"持卡人"+
@@ -15305,23 +14898,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"合并…"+
 	"合并"+
 	"将重复项合并为一项？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"合并失败"+
 	"合并的验证器密钥"+
 	"无验证器密钥"+
@@ -15355,7 +14931,6 @@ var textsZhHans = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
 		6,
 		3,
 		6,
@@ -15613,9 +15188,6 @@ var textsZhHans = i18n.NewTexts(""+
 		15,
 		18,
 		18,
-		13,
-		13,
-		57,
 		15,
 		15,
 		24,
@@ -15694,7 +15266,6 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		75,
 		12,
 		12,
 		9,
@@ -16015,23 +15586,6 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		6,
 		30,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		12,
 		24,
 		18,
@@ -16068,7 +15622,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"驗證"+
 	"複製"+
 	"復原"+
-	""+
 	"永不"+
 	"—"+
 	"登入"+
@@ -16326,9 +15879,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"已複製密碼"+
 	"已複製使用者名稱"+
 	"已複製驗證碼"+
-	"顯示 QR 碼"+
-	"隱藏 QR 碼"+
-	"使用你的驗證器應用程式掃描以新增此驗證碼。"+
 	"已複製公開金鑰"+
 	"已複製網站"+
 	"已複製持卡人姓名"+
@@ -16407,7 +15957,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"產生密碼"+
 	"驗證器"+
 	"otpauth:// URI 或設定金鑰"+
-	"輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。"+
 	"移除網站"+
 	"新增網站"+
 	"持卡人"+
@@ -16728,23 +16277,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"合併…"+
 	"合併"+
 	"將重複項目合併為一項？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
 	"合併失敗"+
 	"合併的驗證器金鑰"+
 	"無驗證器金鑰"+
@@ -16778,7 +16310,6 @@ var textsZhHant = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
 		6,
 		3,
 		6,
@@ -17036,9 +16567,6 @@ var textsZhHant = i18n.NewTexts(""+
 		15,
 		24,
 		18,
-		13,
-		13,
-		63,
 		21,
 		15,
 		24,
@@ -17117,7 +16645,6 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		73,
 		12,
 		12,
 		9,
@@ -17438,23 +16965,6 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		6,
 		33,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
 		12,
 		24,
 		18,
@@ -17907,15 +17417,6 @@ func Supply(lang string, t Translation) {
 	if t.MergeDuplicatesMessage != nil {
 		s.MergeDuplicatesMessage = t.MergeDuplicatesMessage
 	}
-	if t.MergeDuplicatesAttachmentsNotCopied != nil {
-		s.MergeDuplicatesAttachmentsNotCopied = t.MergeDuplicatesAttachmentsNotCopied
-	}
-	if t.MergeDuplicatesAddsWebsites != nil {
-		s.MergeDuplicatesAddsWebsites = t.MergeDuplicatesAddsWebsites
-	}
-	if t.MergeDuplicatesAddsFields != nil {
-		s.MergeDuplicatesAddsFields = t.MergeDuplicatesAddsFields
-	}
 	if t.MergeDuplicatesDone != nil {
 		s.MergeDuplicatesDone = t.MergeDuplicatesDone
 	}
@@ -18061,15 +17562,6 @@ func Undo(cx *core.Scope) string { return For(cx).Undo() }
 
 // Undo is the package's Undo in the language of msgs.
 func (msgs Messages) Undo() string { return msgs.text(textUndo) }
-
-// Retry says "Retry"
-// in the language the app shows under cx.
-//
-// A button that tries a failed step again, such as moving merged items to Trash.
-func Retry(cx *core.Scope) string { return For(cx).Retry() }
-
-// Retry is the package's Retry in the language of msgs.
-func (msgs Messages) Retry() string { return msgs.text(textRetry) }
 
 // Never says "Never"
 // in the language the app shows under cx.
@@ -21788,27 +21280,6 @@ func VerificationCodeCopied(cx *core.Scope) string { return For(cx).Verification
 // VerificationCodeCopied is the package's VerificationCodeCopied in the language of msgs.
 func (msgs Messages) VerificationCodeCopied() string { return msgs.text(textVerificationCodeCopied) }
 
-// ShowTotpQR says "Show QR Code"
-// in the language the app shows under cx.
-func ShowTotpQR(cx *core.Scope) string { return For(cx).ShowTotpQR() }
-
-// ShowTotpQR is the package's ShowTotpQR in the language of msgs.
-func (msgs Messages) ShowTotpQR() string { return msgs.text(textShowTotpQR) }
-
-// HideTotpQR says "Hide QR Code"
-// in the language the app shows under cx.
-func HideTotpQR(cx *core.Scope) string { return For(cx).HideTotpQR() }
-
-// HideTotpQR is the package's HideTotpQR in the language of msgs.
-func (msgs Messages) HideTotpQR() string { return msgs.text(textHideTotpQR) }
-
-// TotpQRHint says "Scan with your authenticator app to add this verification code."
-// in the language the app shows under cx.
-func TotpQRHint(cx *core.Scope) string { return For(cx).TotpQRHint() }
-
-// TotpQRHint is the package's TotpQRHint in the language of msgs.
-func (msgs Messages) TotpQRHint() string { return msgs.text(textTotpQRHint) }
-
 // PublicKeyCopied says "Public key copied"
 // in the language the app shows under cx.
 func PublicKeyCopied(cx *core.Scope) string { return For(cx).PublicKeyCopied() }
@@ -25098,13 +24569,6 @@ func AuthenticatorKeyPlaceholder(cx *core.Scope) string { return For(cx).Authent
 func (msgs Messages) AuthenticatorKeyPlaceholder() string {
 	return msgs.text(textAuthenticatorKeyPlaceholder)
 }
-
-// EditorTotpQRHint says "Enter a valid authenticator key to see its QR code and current code."
-// in the language the app shows under cx.
-func EditorTotpQRHint(cx *core.Scope) string { return For(cx).EditorTotpQRHint() }
-
-// EditorTotpQRHint is the package's EditorTotpQRHint in the language of msgs.
-func (msgs Messages) EditorTotpQRHint() string { return msgs.text(textEditorTotpQRHint) }
 
 // RemoveWebsite says "Remove website"
 // in the language the app shows under cx.
@@ -33884,310 +33348,6 @@ func (msgs Messages) MergeDuplicatesMessage(name string, count int) string {
 			return b.String()
 		}
 	}
-}
-
-// MergeDuplicatesKeptNewest says "Kept · newest"
-// in the language the app shows under cx.
-//
-// Badge on the Vault Health duplicate row that merging would keep, because it changed most recently.
-func MergeDuplicatesKeptNewest(cx *core.Scope) string { return For(cx).MergeDuplicatesKeptNewest() }
-
-// MergeDuplicatesKeptNewest is the package's MergeDuplicatesKeptNewest in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeptNewest() string {
-	return msgs.text(textMergeDuplicatesKeptNewest)
-}
-
-// MergeDuplicatesDifferentPassword says "Different password → history"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login whose password differs from the kept item's; merging puts it in the kept item's password history.
-func MergeDuplicatesDifferentPassword(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesDifferentPassword()
-}
-
-// MergeDuplicatesDifferentPassword is the package's MergeDuplicatesDifferentPassword in the language of msgs.
-func (msgs Messages) MergeDuplicatesDifferentPassword() string {
-	return msgs.text(textMergeDuplicatesDifferentPassword)
-}
-
-// MergeDuplicatesAddsPassword says "Adds its password"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login whose password the kept item lacks; merging adopts it as the kept item's password.
-func MergeDuplicatesAddsPassword(cx *core.Scope) string { return For(cx).MergeDuplicatesAddsPassword() }
-
-// MergeDuplicatesAddsPassword is the package's MergeDuplicatesAddsPassword in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsPassword() string {
-	return msgs.text(textMergeDuplicatesAddsPassword)
-}
-
-// MergeDuplicatesPasskeyNotCopied says "Passkey not copied"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login with a passkey; merging does not copy the passkey to the kept item.
-func MergeDuplicatesPasskeyNotCopied(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasskeyNotCopied()
-}
-
-// MergeDuplicatesPasskeyNotCopied is the package's MergeDuplicatesPasskeyNotCopied in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasskeyNotCopied() string {
-	return msgs.text(textMergeDuplicatesPasskeyNotCopied)
-}
-
-// MergeDuplicatesAttachmentsNotCopied says "{count, plural, one {# attachment not copied} other {# attachments not copied}}"
-// in the language the app shows under cx.
-//
-// Hint on a duplicate login with attachments; merging does not copy them to the kept item. count is how many attachments it has.
-func MergeDuplicatesAttachmentsNotCopied(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAttachmentsNotCopied(count)
-}
-
-// MergeDuplicatesAttachmentsNotCopied is the package's MergeDuplicatesAttachmentsNotCopied in the language of msgs.
-func (msgs Messages) MergeDuplicatesAttachmentsNotCopied(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAttachmentsNotCopied(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAttachmentsNotCopied; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" attachment not copied")
-			default:
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" attachments not copied")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesKeepHeading says "Keep one item"
-// in the language the app shows under cx.
-//
-// Heading of the choice of which duplicate login merging keeps in the merge dialog.
-func MergeDuplicatesKeepHeading(cx *core.Scope) string { return For(cx).MergeDuplicatesKeepHeading() }
-
-// MergeDuplicatesKeepHeading is the package's MergeDuplicatesKeepHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeepHeading() string {
-	return msgs.text(textMergeDuplicatesKeepHeading)
-}
-
-// MergeDuplicatesPasswordHeading says "Password to keep"
-// in the language the app shows under cx.
-//
-// Heading of the choice of which password merging keeps active in the merge dialog, when the duplicates have different passwords.
-func MergeDuplicatesPasswordHeading(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordHeading()
-}
-
-// MergeDuplicatesPasswordHeading is the package's MergeDuplicatesPasswordHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordHeading() string {
-	return msgs.text(textMergeDuplicatesPasswordHeading)
-}
-
-// MergeDuplicatesKeeperKeeps says "The kept item keeps its name, username, passkeys and attachments. Everything else is combined into it."
-// in the language the app shows under cx.
-//
-// Note in the merge dialog explaining what stays with the kept item instead of being combined.
-func MergeDuplicatesKeeperKeeps(cx *core.Scope) string { return For(cx).MergeDuplicatesKeeperKeeps() }
-
-// MergeDuplicatesKeeperKeeps is the package's MergeDuplicatesKeeperKeeps in the language of msgs.
-func (msgs Messages) MergeDuplicatesKeeperKeeps() string {
-	return msgs.text(textMergeDuplicatesKeeperKeeps)
-}
-
-// MergeDuplicatesAddsWebsites says "{count, plural, one {Adds 1 website} other {Adds # websites}}"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog. count is how many websites it adds to the kept item.
-func MergeDuplicatesAddsWebsites(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAddsWebsites(count)
-}
-
-// MergeDuplicatesAddsWebsites is the package's MergeDuplicatesAddsWebsites in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsWebsites(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAddsWebsites(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAddsWebsites; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("Adds 1 website")
-			default:
-				b.WriteString("Adds ")
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" websites")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesAddsNotes says "Adds its notes"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog.
-func MergeDuplicatesAddsNotes(cx *core.Scope) string { return For(cx).MergeDuplicatesAddsNotes() }
-
-// MergeDuplicatesAddsNotes is the package's MergeDuplicatesAddsNotes in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsNotes() string {
-	return msgs.text(textMergeDuplicatesAddsNotes)
-}
-
-// MergeDuplicatesAddsFields says "{count, plural, one {Adds 1 custom field} other {Adds # custom fields}}"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog. count is how many custom fields it adds to the kept item.
-func MergeDuplicatesAddsFields(cx *core.Scope, count int) string {
-	return For(cx).MergeDuplicatesAddsFields(count)
-}
-
-// MergeDuplicatesAddsFields is the package's MergeDuplicatesAddsFields in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsFields(count int) string {
-	if i18n.IsPseudo(msgs.lang) {
-		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.MergeDuplicatesAddsFields(count))
-	}
-	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
-		if f := supplied[lang].MergeDuplicatesAddsFields; f != nil {
-			return f(count)
-		}
-		switch lang {
-		case "", "en":
-			var b strings.Builder
-			switch i18n.Cardinal("en", float64(count)) {
-			case i18n.One:
-				b.WriteString("Adds 1 custom field")
-			default:
-				b.WriteString("Adds ")
-				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
-				b.WriteString(" custom fields")
-			}
-			return b.String()
-		}
-	}
-}
-
-// MergeDuplicatesPasswordStaysActive says "Its password stays active"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's password, listed in the merge dialog, when the user chose it as the password to keep.
-func MergeDuplicatesPasswordStaysActive(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordStaysActive()
-}
-
-// MergeDuplicatesPasswordStaysActive is the package's MergeDuplicatesPasswordStaysActive in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordStaysActive() string {
-	return msgs.text(textMergeDuplicatesPasswordStaysActive)
-}
-
-// MergeDuplicatesPasswordToHistory says "Its password goes to history"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's password, listed in the merge dialog, when another password stays active.
-func MergeDuplicatesPasswordToHistory(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesPasswordToHistory()
-}
-
-// MergeDuplicatesPasswordToHistory is the package's MergeDuplicatesPasswordToHistory in the language of msgs.
-func (msgs Messages) MergeDuplicatesPasswordToHistory() string {
-	return msgs.text(textMergeDuplicatesPasswordToHistory)
-}
-
-// MergeDuplicatesAddsAuthenticator says "Adds its authenticator key"
-// in the language the app shows under cx.
-//
-// One change merging makes for a duplicate login, listed in the merge dialog, when the kept item has no authenticator key.
-func MergeDuplicatesAddsAuthenticator(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesAddsAuthenticator()
-}
-
-// MergeDuplicatesAddsAuthenticator is the package's MergeDuplicatesAddsAuthenticator in the language of msgs.
-func (msgs Messages) MergeDuplicatesAddsAuthenticator() string {
-	return msgs.text(textMergeDuplicatesAddsAuthenticator)
-}
-
-// MergeDuplicatesAuthenticatorToField says "Its authenticator key goes to a hidden field"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login's authenticator key, listed in the merge dialog, when it differs from the kept item's.
-func MergeDuplicatesAuthenticatorToField(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesAuthenticatorToField()
-}
-
-// MergeDuplicatesAuthenticatorToField is the package's MergeDuplicatesAuthenticatorToField in the language of msgs.
-func (msgs Messages) MergeDuplicatesAuthenticatorToField() string {
-	return msgs.text(textMergeDuplicatesAuthenticatorToField)
-}
-
-// MergeDuplicatesNothingAdded says "Nothing new to add"
-// in the language the app shows under cx.
-//
-// What merging does with a duplicate login that adds nothing the kept item lacks, listed in the merge dialog.
-func MergeDuplicatesNothingAdded(cx *core.Scope) string { return For(cx).MergeDuplicatesNothingAdded() }
-
-// MergeDuplicatesNothingAdded is the package's MergeDuplicatesNothingAdded in the language of msgs.
-func (msgs Messages) MergeDuplicatesNothingAdded() string {
-	return msgs.text(textMergeDuplicatesNothingAdded)
-}
-
-// MergeDuplicatesNotCopiedHeading says "Not copied"
-// in the language the app shows under cx.
-//
-// Heading of the merge dialog section listing attachments and passkeys that merging leaves behind.
-func MergeDuplicatesNotCopiedHeading(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesNotCopiedHeading()
-}
-
-// MergeDuplicatesNotCopiedHeading is the package's MergeDuplicatesNotCopiedHeading in the language of msgs.
-func (msgs Messages) MergeDuplicatesNotCopiedHeading() string {
-	return msgs.text(textMergeDuplicatesNotCopiedHeading)
-}
-
-// MergeDuplicatesReasonHidden says "A password hidden by an organization cannot merge."
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group that cannot merge because an organization hides a password.
-func MergeDuplicatesReasonHidden(cx *core.Scope) string { return For(cx).MergeDuplicatesReasonHidden() }
-
-// MergeDuplicatesReasonHidden is the package's MergeDuplicatesReasonHidden in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonHidden() string {
-	return msgs.text(textMergeDuplicatesReasonHidden)
-}
-
-// MergeDuplicatesReasonUnavailable says "Merging is unavailable right now."
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group that cannot merge for a temporary reason, such as only the local copy being available.
-func MergeDuplicatesReasonUnavailable(cx *core.Scope) string {
-	return For(cx).MergeDuplicatesReasonUnavailable()
-}
-
-// MergeDuplicatesReasonUnavailable is the package's MergeDuplicatesReasonUnavailable in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonUnavailable() string {
-	return msgs.text(textMergeDuplicatesReasonUnavailable)
-}
-
-// MergeDuplicatesReasonBusy says "Merging in progress…"
-// in the language the app shows under cx.
-//
-// Caption under a Vault Health duplicate group while a merge is running.
-func MergeDuplicatesReasonBusy(cx *core.Scope) string { return For(cx).MergeDuplicatesReasonBusy() }
-
-// MergeDuplicatesReasonBusy is the package's MergeDuplicatesReasonBusy in the language of msgs.
-func (msgs Messages) MergeDuplicatesReasonBusy() string {
-	return msgs.text(textMergeDuplicatesReasonBusy)
 }
 
 // MergeDuplicatesDone says "{count, plural, one {# login merged into one} other {# logins merged into one}}"

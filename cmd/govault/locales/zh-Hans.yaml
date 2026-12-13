@@ -339,9 +339,6 @@ copied: "已复制 {field}"
 passwordCopied: 已复制密码
 usernameCopied: 已复制用户名
 verificationCodeCopied: 已复制验证码
-showTotpQR: 显示 QR 码
-hideTotpQR: 隐藏 QR 码
-totpQRHint: 使用你的验证器应用扫描以添加此验证码。
 publicKeyCopied: 已复制公钥
 websiteCopied: 已复制网站
 cardholderNameCopied: 已复制持卡人姓名
@@ -446,7 +443,6 @@ addNote: 添加备注
 generatePassword: 生成密码
 authenticatorKey: 验证器
 authenticatorKeyPlaceholder: otpauth:// URI 或设置密钥
-editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 removeWebsite: 移除网站
 addWebsite: 添加网站
 cardholder: 持卡人

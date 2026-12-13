@@ -339,9 +339,6 @@ copied: "{field} скопировано"
 passwordCopied: Пароль скопирован
 usernameCopied: Имя пользователя скопировано
 verificationCodeCopied: Код подтверждения скопирован
-showTotpQR: Показать QR-код
-hideTotpQR: Скрыть QR-код
-totpQRHint: Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения.
 publicKeyCopied: Публичный ключ скопирован
 websiteCopied: Веб-сайт скопирован
 cardholderNameCopied: Владелец скопирован
@@ -446,7 +443,6 @@ addNote: Добавить заметку
 generatePassword: Сгенерировать пароль
 authenticatorKey: Аутентификатор
 authenticatorKeyPlaceholder: URI otpauth:// или ключ настройки
-editorTotpQRHint: Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код.
 removeWebsite: Удалить сайт
 addWebsite: Добавить сайт
 cardholder: Владелец

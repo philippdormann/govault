@@ -339,9 +339,6 @@ copied: "{field} 복사됨"
 passwordCopied: 비밀번호 복사됨
 usernameCopied: 사용자 이름 복사됨
 verificationCodeCopied: 인증 코드 복사됨
-showTotpQR: QR 코드 표시
-hideTotpQR: QR 코드 숨기기
-totpQRHint: 인증 앱으로 스캔하여 이 인증 코드를 추가하세요.
 publicKeyCopied: 공개 키 복사됨
 websiteCopied: 웹사이트 복사됨
 cardholderNameCopied: 카드 소유자 이름 복사됨
@@ -446,7 +443,6 @@ addNote: 메모 추가
 generatePassword: 비밀번호 생성
 authenticatorKey: 인증기
 authenticatorKeyPlaceholder: otpauth:// URI 또는 설정 키
-editorTotpQRHint: 유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다.
 removeWebsite: 웹사이트 제거
 addWebsite: 웹사이트 추가
 cardholder: 카드 소유자

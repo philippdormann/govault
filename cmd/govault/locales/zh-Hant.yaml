@@ -339,9 +339,6 @@ copied: "已複製 {field}"
 passwordCopied: 已複製密碼
 usernameCopied: 已複製使用者名稱
 verificationCodeCopied: 已複製驗證碼
-showTotpQR: 顯示 QR 碼
-hideTotpQR: 隱藏 QR 碼
-totpQRHint: 使用你的驗證器應用程式掃描以新增此驗證碼。
 publicKeyCopied: 已複製公開金鑰
 websiteCopied: 已複製網站
 cardholderNameCopied: 已複製持卡人姓名
@@ -446,7 +443,6 @@ addNote: 新增備註
 generatePassword: 產生密碼
 authenticatorKey: 驗證器
 authenticatorKeyPlaceholder: otpauth:// URI 或設定金鑰
-editorTotpQRHint: 輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。
 removeWebsite: 移除網站
 addWebsite: 新增網站
 cardholder: 持卡人

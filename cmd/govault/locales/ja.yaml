@@ -339,9 +339,6 @@ copied: "{field} をコピーしました"
 passwordCopied: パスワードをコピーしました
 usernameCopied: ユーザー名をコピーしました
 verificationCodeCopied: 認証コードをコピーしました
-showTotpQR: QRコードを表示
-hideTotpQR: QRコードを非表示
-totpQRHint: 認証アプリでスキャンして、この確認コードを追加します。
 publicKeyCopied: 公開鍵をコピーしました
 websiteCopied: ウェブサイトをコピーしました
 cardholderNameCopied: 名義人名をコピーしました
@@ -446,7 +443,6 @@ addNote: メモを追加
 generatePassword: パスワードを生成
 authenticatorKey: 認証キー
 authenticatorKeyPlaceholder: otpauth:// URI またはセットアップキー
-editorTotpQRHint: 有効な認証キーを入力すると、QRコードと現在のコードが表示されます。
 removeWebsite: ウェブサイトを削除
 addWebsite: ウェブサイトを追加
 cardholder: 名義人

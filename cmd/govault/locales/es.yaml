@@ -339,9 +339,6 @@ copied: "{field} copiado"
 passwordCopied: Contraseña copiada
 usernameCopied: Usuario copiado
 verificationCodeCopied: Código de verificación copiado
-showTotpQR: Mostrar código QR
-hideTotpQR: Ocultar código QR
-totpQRHint: Escanea con tu aplicación de autenticación para agregar este código de verificación.
 publicKeyCopied: Clave pública copiada
 websiteCopied: Sitio web copiado
 cardholderNameCopied: Titular copiado
@@ -446,7 +443,6 @@ addNote: Añadir una nota
 generatePassword: Generar contraseña
 authenticatorKey: Autenticador
 authenticatorKeyPlaceholder: URI otpauth:// o clave de configuración
-editorTotpQRHint: Introduce una clave de autenticación válida para ver su código QR y el código actual.
 removeWebsite: Quitar sitio web
 addWebsite: Añadir sitio web
 cardholder: Titular
