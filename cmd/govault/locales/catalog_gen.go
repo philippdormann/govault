@@ -2485,6 +2485,7 @@ const (
 	textHasPasskey
 	textDuplicateLogins
 	textMoveToFolderMenu
+	textAssignToCollectionMenu
 	textMoveToTrashMenu
 	textBulkTrashMessage
 	textBulkDeleteMessage
@@ -3203,6 +3204,7 @@ var keyOfText = [numTexts]string{
 	"hasPasskey",
 	"duplicateLogins",
 	"moveToFolderMenu",
+	"assignToCollectionMenu",
 	"moveToTrashMenu",
 	"bulkTrashMessage",
 	"bulkDeleteMessage",
@@ -3919,6 +3921,7 @@ var textsEn = i18n.NewTexts(""+
 	"Has a passkey"+
 	"Duplicate Logins"+
 	"Move to Folder…"+
+	"Assign to Collection"+
 	"Move to Trash…"+
 	"You can restore items from Trash until you delete them permanently."+
 	"This cannot be undone. The items are removed from every device."+
@@ -4632,6 +4635,7 @@ var textsEn = i18n.NewTexts(""+
 		13,
 		16,
 		17,
+		20,
 		16,
 		67,
 		63,
@@ -5348,6 +5352,7 @@ var textsDe = i18n.NewTexts(""+
 	"Hat einen Passkey"+
 	"Doppelte Zugangsdaten"+
 	"In Ordner…"+
+	"Sammlung zuweisen"+
 	"In Papierkorb…"+
 	"Du kannst Einträge aus dem Papierkorb wiederherstellen, bis sie dauerhaft gelöscht werden."+
 	"Dies kann nicht rückgängig gemacht werden. Die Einträge werden von allen Geräten entfernt."+
@@ -6061,6 +6066,7 @@ var textsDe = i18n.NewTexts(""+
 		17,
 		21,
 		12,
+		17,
 		16,
 		92,
 		94,
@@ -6777,6 +6783,7 @@ var textsEs = i18n.NewTexts(""+
 	"Tiene clave de acceso"+
 	"Entradas duplicadas"+
 	"Mover a carpeta…"+
+	"Asignar a colección"+
 	"Mover a la papelera…"+
 	"Puedes restaurar los elementos de la papelera hasta que los elimines permanentemente."+
 	"Esto no se puede deshacer. Los elementos se eliminan de todos los dispositivos."+
@@ -7490,6 +7497,7 @@ var textsEs = i18n.NewTexts(""+
 		21,
 		19,
 		18,
+		20,
 		22,
 		85,
 		79,
@@ -8206,6 +8214,7 @@ var textsFr = i18n.NewTexts(""+
 	"Contient une clé d’accès"+
 	"Identifiants en double"+
 	"Vers un dossier…"+
+	"Attribuer à une collection"+
 	"Mettre à la corbeille…"+
 	"Vous pouvez restaurer les éléments de la corbeille tant qu’ils ne sont pas supprimés définitivement."+
 	"Cette action est irréversible. Les éléments sont supprimés de tous vos appareils."+
@@ -8919,6 +8928,7 @@ var textsFr = i18n.NewTexts(""+
 		28,
 		22,
 		18,
+		27,
 		25,
 		106,
 		85,
@@ -9635,6 +9645,7 @@ var textsJa = i18n.NewTexts(""+
 	"パスキーあり"+
 	"重複したログイン"+
 	"フォルダーに移動…"+
+	"コレクションに割り当て"+
 	"ごみ箱に移動…"+
 	"完全に削除するまで、ごみ箱からアイテムを復元できます。"+
 	"この操作は取り消せません。すべてのデバイスからアイテムが削除されます。"+
@@ -10348,6 +10359,7 @@ var textsJa = i18n.NewTexts(""+
 		18,
 		24,
 		27,
+		33,
 		21,
 		81,
 		105,
@@ -11064,6 +11076,7 @@ var textsKo = i18n.NewTexts(""+
 	"패스키 있음"+
 	"중복 로그인"+
 	"폴더로 이동…"+
+	"컬렉션에 할당"+
 	"휴지통으로 이동…"+
 	"영구 삭제하기 전까지 휴지통에서 항목을 복원할 수 있습니다."+
 	"이 작업은 되돌릴 수 없으며 모든 기기에서 항목이 삭제됩니다."+
@@ -11776,6 +11789,7 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		16,
 		16,
+		19,
 		19,
 		25,
 		83,
@@ -12493,6 +12507,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Tem chave de acesso"+
 	"Credenciais duplicadas"+
 	"Mover para pasta…"+
+	"Atribuir à coleção"+
 	"Mover para a lixeira…"+
 	"Você pode restaurar itens da lixeira até excluí-los permanentemente."+
 	"Isso não pode ser desfeito. Os itens serão removidos de todos os dispositivos."+
@@ -13206,6 +13221,7 @@ var textsPtBR = i18n.NewTexts(""+
 		19,
 		22,
 		19,
+		21,
 		23,
 		71,
 		80,
@@ -13922,6 +13938,7 @@ var textsRu = i18n.NewTexts(""+
 	"Есть Passkey"+
 	"Дубликаты логинов"+
 	"В папку…"+
+	"Назначить в коллекцию"+
 	"В корзину…"+
 	"Элементы можно восстановить из корзины, пока они не удалены окончательно."+
 	"Это действие нельзя отменить. Элементы будут удалены со всех устройств."+
@@ -14635,6 +14652,7 @@ var textsRu = i18n.NewTexts(""+
 		16,
 		33,
 		16,
+		40,
 		20,
 		135,
 		131,
@@ -15351,6 +15369,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"包含通行密钥"+
 	"重复登录"+
 	"移到文件夹…"+
+	"分配到收藏集"+
 	"移到回收站…"+
 	"在永久删除前，你可以随时从回收站恢复项目。"+
 	"此操作无法撤销，这些项目将从所有设备上移除。"+
@@ -16063,6 +16082,7 @@ var textsZhHans = i18n.NewTexts(""+
 		6,
 		18,
 		12,
+		18,
 		18,
 		18,
 		63,
@@ -16780,6 +16800,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"包含密碼金鑰"+
 	"重複登入"+
 	"移至資料夾…"+
+	"分配到收藏集"+
 	"移到垃圾桶…"+
 	"在永久刪除前，您可以隨時從垃圾桶還原項目。"+
 	"此動作無法復原，這些項目將從所有裝置上移除。"+
@@ -17492,6 +17513,7 @@ var textsZhHant = i18n.NewTexts(""+
 		6,
 		18,
 		12,
+		18,
 		18,
 		18,
 		63,
@@ -31631,6 +31653,13 @@ func MoveToFolderMenu(cx *core.Scope) string { return For(cx).MoveToFolderMenu()
 
 // MoveToFolderMenu is the package's MoveToFolderMenu in the language of msgs.
 func (msgs Messages) MoveToFolderMenu() string { return msgs.text(textMoveToFolderMenu) }
+
+// AssignToCollectionMenu says "Assign to Collection"
+// in the language the app shows under cx.
+func AssignToCollectionMenu(cx *core.Scope) string { return For(cx).AssignToCollectionMenu() }
+
+// AssignToCollectionMenu is the package's AssignToCollectionMenu in the language of msgs.
+func (msgs Messages) AssignToCollectionMenu() string { return msgs.text(textAssignToCollectionMenu) }
 
 // MoveToTrashMenu says "Move to Trash…"
 // in the language the app shows under cx.
