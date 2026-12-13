@@ -85,4 +85,17 @@ func TestSeedHasExpiredAndValidDocuments(t *testing.T) {
 			t.Errorf("%v expired/valid = %+v, want {1 1}", typ, got)
 		}
 	}
+	// The list marker reads the summary, so Search must carry the flag too.
+	summaries := map[string]state.CipherSummary{}
+	for _, s := range svc.Search("", state.SearchFilter{Category: state.FilterAll}) {
+		summaries[s.ID] = s
+	}
+	for _, c := range svc.AllCiphers() {
+		if c.Type != api.CipherTypePassport && c.Type != api.CipherTypeDriversLicense {
+			continue
+		}
+		if got, want := summaries[c.ID].DocExpired, state.DocumentExpired(c); got != want {
+			t.Errorf("%s summary DocExpired = %v, want %v", c.ID, got, want)
+		}
+	}
 }
