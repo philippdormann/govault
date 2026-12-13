@@ -4680,7 +4680,7 @@ var textsDe = i18n.NewTexts(""+
 	"Prüfen"+
 	"Kopieren"+
 	"Rückgängig"+
-	""+
+	"Erneut versuchen"+
 	"Nie"+
 	"—"+
 	"Zugangsdaten"+
@@ -5340,23 +5340,23 @@ var textsDe = i18n.NewTexts(""+
 	"Zusammenführen…"+
 	"Zusammenführen"+
 	"Duplikate zu einem Eintrag zusammenführen?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"Behalten · neuester Eintrag"+
+	"Anderes Passwort → Passwortverlauf"+
+	"Passwort wird übernommen"+
+	"Passkey wird nicht kopiert"+
+	"Einen Eintrag behalten"+
+	"Zu behaltendes Passwort"+
+	"Der behaltene Eintrag behält Name, Benutzername, Passkeys und Anhänge. Alles andere wird in ihn zusammengeführt."+
+	"Fügt seine Notizen hinzu"+
+	"Sein Passwort bleibt aktiv"+
+	"Sein Passwort kommt in den Verlauf"+
+	"Fügt seinen Authenticator-Schlüssel hinzu"+
+	"Sein Authenticator-Schlüssel kommt in ein verstecktes Feld"+
+	"Nichts Neues hinzuzufügen"+
+	"Nicht kopiert"+
+	"Ein von einer Organisation ausgeblendetes Passwort kann nicht zusammengeführt werden."+
+	"Das Zusammenführen ist derzeit nicht möglich."+
+	"Zusammenführen läuft…"+
 	"Zusammenführen fehlgeschlagen"+
 	"Zusammengeführter Authenticator-Schlüssel"+
 	"Kein Authenticator-Schlüssel"+
@@ -5389,7 +5389,7 @@ var textsDe = i18n.NewTexts(""+
 		7,
 		8,
 		12,
-		0,
+		16,
 		3,
 		3,
 		12,
@@ -6049,23 +6049,23 @@ var textsDe = i18n.NewTexts(""+
 		18,
 		15,
 		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		28,
+		36,
+		25,
+		26,
+		22,
+		23,
+		115,
+		25,
+		26,
+		34,
+		43,
+		59,
+		26,
+		13,
+		86,
+		47,
+		25,
 		30,
 		43,
 		29,
@@ -6101,7 +6101,7 @@ var textsEs = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Deshacer"+
-	""+
+	"Reintentar"+
 	"Nunca"+
 	"—"+
 	"Entrada"+
@@ -6761,23 +6761,23 @@ var textsEs = i18n.NewTexts(""+
 	"Combinar…"+
 	"Combinar"+
 	"¿Combinar duplicados en uno solo?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"Conservado · más reciente"+
+	"Contraseña distinta → historial"+
+	"Añade su contraseña"+
+	"Clave de acceso no copiada"+
+	"Conservar un elemento"+
+	"Contraseña que se conserva"+
+	"El elemento conservado mantiene su nombre, usuario, claves de acceso y adjuntos. Todo lo demás se combina en él."+
+	"Añade sus notas"+
+	"Su contraseña sigue activa"+
+	"Su contraseña pasa al historial"+
+	"Añade su clave de autenticación"+
+	"Su clave de autenticación pasa a un campo oculto"+
+	"Nada nuevo que añadir"+
+	"No copiado"+
+	"Una contraseña oculta por una organización no se puede combinar."+
+	"La combinación no está disponible ahora."+
+	"Combinando…"+
 	"No se pudo combinar"+
 	"Clave de autenticación combinada"+
 	"Sin clave de autenticación"+
@@ -6810,7 +6810,7 @@ var textsEs = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
+		10,
 		5,
 		3,
 		7,
@@ -7470,23 +7470,23 @@ var textsEs = i18n.NewTexts(""+
 		11,
 		8,
 		34,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		27,
+		34,
+		21,
+		26,
+		21,
+		27,
+		114,
+		16,
+		27,
+		32,
+		33,
+		49,
+		22,
+		10,
+		66,
+		42,
+		13,
 		19,
 		33,
 		27,
@@ -7522,7 +7522,7 @@ var textsFr = i18n.NewTexts(""+
 	"Vérifier"+
 	"Copier"+
 	"Annuler"+
-	""+
+	"Réessayer"+
 	"Jamais"+
 	"—"+
 	"Identifiant"+
@@ -8182,23 +8182,23 @@ var textsFr = i18n.NewTexts(""+
 	"Fusionner…"+
 	"Fusionner"+
 	"Fusionner les doublons en un seul ?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"Conservé · le plus récent"+
+	"Mot de passe différent → historique"+
+	"Ajoute son mot de passe"+
+	"Clé d’accès non copiée"+
+	"Conserver un élément"+
+	"Mot de passe à conserver"+
+	"L’élément conservé garde son nom, son identifiant, ses clés d’accès et ses pièces jointes. Tout le reste y est fusionné."+
+	"Ajoute ses notes"+
+	"Son mot de passe reste actif"+
+	"Son mot de passe passe dans l’historique"+
+	"Ajoute sa clé d’authentification"+
+	"Sa clé d’authentification passe dans un champ masqué"+
+	"Rien de nouveau à ajouter"+
+	"Non copié"+
+	"Un mot de passe masqué par une organisation ne peut pas être fusionné."+
+	"La fusion est indisponible pour le moment."+
+	"Fusion en cours…"+
 	"Échec de la fusion"+
 	"Clé d’authentification fusionnée"+
 	"Aucune clé d’authentification"+
@@ -8231,7 +8231,7 @@ var textsFr = i18n.NewTexts(""+
 		9,
 		6,
 		7,
-		0,
+		10,
 		6,
 		3,
 		11,
@@ -8891,23 +8891,23 @@ var textsFr = i18n.NewTexts(""+
 		12,
 		9,
 		35,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		28,
+		38,
+		23,
+		27,
+		22,
+		25,
+		131,
+		16,
+		28,
+		42,
+		35,
+		56,
+		26,
+		10,
+		73,
+		42,
+		18,
 		19,
 		36,
 		32,
@@ -8943,7 +8943,7 @@ var textsJa = i18n.NewTexts(""+
 	"確認"+
 	"コピー"+
 	"取り消す"+
-	""+
+	"再試行"+
 	"しない"+
 	"—"+
 	"ログイン"+
@@ -9603,23 +9603,23 @@ var textsJa = i18n.NewTexts(""+
 	"統合…"+
 	"統合"+
 	"重複を1つに統合しますか？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"保持 · 最新"+
+	"異なるパスワード → 履歴"+
+	"パスワードを追加"+
+	"パスキーはコピーされません"+
+	"保持するアイテム"+
+	"保持するパスワード"+
+	"保持されるアイテムは、名前、ユーザー名、パスキー、添付ファイルを保持します。その他のすべては統合されます。"+
+	"メモを追加"+
+	"パスワードは有効なままです"+
+	"パスワードは履歴に移動します"+
+	"認証キーを追加"+
+	"認証キーは非表示フィールドに移動します"+
+	"新しいものは追加されません"+
+	"コピーされません"+
+	"組織により非表示のパスワードは統合できません。"+
+	"現在、統合は利用できません。"+
+	"統合中…"+
 	"統合に失敗しました"+
 	"統合された認証キー"+
 	"認証キーなし"+
@@ -9652,7 +9652,7 @@ var textsJa = i18n.NewTexts(""+
 		6,
 		9,
 		12,
-		0,
+		9,
 		9,
 		3,
 		12,
@@ -10312,23 +10312,23 @@ var textsJa = i18n.NewTexts(""+
 		9,
 		6,
 		37,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		16,
+		35,
+		24,
+		39,
+		24,
+		27,
+		159,
+		15,
+		39,
+		42,
+		21,
+		57,
+		39,
+		24,
+		69,
+		42,
+		12,
 		27,
 		27,
 		18,
@@ -10364,7 +10364,7 @@ var textsKo = i18n.NewTexts(""+
 	"확인"+
 	"복사"+
 	"실행 취소"+
-	""+
+	"다시 시도"+
 	"안 함"+
 	"—"+
 	"로그인"+
@@ -11024,23 +11024,23 @@ var textsKo = i18n.NewTexts(""+
 	"병합…"+
 	"병합"+
 	"중복 항목을 하나로 병합할까요?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"유지 · 최신 항목"+
+	"다른 비밀번호 → 기록"+
+	"비밀번호 추가"+
+	"패스키는 복사되지 않음"+
+	"유지할 항목"+
+	"유지할 비밀번호"+
+	"유지되는 항목은 이름, 사용자 이름, 패스키, 첨부 파일을 그대로 유지합니다. 나머지는 모두 통합됩니다."+
+	"메모 추가"+
+	"비밀번호는 활성 상태 유지"+
+	"비밀번호는 기록으로 이동"+
+	"인증기 추가"+
+	"인증기는 숨겨진 필드로 이동"+
+	"추가할 새 항목 없음"+
+	"복사되지 않음"+
+	"조직에서 숨긴 비밀번호는 병합할 수 없습니다."+
+	"지금은 병합할 수 없습니다."+
+	"병합 중…"+
 	"병합 실패"+
 	"병합된 인증기"+
 	"인증기 없음"+
@@ -11073,7 +11073,7 @@ var textsKo = i18n.NewTexts(""+
 		6,
 		6,
 		13,
-		0,
+		13,
 		7,
 		3,
 		9,
@@ -11733,23 +11733,23 @@ var textsKo = i18n.NewTexts(""+
 		9,
 		6,
 		43,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		23,
+		30,
+		19,
+		32,
+		16,
+		22,
+		140,
+		13,
+		36,
+		35,
+		16,
+		39,
+		27,
+		19,
+		63,
+		37,
+		13,
 		13,
 		19,
 		16,
@@ -11785,7 +11785,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Verificar"+
 	"Copiar"+
 	"Desfazer"+
-	""+
+	"Tentar novamente"+
 	"Nunca"+
 	"—"+
 	"Credencial"+
@@ -12445,23 +12445,23 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mesclar…"+
 	"Mesclar"+
 	"Mesclar duplicados em um só?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"Mantido · o mais recente"+
+	"Senha diferente → histórico"+
+	"Adiciona sua senha"+
+	"Chave de acesso não copiada"+
+	"Manter um item"+
+	"Senha a manter"+
+	"O item mantido mantém nome, usuário, chaves de acesso e anexos. Todo o resto é mesclado nele."+
+	"Adiciona suas anotações"+
+	"Sua senha continua ativa"+
+	"Sua senha vai para o histórico"+
+	"Adiciona sua chave de autenticação"+
+	"Sua chave de autenticação vai para um campo oculto"+
+	"Nada de novo a adicionar"+
+	"Não copiado"+
+	"Uma senha oculta por uma organização não pode ser mesclada."+
+	"A mesclagem está indisponível no momento."+
+	"Mesclando…"+
 	"A mesclagem falhou"+
 	"Chave de autenticação mesclada"+
 	"Sem chave de autenticação"+
@@ -12494,7 +12494,7 @@ var textsPtBR = i18n.NewTexts(""+
 		9,
 		6,
 		8,
-		0,
+		16,
 		5,
 		3,
 		10,
@@ -13154,23 +13154,23 @@ var textsPtBR = i18n.NewTexts(""+
 		10,
 		7,
 		29,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		25,
+		30,
+		18,
+		28,
+		14,
+		14,
+		96,
+		25,
+		24,
+		31,
+		36,
+		52,
+		24,
+		12,
+		62,
+		43,
+		12,
 		18,
 		32,
 		27,
@@ -13206,7 +13206,7 @@ var textsRu = i18n.NewTexts(""+
 	"Подтвердить"+
 	"Копировать"+
 	"Отменить"+
-	""+
+	"Повторить"+
 	"Никогда"+
 	"—"+
 	"Логин"+
@@ -13866,23 +13866,23 @@ var textsRu = i18n.NewTexts(""+
 	"Объединить…"+
 	"Объединить"+
 	"Объединить дубликаты в одну запись?"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"Сохраняется · самая новая"+
+	"Другой пароль → в историю"+
+	"Пароль будет добавлен"+
+	"Passkey не копируется"+
+	"Оставить одну запись"+
+	"Пароль, который останется"+
+	"У оставляемой записи сохраняются имя, имя пользователя, passkey и вложения. Всё остальное объединяется в неё."+
+	"Добавляет свои заметки"+
+	"Его пароль остаётся активным"+
+	"Его пароль переходит в историю"+
+	"Добавляет свой ключ аутентификатора"+
+	"Его ключ аутентификатора переходит в скрытое поле"+
+	"Нового ничего не добавляется"+
+	"Не копируется"+
+	"Пароль, скрытый организацией, нельзя объединить."+
+	"Объединение сейчас недоступно."+
+	"Объединение выполняется…"+
 	"Не удалось объединить"+
 	"Объединённый ключ аутентификатора"+
 	"Нет ключа аутентификатора"+
@@ -13915,7 +13915,7 @@ var textsRu = i18n.NewTexts(""+
 		22,
 		20,
 		16,
-		0,
+		18,
 		14,
 		3,
 		10,
@@ -14575,23 +14575,23 @@ var textsRu = i18n.NewTexts(""+
 		23,
 		20,
 		65,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		47,
+		47,
+		40,
+		33,
+		38,
+		47,
+		193,
+		42,
+		53,
+		56,
+		67,
+		92,
+		53,
+		25,
+		89,
+		57,
+		48,
 		40,
 		64,
 		48,
@@ -14627,7 +14627,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"验证"+
 	"复制"+
 	"撤销"+
-	""+
+	"重试"+
 	"从不"+
 	"—"+
 	"登录"+
@@ -15287,23 +15287,23 @@ var textsZhHans = i18n.NewTexts(""+
 	"合并…"+
 	"合并"+
 	"将重复项合并为一项？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"保留 · 最新"+
+	"密码不同 → 历史记录"+
+	"添加其密码"+
+	"通行密钥不复制"+
+	"保留一项"+
+	"要保留的密码"+
+	"保留的项目将保留其名称、用户名、通行密钥和附件。其他所有内容都将合并到其中。"+
+	"添加其备注"+
+	"其密码仍为活动密码"+
+	"其密码将进入历史记录"+
+	"添加其验证器密钥"+
+	"其验证器密钥将进入隐藏字段"+
+	"没有可添加的新内容"+
+	"不复制"+
+	"组织隐藏的密码无法合并。"+
+	"目前无法合并。"+
+	"正在合并…"+
 	"合并失败"+
 	"合并的验证器密钥"+
 	"无验证器密钥"+
@@ -15336,7 +15336,7 @@ var textsZhHans = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
+		6,
 		6,
 		3,
 		6,
@@ -15996,23 +15996,23 @@ var textsZhHans = i18n.NewTexts(""+
 		9,
 		6,
 		30,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		16,
+		29,
+		15,
+		21,
+		12,
+		18,
+		114,
+		15,
+		27,
+		30,
+		24,
+		39,
+		27,
+		9,
+		36,
+		21,
+		15,
 		12,
 		24,
 		18,
@@ -16048,7 +16048,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"驗證"+
 	"複製"+
 	"復原"+
-	""+
+	"重試"+
 	"永不"+
 	"—"+
 	"登入"+
@@ -16708,23 +16708,23 @@ var textsZhHant = i18n.NewTexts(""+
 	"合併…"+
 	"合併"+
 	"將重複項目合併為一項？"+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
-	""+
+	"保留 · 最新"+
+	"密碼不同 → 歷史記錄"+
+	"新增其密碼"+
+	"密碼金鑰不會複製"+
+	"保留一項"+
+	"要保留的密碼"+
+	"保留的項目將保留其名稱、使用者名稱、密碼金鑰和附件。其他所有內容都將合併至其中。"+
+	"新增其備註"+
+	"其密碼仍為有效密碼"+
+	"其密碼將進入歷史記錄"+
+	"新增其驗證器金鑰"+
+	"其驗證器金鑰將進入隱藏欄位"+
+	"沒有可新增的新內容"+
+	"不會複製"+
+	"組織隱藏的密碼無法合併。"+
+	"目前無法合併。"+
+	"正在合併…"+
 	"合併失敗"+
 	"合併的驗證器金鑰"+
 	"無驗證器金鑰"+
@@ -16757,7 +16757,7 @@ var textsZhHant = i18n.NewTexts(""+
 		6,
 		6,
 		6,
-		0,
+		6,
 		6,
 		3,
 		6,
@@ -17417,23 +17417,23 @@ var textsZhHant = i18n.NewTexts(""+
 		9,
 		6,
 		33,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
-		0,
+		16,
+		29,
+		15,
+		24,
+		12,
+		18,
+		120,
+		15,
+		27,
+		30,
+		24,
+		39,
+		27,
+		12,
+		36,
+		21,
+		15,
 		12,
 		24,
 		18,
@@ -33941,6 +33941,100 @@ func (msgs Messages) MergeDuplicatesAttachmentsNotCopied(count int) string {
 				b.WriteString(" attachments not copied")
 			}
 			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Anhang wird nicht kopiert")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Anhänge werden nicht kopiert")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" adjunto no copiado")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" adjuntos no copiados")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" pièce jointe non copiée")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" pièces jointes non copiées")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件の添付ファイルはコピーされません")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString("첨부 파일 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개 복사 안 됨")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" anexo não copiado")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" anexos não copiados")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" вложение не копируется")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" вложения не копируются")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" вложений не копируются")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" вложения не копируются")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 个附件不复制")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 個附件不會複製")
+			}
+			return b.String()
 		}
 	}
 }
@@ -34009,6 +34103,105 @@ func (msgs Messages) MergeDuplicatesAddsWebsites(count int) string {
 				b.WriteString(" websites")
 			}
 			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString("Fügt 1 Website hinzu")
+			default:
+				b.WriteString("Fügt ")
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" Websites hinzu")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString("Añade 1 sitio web")
+			default:
+				b.WriteString("Añade ")
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" sitios web")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString("Ajoute 1 site web")
+			default:
+				b.WriteString("Ajoute ")
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" sites web")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString("ウェブサイトを ")
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件追加")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString("웹사이트 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개 추가")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString("Adiciona 1 site")
+			default:
+				b.WriteString("Adiciona ")
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" sites")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString("Добавляет 1 сайт")
+			case i18n.Few:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" сайта")
+			case i18n.Many:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" сайтов")
+			default:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" сайта")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString("添加 ")
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 个网站")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString("新增 ")
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 個網站")
+			}
+			return b.String()
 		}
 	}
 }
@@ -34051,6 +34244,105 @@ func (msgs Messages) MergeDuplicatesAddsFields(count int) string {
 				b.WriteString("Adds ")
 				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
 				b.WriteString(" custom fields")
+			}
+			return b.String()
+		case "de":
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(count)) {
+			case i18n.One:
+				b.WriteString("Fügt 1 benutzerdefiniertes Feld hinzu")
+			default:
+				b.WriteString("Fügt ")
+				b.WriteString(i18n.FormatNumber("de", float64(count)))
+				b.WriteString(" benutzerdefinierte Felder hinzu")
+			}
+			return b.String()
+		case "es":
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(count)) {
+			case i18n.One:
+				b.WriteString("Añade 1 campo personalizado")
+			default:
+				b.WriteString("Añade ")
+				b.WriteString(i18n.FormatNumber("es", float64(count)))
+				b.WriteString(" campos personalizados")
+			}
+			return b.String()
+		case "fr":
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(count)) {
+			case i18n.One:
+				b.WriteString("Ajoute 1 champ personnalisé")
+			default:
+				b.WriteString("Ajoute ")
+				b.WriteString(i18n.FormatNumber("fr", float64(count)))
+				b.WriteString(" champs personnalisés")
+			}
+			return b.String()
+		case "ja":
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(count)) {
+			default:
+				b.WriteString("カスタムフィールドを ")
+				b.WriteString(i18n.FormatNumber("ja", float64(count)))
+				b.WriteString(" 件追加")
+			}
+			return b.String()
+		case "ko":
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(count)) {
+			default:
+				b.WriteString("사용자 지정 필드 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(count)))
+				b.WriteString("개 추가")
+			}
+			return b.String()
+		case "pt-BR":
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(count)) {
+			case i18n.One:
+				b.WriteString("Adiciona 1 campo personalizado")
+			default:
+				b.WriteString("Adiciona ")
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(count)))
+				b.WriteString(" campos personalizados")
+			}
+			return b.String()
+		case "ru":
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(count)) {
+			case i18n.One:
+				b.WriteString("Добавляет 1 пользовательское поле")
+			case i18n.Few:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" пользовательских поля")
+			case i18n.Many:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" пользовательских полей")
+			default:
+				b.WriteString("Добавляет ")
+				b.WriteString(i18n.FormatNumber("ru", float64(count)))
+				b.WriteString(" пользовательских поля")
+			}
+			return b.String()
+		case "zh-Hans":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hans", float64(count)) {
+			default:
+				b.WriteString("添加 ")
+				b.WriteString(i18n.FormatNumber("zh-Hans", float64(count)))
+				b.WriteString(" 个自定义字段")
+			}
+			return b.String()
+		case "zh-Hant":
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(count)) {
+			default:
+				b.WriteString("新增 ")
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
+				b.WriteString(" 個自訂欄位")
 			}
 			return b.String()
 		}

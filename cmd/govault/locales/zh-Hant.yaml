@@ -17,6 +17,7 @@ restore: 還原
 verify: 驗證
 copy: 複製
 undo: 復原
+retry: 重試
 never: 永不
 notAvailable: "—"
 
@@ -866,6 +867,26 @@ mergeDuplicatesMessage: 「{name}」將被保留，連同其密碼。其他{coun
 mergeDuplicatesDone: "{count, plural, other {# 個登入項目已合併為一項}}"
 mergeDuplicatesFailed: 合併失敗
 mergeDuplicatesPartial: "{count, plural, other {# 項無法移至垃圾桶}}"
+mergeDuplicatesKeptNewest: 保留 · 最新
+mergeDuplicatesDifferentPassword: 密碼不同 → 歷史記錄
+mergeDuplicatesAddsPassword: 新增其密碼
+mergeDuplicatesPasskeyNotCopied: 密碼金鑰不會複製
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {# 個附件不會複製}}"
+mergeDuplicatesKeepHeading: 保留一項
+mergeDuplicatesPasswordHeading: 要保留的密碼
+mergeDuplicatesKeeperKeeps: 保留的項目將保留其名稱、使用者名稱、密碼金鑰和附件。其他所有內容都將合併至其中。
+mergeDuplicatesAddsWebsites: "{count, plural, other {新增 # 個網站}}"
+mergeDuplicatesAddsNotes: 新增其備註
+mergeDuplicatesAddsFields: "{count, plural, other {新增 # 個自訂欄位}}"
+mergeDuplicatesPasswordStaysActive: 其密碼仍為有效密碼
+mergeDuplicatesPasswordToHistory: 其密碼將進入歷史記錄
+mergeDuplicatesAddsAuthenticator: 新增其驗證器金鑰
+mergeDuplicatesAuthenticatorToField: 其驗證器金鑰將進入隱藏欄位
+mergeDuplicatesNothingAdded: 沒有可新增的新內容
+mergeDuplicatesNotCopiedHeading: 不會複製
+mergeDuplicatesReasonHidden: 組織隱藏的密碼無法合併。
+mergeDuplicatesReasonUnavailable: 目前無法合併。
+mergeDuplicatesReasonBusy: 正在合併…
 mergedAuthenticatorKey: 合併的驗證器金鑰
 healthNoAuthenticator: 無驗證器金鑰
 healthIncomplete: 不完整的登入

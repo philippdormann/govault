@@ -17,6 +17,7 @@ restore: Restaurar
 verify: Verificar
 copy: Copiar
 undo: Desfazer
+retry: Tentar novamente
 never: Nunca
 notAvailable: "—"
 
@@ -866,6 +867,26 @@ mergeDuplicatesMessage: “{name}” é mantido, com sua senha. Os sites, notas 
 mergeDuplicatesDone: "{count, plural, one {# login mesclado em um só} other {# logins mesclados em um só}}"
 mergeDuplicatesFailed: A mesclagem falhou
 mergeDuplicatesPartial: "{count, plural, one {# item não pôde ir para a lixeira} other {# itens não puderam ir para a lixeira}}"
+mergeDuplicatesKeptNewest: Mantido · o mais recente
+mergeDuplicatesDifferentPassword: Senha diferente → histórico
+mergeDuplicatesAddsPassword: Adiciona sua senha
+mergeDuplicatesPasskeyNotCopied: Chave de acesso não copiada
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# anexo não copiado} other {# anexos não copiados}}"
+mergeDuplicatesKeepHeading: Manter um item
+mergeDuplicatesPasswordHeading: Senha a manter
+mergeDuplicatesKeeperKeeps: O item mantido mantém nome, usuário, chaves de acesso e anexos. Todo o resto é mesclado nele.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Adiciona 1 site} other {Adiciona # sites}}"
+mergeDuplicatesAddsNotes: Adiciona suas anotações
+mergeDuplicatesAddsFields: "{count, plural, one {Adiciona 1 campo personalizado} other {Adiciona # campos personalizados}}"
+mergeDuplicatesPasswordStaysActive: Sua senha continua ativa
+mergeDuplicatesPasswordToHistory: Sua senha vai para o histórico
+mergeDuplicatesAddsAuthenticator: Adiciona sua chave de autenticação
+mergeDuplicatesAuthenticatorToField: Sua chave de autenticação vai para um campo oculto
+mergeDuplicatesNothingAdded: Nada de novo a adicionar
+mergeDuplicatesNotCopiedHeading: Não copiado
+mergeDuplicatesReasonHidden: Uma senha oculta por uma organização não pode ser mesclada.
+mergeDuplicatesReasonUnavailable: A mesclagem está indisponível no momento.
+mergeDuplicatesReasonBusy: Mesclando…
 mergedAuthenticatorKey: Chave de autenticação mesclada
 healthNoAuthenticator: Sem chave de autenticação
 healthIncomplete: Logins incompletos

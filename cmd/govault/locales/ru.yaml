@@ -17,6 +17,7 @@ restore: Восстановить
 verify: Подтвердить
 copy: Копировать
 undo: Отменить
+retry: Повторить
 never: Никогда
 notAvailable: "—"
 
@@ -866,6 +867,26 @@ mergeDuplicatesMessage: «{name}» останется, со своим паро�
 mergeDuplicatesDone: "{count, plural, one {# запись объединена в одну} few {# записи объединены в одну} many {# записей объединено в одну} other {# записи объединены в одну}}"
 mergeDuplicatesFailed: Не удалось объединить
 mergeDuplicatesPartial: "{count, plural, one {# запись не удалось переместить в корзину} few {# записи не удалось переместить в корзину} many {# записей не удалось переместить в корзину} other {# записи не удалось переместить в корзину}}"
+mergeDuplicatesKeptNewest: Сохраняется · самая новая
+mergeDuplicatesDifferentPassword: Другой пароль → в историю
+mergeDuplicatesAddsPassword: Пароль будет добавлен
+mergeDuplicatesPasskeyNotCopied: Passkey не копируется
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# вложение не копируется} few {# вложения не копируются} many {# вложений не копируются} other {# вложения не копируются}}"
+mergeDuplicatesKeepHeading: Оставить одну запись
+mergeDuplicatesPasswordHeading: Пароль, который останется
+mergeDuplicatesKeeperKeeps: У оставляемой записи сохраняются имя, имя пользователя, passkey и вложения. Всё остальное объединяется в неё.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Добавляет 1 сайт} few {Добавляет # сайта} many {Добавляет # сайтов} other {Добавляет # сайта}}"
+mergeDuplicatesAddsNotes: Добавляет свои заметки
+mergeDuplicatesAddsFields: "{count, plural, one {Добавляет 1 пользовательское поле} few {Добавляет # пользовательских поля} many {Добавляет # пользовательских полей} other {Добавляет # пользовательских поля}}"
+mergeDuplicatesPasswordStaysActive: Его пароль остаётся активным
+mergeDuplicatesPasswordToHistory: Его пароль переходит в историю
+mergeDuplicatesAddsAuthenticator: Добавляет свой ключ аутентификатора
+mergeDuplicatesAuthenticatorToField: Его ключ аутентификатора переходит в скрытое поле
+mergeDuplicatesNothingAdded: Нового ничего не добавляется
+mergeDuplicatesNotCopiedHeading: Не копируется
+mergeDuplicatesReasonHidden: Пароль, скрытый организацией, нельзя объединить.
+mergeDuplicatesReasonUnavailable: Объединение сейчас недоступно.
+mergeDuplicatesReasonBusy: Объединение выполняется…
 mergedAuthenticatorKey: Объединённый ключ аутентификатора
 healthNoAuthenticator: Нет ключа аутентификатора
 healthIncomplete: Неполные логины

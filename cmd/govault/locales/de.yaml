@@ -17,6 +17,7 @@ restore: Wiederherstellen
 verify: Prüfen
 copy: Kopieren
 undo: Rückgängig
+retry: Erneut versuchen
 never: Nie
 notAvailable: "—"
 
@@ -866,6 +867,26 @@ mergeDuplicatesMessage: „{name}“ wird mit seinem Passwort behalten. Websites
 mergeDuplicatesDone: "{count, plural, one {# Eintrag in einen zusammengeführt} other {# Einträge in einen zusammengeführt}}"
 mergeDuplicatesFailed: Zusammenführen fehlgeschlagen
 mergeDuplicatesPartial: "{count, plural, one {# Eintrag konnte nicht in den Papierkorb verschoben werden} other {# Einträge konnten nicht in den Papierkorb verschoben werden}}"
+mergeDuplicatesKeptNewest: Behalten · neuester Eintrag
+mergeDuplicatesDifferentPassword: Anderes Passwort → Passwortverlauf
+mergeDuplicatesAddsPassword: Passwort wird übernommen
+mergeDuplicatesPasskeyNotCopied: Passkey wird nicht kopiert
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, one {# Anhang wird nicht kopiert} other {# Anhänge werden nicht kopiert}}"
+mergeDuplicatesKeepHeading: Einen Eintrag behalten
+mergeDuplicatesPasswordHeading: Zu behaltendes Passwort
+mergeDuplicatesKeeperKeeps: Der behaltene Eintrag behält Name, Benutzername, Passkeys und Anhänge. Alles andere wird in ihn zusammengeführt.
+mergeDuplicatesAddsWebsites: "{count, plural, one {Fügt 1 Website hinzu} other {Fügt # Websites hinzu}}"
+mergeDuplicatesAddsNotes: Fügt seine Notizen hinzu
+mergeDuplicatesAddsFields: "{count, plural, one {Fügt 1 benutzerdefiniertes Feld hinzu} other {Fügt # benutzerdefinierte Felder hinzu}}"
+mergeDuplicatesPasswordStaysActive: Sein Passwort bleibt aktiv
+mergeDuplicatesPasswordToHistory: Sein Passwort kommt in den Verlauf
+mergeDuplicatesAddsAuthenticator: Fügt seinen Authenticator-Schlüssel hinzu
+mergeDuplicatesAuthenticatorToField: Sein Authenticator-Schlüssel kommt in ein verstecktes Feld
+mergeDuplicatesNothingAdded: Nichts Neues hinzuzufügen
+mergeDuplicatesNotCopiedHeading: Nicht kopiert
+mergeDuplicatesReasonHidden: Ein von einer Organisation ausgeblendetes Passwort kann nicht zusammengeführt werden.
+mergeDuplicatesReasonUnavailable: Das Zusammenführen ist derzeit nicht möglich.
+mergeDuplicatesReasonBusy: Zusammenführen läuft…
 mergedAuthenticatorKey: Zusammengeführter Authenticator-Schlüssel
 healthNoAuthenticator: Kein Authenticator-Schlüssel
 healthIncomplete: Unvollständige Zugangsdaten

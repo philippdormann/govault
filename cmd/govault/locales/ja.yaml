@@ -17,6 +17,7 @@ restore: 復元
 verify: 確認
 copy: コピー
 undo: 取り消す
+retry: 再試行
 never: しない
 notAvailable: "—"
 
@@ -866,6 +867,26 @@ mergeDuplicatesMessage: 「{name}」がパスワードとともに保持され�
 mergeDuplicatesDone: "{count, plural, other {# 件のログインを1つに統合}}"
 mergeDuplicatesFailed: 統合に失敗しました
 mergeDuplicatesPartial: "{count, plural, other {# 件をゴミ箱に移動できませんでした}}"
+mergeDuplicatesKeptNewest: 保持 · 最新
+mergeDuplicatesDifferentPassword: 異なるパスワード → 履歴
+mergeDuplicatesAddsPassword: パスワードを追加
+mergeDuplicatesPasskeyNotCopied: パスキーはコピーされません
+mergeDuplicatesAttachmentsNotCopied: "{count, plural, other {# 件の添付ファイルはコピーされません}}"
+mergeDuplicatesKeepHeading: 保持するアイテム
+mergeDuplicatesPasswordHeading: 保持するパスワード
+mergeDuplicatesKeeperKeeps: 保持されるアイテムは、名前、ユーザー名、パスキー、添付ファイルを保持します。その他のすべては統合されます。
+mergeDuplicatesAddsWebsites: "{count, plural, other {ウェブサイトを # 件追加}}"
+mergeDuplicatesAddsNotes: メモを追加
+mergeDuplicatesAddsFields: "{count, plural, other {カスタムフィールドを # 件追加}}"
+mergeDuplicatesPasswordStaysActive: パスワードは有効なままです
+mergeDuplicatesPasswordToHistory: パスワードは履歴に移動します
+mergeDuplicatesAddsAuthenticator: 認証キーを追加
+mergeDuplicatesAuthenticatorToField: 認証キーは非表示フィールドに移動します
+mergeDuplicatesNothingAdded: 新しいものは追加されません
+mergeDuplicatesNotCopiedHeading: コピーされません
+mergeDuplicatesReasonHidden: 組織により非表示のパスワードは統合できません。
+mergeDuplicatesReasonUnavailable: 現在、統合は利用できません。
+mergeDuplicatesReasonBusy: 統合中…
 mergedAuthenticatorKey: 統合された認証キー
 healthNoAuthenticator: 認証キーなし
 healthIncomplete: 不完全なログイン
