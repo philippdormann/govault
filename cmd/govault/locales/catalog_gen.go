@@ -3,8 +3,12 @@
 package locales
 
 import (
+	baselocales "github.com/nsgo-dev/nsgo/base/locales"
+	textviewlocales "github.com/nsgo-dev/nsgo/base/textview/locales"
 	"github.com/nsgo-dev/nsgo/core"
+	desktoplocales "github.com/nsgo-dev/nsgo/desktop/locales"
 	"github.com/nsgo-dev/nsgo/i18n"
+	updaterlocales "github.com/nsgo-dev/nsgo/updater/locales"
 	"strings"
 	"time"
 )
@@ -18,6 +22,1501 @@ var Catalog = i18n.NewCatalog("en", "de", "es", "fr", "ja", "ko", "pt-BR", "ru",
 // The catalog's languages are the app's: those it shows.
 func init() {
 	i18n.SetApp(Catalog)
+}
+
+// The messages this package supplies to others.
+func init() {
+	baselocales.Supply("de", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "Alle aufklappen",
+			"diffStage":                 "Bereitstellen",
+			"diffDiscardChanges":        "Änderungen verwerfen…",
+			"collapseMerge":             "Merge zuklappen",
+			"expandMerge":               "Merge aufklappen",
+			"colorHue":                  "Farbton",
+			"colorAlpha":                "Deckkraft",
+			"colorSaturationBrightness": "Sättigung und Helligkeit",
+			"colorHex":                  "Hex-Farbe",
+			"colorEyeDropper":           "Farbe vom Bildschirm aufnehmen",
+			"colorFormat":               "Farbformat",
+			"colorCopy":                 "Farbe kopieren",
+			"colorRed":                  "Rot",
+			"colorGreen":                "Grün",
+			"colorBlue":                 "Blau",
+			"colorHueDegrees":           "Farbton in Grad",
+			"colorSaturationPercent":    "Sättigung in Prozent",
+			"colorBrightnessPercent":    "Helligkeit in Prozent",
+			"colorLightnessPercent":     "Lichtwert in Prozent",
+			"colorOpacityPercent":       "Deckkraft in Prozent",
+			"calendarPrevious":          "Vorheriger Monat",
+			"calendarNext":              "Nächster Monat",
+			"listClear":                 "Leeren",
+			"listNothingFound":          "Nichts gefunden",
+			"listSearch":                "Suchen",
+			"commandSearch":             "Befehle suchen",
+			"commandSearchPlaceholder":  "Befehle suchen…",
+			"commandNoMatches":          "Keine passenden Befehle",
+			"commandLoading":            "Laden…",
+			"commandList":               "Befehle",
+			"breadcrumbsMore":           "Mehr",
+		},
+		SortBy: func(column string) string {
+			return "Nach " + column + " sortieren"
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(n)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(n)))
+				b.WriteString(" unveränderte Zeile")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(n)))
+				b.WriteString(" unveränderte Zeilen")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("de"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("de", float64(nodes)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(nodes)))
+				b.WriteString(" Knoten")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(nodes)))
+				b.WriteString(" Knoten")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("de", float64(edges)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("de", float64(edges)))
+				b.WriteString(" Kante")
+			default:
+				b.WriteString(i18n.FormatNumber("de", float64(edges)))
+				b.WriteString(" Kanten")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("es", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "Expandir todo",
+			"diffStage":                 "Preparar",
+			"diffDiscardChanges":        "Descartar cambios…",
+			"collapseMerge":             "Contraer fusión",
+			"expandMerge":               "Expandir fusión",
+			"colorHue":                  "Tono",
+			"colorAlpha":                "Opacidad",
+			"colorSaturationBrightness": "Saturación y brillo",
+			"colorHex":                  "Color hexadecimal",
+			"colorEyeDropper":           "Seleccionar un color de la pantalla",
+			"colorFormat":               "Formato de color",
+			"colorCopy":                 "Copiar color",
+			"colorRed":                  "Rojo",
+			"colorGreen":                "Verde",
+			"colorBlue":                 "Azul",
+			"colorHueDegrees":           "Grados de tono",
+			"colorSaturationPercent":    "Porcentaje de saturación",
+			"colorBrightnessPercent":    "Porcentaje de brillo",
+			"colorLightnessPercent":     "Porcentaje de luminosidad",
+			"colorOpacityPercent":       "Porcentaje de opacidad",
+			"calendarPrevious":          "Mes anterior",
+			"calendarNext":              "Mes siguiente",
+			"listClear":                 "Borrar",
+			"listNothingFound":          "No se encontró nada",
+			"listSearch":                "Buscar",
+			"commandSearch":             "Buscar comandos",
+			"commandSearchPlaceholder":  "Buscar comandos…",
+			"commandNoMatches":          "No hay comandos coincidentes",
+			"commandLoading":            "Cargando…",
+			"commandList":               "Comandos",
+			"breadcrumbsMore":           "Más",
+		},
+		SortBy: func(column string) string {
+			return "Ordenar por " + column
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(n)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(n)))
+				b.WriteString(" línea sin cambios")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(n)))
+				b.WriteString(" líneas sin cambios")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("es"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("es", float64(nodes)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(nodes)))
+				b.WriteString(" nodo")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(nodes)))
+				b.WriteString(" nodos")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("es", float64(edges)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("es", float64(edges)))
+				b.WriteString(" arista")
+			default:
+				b.WriteString(i18n.FormatNumber("es", float64(edges)))
+				b.WriteString(" aristas")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("fr", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "Tout développer",
+			"diffStage":                 "Indexer",
+			"diffDiscardChanges":        "Ignorer les modifications…",
+			"collapseMerge":             "Réduire la fusion",
+			"expandMerge":               "Développer la fusion",
+			"colorHue":                  "Teinte",
+			"colorAlpha":                "Opacité",
+			"colorSaturationBrightness": "Saturation et luminosité",
+			"colorHex":                  "Couleur hexadécimale",
+			"colorEyeDropper":           "Choisir une couleur à l’écran",
+			"colorFormat":               "Format de couleur",
+			"colorCopy":                 "Copier la couleur",
+			"colorRed":                  "Rouge",
+			"colorGreen":                "Vert",
+			"colorBlue":                 "Bleu",
+			"colorHueDegrees":           "Teinte en degrés",
+			"colorSaturationPercent":    "Saturation en pourcentage",
+			"colorBrightnessPercent":    "Luminosité en pourcentage",
+			"colorLightnessPercent":     "Clarté en pourcentage",
+			"colorOpacityPercent":       "Opacité en pourcentage",
+			"calendarPrevious":          "Mois précédent",
+			"calendarNext":              "Mois suivant",
+			"listClear":                 "Effacer",
+			"listNothingFound":          "Aucun résultat",
+			"listSearch":                "Rechercher",
+			"commandSearch":             "Rechercher des commandes",
+			"commandSearchPlaceholder":  "Rechercher des commandes…",
+			"commandNoMatches":          "Aucune commande correspondante",
+			"commandLoading":            "Chargement…",
+			"commandList":               "Commandes",
+			"breadcrumbsMore":           "Plus",
+		},
+		SortBy: func(column string) string {
+			return "Trier par " + column
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(n)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(n)))
+				b.WriteString(" ligne inchangée")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(n)))
+				b.WriteString(" lignes inchangées")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("fr"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("fr", float64(nodes)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(nodes)))
+				b.WriteString(" nœud")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(nodes)))
+				b.WriteString(" nœuds")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("fr", float64(edges)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("fr", float64(edges)))
+				b.WriteString(" arête")
+			default:
+				b.WriteString(i18n.FormatNumber("fr", float64(edges)))
+				b.WriteString(" arêtes")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("ja", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "すべて展開",
+			"diffStage":                 "ステージ",
+			"diffDiscardChanges":        "変更を破棄…",
+			"collapseMerge":             "マージを折りたたむ",
+			"expandMerge":               "マージを展開",
+			"colorHue":                  "色相",
+			"colorAlpha":                "不透明度",
+			"colorSaturationBrightness": "彩度と明度",
+			"colorHex":                  "16進カラー",
+			"colorEyeDropper":           "画面から色を取得",
+			"colorFormat":               "カラー形式",
+			"colorCopy":                 "色をコピー",
+			"colorRed":                  "赤",
+			"colorGreen":                "緑",
+			"colorBlue":                 "青",
+			"colorHueDegrees":           "色相角度",
+			"colorSaturationPercent":    "彩度パーセント",
+			"colorBrightnessPercent":    "明度パーセント",
+			"colorLightnessPercent":     "輝度パーセント",
+			"colorOpacityPercent":       "不透明度パーセント",
+			"calendarPrevious":          "前月",
+			"calendarNext":              "翌月",
+			"listClear":                 "クリア",
+			"listNothingFound":          "見つかりません",
+			"listSearch":                "検索",
+			"commandSearch":             "コマンドを検索",
+			"commandSearchPlaceholder":  "コマンドを検索…",
+			"commandNoMatches":          "一致するコマンドがありません",
+			"commandLoading":            "読み込み中…",
+			"commandList":               "コマンド",
+			"breadcrumbsMore":           "その他",
+		},
+		SortBy: func(column string) string {
+			return column + " で並べ替え"
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(n)) {
+			default:
+				b.WriteString("変更なしの ")
+				b.WriteString(i18n.FormatNumber("ja", float64(n)))
+				b.WriteString(" 行")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ja"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ja", float64(nodes)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(nodes)))
+				b.WriteString(" 個のノード")
+			}
+			b.WriteString("、")
+			switch i18n.Cardinal("ja", float64(edges)) {
+			default:
+				b.WriteString(i18n.FormatNumber("ja", float64(edges)))
+				b.WriteString(" 本のエッジ")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("ko", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "모두 펼치기",
+			"diffStage":                 "스테이지",
+			"diffDiscardChanges":        "변경 사항 버리기…",
+			"collapseMerge":             "병합 접기",
+			"expandMerge":               "병합 펼치기",
+			"colorHue":                  "색조",
+			"colorAlpha":                "불투명도",
+			"colorSaturationBrightness": "채도 및 밝기",
+			"colorHex":                  "16진수 색상",
+			"colorEyeDropper":           "화면에서 색상 선택",
+			"colorFormat":               "색상 형식",
+			"colorCopy":                 "색상 복사",
+			"colorRed":                  "빨강",
+			"colorGreen":                "초록",
+			"colorBlue":                 "파랑",
+			"colorHueDegrees":           "색조 각도",
+			"colorSaturationPercent":    "채도 백분율",
+			"colorBrightnessPercent":    "밝기 백분율",
+			"colorLightnessPercent":     "명도 백분율",
+			"colorOpacityPercent":       "불투명도 백분율",
+			"calendarPrevious":          "이전 달",
+			"calendarNext":              "다음 달",
+			"listClear":                 "지우기",
+			"listNothingFound":          "결과 없음",
+			"listSearch":                "검색",
+			"commandSearch":             "명령 검색",
+			"commandSearchPlaceholder":  "명령 검색…",
+			"commandNoMatches":          "일치하는 명령 없음",
+			"commandLoading":            "불러오는 중…",
+			"commandList":               "명령",
+			"breadcrumbsMore":           "더 보기",
+		},
+		SortBy: func(column string) string {
+			return column + " 기준 정렬"
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(n)) {
+			default:
+				b.WriteString("변경되지 않은 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(n)))
+				b.WriteString("줄")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ko"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ko", float64(nodes)) {
+			default:
+				b.WriteString("노드 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(nodes)))
+				b.WriteString("개")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("ko", float64(edges)) {
+			default:
+				b.WriteString("간선 ")
+				b.WriteString(i18n.FormatNumber("ko", float64(edges)))
+				b.WriteString("개")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("pt-BR", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "Expandir tudo",
+			"diffStage":                 "Preparar",
+			"diffDiscardChanges":        "Descartar alterações…",
+			"collapseMerge":             "Recolher mesclagem",
+			"expandMerge":               "Expandir mesclagem",
+			"colorHue":                  "Matiz",
+			"colorAlpha":                "Opacidade",
+			"colorSaturationBrightness": "Saturação e brilho",
+			"colorHex":                  "Cor hexadecimal",
+			"colorEyeDropper":           "Capturar cor da tela",
+			"colorFormat":               "Formato de cor",
+			"colorCopy":                 "Copiar cor",
+			"colorRed":                  "Vermelho",
+			"colorGreen":                "Verde",
+			"colorBlue":                 "Azul",
+			"colorHueDegrees":           "Graus de matiz",
+			"colorSaturationPercent":    "Porcentagem de saturação",
+			"colorBrightnessPercent":    "Porcentagem de brilho",
+			"colorLightnessPercent":     "Porcentagem de luminosidade",
+			"colorOpacityPercent":       "Porcentagem de opacidade",
+			"calendarPrevious":          "Mês anterior",
+			"calendarNext":              "Próximo mês",
+			"listClear":                 "Limpar",
+			"listNothingFound":          "Nada encontrado",
+			"listSearch":                "Buscar",
+			"commandSearch":             "Buscar comandos",
+			"commandSearchPlaceholder":  "Buscar comandos…",
+			"commandNoMatches":          "Nenhum comando correspondente",
+			"commandLoading":            "Carregando…",
+			"commandList":               "Comandos",
+			"breadcrumbsMore":           "Mais",
+		},
+		SortBy: func(column string) string {
+			return "Ordenar por " + column
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(n)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
+				b.WriteString(" linha inalterada")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(n)))
+				b.WriteString(" linhas inalteradas")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("pt-BR"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("pt-BR", float64(nodes)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(nodes)))
+				b.WriteString(" nó")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(nodes)))
+				b.WriteString(" nós")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("pt-BR", float64(edges)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(edges)))
+				b.WriteString(" aresta")
+			default:
+				b.WriteString(i18n.FormatNumber("pt-BR", float64(edges)))
+				b.WriteString(" arestas")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("ru", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "Развернуть все",
+			"diffStage":                 "Индексировать",
+			"diffDiscardChanges":        "Отменить изменения…",
+			"collapseMerge":             "Свернуть слияние",
+			"expandMerge":               "Развернуть слияние",
+			"colorHue":                  "Оттенок",
+			"colorAlpha":                "Непрозрачность",
+			"colorSaturationBrightness": "Насыщенность и яркость",
+			"colorHex":                  "HEX-цвет",
+			"colorEyeDropper":           "Выбрать цвет с экрана",
+			"colorFormat":               "Формат цвета",
+			"colorCopy":                 "Копировать цвет",
+			"colorRed":                  "Красный",
+			"colorGreen":                "Зелёный",
+			"colorBlue":                 "Синий",
+			"colorHueDegrees":           "Оттенок в градусах",
+			"colorSaturationPercent":    "Насыщенность в процентах",
+			"colorBrightnessPercent":    "Яркость в процентах",
+			"colorLightnessPercent":     "Светлота в процентах",
+			"colorOpacityPercent":       "Непрозрачность в процентах",
+			"calendarPrevious":          "Предыдущий месяц",
+			"calendarNext":              "Следующий месяц",
+			"listClear":                 "Очистить",
+			"listNothingFound":          "Ничего не найдено",
+			"listSearch":                "Поиск",
+			"commandSearch":             "Поиск команд",
+			"commandSearchPlaceholder":  "Поиск команд…",
+			"commandNoMatches":          "Подходящих команд нет",
+			"commandLoading":            "Загрузка…",
+			"commandList":               "Команды",
+			"breadcrumbsMore":           "Ещё",
+		},
+		SortBy: func(column string) string {
+			return "Сортировать по: " + column
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(n)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(n)))
+				b.WriteString(" неизменённая строка")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(n)))
+				b.WriteString(" неизменённые строки")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(n)))
+				b.WriteString(" неизменённых строк")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(n)))
+				b.WriteString(" неизменённой строки")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("ru"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("ru", float64(nodes)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
+				b.WriteString(" узел")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
+				b.WriteString(" узла")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
+				b.WriteString(" узлов")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(nodes)))
+				b.WriteString(" узла")
+			}
+			b.WriteString(", ")
+			switch i18n.Cardinal("ru", float64(edges)) {
+			case i18n.One:
+				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
+				b.WriteString(" ребро")
+			case i18n.Few:
+				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
+				b.WriteString(" ребра")
+			case i18n.Many:
+				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
+				b.WriteString(" рёбер")
+			default:
+				b.WriteString(i18n.FormatNumber("ru", float64(edges)))
+				b.WriteString(" ребра")
+			}
+			return b.String()
+		},
+	})
+	baselocales.Supply("zh-Hant", baselocales.Translation{
+		Texts: map[string]string{
+			"diffExpandAll":             "全部展開",
+			"diffStage":                 "暫存",
+			"diffDiscardChanges":        "捨棄變更…",
+			"collapseMerge":             "收合合併",
+			"expandMerge":               "展開合併",
+			"colorHue":                  "色相",
+			"colorAlpha":                "不透明度",
+			"colorSaturationBrightness": "飽和度與亮度",
+			"colorHex":                  "十六進位色碼",
+			"colorEyeDropper":           "從螢幕取色",
+			"colorFormat":               "色彩格式",
+			"colorCopy":                 "複製色彩",
+			"colorRed":                  "紅",
+			"colorGreen":                "綠",
+			"colorBlue":                 "藍",
+			"colorHueDegrees":           "色相角度",
+			"colorSaturationPercent":    "飽和度百分比",
+			"colorBrightnessPercent":    "亮度百分比",
+			"colorLightnessPercent":     "明度百分比",
+			"colorOpacityPercent":       "不透明度百分比",
+			"calendarPrevious":          "上個月",
+			"calendarNext":              "下個月",
+			"listClear":                 "清除",
+			"listNothingFound":          "找不到結果",
+			"listSearch":                "搜尋",
+			"commandSearch":             "搜尋指令",
+			"commandSearchPlaceholder":  "搜尋指令…",
+			"commandNoMatches":          "沒有符合的指令",
+			"commandLoading":            "載入中…",
+			"commandList":               "指令",
+			"breadcrumbsMore":           "更多",
+		},
+		SortBy: func(column string) string {
+			return "依 " + column + " 排序"
+		},
+		DiffUnchangedLines: func(n int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(n)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(n)))
+				b.WriteString(" 行未變更")
+			}
+			return b.String()
+		},
+		CalendarMonth: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "yMMMM"})
+		},
+		CalendarMonthName: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "MMM"})
+		},
+		CalendarWeekday: func(hc string, d time.Time) string {
+			msgs := Messages{hc: hc}
+			return i18n.FormatDate(msgs.dated("zh-Hant"), d, i18n.DateOptions{Skeleton: "EEEEE"})
+		},
+		FlowLabel: func(nodes int, edges int) string {
+			var b strings.Builder
+			switch i18n.Cardinal("zh-Hant", float64(nodes)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(nodes)))
+				b.WriteString(" 個節點")
+			}
+			b.WriteString("、")
+			switch i18n.Cardinal("zh-Hant", float64(edges)) {
+			default:
+				b.WriteString(i18n.FormatNumber("zh-Hant", float64(edges)))
+				b.WriteString(" 條連線")
+			}
+			return b.String()
+		},
+	})
+	textviewlocales.Supply("de", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "Hinweis",
+			"alertTip":       "Tipp",
+			"alertImportant": "Wichtig",
+			"alertWarning":   "Warnung",
+			"alertCaution":   "Vorsicht",
+		},
+	})
+	textviewlocales.Supply("es", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "Nota",
+			"alertTip":       "Consejo",
+			"alertImportant": "Importante",
+			"alertWarning":   "Advertencia",
+			"alertCaution":   "Precaución",
+		},
+	})
+	textviewlocales.Supply("fr", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "Note",
+			"alertTip":       "Conseil",
+			"alertImportant": "Important",
+			"alertWarning":   "Avertissement",
+			"alertCaution":   "Prudence",
+		},
+	})
+	textviewlocales.Supply("ja", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "注記",
+			"alertTip":       "ヒント",
+			"alertImportant": "重要",
+			"alertWarning":   "警告",
+			"alertCaution":   "注意",
+		},
+	})
+	textviewlocales.Supply("ko", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "참고",
+			"alertTip":       "팁",
+			"alertImportant": "중요",
+			"alertWarning":   "경고",
+			"alertCaution":   "주의",
+		},
+	})
+	textviewlocales.Supply("pt-BR", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "Nota",
+			"alertTip":       "Dica",
+			"alertImportant": "Importante",
+			"alertWarning":   "Aviso",
+			"alertCaution":   "Cuidado",
+		},
+	})
+	textviewlocales.Supply("ru", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "Примечание",
+			"alertTip":       "Совет",
+			"alertImportant": "Важно",
+			"alertWarning":   "Предупреждение",
+			"alertCaution":   "Внимание",
+		},
+	})
+	textviewlocales.Supply("zh-Hant", textviewlocales.Translation{
+		Texts: map[string]string{
+			"alertNote":      "備註",
+			"alertTip":       "提示",
+			"alertImportant": "重要",
+			"alertWarning":   "警告",
+			"alertCaution":   "注意",
+		},
+	})
+	desktoplocales.Supply("de", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "Bearbeiten",
+			"window":                         "Fenster",
+			"about":                          "Über",
+			"hide":                           "Ausblenden",
+			"hideOthers":                     "Andere ausblenden",
+			"showAll":                        "Alle einblenden",
+			"quit":                           "Beenden",
+			"undo":                           "Widerrufen",
+			"redo":                           "Wiederholen",
+			"cut":                            "Ausschneiden",
+			"copy":                           "Kopieren",
+			"paste":                          "Einsetzen",
+			"delete":                         "Löschen",
+			"selectAll":                      "Alles auswählen",
+			"minimize":                       "Im Dock ablegen",
+			"zoom":                           "Zoomen",
+			"toggleFullScreen":               "Vollbild umschalten",
+			"enterFullScreen":                "Vollbild ein",
+			"exitFullScreen":                 "Vollbild aus",
+			"close":                          "Schließen",
+			"guideDragHint":                  "Ziehen",
+			"permissionAccessibility":        "Bedienungshilfen",
+			"permissionDeviceControl":        "Gerätesteuerung und Datenzugriff",
+			"permissionScreenRecording":      "Bildschirmaufnahme",
+			"permissionScreenAudioRecording": "Bildschirm- & Systemaudioaufnahme",
+			"permissionInputMonitoring":      "Eingabeüberwachung",
+			"permissionFullDiskAccess":       "Festplattenvollzugriff",
+			"permissionAppManagement":        "App-Verwaltung",
+			"permissionDeveloperTools":       "Entwicklerwerkzeuge",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "Medien & Apple Music",
+			"authSessionDone":                "Du kannst diese Seite schließen und zur App zurückkehren.",
+			"pasteAndMatchStyle":             "Einsetzen und Stil anpassen",
+			"startSpeaking":                  "Sprachausgabe starten",
+			"stopSpeaking":                   "Sprachausgabe stoppen",
+			"bringAllToFront":                "Alle nach vorne bringen",
+			"services":                       "Dienste",
+			"help":                           "Hilfe",
+			"roleLink":                       "Link",
+			"roleTab":                        "Tab",
+			"roleSearchBox":                  "Suchfeld",
+			"roleStatus":                     "Status",
+			"roleMenu":                       "Menü",
+			"roleMenuItem":                   "Menüpunkt",
+			"roleDialog":                     "Dialog",
+			"roleAlert":                      "Hinweis",
+			"roleTable":                      "Tabelle",
+			"roleGrid":                       "Raster",
+			"roleRow":                        "Zeile",
+			"roleColumnHeader":               "Spaltenkopf",
+			"roleCell":                       "Zelle",
+			"statePartiallyChecked":          "teilweise ausgewählt",
+			"stateExpanded":                  "aufgeklappt",
+			"stateCollapsed":                 "zugeklappt",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return "Über " + app
+		},
+		HideApp: func(app string) string {
+			return app + " ausblenden"
+		},
+		QuitApp: func(app string) string {
+			return app + " beenden"
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "Ziehe " + app + " in die Liste oben, um „" + permission + "“ zu erlauben."
+		},
+	})
+	desktoplocales.Supply("es", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "Edición",
+			"window":                         "Ventana",
+			"about":                          "Acerca de",
+			"hide":                           "Ocultar",
+			"hideOthers":                     "Ocultar otros",
+			"showAll":                        "Mostrar todo",
+			"quit":                           "Salir",
+			"undo":                           "Deshacer",
+			"redo":                           "Rehacer",
+			"cut":                            "Cortar",
+			"copy":                           "Copiar",
+			"paste":                          "Pegar",
+			"delete":                         "Eliminar",
+			"selectAll":                      "Seleccionar todo",
+			"minimize":                       "Minimizar",
+			"zoom":                           "Zoom",
+			"toggleFullScreen":               "Pantalla completa",
+			"enterFullScreen":                "Usar pantalla completa",
+			"exitFullScreen":                 "Salir de pantalla completa",
+			"close":                          "Cerrar",
+			"guideDragHint":                  "Arrastrar",
+			"permissionAccessibility":        "Accesibilidad",
+			"permissionDeviceControl":        "Control del dispositivo y acceso a datos",
+			"permissionScreenRecording":      "Grabación de pantalla",
+			"permissionScreenAudioRecording": "Grabación de pantalla y audio del sistema",
+			"permissionInputMonitoring":      "Monitorización de entrada",
+			"permissionFullDiskAccess":       "Acceso total al disco",
+			"permissionAppManagement":        "Gestión de apps",
+			"permissionDeveloperTools":       "Herramientas para desarrolladores",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "Contenido multimedia y Apple Music",
+			"authSessionDone":                "Puedes cerrar esta página y volver a la app.",
+			"pasteAndMatchStyle":             "Pegar con el mismo estilo",
+			"startSpeaking":                  "Iniciar locución",
+			"stopSpeaking":                   "Detener locución",
+			"bringAllToFront":                "Traer todo al frente",
+			"services":                       "Servicios",
+			"help":                           "Ayuda",
+			"roleLink":                       "enlace",
+			"roleTab":                        "pestaña",
+			"roleSearchBox":                  "cuadro de búsqueda",
+			"roleStatus":                     "estado",
+			"roleMenu":                       "menú",
+			"roleMenuItem":                   "elemento de menú",
+			"roleDialog":                     "cuadro de diálogo",
+			"roleAlert":                      "alerta",
+			"roleTable":                      "tabla",
+			"roleGrid":                       "cuadrícula",
+			"roleRow":                        "fila",
+			"roleColumnHeader":               "encabezado de columna",
+			"roleCell":                       "celda",
+			"statePartiallyChecked":          "parcialmente marcado",
+			"stateExpanded":                  "desplegado",
+			"stateCollapsed":                 "contraído",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return "Acerca de " + app
+		},
+		HideApp: func(app string) string {
+			return "Ocultar " + app
+		},
+		QuitApp: func(app string) string {
+			return "Salir de " + app
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "Arrastra " + app + " a la lista de arriba para permitir “" + permission + "”."
+		},
+	})
+	desktoplocales.Supply("fr", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "Édition",
+			"window":                         "Fenêtre",
+			"about":                          "À propos",
+			"hide":                           "Masquer",
+			"hideOthers":                     "Masquer les autres",
+			"showAll":                        "Tout afficher",
+			"quit":                           "Quitter",
+			"undo":                           "Annuler",
+			"redo":                           "Rétablir",
+			"cut":                            "Couper",
+			"copy":                           "Copier",
+			"paste":                          "Coller",
+			"delete":                         "Supprimer",
+			"selectAll":                      "Tout sélectionner",
+			"minimize":                       "Réduire",
+			"zoom":                           "Agrandir",
+			"toggleFullScreen":               "Mode plein écran",
+			"enterFullScreen":                "Activer le mode plein écran",
+			"exitFullScreen":                 "Quitter le mode plein écran",
+			"close":                          "Fermer",
+			"guideDragHint":                  "Glisser",
+			"permissionAccessibility":        "Accessibilité",
+			"permissionDeviceControl":        "Contrôle de l’appareil et accès aux données",
+			"permissionScreenRecording":      "Enregistrement de l’écran",
+			"permissionScreenAudioRecording": "Enregistrement de l’écran et audio système",
+			"permissionInputMonitoring":      "Surveillance de l’entrée",
+			"permissionFullDiskAccess":       "Accès complet au disque",
+			"permissionAppManagement":        "Gestion d’apps",
+			"permissionDeveloperTools":       "Outils de développement",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "Multimédia et Apple Music",
+			"authSessionDone":                "Vous pouvez fermer cette page et revenir à l’application.",
+			"pasteAndMatchStyle":             "Coller et adapter le style",
+			"startSpeaking":                  "Commencer la lecture",
+			"stopSpeaking":                   "Arrêter la lecture",
+			"bringAllToFront":                "Tout ramener au premier plan",
+			"services":                       "Services",
+			"help":                           "Aide",
+			"roleLink":                       "lien",
+			"roleTab":                        "onglet",
+			"roleSearchBox":                  "champ de recherche",
+			"roleStatus":                     "état",
+			"roleMenu":                       "menu",
+			"roleMenuItem":                   "élément de menu",
+			"roleDialog":                     "boîte de dialogue",
+			"roleAlert":                      "alerte",
+			"roleTable":                      "tableau",
+			"roleGrid":                       "grille",
+			"roleRow":                        "ligne",
+			"roleColumnHeader":               "en-tête de colonne",
+			"roleCell":                       "cellule",
+			"statePartiallyChecked":          "partiellement coché",
+			"stateExpanded":                  "développé",
+			"stateCollapsed":                 "réduit",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return "À propos de " + app
+		},
+		HideApp: func(app string) string {
+			return "Masquer " + app
+		},
+		QuitApp: func(app string) string {
+			return "Quitter " + app
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "Faites glisser " + app + " dans la liste ci-dessus pour autoriser « " + permission + " »."
+		},
+	})
+	desktoplocales.Supply("ja", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "編集",
+			"window":                         "ウインドウ",
+			"about":                          "について",
+			"hide":                           "非表示",
+			"hideOthers":                     "ほかを非表示",
+			"showAll":                        "すべてを表示",
+			"quit":                           "終了",
+			"undo":                           "取り消す",
+			"redo":                           "やり直す",
+			"cut":                            "カット",
+			"copy":                           "コピー",
+			"paste":                          "ペースト",
+			"delete":                         "削除",
+			"selectAll":                      "すべてを選択",
+			"minimize":                       "しまう",
+			"zoom":                           "拡大/縮小",
+			"toggleFullScreen":               "フルスクリーンを切り替え",
+			"enterFullScreen":                "フルスクリーンにする",
+			"exitFullScreen":                 "フルスクリーンを解除",
+			"close":                          "閉じる",
+			"guideDragHint":                  "ドラッグ",
+			"permissionAccessibility":        "アクセシビリティ",
+			"permissionDeviceControl":        "デバイス制御とデータアクセス",
+			"permissionScreenRecording":      "画面収録",
+			"permissionScreenAudioRecording": "画面収録とシステムオーディオ録音",
+			"permissionInputMonitoring":      "入力監視",
+			"permissionFullDiskAccess":       "フルディスクアクセス",
+			"permissionAppManagement":        "アプリ管理",
+			"permissionDeveloperTools":       "デベロッパツール",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "メディアと Apple Music",
+			"authSessionDone":                "このページを閉じてアプリに戻ることができます。",
+			"pasteAndMatchStyle":             "ペーストしてスタイルを合わせる",
+			"startSpeaking":                  "読み上げを開始",
+			"stopSpeaking":                   "読み上げを停止",
+			"bringAllToFront":                "すべてを手前に移動",
+			"services":                       "サービス",
+			"help":                           "ヘルプ",
+			"roleLink":                       "リンク",
+			"roleTab":                        "タブ",
+			"roleSearchBox":                  "検索フィールド",
+			"roleStatus":                     "ステータス",
+			"roleMenu":                       "メニュー",
+			"roleMenuItem":                   "メニュー項目",
+			"roleDialog":                     "ダイアログ",
+			"roleAlert":                      "警告",
+			"roleTable":                      "テーブル",
+			"roleGrid":                       "グリッド",
+			"roleRow":                        "行",
+			"roleColumnHeader":               "列ヘッダー",
+			"roleCell":                       "セル",
+			"statePartiallyChecked":          "一部選択",
+			"stateExpanded":                  "展開済み",
+			"stateCollapsed":                 "折りたたみ済み",
+			"spokenSeparator":                "、",
+		},
+		AboutApp: func(app string) string {
+			return app + " について"
+		},
+		HideApp: func(app string) string {
+			return app + " を非表示"
+		},
+		QuitApp: func(app string) string {
+			return app + " を終了"
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "「" + permission + "」を許可するには、" + app + " を上のリストにドラッグしてください。"
+		},
+	})
+	desktoplocales.Supply("ko", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "편집",
+			"window":                         "윈도우",
+			"about":                          "정보",
+			"hide":                           "가리기",
+			"hideOthers":                     "기타 가리기",
+			"showAll":                        "모두 보기",
+			"quit":                           "종료",
+			"undo":                           "실행 취소",
+			"redo":                           "실행 복귀",
+			"cut":                            "오려두기",
+			"copy":                           "복사하기",
+			"paste":                          "붙여넣기",
+			"delete":                         "삭제",
+			"selectAll":                      "전체 선택",
+			"minimize":                       "최소화",
+			"zoom":                           "확대/축소",
+			"toggleFullScreen":               "전체 화면 전환",
+			"enterFullScreen":                "전체 화면 시작",
+			"exitFullScreen":                 "전체 화면 종료",
+			"close":                          "닫기",
+			"guideDragHint":                  "드래그",
+			"permissionAccessibility":        "손쉬운 사용",
+			"permissionDeviceControl":        "기기 제어 및 데이터 접근",
+			"permissionScreenRecording":      "화면 기록",
+			"permissionScreenAudioRecording": "화면 및 시스템 오디오 녹음",
+			"permissionInputMonitoring":      "입력 모니터링",
+			"permissionFullDiskAccess":       "전체 디스크 접근 권한",
+			"permissionAppManagement":        "앱 관리",
+			"permissionDeveloperTools":       "개발자 도구",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "미디어 및 Apple Music",
+			"authSessionDone":                "이제 이 페이지를 닫고 앱으로 돌아갈 수 있습니다.",
+			"pasteAndMatchStyle":             "붙여넣고 스타일 일치시키기",
+			"startSpeaking":                  "말하기 시작",
+			"stopSpeaking":                   "말하기 중단",
+			"bringAllToFront":                "모두 앞으로 가져오기",
+			"services":                       "서비스",
+			"help":                           "도움말",
+			"roleLink":                       "링크",
+			"roleTab":                        "탭",
+			"roleSearchBox":                  "검색 상자",
+			"roleStatus":                     "상태",
+			"roleMenu":                       "메뉴",
+			"roleMenuItem":                   "메뉴 항목",
+			"roleDialog":                     "대화 상자",
+			"roleAlert":                      "알림",
+			"roleTable":                      "표",
+			"roleGrid":                       "그리드",
+			"roleRow":                        "행",
+			"roleColumnHeader":               "열 머리글",
+			"roleCell":                       "셀",
+			"statePartiallyChecked":          "부분 선택됨",
+			"stateExpanded":                  "펼쳐짐",
+			"stateCollapsed":                 "접힘",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return app + "에 관하여"
+		},
+		HideApp: func(app string) string {
+			return app + " 가리기"
+		},
+		QuitApp: func(app string) string {
+			return app + " 종료"
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "“" + permission + "”을(를) 허용하려면 " + app + "을(를) 위 목록으로 드래그하세요."
+		},
+	})
+	desktoplocales.Supply("pt-BR", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "Editar",
+			"window":                         "Janela",
+			"about":                          "Sobre",
+			"hide":                           "Ocultar",
+			"hideOthers":                     "Ocultar Outros",
+			"showAll":                        "Mostrar Tudo",
+			"quit":                           "Encerrar",
+			"undo":                           "Desfazer",
+			"redo":                           "Refazer",
+			"cut":                            "Cortar",
+			"copy":                           "Copiar",
+			"paste":                          "Colar",
+			"delete":                         "Apagar",
+			"selectAll":                      "Selecionar Tudo",
+			"minimize":                       "Minimizar",
+			"zoom":                           "Ampliar/Reduzir",
+			"toggleFullScreen":               "Tela Cheia",
+			"enterFullScreen":                "Entrar em Tela Cheia",
+			"exitFullScreen":                 "Sair da Tela Cheia",
+			"close":                          "Fechar",
+			"guideDragHint":                  "Arrastar",
+			"permissionAccessibility":        "Acessibilidade",
+			"permissionDeviceControl":        "Controle de Dispositivo e Acesso a Dados",
+			"permissionScreenRecording":      "Gravação de Tela",
+			"permissionScreenAudioRecording": "Gravação de Tela e Áudio do Sistema",
+			"permissionInputMonitoring":      "Monitoramento de Entrada",
+			"permissionFullDiskAccess":       "Acesso Total ao Disco",
+			"permissionAppManagement":        "Gerenciamento de Apps",
+			"permissionDeveloperTools":       "Ferramentas de Desenvolvedor",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "Mídia e Apple Music",
+			"authSessionDone":                "Você pode fechar esta página e voltar ao aplicativo.",
+			"pasteAndMatchStyle":             "Colar e Combinar Estilo",
+			"startSpeaking":                  "Iniciar Fala",
+			"stopSpeaking":                   "Parar Fala",
+			"bringAllToFront":                "Trazer Todas para a Frente",
+			"services":                       "Serviços",
+			"help":                           "Ajuda",
+			"roleLink":                       "link",
+			"roleTab":                        "aba",
+			"roleSearchBox":                  "campo de busca",
+			"roleStatus":                     "status",
+			"roleMenu":                       "menu",
+			"roleMenuItem":                   "item de menu",
+			"roleDialog":                     "caixa de diálogo",
+			"roleAlert":                      "alerta",
+			"roleTable":                      "tabela",
+			"roleGrid":                       "grade",
+			"roleRow":                        "linha",
+			"roleColumnHeader":               "cabeçalho de coluna",
+			"roleCell":                       "célula",
+			"statePartiallyChecked":          "parcialmente marcado",
+			"stateExpanded":                  "expandido",
+			"stateCollapsed":                 "recolhido",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return "Sobre " + app
+		},
+		HideApp: func(app string) string {
+			return "Ocultar " + app
+		},
+		QuitApp: func(app string) string {
+			return "Encerrar " + app
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "Arraste " + app + " para a lista acima para permitir “" + permission + "”."
+		},
+	})
+	desktoplocales.Supply("ru", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "Правка",
+			"window":                         "Окно",
+			"about":                          "О программе",
+			"hide":                           "Скрыть",
+			"hideOthers":                     "Скрыть остальные",
+			"showAll":                        "Показать все",
+			"quit":                           "Завершить",
+			"undo":                           "Отменить",
+			"redo":                           "Повторить",
+			"cut":                            "Вырезать",
+			"copy":                           "Скопировать",
+			"paste":                          "Вставить",
+			"delete":                         "Удалить",
+			"selectAll":                      "Выбрать все",
+			"minimize":                       "Свернуть",
+			"zoom":                           "Изменить масштаб",
+			"toggleFullScreen":               "Полноэкранный режим",
+			"enterFullScreen":                "Перейти в полноэкранный режим",
+			"exitFullScreen":                 "Выйти из полноэкранного режима",
+			"close":                          "Закрыть",
+			"guideDragHint":                  "Перетащить",
+			"permissionAccessibility":        "Универсальный доступ",
+			"permissionDeviceControl":        "Управление устройством и доступ к данным",
+			"permissionScreenRecording":      "Запись экрана",
+			"permissionScreenAudioRecording": "Запись экрана и системного аудио",
+			"permissionInputMonitoring":      "Мониторинг ввода",
+			"permissionFullDiskAccess":       "Доступ ко всему диску",
+			"permissionAppManagement":        "Управление приложениями",
+			"permissionDeveloperTools":       "Инструменты разработчика",
+			"permissionBluetooth":            "Bluetooth",
+			"permissionMediaLibrary":         "Медиатека и Apple Music",
+			"authSessionDone":                "Вы можете закрыть эту страницу и вернуться в приложение.",
+			"pasteAndMatchStyle":             "Вставить и согласовать стиль",
+			"startSpeaking":                  "Начать чтение",
+			"stopSpeaking":                   "Остановить чтение",
+			"bringAllToFront":                "Все окна — на передний план",
+			"services":                       "Службы",
+			"help":                           "Справка",
+			"roleLink":                       "ссылка",
+			"roleTab":                        "вкладка",
+			"roleSearchBox":                  "поле поиска",
+			"roleStatus":                     "статус",
+			"roleMenu":                       "меню",
+			"roleMenuItem":                   "пункт меню",
+			"roleDialog":                     "диалог",
+			"roleAlert":                      "оповещение",
+			"roleTable":                      "таблица",
+			"roleGrid":                       "сетка",
+			"roleRow":                        "строка",
+			"roleColumnHeader":               "заголовок столбца",
+			"roleCell":                       "ячейка",
+			"statePartiallyChecked":          "частично выбрано",
+			"stateExpanded":                  "развёрнуто",
+			"stateCollapsed":                 "свёрнуто",
+			"spokenSeparator":                ", ",
+		},
+		AboutApp: func(app string) string {
+			return "О " + app
+		},
+		HideApp: func(app string) string {
+			return "Скрыть " + app
+		},
+		QuitApp: func(app string) string {
+			return "Завершить " + app
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "Перетащите " + app + " в список выше, чтобы разрешить «" + permission + "»."
+		},
+	})
+	desktoplocales.Supply("zh-Hant", desktoplocales.Translation{
+		Texts: map[string]string{
+			"edit":                           "編輯",
+			"window":                         "視窗",
+			"about":                          "關於",
+			"hide":                           "隱藏",
+			"hideOthers":                     "隱藏其他",
+			"showAll":                        "全部顯示",
+			"quit":                           "結束",
+			"undo":                           "還原",
+			"redo":                           "重做",
+			"cut":                            "剪下",
+			"copy":                           "拷貝",
+			"paste":                          "貼上",
+			"delete":                         "刪除",
+			"selectAll":                      "全選",
+			"minimize":                       "縮到最小",
+			"zoom":                           "縮放",
+			"toggleFullScreen":               "切換全螢幕",
+			"enterFullScreen":                "進入全螢幕",
+			"exitFullScreen":                 "離開全螢幕",
+			"close":                          "關閉",
+			"guideDragHint":                  "拖移",
+			"permissionAccessibility":        "輔助使用",
+			"permissionDeviceControl":        "裝置控制與資料取用",
+			"permissionScreenRecording":      "螢幕錄製",
+			"permissionScreenAudioRecording": "螢幕與系統音訊錄製",
+			"permissionInputMonitoring":      "輸入監控",
+			"permissionFullDiskAccess":       "完全取用磁碟",
+			"permissionAppManagement":        "App 管理",
+			"permissionDeveloperTools":       "開發者工具",
+			"permissionBluetooth":            "藍牙",
+			"permissionMediaLibrary":         "媒體與 Apple Music",
+			"authSessionDone":                "現在可以關閉此頁面並返回應用程式。",
+			"pasteAndMatchStyle":             "貼上並符合樣式",
+			"startSpeaking":                  "開始朗讀",
+			"stopSpeaking":                   "停止朗讀",
+			"bringAllToFront":                "將此程式所有視窗移至最前",
+			"services":                       "服務",
+			"help":                           "輔助說明",
+			"roleLink":                       "連結",
+			"roleTab":                        "分頁",
+			"roleSearchBox":                  "搜尋欄位",
+			"roleStatus":                     "狀態",
+			"roleMenu":                       "選單",
+			"roleMenuItem":                   "選單項目",
+			"roleDialog":                     "對話框",
+			"roleAlert":                      "提示",
+			"roleTable":                      "表格",
+			"roleGrid":                       "格線",
+			"roleRow":                        "列",
+			"roleColumnHeader":               "欄標題",
+			"roleCell":                       "儲存格",
+			"statePartiallyChecked":          "部分勾選",
+			"stateExpanded":                  "已展開",
+			"stateCollapsed":                 "已收合",
+			"spokenSeparator":                "、",
+		},
+		AboutApp: func(app string) string {
+			return "關於 " + app
+		},
+		HideApp: func(app string) string {
+			return "隱藏 " + app
+		},
+		QuitApp: func(app string) string {
+			return "結束 " + app
+		},
+		GuideDrag: func(app string, permission string) string {
+			return "將 " + app + " 拖移至上方列表以允許「" + permission + "」。"
+		},
+	})
+	updaterlocales.Supply("de", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "Aktualisieren",
+			"later":              "Später",
+			"upToDate":           "Auf dem neuesten Stand",
+			"updateError":        "Update-Prüfung fehlgeschlagen",
+			"updateErrorMessage": "Beim Prüfen auf Updates ist ein Fehler aufgetreten. Versuche es später erneut.",
+			"installError":       "Update konnte nicht installiert werden",
+			"openPage":           "Seite öffnen",
+			"ok":                 "OK",
+		},
+		UpdateAvailable: func(app string) string {
+			return "Eine neue Version von " + app + " ist verfügbar"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " ist verfügbar. Du hast " + current + "."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " ist die neueste verfügbare Version."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return app + " " + version + " konnte nicht geladen oder installiert werden. Du kannst es stattdessen von der Website laden."
+		},
+	})
+	updaterlocales.Supply("es", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "Actualizar",
+			"later":              "Más tarde",
+			"upToDate":           "Estás al día",
+			"updateError":        "No se pueden buscar actualizaciones",
+			"updateErrorMessage": "Se produjo un error al buscar actualizaciones. Inténtalo más tarde.",
+			"installError":       "No se puede instalar la actualización",
+			"openPage":           "Abrir página",
+			"ok":                 "Aceptar",
+		},
+		UpdateAvailable: func(app string) string {
+			return "Hay una nueva versión de " + app + " disponible"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " está disponible. Tienes " + current + "."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " es la versión más reciente disponible."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return "No se pudo descargar o instalar " + app + " " + version + ". Puedes obtenerlo desde su página."
+		},
+	})
+	updaterlocales.Supply("fr", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "Mettre à jour",
+			"later":              "Plus tard",
+			"upToDate":           "Vous êtes à jour",
+			"updateError":        "Vérification impossible",
+			"updateErrorMessage": "Une erreur s’est produite lors de la recherche de mises à jour. Réessayez plus tard.",
+			"installError":       "Installation impossible",
+			"openPage":           "Ouvrir la page",
+			"ok":                 "OK",
+		},
+		UpdateAvailable: func(app string) string {
+			return "Une nouvelle version de " + app + " est disponible"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " est disponible. Vous disposez de " + current + "."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " est la version la plus récente."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return app + " " + version + " n’a pas pu être téléchargé ou installé. Vous pouvez l’obtenir depuis sa page."
+		},
+	})
+	updaterlocales.Supply("ja", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "アップデート",
+			"later":              "あとで",
+			"upToDate":           "最新バージョンです",
+			"updateError":        "アップデートを確認できません",
+			"updateErrorMessage": "アップデートの確認中にエラーが発生しました。あとでもう一度お試しください。",
+			"installError":       "アップデートをインストールできません",
+			"openPage":           "ページを開く",
+			"ok":                 "OK",
+		},
+		UpdateAvailable: func(app string) string {
+			return app + " の新しいバージョンが利用可能です"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " が利用可能です。現在のバージョンは " + current + " です。"
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " は最新のバージョンです。"
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return app + " " + version + " をダウンロードまたはインストールできませんでした。ページから直接入手できます。"
+		},
+	})
+	updaterlocales.Supply("ko", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "업데이트",
+			"later":              "나중에",
+			"upToDate":           "최신 버전입니다",
+			"updateError":        "업데이트를 확인할 수 없습니다",
+			"updateErrorMessage": "업데이트를 확인하는 중 문제가 발생했습니다. 나중에 다시 시도하세요.",
+			"installError":       "업데이트를 설치할 수 없습니다",
+			"openPage":           "페이지 열기",
+			"ok":                 "확인",
+		},
+		UpdateAvailable: func(app string) string {
+			return app + "의 새 버전을 사용할 수 있습니다"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " 버전을 사용할 수 있습니다. 현재 버전은 " + current + "입니다."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " 버전이 최신 버전입니다."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return app + " " + version + " 버전을 다운로드하거나 설치할 수 없습니다. 대신 해당 페이지에서 받을 수 있습니다."
+		},
+	})
+	updaterlocales.Supply("pt-BR", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "Atualizar",
+			"later":              "Mais tarde",
+			"upToDate":           "Você está atualizado",
+			"updateError":        "Não foi possível verificar atualizações",
+			"updateErrorMessage": "Algo deu errado ao verificar atualizações. Tente novamente mais tarde.",
+			"installError":       "Não foi possível instalar a atualização",
+			"openPage":           "Abrir página",
+			"ok":                 "OK",
+		},
+		UpdateAvailable: func(app string) string {
+			return "Uma nova versão do " + app + " está disponível"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " está disponível. Você tem " + current + "."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " é a versão mais recente disponível."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return "Não foi possível baixar ou instalar " + app + " " + version + ". Você pode obtê-lo na página do app."
+		},
+	})
+	updaterlocales.Supply("ru", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "Обновить",
+			"later":              "Позже",
+			"upToDate":           "Установлена последняя версия",
+			"updateError":        "Не удалось проверить обновления",
+			"updateErrorMessage": "При проверке обновлений произошла ошибка. Попробуйте позже.",
+			"installError":       "Не удалось установить обновление",
+			"openPage":           "Открыть страницу",
+			"ok":                 "ОК",
+		},
+		UpdateAvailable: func(app string) string {
+			return "Доступна новая версия " + app
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return "Доступна версия " + app + " " + version + ". У вас установлена " + current + "."
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " — самая новая доступная версия."
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return "Не удалось загрузить или установить " + app + " " + version + ". Вы можете скачать его со страницы приложения."
+		},
+	})
+	updaterlocales.Supply("zh-Hant", updaterlocales.Translation{
+		Texts: map[string]string{
+			"update":             "更新",
+			"later":              "稍後",
+			"upToDate":           "已是最新版本",
+			"updateError":        "無法檢查更新",
+			"updateErrorMessage": "檢查更新時發生錯誤，請稍後再試。",
+			"installError":       "無法安裝更新",
+			"openPage":           "開啟頁面",
+			"ok":                 "好",
+		},
+		UpdateAvailable: func(app string) string {
+			return app + " 有新版本可用"
+		},
+		UpdateAvailableMessage: func(app string, version string, current string) string {
+			return app + " " + version + " 現已推出，您目前的版本是 " + current + "。"
+		},
+		UpToDateMessage: func(app string, version string) string {
+			return app + " " + version + " 是目前最新的版本。"
+		},
+		InstallErrorMessage: func(app string, version string) string {
+			return app + " " + version + " 下載或安裝失敗，您可以改從其頁面取得。"
+		},
+	})
 }
 
 // Messages say the messages in one language, their times in the hour
@@ -539,6 +2038,7 @@ const (
 	textShowTotpQR
 	textHideTotpQR
 	textTotpQRHint
+	textEditorTotpQRHint
 	textPublicKeyCopied
 	textWebsiteCopied
 	textCardholderNameCopied
@@ -617,7 +2117,6 @@ const (
 	textGeneratePassword
 	textAuthenticatorKey
 	textAuthenticatorKeyPlaceholder
-	textEditorTotpQRHint
 	textRemoveWebsite
 	textAddWebsite
 	textCardholder
@@ -1184,6 +2683,7 @@ var keyOfText = [numTexts]string{
 	"showTotpQR",
 	"hideTotpQR",
 	"totpQRHint",
+	"editorTotpQRHint",
 	"publicKeyCopied",
 	"websiteCopied",
 	"cardholderNameCopied",
@@ -1262,7 +2762,6 @@ var keyOfText = [numTexts]string{
 	"generatePassword",
 	"authenticatorKey",
 	"authenticatorKeyPlaceholder",
-	"editorTotpQRHint",
 	"removeWebsite",
 	"addWebsite",
 	"cardholder",
@@ -1827,6 +3326,7 @@ var textsEn = i18n.NewTexts(""+
 	"Show QR Code"+
 	"Hide QR Code"+
 	"Scan with your authenticator app to add this verification code."+
+	"Enter a valid authenticator key to see its QR code and current code."+
 	"Public key copied"+
 	"Website copied"+
 	"Cardholder name copied"+
@@ -1905,7 +3405,6 @@ var textsEn = i18n.NewTexts(""+
 	"Generate password"+
 	"Authenticator"+
 	"otpauth:// URI or setup key"+
-	"Enter a valid authenticator key to see its QR code and current code."+
 	"Remove website"+
 	"Add Website"+
 	"Cardholder"+
@@ -2083,7 +3582,7 @@ var textsEn = i18n.NewTexts(""+
 	"A Bitwarden-compatible JSON file protected by a password you choose."+
 	"Export…"+
 	"Import backup"+
-	"Bitwarden JSON or CSV exports. Review every item before anything changes."+
+	"Bitwarden JSON, encrypted or plain. Review every item before anything changes."+
 	"Import…"+
 	"Privacy"+
 	"Show website icons"+
@@ -2467,6 +3966,7 @@ var textsEn = i18n.NewTexts(""+
 		12,
 		12,
 		63,
+		68,
 		17,
 		14,
 		22,
@@ -2545,7 +4045,6 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		13,
 		27,
-		68,
 		14,
 		11,
 		10,
@@ -2723,7 +4222,7 @@ var textsEn = i18n.NewTexts(""+
 		68,
 		9,
 		13,
-		73,
+		78,
 		9,
 		7,
 		18,
@@ -3110,6 +4609,7 @@ var textsDe = i18n.NewTexts(""+
 	"QR-Code anzeigen"+
 	"QR-Code ausblenden"+
 	"Scanne den Code mit deiner Authenticator-App, um diesen Verifizierungscode hinzuzufügen."+
+	"Gib einen gültigen Authenticator-Schlüssel ein, um seinen QR-Code und den aktuellen Code zu sehen."+
 	"Öffentlicher Schlüssel kopiert"+
 	"Website kopiert"+
 	"Karteninhaber kopiert"+
@@ -3188,7 +4688,6 @@ var textsDe = i18n.NewTexts(""+
 	"Passwort generieren"+
 	"Authenticator"+
 	"otpauth://-URI oder Einrichtungsschlüssel"+
-	"Gib einen gültigen Authenticator-Schlüssel ein, um seinen QR-Code und den aktuellen Code zu sehen."+
 	"Website entfernen"+
 	"Website hinzufügen"+
 	"Karteninhaber"+
@@ -3366,7 +4865,7 @@ var textsDe = i18n.NewTexts(""+
 	"Eine Bitwarden-kompatible JSON-Datei, geschützt durch ein eigenes Passwort."+
 	"Exportieren…"+
 	"Backup importieren"+
-	"Bitwarden-JSON- oder CSV-Exporte. Prüfe jeden Eintrag vor Änderungen."+
+	"Bitwarden-JSON, verschlüsselt oder unverschlüsselt. Prüfe jeden Eintrag vor Änderungen."+
 	"Importieren…"+
 	"Datenschutz"+
 	"Website-Symbole anzeigen"+
@@ -3750,6 +5249,7 @@ var textsDe = i18n.NewTexts(""+
 		16,
 		18,
 		89,
+		100,
 		32,
 		15,
 		21,
@@ -3828,7 +5328,6 @@ var textsDe = i18n.NewTexts(""+
 		19,
 		13,
 		42,
-		100,
 		17,
 		19,
 		13,
@@ -4006,7 +5505,7 @@ var textsDe = i18n.NewTexts(""+
 		76,
 		14,
 		18,
-		71,
+		91,
 		14,
 		11,
 		24,
@@ -4393,6 +5892,7 @@ var textsEs = i18n.NewTexts(""+
 	"Mostrar código QR"+
 	"Ocultar código QR"+
 	"Escanea con tu aplicación de autenticación para agregar este código de verificación."+
+	"Introduce una clave de autenticación válida para ver su código QR y el código actual."+
 	"Clave pública copiada"+
 	"Sitio web copiado"+
 	"Titular copiado"+
@@ -4471,7 +5971,6 @@ var textsEs = i18n.NewTexts(""+
 	"Generar contraseña"+
 	"Autenticador"+
 	"URI otpauth:// o clave de configuración"+
-	"Introduce una clave de autenticación válida para ver su código QR y el código actual."+
 	"Quitar sitio web"+
 	"Añadir sitio web"+
 	"Titular"+
@@ -4649,7 +6148,7 @@ var textsEs = i18n.NewTexts(""+
 	"Archivo JSON compatible con Bitwarden protegido con una contraseña que elijas."+
 	"Exportar…"+
 	"Importar copia de seguridad"+
-	"Exportaciones de Bitwarden en JSON o CSV. Revisa cada elemento antes de cambiar nada."+
+	"JSON de Bitwarden, cifrado o sin cifrar. Revisa cada elemento antes de cambiar nada."+
 	"Importar…"+
 	"Privacidad"+
 	"Mostrar iconos de sitios web"+
@@ -5033,6 +6532,7 @@ var textsEs = i18n.NewTexts(""+
 		18,
 		18,
 		88,
+		89,
 		22,
 		17,
 		15,
@@ -5111,7 +6611,6 @@ var textsEs = i18n.NewTexts(""+
 		19,
 		12,
 		40,
-		89,
 		16,
 		17,
 		7,
@@ -5289,7 +6788,7 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		11,
 		27,
-		85,
+		84,
 		11,
 		10,
 		28,
@@ -5676,6 +7175,7 @@ var textsFr = i18n.NewTexts(""+
 	"Afficher le QR code"+
 	"Masquer le QR code"+
 	"Scannez avec votre application d’authentification pour ajouter ce code de vérification."+
+	"Saisissez une clé d’authentification valide pour voir son QR code et le code actuel."+
 	"Clé publique copiée"+
 	"Site web copié"+
 	"Titulaire copié"+
@@ -5754,7 +7254,6 @@ var textsFr = i18n.NewTexts(""+
 	"Générer un mot de passe"+
 	"Authentificateur"+
 	"URI otpauth:// ou clé de configuration"+
-	"Saisissez une clé d’authentification valide pour voir son QR code et le code actuel."+
 	"Retirer le site web"+
 	"Ajouter un site web"+
 	"Titulaire"+
@@ -5932,7 +7431,7 @@ var textsFr = i18n.NewTexts(""+
 	"Fichier JSON compatible Bitwarden protégé par un mot de passe de votre choix."+
 	"Exporter…"+
 	"Importer une sauvegarde"+
-	"Exports Bitwarden JSON ou CSV. Examinez chaque élément avant toute modification."+
+	"JSON Bitwarden, chiffré ou en clair. Examinez chaque élément avant toute modification."+
 	"Importer…"+
 	"Confidentialité"+
 	"Afficher les icônes des sites web"+
@@ -6316,6 +7815,7 @@ var textsFr = i18n.NewTexts(""+
 		19,
 		18,
 		90,
+		87,
 		21,
 		15,
 		16,
@@ -6394,7 +7894,6 @@ var textsFr = i18n.NewTexts(""+
 		25,
 		16,
 		39,
-		87,
 		19,
 		19,
 		9,
@@ -6572,7 +8071,7 @@ var textsFr = i18n.NewTexts(""+
 		79,
 		11,
 		23,
-		82,
+		89,
 		11,
 		16,
 		34,
@@ -6959,6 +8458,7 @@ var textsJa = i18n.NewTexts(""+
 	"QRコードを表示"+
 	"QRコードを非表示"+
 	"認証アプリでスキャンして、この確認コードを追加します。"+
+	"有効な認証キーを入力すると、QRコードと現在のコードが表示されます。"+
 	"公開鍵をコピーしました"+
 	"ウェブサイトをコピーしました"+
 	"名義人名をコピーしました"+
@@ -7037,7 +8537,6 @@ var textsJa = i18n.NewTexts(""+
 	"パスワードを生成"+
 	"認証キー"+
 	"otpauth:// URI またはセットアップキー"+
-	"有効な認証キーを入力すると、QRコードと現在のコードが表示されます。"+
 	"ウェブサイトを削除"+
 	"ウェブサイトを追加"+
 	"名義人"+
@@ -7215,7 +8714,7 @@ var textsJa = i18n.NewTexts(""+
 	"指定したパスワードで保護された Bitwarden 互換の JSON ファイル。"+
 	"エクスポート…"+
 	"バックアップをインポート"+
-	"Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。"+
+	"暗号化または平文の Bitwarden JSON。変更前にすべてのアイテムを確認できます。"+
 	"インポート…"+
 	"プライバシー"+
 	"ウェブサイトアイコンを表示"+
@@ -7599,6 +9098,7 @@ var textsJa = i18n.NewTexts(""+
 		20,
 		23,
 		81,
+		98,
 		33,
 		42,
 		36,
@@ -7677,7 +9177,6 @@ var textsJa = i18n.NewTexts(""+
 		24,
 		12,
 		48,
-		98,
 		27,
 		27,
 		9,
@@ -7855,7 +9354,7 @@ var textsJa = i18n.NewTexts(""+
 		86,
 		21,
 		36,
-		110,
+		105,
 		18,
 		18,
 		39,
@@ -8242,6 +9741,7 @@ var textsKo = i18n.NewTexts(""+
 	"QR 코드 표시"+
 	"QR 코드 숨기기"+
 	"인증 앱으로 스캔하여 이 인증 코드를 추가하세요."+
+	"유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다."+
 	"공개 키 복사됨"+
 	"웹사이트 복사됨"+
 	"카드 소유자 이름 복사됨"+
@@ -8320,7 +9820,6 @@ var textsKo = i18n.NewTexts(""+
 	"비밀번호 생성"+
 	"인증기"+
 	"otpauth:// URI 또는 설정 키"+
-	"유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다."+
 	"웹사이트 제거"+
 	"웹사이트 추가"+
 	"카드 소유자"+
@@ -8498,7 +9997,7 @@ var textsKo = i18n.NewTexts(""+
 	"지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다."+
 	"내보내기…"+
 	"백업 가져오기"+
-	"Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다."+
+	"암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다."+
 	"가져오기…"+
 	"개인정보 보호"+
 	"웹사이트 아이콘 표시"+
@@ -8882,6 +10381,7 @@ var textsKo = i18n.NewTexts(""+
 		16,
 		19,
 		67,
+		88,
 		20,
 		22,
 		33,
@@ -8960,7 +10460,6 @@ var textsKo = i18n.NewTexts(""+
 		19,
 		9,
 		32,
-		88,
 		19,
 		19,
 		16,
@@ -9138,7 +10637,7 @@ var textsKo = i18n.NewTexts(""+
 		77,
 		15,
 		19,
-		98,
+		120,
 		15,
 		19,
 		29,
@@ -9525,6 +11024,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Mostrar código QR"+
 	"Ocultar código QR"+
 	"Escaneie com seu aplicativo autenticador para adicionar este código de verificação."+
+	"Digite uma chave de autenticador válida para ver seu código QR e o código atual."+
 	"Chave pública copiada"+
 	"Site copiado"+
 	"Titular copiado"+
@@ -9603,7 +11103,6 @@ var textsPtBR = i18n.NewTexts(""+
 	"Gerar senha"+
 	"Autenticador"+
 	"URI otpauth:// ou chave de configuração"+
-	"Digite uma chave de autenticador válida para ver seu código QR e o código atual."+
 	"Remover site"+
 	"Adicionar site"+
 	"Titular"+
@@ -9781,7 +11280,7 @@ var textsPtBR = i18n.NewTexts(""+
 	"Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha."+
 	"Exportar…"+
 	"Importar backup"+
-	"Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa."+
+	"JSON do Bitwarden, criptografado ou simples. Revise cada item antes de alterar qualquer coisa."+
 	"Importar…"+
 	"Privacidade"+
 	"Mostrar ícones de sites"+
@@ -10165,6 +11664,7 @@ var textsPtBR = i18n.NewTexts(""+
 		18,
 		18,
 		86,
+		83,
 		22,
 		12,
 		15,
@@ -10243,7 +11743,6 @@ var textsPtBR = i18n.NewTexts(""+
 		11,
 		12,
 		41,
-		83,
 		12,
 		14,
 		7,
@@ -10421,7 +11920,7 @@ var textsPtBR = i18n.NewTexts(""+
 		78,
 		11,
 		15,
-		92,
+		94,
 		11,
 		11,
 		24,
@@ -10808,6 +12307,7 @@ var textsRu = i18n.NewTexts(""+
 	"Показать QR-код"+
 	"Скрыть QR-код"+
 	"Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения."+
+	"Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код."+
 	"Публичный ключ скопирован"+
 	"Веб-сайт скопирован"+
 	"Владелец скопирован"+
@@ -10886,7 +12386,6 @@ var textsRu = i18n.NewTexts(""+
 	"Сгенерировать пароль"+
 	"Аутентификатор"+
 	"URI otpauth:// или ключ настройки"+
-	"Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код."+
 	"Удалить сайт"+
 	"Добавить сайт"+
 	"Владелец"+
@@ -11064,7 +12563,7 @@ var textsRu = i18n.NewTexts(""+
 	"JSON-файл в формате Bitwarden, защищённый вашим паролем."+
 	"Экспорт…"+
 	"Импорт резервной копии"+
-	"Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями."+
+	"JSON Bitwarden, зашифрованный или открытый. Просмотр всех элементов перед изменениями."+
 	"Импорт…"+
 	"Конфиденциальность"+
 	"Показывать значки сайтов"+
@@ -11448,6 +12947,7 @@ var textsRu = i18n.NewTexts(""+
 		26,
 		22,
 		152,
+		153,
 		48,
 		36,
 		37,
@@ -11526,7 +13026,6 @@ var textsRu = i18n.NewTexts(""+
 		39,
 		28,
 		49,
-		153,
 		23,
 		25,
 		16,
@@ -11704,7 +13203,7 @@ var textsRu = i18n.NewTexts(""+
 		90,
 		17,
 		42,
-		126,
+		147,
 		15,
 		36,
 		46,
@@ -12091,6 +13590,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"显示 QR 码"+
 	"隐藏 QR 码"+
 	"使用你的验证器应用扫描以添加此验证码。"+
+	"输入有效的验证器密钥即可查看其二维码和当前验证码。"+
 	"已复制公钥"+
 	"已复制网站"+
 	"已复制持卡人姓名"+
@@ -12169,7 +13669,6 @@ var textsZhHans = i18n.NewTexts(""+
 	"生成密码"+
 	"验证器"+
 	"otpauth:// URI 或设置密钥"+
-	"输入有效的验证器密钥即可查看其二维码和当前验证码。"+
 	"移除网站"+
 	"添加网站"+
 	"持卡人"+
@@ -12347,7 +13846,7 @@ var textsZhHans = i18n.NewTexts(""+
 	"由你设置密码保护的 Bitwarden 兼容 JSON 文件。"+
 	"导出…"+
 	"导入备份"+
-	"支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。"+
+	"Bitwarden JSON 格式，支持加密或明文。在应用更改前可逐项预览。"+
 	"导入…"+
 	"隐私"+
 	"显示网站图标"+
@@ -12731,6 +14230,7 @@ var textsZhHans = i18n.NewTexts(""+
 		13,
 		13,
 		57,
+		75,
 		15,
 		15,
 		24,
@@ -12809,7 +14309,6 @@ var textsZhHans = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		75,
 		12,
 		12,
 		9,
@@ -12987,7 +14486,7 @@ var textsZhHans = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		75,
+		84,
 		9,
 		6,
 		18,
@@ -13374,6 +14873,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"顯示 QR 碼"+
 	"隱藏 QR 碼"+
 	"使用你的驗證器應用程式掃描以新增此驗證碼。"+
+	"輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。"+
 	"已複製公開金鑰"+
 	"已複製網站"+
 	"已複製持卡人姓名"+
@@ -13452,7 +14952,6 @@ var textsZhHant = i18n.NewTexts(""+
 	"產生密碼"+
 	"驗證器"+
 	"otpauth:// URI 或設定金鑰"+
-	"輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。"+
 	"移除網站"+
 	"新增網站"+
 	"持卡人"+
@@ -13630,7 +15129,7 @@ var textsZhHant = i18n.NewTexts(""+
 	"由您設定密碼保護的 Bitwarden 相容 JSON 檔案。"+
 	"匯出…"+
 	"匯入備份"+
-	"支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。"+
+	"Bitwarden JSON 格式，支援加密或明文。在套用變更前可逐項檢視。"+
 	"匯入…"+
 	"隱私權"+
 	"顯示網站圖示"+
@@ -14014,6 +15513,7 @@ var textsZhHant = i18n.NewTexts(""+
 		13,
 		13,
 		63,
+		73,
 		21,
 		15,
 		24,
@@ -14092,7 +15592,6 @@ var textsZhHant = i18n.NewTexts(""+
 		12,
 		9,
 		30,
-		73,
 		12,
 		12,
 		9,
@@ -14270,7 +15769,7 @@ var textsZhHant = i18n.NewTexts(""+
 		59,
 		9,
 		12,
-		75,
+		84,
 		9,
 		9,
 		18,
@@ -14957,7 +16456,7 @@ func (msgs Messages) Copy() string { return msgs.text(textCopy) }
 // Undo says "Undo"
 // in the language the app shows under cx.
 //
-// A button that takes back a change just made, such as removing a passkey before the item is saved or merging duplicate logins.
+// A button that takes back removing a passkey before the item is saved.
 func Undo(cx *core.Scope) string { return For(cx).Undo() }
 
 // Undo is the package's Undo in the language of msgs.
@@ -18472,6 +19971,13 @@ func TotpQRHint(cx *core.Scope) string { return For(cx).TotpQRHint() }
 // TotpQRHint is the package's TotpQRHint in the language of msgs.
 func (msgs Messages) TotpQRHint() string { return msgs.text(textTotpQRHint) }
 
+// EditorTotpQRHint says "Enter a valid authenticator key to see its QR code and current code."
+// in the language the app shows under cx.
+func EditorTotpQRHint(cx *core.Scope) string { return For(cx).EditorTotpQRHint() }
+
+// EditorTotpQRHint is the package's EditorTotpQRHint in the language of msgs.
+func (msgs Messages) EditorTotpQRHint() string { return msgs.text(textEditorTotpQRHint) }
+
 // PublicKeyCopied says "Public key copied"
 // in the language the app shows under cx.
 func PublicKeyCopied(cx *core.Scope) string { return For(cx).PublicKeyCopied() }
@@ -18883,7 +20389,7 @@ func RepromptTitle(cx *core.Scope) string { return For(cx).RepromptTitle() }
 // RepromptTitle is the package's RepromptTitle in the language of msgs.
 func (msgs Messages) RepromptTitle() string { return msgs.text(textRepromptTitle) }
 
-// RepromptPrompt says "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} revealAccountNumber {Enter your master password to reveal the account number.} copyAccountNumber {Enter your master password to copy the account number.} revealBankPin {Enter your master password to reveal the PIN.} copyBankPin {Enter your master password to copy the PIN.} revealTotpQR {Enter your master password to show the verification code QR code.} other {Enter your master password to continue.}}"
+// RepromptPrompt says "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} other {Enter your master password to continue.}}"
 // in the language the app shows under cx.
 //
 // The master password dialog's text, by what the user is about to do. Translate each sentence; keep the words before the braces (copyPassword, other) as they are.
@@ -18948,16 +20454,6 @@ func (msgs Messages) RepromptPrompt(action string) string {
 				b.WriteString("Enter your master password to export your vault.")
 			case "updateProtectedItem":
 				b.WriteString("Enter your master password to update a protected item.")
-			case "revealAccountNumber":
-				b.WriteString("Enter your master password to reveal the account number.")
-			case "copyAccountNumber":
-				b.WriteString("Enter your master password to copy the account number.")
-			case "revealBankPin":
-				b.WriteString("Enter your master password to reveal the PIN.")
-			case "copyBankPin":
-				b.WriteString("Enter your master password to copy the PIN.")
-			case "revealTotpQR":
-				b.WriteString("Enter your master password to show the verification code QR code.")
 			default:
 				b.WriteString("Enter your master password to continue.")
 			}
@@ -19533,7 +21029,7 @@ func (msgs Messages) RepromptPrompt(action string) string {
 	}
 }
 
-// RepromptBiometricReason says "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} revealAccountNumber {Verify to reveal the account number} copyAccountNumber {Verify to copy the account number} revealBankPin {Verify to reveal the PIN} copyBankPin {Verify to copy the PIN} revealTotpQR {Verify to show the verification code QR code} other {Verify to continue}}"
+// RepromptBiometricReason says "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} other {Verify to continue}}"
 // in the language the app shows under cx.
 //
 // Why the system's Touch ID or Windows Hello prompt asks, by what the user is about to do. Translate each phrase; keep the words before the braces as they are.
@@ -19600,16 +21096,6 @@ func (msgs Messages) RepromptBiometricReason(action string) string {
 				b.WriteString("Verify to export your vault")
 			case "updateProtectedItem":
 				b.WriteString("Verify to update a protected item")
-			case "revealAccountNumber":
-				b.WriteString("Verify to reveal the account number")
-			case "copyAccountNumber":
-				b.WriteString("Verify to copy the account number")
-			case "revealBankPin":
-				b.WriteString("Verify to reveal the PIN")
-			case "copyBankPin":
-				b.WriteString("Verify to copy the PIN")
-			case "revealTotpQR":
-				b.WriteString("Verify to show the verification code QR code")
 			default:
 				b.WriteString("Verify to continue")
 			}
@@ -21175,7 +22661,7 @@ func VaultSynced(cx *core.Scope) string { return For(cx).VaultSynced() }
 // VaultSynced is the package's VaultSynced in the language of msgs.
 func (msgs Messages) VaultSynced() string { return msgs.text(textVaultSynced) }
 
-// NewItemOfType says "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} bankAccount {New Bank Account} driversLicense {New Driver’s License} passport {New Passport} other {New Item}}"
+// NewItemOfType says "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} other {New Item}}"
 // in the language the app shows under cx.
 //
 // The editor's title for a new item, by its type.
@@ -21204,12 +22690,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("New Identity")
 			case "sshKey":
 				b.WriteString("New SSH Key")
-			case "bankAccount":
-				b.WriteString("New Bank Account")
-			case "driversLicense":
-				b.WriteString("New Driver’s License")
-			case "passport":
-				b.WriteString("New Passport")
 			default:
 				b.WriteString("New Item")
 			}
@@ -21227,12 +22707,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Neue Identität")
 			case "sshKey":
 				b.WriteString("Neuer SSH-Schlüssel")
-			case "bankAccount":
-				b.WriteString("Neues Bankkonto")
-			case "driversLicense":
-				b.WriteString("Neuer Führerschein")
-			case "passport":
-				b.WriteString("Neuer Reisepass")
 			default:
 				b.WriteString("Neuer Eintrag")
 			}
@@ -21250,12 +22724,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nueva identidad")
 			case "sshKey":
 				b.WriteString("Nueva clave SSH")
-			case "bankAccount":
-				b.WriteString("Nueva cuenta bancaria")
-			case "driversLicense":
-				b.WriteString("Nueva licencia de conducir")
-			case "passport":
-				b.WriteString("Nuevo pasaporte")
 			default:
 				b.WriteString("Nuevo elemento")
 			}
@@ -21273,12 +22741,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nouvelle identité")
 			case "sshKey":
 				b.WriteString("Nouvelle clé SSH")
-			case "bankAccount":
-				b.WriteString("Nouveau compte bancaire")
-			case "driversLicense":
-				b.WriteString("Nouveau permis de conduire")
-			case "passport":
-				b.WriteString("Nouveau passeport")
 			default:
 				b.WriteString("Nouvel élément")
 			}
@@ -21296,12 +22758,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新規 ID")
 			case "sshKey":
 				b.WriteString("新規 SSH キー")
-			case "bankAccount":
-				b.WriteString("新しい銀行口座")
-			case "driversLicense":
-				b.WriteString("新しい運転免許証")
-			case "passport":
-				b.WriteString("新しいパスポート")
 			default:
 				b.WriteString("新規アイテム")
 			}
@@ -21319,12 +22775,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("새 신원")
 			case "sshKey":
 				b.WriteString("새 SSH 키")
-			case "bankAccount":
-				b.WriteString("새 은행 계좌")
-			case "driversLicense":
-				b.WriteString("새 운전면허증")
-			case "passport":
-				b.WriteString("새 여권")
 			default:
 				b.WriteString("새 항목")
 			}
@@ -21342,12 +22792,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Nova identidade")
 			case "sshKey":
 				b.WriteString("Nova chave SSH")
-			case "bankAccount":
-				b.WriteString("Nova conta bancária")
-			case "driversLicense":
-				b.WriteString("Nova carteira de motorista")
-			case "passport":
-				b.WriteString("Novo passaporte")
 			default:
 				b.WriteString("Novo item")
 			}
@@ -21365,12 +22809,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("Новые личные данные")
 			case "sshKey":
 				b.WriteString("Новый ключ SSH")
-			case "bankAccount":
-				b.WriteString("Новый банковский счёт")
-			case "driversLicense":
-				b.WriteString("Новое водительское удостоверение")
-			case "passport":
-				b.WriteString("Новый загранпаспорт")
 			default:
 				b.WriteString("Новый элемент")
 			}
@@ -21388,12 +22826,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新建身份")
 			case "sshKey":
 				b.WriteString("新建 SSH 密钥")
-			case "bankAccount":
-				b.WriteString("新建银行账户")
-			case "driversLicense":
-				b.WriteString("新建驾驶执照")
-			case "passport":
-				b.WriteString("新建护照")
 			default:
 				b.WriteString("新建项目")
 			}
@@ -21411,12 +22843,6 @@ func (msgs Messages) NewItemOfType(kind string) string {
 				b.WriteString("新增身分")
 			case "sshKey":
 				b.WriteString("新增 SSH 金鑰")
-			case "bankAccount":
-				b.WriteString("新增銀行帳戶")
-			case "driversLicense":
-				b.WriteString("新增駕駛執照")
-			case "passport":
-				b.WriteString("新增護照")
 			default:
 				b.WriteString("新增項目")
 			}
@@ -21425,7 +22851,7 @@ func (msgs Messages) NewItemOfType(kind string) string {
 	}
 }
 
-// EditItemOfType says "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} bankAccount {Edit Bank Account} driversLicense {Edit Driver’s License} passport {Edit Passport} other {Edit Item}}"
+// EditItemOfType says "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} other {Edit Item}}"
 // in the language the app shows under cx.
 //
 // The editor's title for an existing item, by its type.
@@ -21454,12 +22880,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Edit Identity")
 			case "sshKey":
 				b.WriteString("Edit SSH Key")
-			case "bankAccount":
-				b.WriteString("Edit Bank Account")
-			case "driversLicense":
-				b.WriteString("Edit Driver’s License")
-			case "passport":
-				b.WriteString("Edit Passport")
 			default:
 				b.WriteString("Edit Item")
 			}
@@ -21477,12 +22897,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Identität bearbeiten")
 			case "sshKey":
 				b.WriteString("SSH-Schlüssel bearbeiten")
-			case "bankAccount":
-				b.WriteString("Bankkonto bearbeiten")
-			case "driversLicense":
-				b.WriteString("Führerschein bearbeiten")
-			case "passport":
-				b.WriteString("Reisepass bearbeiten")
 			default:
 				b.WriteString("Eintrag bearbeiten")
 			}
@@ -21500,12 +22914,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Editar identidad")
 			case "sshKey":
 				b.WriteString("Editar clave SSH")
-			case "bankAccount":
-				b.WriteString("Editar cuenta bancaria")
-			case "driversLicense":
-				b.WriteString("Editar licencia de conducir")
-			case "passport":
-				b.WriteString("Editar pasaporte")
 			default:
 				b.WriteString("Editar elemento")
 			}
@@ -21523,12 +22931,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Modifier l’identité")
 			case "sshKey":
 				b.WriteString("Modifier la clé SSH")
-			case "bankAccount":
-				b.WriteString("Modifier le compte bancaire")
-			case "driversLicense":
-				b.WriteString("Modifier le permis de conduire")
-			case "passport":
-				b.WriteString("Modifier le passeport")
 			default:
 				b.WriteString("Modifier l’élément")
 			}
@@ -21546,12 +22948,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("ID を編集")
 			case "sshKey":
 				b.WriteString("SSH キーを編集")
-			case "bankAccount":
-				b.WriteString("銀行口座を編集")
-			case "driversLicense":
-				b.WriteString("運転免許証を編集")
-			case "passport":
-				b.WriteString("パスポートを編集")
 			default:
 				b.WriteString("アイテムを編集")
 			}
@@ -21569,12 +22965,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("신원 편집")
 			case "sshKey":
 				b.WriteString("SSH 키 편집")
-			case "bankAccount":
-				b.WriteString("은행 계좌 편집")
-			case "driversLicense":
-				b.WriteString("운전면허증 편집")
-			case "passport":
-				b.WriteString("여권 편집")
 			default:
 				b.WriteString("항목 편집")
 			}
@@ -21592,12 +22982,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Editar identidade")
 			case "sshKey":
 				b.WriteString("Editar chave SSH")
-			case "bankAccount":
-				b.WriteString("Editar conta bancária")
-			case "driversLicense":
-				b.WriteString("Editar carteira de motorista")
-			case "passport":
-				b.WriteString("Editar passaporte")
 			default:
 				b.WriteString("Editar item")
 			}
@@ -21615,12 +22999,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("Изменить личные данные")
 			case "sshKey":
 				b.WriteString("Изменить ключ SSH")
-			case "bankAccount":
-				b.WriteString("Изменить банковский счёт")
-			case "driversLicense":
-				b.WriteString("Изменить водительское удостоверение")
-			case "passport":
-				b.WriteString("Изменить загранпаспорт")
 			default:
 				b.WriteString("Изменить элемент")
 			}
@@ -21638,12 +23016,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("编辑身份")
 			case "sshKey":
 				b.WriteString("编辑 SSH 密钥")
-			case "bankAccount":
-				b.WriteString("编辑银行账户")
-			case "driversLicense":
-				b.WriteString("编辑驾驶执照")
-			case "passport":
-				b.WriteString("编辑护照")
 			default:
 				b.WriteString("编辑项目")
 			}
@@ -21661,12 +23033,6 @@ func (msgs Messages) EditItemOfType(kind string) string {
 				b.WriteString("編輯身分")
 			case "sshKey":
 				b.WriteString("編輯 SSH 金鑰")
-			case "bankAccount":
-				b.WriteString("編輯銀行帳戶")
-			case "driversLicense":
-				b.WriteString("編輯駕駛執照")
-			case "passport":
-				b.WriteString("編輯護照")
 			default:
 				b.WriteString("編輯項目")
 			}
@@ -21761,13 +23127,6 @@ func AuthenticatorKeyPlaceholder(cx *core.Scope) string { return For(cx).Authent
 func (msgs Messages) AuthenticatorKeyPlaceholder() string {
 	return msgs.text(textAuthenticatorKeyPlaceholder)
 }
-
-// EditorTotpQRHint says "Enter a valid authenticator key to see its QR code and current code."
-// in the language the app shows under cx.
-func EditorTotpQRHint(cx *core.Scope) string { return For(cx).EditorTotpQRHint() }
-
-// EditorTotpQRHint is the package's EditorTotpQRHint in the language of msgs.
-func (msgs Messages) EditorTotpQRHint() string { return msgs.text(textEditorTotpQRHint) }
 
 // RemoveWebsite says "Remove website"
 // in the language the app shows under cx.
@@ -26082,7 +27441,7 @@ func ImportBackup(cx *core.Scope) string { return For(cx).ImportBackup() }
 // ImportBackup is the package's ImportBackup in the language of msgs.
 func (msgs Messages) ImportBackup() string { return msgs.text(textImportBackup) }
 
-// ImportBackupDetail says "Bitwarden JSON or CSV exports. Review every item before anything changes."
+// ImportBackupDetail says "Bitwarden JSON, encrypted or plain. Review every item before anything changes."
 // in the language the app shows under cx.
 func ImportBackupDetail(cx *core.Scope) string { return For(cx).ImportBackupDetail() }
 

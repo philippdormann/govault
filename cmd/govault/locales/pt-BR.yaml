@@ -33,6 +33,9 @@ typeCards: Cartões
 typeIdentities: Identidades
 typeSecureNotes: Anotações seguras
 typeSSHKeys: Chaves SSH
+
+# Sign in
+
 signInTitle: Entrar no GoVault
 signInSubtitle: Conecte-se ao seu servidor Bitwarden ou Vaultwarden.
 serverURL: URL do servidor
@@ -308,6 +311,7 @@ verificationCodeCopied: Código de verificação copiado
 showTotpQR: Mostrar código QR
 hideTotpQR: Ocultar código QR
 totpQRHint: Escaneie com seu aplicativo autenticador para adicionar este código de verificação.
+editorTotpQRHint: Digite uma chave de autenticador válida para ver seu código QR e o código atual.
 publicKeyCopied: Chave pública copiada
 websiteCopied: Site copiado
 cardholderNameCopied: Titular copiado
@@ -399,8 +403,8 @@ vaultSynced: Cofre sincronizado
 
 # Editor
 
-newItemOfType: "{kind, select, login {Nova credencial} secureNote {Nova anotação segura} card {Novo cartão} identity {Nova identidade} sshKey {Nova chave SSH} bankAccount {Nova conta bancária} driversLicense {Nova carteira de motorista} passport {Novo passaporte} other {Novo item}}"
-editItemOfType: "{kind, select, login {Editar credencial} secureNote {Editar anotação segura} card {Editar cartão} identity {Editar identidade} sshKey {Editar chave SSH} bankAccount {Editar conta bancária} driversLicense {Editar carteira de motorista} passport {Editar passaporte} other {Editar item}}"
+newItemOfType: "{kind, select, login {Nova credencial} secureNote {Nova anotação segura} card {Novo cartão} identity {Nova identidade} sshKey {Nova chave SSH} other {Novo item}}"
+editItemOfType: "{kind, select, login {Editar credencial} secureNote {Editar anotação segura} card {Editar cartão} identity {Editar identidade} sshKey {Editar chave SSH} other {Editar item}}"
 unsavedChanges: Alterações não salvas
 noChanges: Sem alterações
 itemSection: Item
@@ -412,7 +416,6 @@ addNote: Adicionar uma anotação
 generatePassword: Gerar senha
 authenticatorKey: Autenticador
 authenticatorKeyPlaceholder: URI otpauth:// ou chave de configuração
-editorTotpQRHint: Digite uma chave de autenticador válida para ver seu código QR e o código atual.
 removeWebsite: Remover site
 addWebsite: Adicionar site
 cardholder: Titular
@@ -537,6 +540,9 @@ weakOneClass: Usa apenas um tipo de caractere
 weakGuessable: Fácil de adivinhar
 cardExpired: "Vencido {expiry}"
 cardExpires: "Vence {expiry}"
+
+# Backup and import
+
 backupPasswordTitle: Senha do backup
 protectBackupTitle: Proteger seu backup
 backupPasswordPrompt: Digite a senha usada para exportar este backup.
@@ -642,7 +648,7 @@ exportBackup: Exportar backup criptografado
 exportBackupDetail: Arquivo JSON compatível com Bitwarden protegido por uma senha de sua escolha.
 exportEllipsis: Exportar…
 importBackup: Importar backup
-importBackupDetail: Exportações do Bitwarden em JSON ou CSV. Revise cada item antes de alterar qualquer coisa.
+importBackupDetail: JSON do Bitwarden, criptografado ou simples. Revise cada item antes de alterar qualquer coisa.
 importEllipsis: Importar…
 privacy: Privacidade
 showWebsiteIcons: Mostrar ícones de sites
@@ -819,3 +825,126 @@ vaultItems: Itens do cofre
 healthDuplicates: Duplicados
 bulkMoveStopped: A movimentação não terminou
 bulkMoveMaybePartial: "{reason} Alguns itens podem já estar na pasta."
+
+# NSGo catalogs
+
+github.com/nsgo-dev/nsgo/desktop/locales:
+  edit: Editar
+  window: Janela
+  about: Sobre
+  aboutApp: "Sobre {app}"
+  hide: Ocultar
+  hideApp: "Ocultar {app}"
+  hideOthers: Ocultar Outros
+  showAll: Mostrar Tudo
+  quit: Encerrar
+  quitApp: "Encerrar {app}"
+  undo: Desfazer
+  redo: Refazer
+  cut: Cortar
+  copy: Copiar
+  paste: Colar
+  delete: Apagar
+  selectAll: Selecionar Tudo
+  minimize: Minimizar
+  zoom: Ampliar/Reduzir
+  toggleFullScreen: Tela Cheia
+  enterFullScreen: Entrar em Tela Cheia
+  exitFullScreen: Sair da Tela Cheia
+  close: Fechar
+  guideDrag: "Arraste {app} para a lista acima para permitir “{permission}”."
+  guideDragHint: Arrastar
+  permissionAccessibility: Acessibilidade
+  permissionDeviceControl: Controle de Dispositivo e Acesso a Dados
+  permissionScreenRecording: Gravação de Tela
+  permissionScreenAudioRecording: Gravação de Tela e Áudio do Sistema
+  permissionInputMonitoring: Monitoramento de Entrada
+  permissionFullDiskAccess: Acesso Total ao Disco
+  permissionAppManagement: Gerenciamento de Apps
+  permissionDeveloperTools: Ferramentas de Desenvolvedor
+  permissionBluetooth: Bluetooth
+  permissionMediaLibrary: Mídia e Apple Music
+  authSessionDone: Você pode fechar esta página e voltar ao aplicativo.
+  pasteAndMatchStyle: Colar e Combinar Estilo
+  startSpeaking: Iniciar Fala
+  stopSpeaking: Parar Fala
+  bringAllToFront: Trazer Todas para a Frente
+  services: Serviços
+  help: Ajuda
+  roleLink: link
+  roleTab: aba
+  roleSearchBox: campo de busca
+  roleStatus: status
+  roleMenu: menu
+  roleMenuItem: item de menu
+  roleDialog: caixa de diálogo
+  roleAlert: alerta
+  roleTable: tabela
+  roleGrid: grade
+  roleRow: linha
+  roleColumnHeader: cabeçalho de coluna
+  roleCell: célula
+  statePartiallyChecked: parcialmente marcado
+  stateExpanded: expandido
+  stateCollapsed: recolhido
+  spokenSeparator: ", "
+
+github.com/nsgo-dev/nsgo/updater/locales:
+  updateAvailable: "Uma nova versão do {app} está disponível"
+  updateAvailableMessage: "{app} {version} está disponível. Você tem {current}."
+  update: Atualizar
+  later: Mais tarde
+  upToDate: Você está atualizado
+  upToDateMessage: "{app} {version} é a versão mais recente disponível."
+  updateError: Não foi possível verificar atualizações
+  updateErrorMessage: Algo deu errado ao verificar atualizações. Tente novamente mais tarde.
+  installError: Não foi possível instalar a atualização
+  installErrorMessage: "Não foi possível baixar ou instalar {app} {version}. Você pode obtê-lo na página do app."
+  openPage: Abrir página
+  ok: OK
+
+github.com/nsgo-dev/nsgo/base/locales:
+  sortBy: "Ordenar por {column}"
+  diffUnchangedLines: "{n, plural, one {# linha inalterada} other {# linhas inalteradas}}"
+  diffExpandAll: Expandir tudo
+  diffStage: Preparar
+  diffDiscardChanges: Descartar alterações…
+  collapseMerge: Recolher mesclagem
+  expandMerge: Expandir mesclagem
+  colorHue: Matiz
+  colorAlpha: Opacidade
+  colorSaturationBrightness: Saturação e brilho
+  colorHex: Cor hexadecimal
+  colorEyeDropper: Capturar cor da tela
+  colorFormat: Formato de cor
+  colorCopy: Copiar cor
+  colorRed: Vermelho
+  colorGreen: Verde
+  colorBlue: Azul
+  colorHueDegrees: Graus de matiz
+  colorSaturationPercent: Porcentagem de saturação
+  colorBrightnessPercent: Porcentagem de brilho
+  colorLightnessPercent: Porcentagem de luminosidade
+  colorOpacityPercent: Porcentagem de opacidade
+  calendarPrevious: Mês anterior
+  calendarNext: Próximo mês
+  listClear: Limpar
+  listNothingFound: Nada encontrado
+  listSearch: Buscar
+  commandSearch: Buscar comandos
+  commandSearchPlaceholder: Buscar comandos…
+  commandNoMatches: Nenhum comando correspondente
+  commandLoading: Carregando…
+  commandList: Comandos
+  calendarMonth: "{d, date, ::yMMMM}"
+  calendarMonthName: "{d, date, ::MMM}"
+  calendarWeekday: "{d, date, ::EEEEE}"
+  breadcrumbsMore: Mais
+  flowLabel: "{nodes, plural, one {# nó} other {# nós}}, {edges, plural, one {# aresta} other {# arestas}}"
+
+github.com/nsgo-dev/nsgo/base/textview/locales:
+  alertNote: Nota
+  alertTip: Dica
+  alertImportant: Importante
+  alertWarning: Aviso
+  alertCaution: Cuidado

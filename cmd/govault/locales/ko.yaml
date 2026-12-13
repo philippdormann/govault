@@ -33,6 +33,9 @@ typeCards: 카드
 typeIdentities: 신원
 typeSecureNotes: 보안 메모
 typeSSHKeys: SSH 키
+
+# Sign in
+
 signInTitle: GoVault 로그인
 signInSubtitle: Bitwarden 또는 Vaultwarden 서버에 연결합니다.
 serverURL: 서버 URL
@@ -308,6 +311,7 @@ verificationCodeCopied: 인증 코드 복사됨
 showTotpQR: QR 코드 표시
 hideTotpQR: QR 코드 숨기기
 totpQRHint: 인증 앱으로 스캔하여 이 인증 코드를 추가하세요.
+editorTotpQRHint: 유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다.
 publicKeyCopied: 공개 키 복사됨
 websiteCopied: 웹사이트 복사됨
 cardholderNameCopied: 카드 소유자 이름 복사됨
@@ -399,8 +403,8 @@ vaultSynced: 보관함 동기화됨
 
 # Editor
 
-newItemOfType: "{kind, select, login {새 로그인} secureNote {새 보안 메모} card {새 카드} identity {새 신원} sshKey {새 SSH 키} bankAccount {새 은행 계좌} driversLicense {새 운전면허증} passport {새 여권} other {새 항목}}"
-editItemOfType: "{kind, select, login {로그인 편집} secureNote {보안 메모 편집} card {카드 편집} identity {신원 편집} sshKey {SSH 키 편집} bankAccount {은행 계좌 편집} driversLicense {운전면허증 편집} passport {여권 편집} other {항목 편집}}"
+newItemOfType: "{kind, select, login {새 로그인} secureNote {새 보안 메모} card {새 카드} identity {새 신원} sshKey {새 SSH 키} other {새 항목}}"
+editItemOfType: "{kind, select, login {로그인 편집} secureNote {보안 메모 편집} card {카드 편집} identity {신원 편집} sshKey {SSH 키 편집} other {항목 편집}}"
 unsavedChanges: 저장되지 않은 변경 사항
 noChanges: 변경 사항 없음
 itemSection: 항목
@@ -412,7 +416,6 @@ addNote: 메모 추가
 generatePassword: 비밀번호 생성
 authenticatorKey: 인증기
 authenticatorKeyPlaceholder: otpauth:// URI 또는 설정 키
-editorTotpQRHint: 유효한 인증 키를 입력하면 QR 코드와 현재 코드를 볼 수 있습니다.
 removeWebsite: 웹사이트 제거
 addWebsite: 웹사이트 추가
 cardholder: 카드 소유자
@@ -537,6 +540,9 @@ weakOneClass: 한 가지 문자 유형만 사용
 weakGuessable: 추측하기 쉬움
 cardExpired: "{expiry} 만료됨"
 cardExpires: "{expiry} 만료 예정"
+
+# Backup and import
+
 backupPasswordTitle: 백업 비밀번호
 protectBackupTitle: 백업 보호
 backupPasswordPrompt: 이 백업을 내보낼 때 설정한 비밀번호를 입력하세요.
@@ -642,7 +648,7 @@ exportBackup: 암호화된 백업 내보내기
 exportBackupDetail: 지정한 비밀번호로 보호되는 Bitwarden 호환 JSON 파일입니다.
 exportEllipsis: 내보내기…
 importBackup: 백업 가져오기
-importBackupDetail: Bitwarden JSON 또는 CSV 내보내기. 변경 전에 모든 항목을 검토할 수 있습니다.
+importBackupDetail: 암호화되거나 일반 텍스트인 Bitwarden JSON 파일. 변경 전에 모든 항목을 검토할 수 있습니다.
 importEllipsis: 가져오기…
 privacy: 개인정보 보호
 showWebsiteIcons: 웹사이트 아이콘 표시
@@ -819,3 +825,126 @@ vaultItems: 보관함 항목
 healthDuplicates: 중복
 bulkMoveStopped: 이동이 완료되지 않음
 bulkMoveMaybePartial: "{reason} 일부 항목은 이미 폴더에 있을 수 있습니다."
+
+# NSGo catalogs
+
+github.com/nsgo-dev/nsgo/desktop/locales:
+  edit: 편집
+  window: 윈도우
+  about: 정보
+  aboutApp: "{app}에 관하여"
+  hide: 가리기
+  hideApp: "{app} 가리기"
+  hideOthers: 기타 가리기
+  showAll: 모두 보기
+  quit: 종료
+  quitApp: "{app} 종료"
+  undo: 실행 취소
+  redo: 실행 복귀
+  cut: 오려두기
+  copy: 복사하기
+  paste: 붙여넣기
+  delete: 삭제
+  selectAll: 전체 선택
+  minimize: 최소화
+  zoom: 확대/축소
+  toggleFullScreen: 전체 화면 전환
+  enterFullScreen: 전체 화면 시작
+  exitFullScreen: 전체 화면 종료
+  close: 닫기
+  guideDrag: "“{permission}”을(를) 허용하려면 {app}을(를) 위 목록으로 드래그하세요."
+  guideDragHint: 드래그
+  permissionAccessibility: 손쉬운 사용
+  permissionDeviceControl: 기기 제어 및 데이터 접근
+  permissionScreenRecording: 화면 기록
+  permissionScreenAudioRecording: 화면 및 시스템 오디오 녹음
+  permissionInputMonitoring: 입력 모니터링
+  permissionFullDiskAccess: 전체 디스크 접근 권한
+  permissionAppManagement: 앱 관리
+  permissionDeveloperTools: 개발자 도구
+  permissionBluetooth: Bluetooth
+  permissionMediaLibrary: 미디어 및 Apple Music
+  authSessionDone: 이제 이 페이지를 닫고 앱으로 돌아갈 수 있습니다.
+  pasteAndMatchStyle: 붙여넣고 스타일 일치시키기
+  startSpeaking: 말하기 시작
+  stopSpeaking: 말하기 중단
+  bringAllToFront: 모두 앞으로 가져오기
+  services: 서비스
+  help: 도움말
+  roleLink: 링크
+  roleTab: 탭
+  roleSearchBox: 검색 상자
+  roleStatus: 상태
+  roleMenu: 메뉴
+  roleMenuItem: 메뉴 항목
+  roleDialog: 대화 상자
+  roleAlert: 알림
+  roleTable: 표
+  roleGrid: 그리드
+  roleRow: 행
+  roleColumnHeader: 열 머리글
+  roleCell: 셀
+  statePartiallyChecked: 부분 선택됨
+  stateExpanded: 펼쳐짐
+  stateCollapsed: 접힘
+  spokenSeparator: ", "
+
+github.com/nsgo-dev/nsgo/updater/locales:
+  updateAvailable: "{app}의 새 버전을 사용할 수 있습니다"
+  updateAvailableMessage: "{app} {version} 버전을 사용할 수 있습니다. 현재 버전은 {current}입니다."
+  update: 업데이트
+  later: 나중에
+  upToDate: 최신 버전입니다
+  upToDateMessage: "{app} {version} 버전이 최신 버전입니다."
+  updateError: 업데이트를 확인할 수 없습니다
+  updateErrorMessage: 업데이트를 확인하는 중 문제가 발생했습니다. 나중에 다시 시도하세요.
+  installError: 업데이트를 설치할 수 없습니다
+  installErrorMessage: "{app} {version} 버전을 다운로드하거나 설치할 수 없습니다. 대신 해당 페이지에서 받을 수 있습니다."
+  openPage: 페이지 열기
+  ok: 확인
+
+github.com/nsgo-dev/nsgo/base/locales:
+  sortBy: "{column} 기준 정렬"
+  diffUnchangedLines: "{n, plural, other {변경되지 않은 #줄}}"
+  diffExpandAll: 모두 펼치기
+  diffStage: 스테이지
+  diffDiscardChanges: 변경 사항 버리기…
+  collapseMerge: 병합 접기
+  expandMerge: 병합 펼치기
+  colorHue: 색조
+  colorAlpha: 불투명도
+  colorSaturationBrightness: 채도 및 밝기
+  colorHex: 16진수 색상
+  colorEyeDropper: 화면에서 색상 선택
+  colorFormat: 색상 형식
+  colorCopy: 색상 복사
+  colorRed: 빨강
+  colorGreen: 초록
+  colorBlue: 파랑
+  colorHueDegrees: 색조 각도
+  colorSaturationPercent: 채도 백분율
+  colorBrightnessPercent: 밝기 백분율
+  colorLightnessPercent: 명도 백분율
+  colorOpacityPercent: 불투명도 백분율
+  calendarPrevious: 이전 달
+  calendarNext: 다음 달
+  listClear: 지우기
+  listNothingFound: 결과 없음
+  listSearch: 검색
+  commandSearch: 명령 검색
+  commandSearchPlaceholder: 명령 검색…
+  commandNoMatches: 일치하는 명령 없음
+  commandLoading: 불러오는 중…
+  commandList: 명령
+  calendarMonth: "{d, date, ::yMMMM}"
+  calendarMonthName: "{d, date, ::MMM}"
+  calendarWeekday: "{d, date, ::EEEEE}"
+  breadcrumbsMore: 더 보기
+  flowLabel: "{nodes, plural, other {노드 #개}}, {edges, plural, other {간선 #개}}"
+
+github.com/nsgo-dev/nsgo/base/textview/locales:
+  alertNote: 참고
+  alertTip: 팁
+  alertImportant: 중요
+  alertWarning: 경고
+  alertCaution: 주의

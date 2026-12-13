@@ -33,6 +33,9 @@ typeCards: 付款卡
 typeIdentities: 身分
 typeSecureNotes: 安全筆記
 typeSSHKeys: SSH 金鑰
+
+# Sign in
+
 signInTitle: 登入 GoVault
 signInSubtitle: 連線至您的 Bitwarden 或 Vaultwarden 伺服器。
 serverURL: 伺服器 URL
@@ -308,6 +311,7 @@ verificationCodeCopied: 已複製驗證碼
 showTotpQR: 顯示 QR 碼
 hideTotpQR: 隱藏 QR 碼
 totpQRHint: 使用你的驗證器應用程式掃描以新增此驗證碼。
+editorTotpQRHint: 輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。
 publicKeyCopied: 已複製公開金鑰
 websiteCopied: 已複製網站
 cardholderNameCopied: 已複製持卡人姓名
@@ -399,8 +403,8 @@ vaultSynced: 密碼庫已同步
 
 # Editor
 
-newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} bankAccount {新增銀行帳戶} driversLicense {新增駕駛執照} passport {新增護照} other {新增項目}}"
-editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} bankAccount {編輯銀行帳戶} driversLicense {編輯駕駛執照} passport {編輯護照} other {編輯項目}}"
+newItemOfType: "{kind, select, login {新增登入} secureNote {新增安全筆記} card {新增付款卡} identity {新增身分} sshKey {新增 SSH 金鑰} other {新增項目}}"
+editItemOfType: "{kind, select, login {編輯登入} secureNote {編輯安全筆記} card {編輯付款卡} identity {編輯身分} sshKey {編輯 SSH 金鑰} other {編輯項目}}"
 unsavedChanges: 有未儲存的變更
 noChanges: 無變更
 itemSection: 項目
@@ -412,7 +416,6 @@ addNote: 新增備註
 generatePassword: 產生密碼
 authenticatorKey: 驗證器
 authenticatorKeyPlaceholder: otpauth:// URI 或設定金鑰
-editorTotpQRHint: 輸入有效的驗證器金鑰即可查看其 QR 碼和目前驗證碼。
 removeWebsite: 移除網站
 addWebsite: 新增網站
 cardholder: 持卡人
@@ -537,6 +540,9 @@ weakOneClass: 僅使用一種字元類型
 weakGuessable: 容易被猜到
 cardExpired: "已於 {expiry} 過期"
 cardExpires: "將於 {expiry} 到期"
+
+# Backup and import
+
 backupPasswordTitle: 備份密碼
 protectBackupTitle: 保護您的備份
 backupPasswordPrompt: 請輸入匯出此備份時設定的密碼。
@@ -642,7 +648,7 @@ exportBackup: 匯出加密備份
 exportBackupDetail: 由您設定密碼保護的 Bitwarden 相容 JSON 檔案。
 exportEllipsis: 匯出…
 importBackup: 匯入備份
-importBackupDetail: 支援 Bitwarden JSON 或 CSV 格式。在套用變更前可逐項檢視。
+importBackupDetail: Bitwarden JSON 格式，支援加密或明文。在套用變更前可逐項檢視。
 importEllipsis: 匯入…
 privacy: 隱私權
 showWebsiteIcons: 顯示網站圖示
@@ -819,3 +825,126 @@ vaultItems: 密碼庫項目
 healthDuplicates: 重複項目
 bulkMoveStopped: 移動未完成
 bulkMoveMaybePartial: "{reason} 部分項目可能已在資料夾中。"
+
+# NSGo catalogs
+
+github.com/nsgo-dev/nsgo/desktop/locales:
+  edit: 編輯
+  window: 視窗
+  about: 關於
+  aboutApp: "關於 {app}"
+  hide: 隱藏
+  hideApp: "隱藏 {app}"
+  hideOthers: 隱藏其他
+  showAll: 全部顯示
+  quit: 結束
+  quitApp: "結束 {app}"
+  undo: 還原
+  redo: 重做
+  cut: 剪下
+  copy: 拷貝
+  paste: 貼上
+  delete: 刪除
+  selectAll: 全選
+  minimize: 縮到最小
+  zoom: 縮放
+  toggleFullScreen: 切換全螢幕
+  enterFullScreen: 進入全螢幕
+  exitFullScreen: 離開全螢幕
+  close: 關閉
+  guideDrag: "將 {app} 拖移至上方列表以允許「{permission}」。"
+  guideDragHint: 拖移
+  permissionAccessibility: 輔助使用
+  permissionDeviceControl: 裝置控制與資料取用
+  permissionScreenRecording: 螢幕錄製
+  permissionScreenAudioRecording: 螢幕與系統音訊錄製
+  permissionInputMonitoring: 輸入監控
+  permissionFullDiskAccess: 完全取用磁碟
+  permissionAppManagement: App 管理
+  permissionDeveloperTools: 開發者工具
+  permissionBluetooth: 藍牙
+  permissionMediaLibrary: 媒體與 Apple Music
+  authSessionDone: 現在可以關閉此頁面並返回應用程式。
+  pasteAndMatchStyle: 貼上並符合樣式
+  startSpeaking: 開始朗讀
+  stopSpeaking: 停止朗讀
+  bringAllToFront: 將此程式所有視窗移至最前
+  services: 服務
+  help: 輔助說明
+  roleLink: 連結
+  roleTab: 分頁
+  roleSearchBox: 搜尋欄位
+  roleStatus: 狀態
+  roleMenu: 選單
+  roleMenuItem: 選單項目
+  roleDialog: 對話框
+  roleAlert: 提示
+  roleTable: 表格
+  roleGrid: 格線
+  roleRow: 列
+  roleColumnHeader: 欄標題
+  roleCell: 儲存格
+  statePartiallyChecked: 部分勾選
+  stateExpanded: 已展開
+  stateCollapsed: 已收合
+  spokenSeparator: "、"
+
+github.com/nsgo-dev/nsgo/updater/locales:
+  updateAvailable: "{app} 有新版本可用"
+  updateAvailableMessage: "{app} {version} 現已推出，您目前的版本是 {current}。"
+  update: 更新
+  later: 稍後
+  upToDate: 已是最新版本
+  upToDateMessage: "{app} {version} 是目前最新的版本。"
+  updateError: 無法檢查更新
+  updateErrorMessage: 檢查更新時發生錯誤，請稍後再試。
+  installError: 無法安裝更新
+  installErrorMessage: "{app} {version} 下載或安裝失敗，您可以改從其頁面取得。"
+  openPage: 開啟頁面
+  ok: 好
+
+github.com/nsgo-dev/nsgo/base/locales:
+  sortBy: "依 {column} 排序"
+  diffUnchangedLines: "{n, plural, other {# 行未變更}}"
+  diffExpandAll: 全部展開
+  diffStage: 暫存
+  diffDiscardChanges: 捨棄變更…
+  collapseMerge: 收合合併
+  expandMerge: 展開合併
+  colorHue: 色相
+  colorAlpha: 不透明度
+  colorSaturationBrightness: 飽和度與亮度
+  colorHex: 十六進位色碼
+  colorEyeDropper: 從螢幕取色
+  colorFormat: 色彩格式
+  colorCopy: 複製色彩
+  colorRed: 紅
+  colorGreen: 綠
+  colorBlue: 藍
+  colorHueDegrees: 色相角度
+  colorSaturationPercent: 飽和度百分比
+  colorBrightnessPercent: 亮度百分比
+  colorLightnessPercent: 明度百分比
+  colorOpacityPercent: 不透明度百分比
+  calendarPrevious: 上個月
+  calendarNext: 下個月
+  listClear: 清除
+  listNothingFound: 找不到結果
+  listSearch: 搜尋
+  commandSearch: 搜尋指令
+  commandSearchPlaceholder: 搜尋指令…
+  commandNoMatches: 沒有符合的指令
+  commandLoading: 載入中…
+  commandList: 指令
+  calendarMonth: "{d, date, ::yMMMM}"
+  calendarMonthName: "{d, date, ::MMM}"
+  calendarWeekday: "{d, date, ::EEEEE}"
+  breadcrumbsMore: 更多
+  flowLabel: "{nodes, plural, other {# 個節點}}、{edges, plural, other {# 條連線}}"
+
+github.com/nsgo-dev/nsgo/base/textview/locales:
+  alertNote: 備註
+  alertTip: 提示
+  alertImportant: 重要
+  alertWarning: 警告
+  alertCaution: 注意

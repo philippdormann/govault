@@ -33,6 +33,9 @@ typeCards: カード
 typeIdentities: ID
 typeSecureNotes: セキュアメモ
 typeSSHKeys: SSH キー
+
+# Sign in
+
 signInTitle: GoVault にログイン
 signInSubtitle: Bitwarden または Vaultwarden サーバーに接続します。
 serverURL: サーバー URL
@@ -308,6 +311,7 @@ verificationCodeCopied: 認証コードをコピーしました
 showTotpQR: QRコードを表示
 hideTotpQR: QRコードを非表示
 totpQRHint: 認証アプリでスキャンして、この確認コードを追加します。
+editorTotpQRHint: 有効な認証キーを入力すると、QRコードと現在のコードが表示されます。
 publicKeyCopied: 公開鍵をコピーしました
 websiteCopied: ウェブサイトをコピーしました
 cardholderNameCopied: 名義人名をコピーしました
@@ -399,8 +403,8 @@ vaultSynced: 保管庫を同期しました
 
 # Editor
 
-newItemOfType: "{kind, select, login {新規ログイン} secureNote {新規セキュアメモ} card {新規カード} identity {新規 ID} sshKey {新規 SSH キー} bankAccount {新しい銀行口座} driversLicense {新しい運転免許証} passport {新しいパスポート} other {新規アイテム}}"
-editItemOfType: "{kind, select, login {ログインを編集} secureNote {セキュアメモを編集} card {カードを編集} identity {ID を編集} sshKey {SSH キーを編集} bankAccount {銀行口座を編集} driversLicense {運転免許証を編集} passport {パスポートを編集} other {アイテムを編集}}"
+newItemOfType: "{kind, select, login {新規ログイン} secureNote {新規セキュアメモ} card {新規カード} identity {新規 ID} sshKey {新規 SSH キー} other {新規アイテム}}"
+editItemOfType: "{kind, select, login {ログインを編集} secureNote {セキュアメモを編集} card {カードを編集} identity {ID を編集} sshKey {SSH キーを編集} other {アイテムを編集}}"
 unsavedChanges: 未保存の変更あり
 noChanges: 変更なし
 itemSection: アイテム
@@ -412,7 +416,6 @@ addNote: メモを追加
 generatePassword: パスワードを生成
 authenticatorKey: 認証キー
 authenticatorKeyPlaceholder: otpauth:// URI またはセットアップキー
-editorTotpQRHint: 有効な認証キーを入力すると、QRコードと現在のコードが表示されます。
 removeWebsite: ウェブサイトを削除
 addWebsite: ウェブサイトを追加
 cardholder: 名義人
@@ -537,6 +540,9 @@ weakOneClass: 1 種類の文字のみ使用
 weakGuessable: 推測されやすい
 cardExpired: "{expiry} に期限切れ"
 cardExpires: "{expiry} に期限切れ予定"
+
+# Backup and import
+
 backupPasswordTitle: バックアップパスワード
 protectBackupTitle: バックアップを保護
 backupPasswordPrompt: このバックアップのエクスポート時に設定したパスワードを入力してください。
@@ -642,7 +648,7 @@ exportBackup: 暗号化バックアップをエクスポート
 exportBackupDetail: 指定したパスワードで保護された Bitwarden 互換の JSON ファイル。
 exportEllipsis: エクスポート…
 importBackup: バックアップをインポート
-importBackupDetail: Bitwarden JSON または CSV エクスポート。変更前にすべてのアイテムを確認できます。
+importBackupDetail: 暗号化または平文の Bitwarden JSON。変更前にすべてのアイテムを確認できます。
 importEllipsis: インポート…
 privacy: プライバシー
 showWebsiteIcons: ウェブサイトアイコンを表示
@@ -819,3 +825,126 @@ vaultItems: 保管庫のアイテム
 healthDuplicates: 重複
 bulkMoveStopped: 移動が完了しませんでした
 bulkMoveMaybePartial: "{reason} 一部のアイテムはすでにフォルダーに移動されている可能性があります。"
+
+# NSGo catalogs
+
+github.com/nsgo-dev/nsgo/desktop/locales:
+  edit: 編集
+  window: ウインドウ
+  about: について
+  aboutApp: "{app} について"
+  hide: 非表示
+  hideApp: "{app} を非表示"
+  hideOthers: ほかを非表示
+  showAll: すべてを表示
+  quit: 終了
+  quitApp: "{app} を終了"
+  undo: 取り消す
+  redo: やり直す
+  cut: カット
+  copy: コピー
+  paste: ペースト
+  delete: 削除
+  selectAll: すべてを選択
+  minimize: しまう
+  zoom: 拡大/縮小
+  toggleFullScreen: フルスクリーンを切り替え
+  enterFullScreen: フルスクリーンにする
+  exitFullScreen: フルスクリーンを解除
+  close: 閉じる
+  guideDrag: "「{permission}」を許可するには、{app} を上のリストにドラッグしてください。"
+  guideDragHint: ドラッグ
+  permissionAccessibility: アクセシビリティ
+  permissionDeviceControl: デバイス制御とデータアクセス
+  permissionScreenRecording: 画面収録
+  permissionScreenAudioRecording: 画面収録とシステムオーディオ録音
+  permissionInputMonitoring: 入力監視
+  permissionFullDiskAccess: フルディスクアクセス
+  permissionAppManagement: アプリ管理
+  permissionDeveloperTools: デベロッパツール
+  permissionBluetooth: Bluetooth
+  permissionMediaLibrary: メディアと Apple Music
+  authSessionDone: このページを閉じてアプリに戻ることができます。
+  pasteAndMatchStyle: ペーストしてスタイルを合わせる
+  startSpeaking: 読み上げを開始
+  stopSpeaking: 読み上げを停止
+  bringAllToFront: すべてを手前に移動
+  services: サービス
+  help: ヘルプ
+  roleLink: リンク
+  roleTab: タブ
+  roleSearchBox: 検索フィールド
+  roleStatus: ステータス
+  roleMenu: メニュー
+  roleMenuItem: メニュー項目
+  roleDialog: ダイアログ
+  roleAlert: 警告
+  roleTable: テーブル
+  roleGrid: グリッド
+  roleRow: 行
+  roleColumnHeader: 列ヘッダー
+  roleCell: セル
+  statePartiallyChecked: 一部選択
+  stateExpanded: 展開済み
+  stateCollapsed: 折りたたみ済み
+  spokenSeparator: "、"
+
+github.com/nsgo-dev/nsgo/updater/locales:
+  updateAvailable: "{app} の新しいバージョンが利用可能です"
+  updateAvailableMessage: "{app} {version} が利用可能です。現在のバージョンは {current} です。"
+  update: アップデート
+  later: あとで
+  upToDate: 最新バージョンです
+  upToDateMessage: "{app} {version} は最新のバージョンです。"
+  updateError: アップデートを確認できません
+  updateErrorMessage: アップデートの確認中にエラーが発生しました。あとでもう一度お試しください。
+  installError: アップデートをインストールできません
+  installErrorMessage: "{app} {version} をダウンロードまたはインストールできませんでした。ページから直接入手できます。"
+  openPage: ページを開く
+  ok: OK
+
+github.com/nsgo-dev/nsgo/base/locales:
+  sortBy: "{column} で並べ替え"
+  diffUnchangedLines: "{n, plural, other {変更なしの # 行}}"
+  diffExpandAll: すべて展開
+  diffStage: ステージ
+  diffDiscardChanges: 変更を破棄…
+  collapseMerge: マージを折りたたむ
+  expandMerge: マージを展開
+  colorHue: 色相
+  colorAlpha: 不透明度
+  colorSaturationBrightness: 彩度と明度
+  colorHex: 16進カラー
+  colorEyeDropper: 画面から色を取得
+  colorFormat: カラー形式
+  colorCopy: 色をコピー
+  colorRed: 赤
+  colorGreen: 緑
+  colorBlue: 青
+  colorHueDegrees: 色相角度
+  colorSaturationPercent: 彩度パーセント
+  colorBrightnessPercent: 明度パーセント
+  colorLightnessPercent: 輝度パーセント
+  colorOpacityPercent: 不透明度パーセント
+  calendarPrevious: 前月
+  calendarNext: 翌月
+  listClear: クリア
+  listNothingFound: 見つかりません
+  listSearch: 検索
+  commandSearch: コマンドを検索
+  commandSearchPlaceholder: コマンドを検索…
+  commandNoMatches: 一致するコマンドがありません
+  commandLoading: 読み込み中…
+  commandList: コマンド
+  calendarMonth: "{d, date, ::yMMMM}"
+  calendarMonthName: "{d, date, ::MMM}"
+  calendarWeekday: "{d, date, ::EEEEE}"
+  breadcrumbsMore: その他
+  flowLabel: "{nodes, plural, other {# 個のノード}}、{edges, plural, other {# 本のエッジ}}"
+
+github.com/nsgo-dev/nsgo/base/textview/locales:
+  alertNote: 注記
+  alertTip: ヒント
+  alertImportant: 重要
+  alertWarning: 警告
+  alertCaution: 注意

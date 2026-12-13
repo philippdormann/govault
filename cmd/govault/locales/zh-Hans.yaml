@@ -33,6 +33,9 @@ typeCards: 支付卡
 typeIdentities: 身份
 typeSecureNotes: 安全笔记
 typeSSHKeys: SSH 密钥
+
+# Sign in
+
 signInTitle: 登录 GoVault
 signInSubtitle: 连接到你的 Bitwarden 或 Vaultwarden 服务器。
 serverURL: 服务器 URL
@@ -308,6 +311,7 @@ verificationCodeCopied: 已复制验证码
 showTotpQR: 显示 QR 码
 hideTotpQR: 隐藏 QR 码
 totpQRHint: 使用你的验证器应用扫描以添加此验证码。
+editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 publicKeyCopied: 已复制公钥
 websiteCopied: 已复制网站
 cardholderNameCopied: 已复制持卡人姓名
@@ -399,8 +403,8 @@ vaultSynced: 密码库已同步
 
 # Editor
 
-newItemOfType: "{kind, select, login {新建登录} secureNote {新建安全笔记} card {新建支付卡} identity {新建身份} sshKey {新建 SSH 密钥} bankAccount {新建银行账户} driversLicense {新建驾驶执照} passport {新建护照} other {新建项目}}"
-editItemOfType: "{kind, select, login {编辑登录} secureNote {编辑安全笔记} card {编辑支付卡} identity {编辑身份} sshKey {编辑 SSH 密钥} bankAccount {编辑银行账户} driversLicense {编辑驾驶执照} passport {编辑护照} other {编辑项目}}"
+newItemOfType: "{kind, select, login {新建登录} secureNote {新建安全笔记} card {新建支付卡} identity {新建身份} sshKey {新建 SSH 密钥} other {新建项目}}"
+editItemOfType: "{kind, select, login {编辑登录} secureNote {编辑安全笔记} card {编辑支付卡} identity {编辑身份} sshKey {编辑 SSH 密钥} other {编辑项目}}"
 unsavedChanges: 有未保存的更改
 noChanges: 无更改
 itemSection: 项目
@@ -412,7 +416,6 @@ addNote: 添加备注
 generatePassword: 生成密码
 authenticatorKey: 验证器
 authenticatorKeyPlaceholder: otpauth:// URI 或设置密钥
-editorTotpQRHint: 输入有效的验证器密钥即可查看其二维码和当前验证码。
 removeWebsite: 移除网站
 addWebsite: 添加网站
 cardholder: 持卡人
@@ -537,6 +540,9 @@ weakOneClass: 仅使用一种字符类型
 weakGuessable: 容易被猜到
 cardExpired: "已于 {expiry} 过期"
 cardExpires: "将于 {expiry} 过期"
+
+# Backup and import
+
 backupPasswordTitle: 备份密码
 protectBackupTitle: 保护你的备份
 backupPasswordPrompt: 请输入导出此备份时设置的密码。
@@ -642,7 +648,7 @@ exportBackup: 导出加密备份
 exportBackupDetail: 由你设置密码保护的 Bitwarden 兼容 JSON 文件。
 exportEllipsis: 导出…
 importBackup: 导入备份
-importBackupDetail: 支持 Bitwarden JSON 或 CSV 格式。在应用更改前可逐项预览。
+importBackupDetail: Bitwarden JSON 格式，支持加密或明文。在应用更改前可逐项预览。
 importEllipsis: 导入…
 privacy: 隐私
 showWebsiteIcons: 显示网站图标

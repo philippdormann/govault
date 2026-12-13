@@ -27,7 +27,7 @@ copy:
   description: A button that copies a value to the clipboard (verb).
 undo:
   message: Undo
-  description: A button that takes back a change just made, such as removing a passkey before the item is saved or merging duplicate logins.
+  description: A button that takes back removing a passkey before the item is saved.
 never:
   message: Never
   description: A choice for a timeout that never runs, such as auto-lock or clearing the clipboard.
@@ -60,6 +60,9 @@ typeSecureNotes:
 typeSSHKeys:
   message: SSH Keys
   description: The sidebar category listing every SSH key.
+
+# Sign in
+
 signInTitle: Sign in to GoVault
 signInSubtitle: Connect to your Bitwarden or Vaultwarden server.
 serverURL: Server URL
@@ -505,6 +508,7 @@ verificationCodeCopied: Verification code copied
 showTotpQR: Show QR Code
 hideTotpQR: Hide QR Code
 totpQRHint: Scan with your authenticator app to add this verification code.
+editorTotpQRHint: Enter a valid authenticator key to see its QR code and current code.
 publicKeyCopied: Public key copied
 websiteCopied: Website copied
 cardholderNameCopied: Cardholder name copied
@@ -534,10 +538,10 @@ concealedFromHistory: Concealed from clipboard history
 
 repromptTitle: Master Password Verification
 repromptPrompt:
-  message: "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} revealAccountNumber {Enter your master password to reveal the account number.} copyAccountNumber {Enter your master password to copy the account number.} revealBankPin {Enter your master password to reveal the PIN.} copyBankPin {Enter your master password to copy the PIN.} revealTotpQR {Enter your master password to show the verification code QR code.} other {Enter your master password to continue.}}"
+  message: "{action, select, copyPassword {Enter your master password to copy the password.} copyTOTP {Enter your master password to copy the verification code.} revealTOTP {Enter your master password to reveal the verification code.} revealPassword {Enter your master password to reveal the password.} revealCardNumber {Enter your master password to reveal the card number.} copyCardNumber {Enter your master password to copy the card number.} revealSecurityCode {Enter your master password to reveal the security code.} copySecurityCode {Enter your master password to copy the security code.} revealSSN {Enter your master password to reveal the Social Security Number.} copySSN {Enter your master password to copy the Social Security Number.} revealField {Enter your master password to reveal the custom field.} copyField {Enter your master password to copy the custom field.} revealPrivateKey {Enter your master password to reveal the private key.} copyPrivateKey {Enter your master password to copy the private key.} revealOldPassword {Enter your master password to reveal the old password.} copyOldPassword {Enter your master password to copy the old password.} editItem {Enter your master password to edit the item.} cloneItem {Enter your master password to clone the item.} archiveItem {Enter your master password to archive the item.} unarchiveItem {Enter your master password to unarchive the item.} downloadAttachment {Enter your master password to download the attachment.} exportVault {Enter your master password to export your vault.} updateProtectedItem {Enter your master password to update a protected item.} other {Enter your master password to continue.}}"
   description: The master password dialog's text, by what the user is about to do. Translate each sentence; keep the words before the braces (copyPassword, other) as they are.
 repromptBiometricReason:
-  message: "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} revealAccountNumber {Verify to reveal the account number} copyAccountNumber {Verify to copy the account number} revealBankPin {Verify to reveal the PIN} copyBankPin {Verify to copy the PIN} revealTotpQR {Verify to show the verification code QR code} other {Verify to continue}}"
+  message: "{action, select, copyPassword {Verify to copy the password} copyTOTP {Verify to copy the verification code} revealTOTP {Verify to reveal the verification code} revealPassword {Verify to reveal the password} revealCardNumber {Verify to reveal the card number} copyCardNumber {Verify to copy the card number} revealSecurityCode {Verify to reveal the security code} copySecurityCode {Verify to copy the security code} revealSSN {Verify to reveal the Social Security Number} copySSN {Verify to copy the Social Security Number} revealField {Verify to reveal the custom field} copyField {Verify to copy the custom field} revealPrivateKey {Verify to reveal the private key} copyPrivateKey {Verify to copy the private key} revealOldPassword {Verify to reveal the old password} copyOldPassword {Verify to copy the old password} editItem {Verify to edit the item} cloneItem {Verify to clone the item} archiveItem {Verify to archive the item} unarchiveItem {Verify to unarchive the item} downloadAttachment {Verify to download the attachment} exportVault {Verify to export your vault} updateProtectedItem {Verify to update a protected item} other {Verify to continue}}"
   description: Why the system's Touch ID or Windows Hello prompt asks, by what the user is about to do. Translate each phrase; keep the words before the braces as they are.
 repromptUnavailable: Master password verification is unavailable.
 incorrectMasterPassword: Incorrect master password.
@@ -611,10 +615,10 @@ vaultSynced: Vault synced
 # Editor
 
 newItemOfType:
-  message: "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} bankAccount {New Bank Account} driversLicense {New Driver’s License} passport {New Passport} other {New Item}}"
+  message: "{kind, select, login {New Login} secureNote {New Secure Note} card {New Card} identity {New Identity} sshKey {New SSH Key} other {New Item}}"
   description: The editor's title for a new item, by its type.
 editItemOfType:
-  message: "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} bankAccount {Edit Bank Account} driversLicense {Edit Driver’s License} passport {Edit Passport} other {Edit Item}}"
+  message: "{kind, select, login {Edit Login} secureNote {Edit Secure Note} card {Edit Card} identity {Edit Identity} sshKey {Edit SSH Key} other {Edit Item}}"
   description: The editor's title for an existing item, by its type.
 unsavedChanges: Unsaved changes
 noChanges: No changes
@@ -635,7 +639,6 @@ authenticatorKey:
   message: Authenticator
   description: The editor's field for a login's TOTP authenticator key.
 authenticatorKeyPlaceholder: otpauth:// URI or setup key
-editorTotpQRHint: Enter a valid authenticator key to see its QR code and current code.
 removeWebsite: Remove website
 addWebsite: Add Website
 cardholder:
@@ -850,6 +853,9 @@ cardExpired:
 cardExpires:
   message: "Expires {expiry}"
   description: A card that expires soon; expiry is its month and year, such as 04/2026.
+
+# Backup and import
+
 backupPasswordTitle: Backup Password
 protectBackupTitle: Protect Your Backup
 backupPasswordPrompt: Enter the password this backup was exported with.
@@ -1007,7 +1013,7 @@ exportBackup: Export encrypted backup
 exportBackupDetail: A Bitwarden-compatible JSON file protected by a password you choose.
 exportEllipsis: Export…
 importBackup: Import backup
-importBackupDetail: Bitwarden JSON or CSV exports. Review every item before anything changes.
+importBackupDetail: Bitwarden JSON, encrypted or plain. Review every item before anything changes.
 importEllipsis: Import…
 privacy: Privacy
 showWebsiteIcons: Show website icons

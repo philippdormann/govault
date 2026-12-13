@@ -33,6 +33,9 @@ typeCards: Карты
 typeIdentities: Личные данные
 typeSecureNotes: Заметки
 typeSSHKeys: Ключи SSH
+
+# Sign in
+
 signInTitle: Вход в GoVault
 signInSubtitle: Подключитесь к серверу Bitwarden или Vaultwarden.
 serverURL: URL сервера
@@ -308,6 +311,7 @@ verificationCodeCopied: Код подтверждения скопирован
 showTotpQR: Показать QR-код
 hideTotpQR: Скрыть QR-код
 totpQRHint: Отсканируйте в приложении-аутентификаторе, чтобы добавить этот код подтверждения.
+editorTotpQRHint: Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код.
 publicKeyCopied: Публичный ключ скопирован
 websiteCopied: Веб-сайт скопирован
 cardholderNameCopied: Владелец скопирован
@@ -399,8 +403,8 @@ vaultSynced: Хранилище синхронизировано
 
 # Editor
 
-newItemOfType: "{kind, select, login {Новый логин} secureNote {Новая заметка} card {Новая карта} identity {Новые личные данные} sshKey {Новый ключ SSH} bankAccount {Новый банковский счёт} driversLicense {Новое водительское удостоверение} passport {Новый загранпаспорт} other {Новый элемент}}"
-editItemOfType: "{kind, select, login {Изменить логин} secureNote {Изменить заметку} card {Изменить карту} identity {Изменить личные данные} sshKey {Изменить ключ SSH} bankAccount {Изменить банковский счёт} driversLicense {Изменить водительское удостоверение} passport {Изменить загранпаспорт} other {Изменить элемент}}"
+newItemOfType: "{kind, select, login {Новый логин} secureNote {Новая заметка} card {Новая карта} identity {Новые личные данные} sshKey {Новый ключ SSH} other {Новый элемент}}"
+editItemOfType: "{kind, select, login {Изменить логин} secureNote {Изменить заметку} card {Изменить карту} identity {Изменить личные данные} sshKey {Изменить ключ SSH} other {Изменить элемент}}"
 unsavedChanges: Несохранённые изменения
 noChanges: Без изменений
 itemSection: Элемент
@@ -412,7 +416,6 @@ addNote: Добавить заметку
 generatePassword: Сгенерировать пароль
 authenticatorKey: Аутентификатор
 authenticatorKeyPlaceholder: URI otpauth:// или ключ настройки
-editorTotpQRHint: Введите действительный ключ аутентификатора, чтобы увидеть его QR-код и текущий код.
 removeWebsite: Удалить сайт
 addWebsite: Добавить сайт
 cardholder: Владелец
@@ -537,6 +540,9 @@ weakOneClass: Только один тип символов
 weakGuessable: Легко угадать
 cardExpired: "Истекла {expiry}"
 cardExpires: "Истекает {expiry}"
+
+# Backup and import
+
 backupPasswordTitle: Пароль резервной копии
 protectBackupTitle: Защита резервной копии
 backupPasswordPrompt: Введите пароль, с которым была экспортирована эта копия.
@@ -642,7 +648,7 @@ exportBackup: Экспорт зашифрованной копии
 exportBackupDetail: JSON-файл в формате Bitwarden, защищённый вашим паролем.
 exportEllipsis: Экспорт…
 importBackup: Импорт резервной копии
-importBackupDetail: Экспорты Bitwarden в JSON или CSV. Просмотр всех элементов перед изменениями.
+importBackupDetail: JSON Bitwarden, зашифрованный или открытый. Просмотр всех элементов перед изменениями.
 importEllipsis: Импорт…
 privacy: Конфиденциальность
 showWebsiteIcons: Показывать значки сайтов
@@ -819,3 +825,126 @@ vaultItems: Элементы хранилища
 healthDuplicates: Дубликаты
 bulkMoveStopped: Перемещение не завершено
 bulkMoveMaybePartial: "{reason} Часть элементов уже может находиться в папке."
+
+# NSGo catalogs
+
+github.com/nsgo-dev/nsgo/desktop/locales:
+  edit: Правка
+  window: Окно
+  about: О программе
+  aboutApp: "О {app}"
+  hide: Скрыть
+  hideApp: "Скрыть {app}"
+  hideOthers: Скрыть остальные
+  showAll: Показать все
+  quit: Завершить
+  quitApp: "Завершить {app}"
+  undo: Отменить
+  redo: Повторить
+  cut: Вырезать
+  copy: Скопировать
+  paste: Вставить
+  delete: Удалить
+  selectAll: Выбрать все
+  minimize: Свернуть
+  zoom: Изменить масштаб
+  toggleFullScreen: Полноэкранный режим
+  enterFullScreen: Перейти в полноэкранный режим
+  exitFullScreen: Выйти из полноэкранного режима
+  close: Закрыть
+  guideDrag: "Перетащите {app} в список выше, чтобы разрешить «{permission}»."
+  guideDragHint: Перетащить
+  permissionAccessibility: Универсальный доступ
+  permissionDeviceControl: Управление устройством и доступ к данным
+  permissionScreenRecording: Запись экрана
+  permissionScreenAudioRecording: Запись экрана и системного аудио
+  permissionInputMonitoring: Мониторинг ввода
+  permissionFullDiskAccess: Доступ ко всему диску
+  permissionAppManagement: Управление приложениями
+  permissionDeveloperTools: Инструменты разработчика
+  permissionBluetooth: Bluetooth
+  permissionMediaLibrary: Медиатека и Apple Music
+  authSessionDone: Вы можете закрыть эту страницу и вернуться в приложение.
+  pasteAndMatchStyle: Вставить и согласовать стиль
+  startSpeaking: Начать чтение
+  stopSpeaking: Остановить чтение
+  bringAllToFront: Все окна — на передний план
+  services: Службы
+  help: Справка
+  roleLink: ссылка
+  roleTab: вкладка
+  roleSearchBox: поле поиска
+  roleStatus: статус
+  roleMenu: меню
+  roleMenuItem: пункт меню
+  roleDialog: диалог
+  roleAlert: оповещение
+  roleTable: таблица
+  roleGrid: сетка
+  roleRow: строка
+  roleColumnHeader: заголовок столбца
+  roleCell: ячейка
+  statePartiallyChecked: частично выбрано
+  stateExpanded: развёрнуто
+  stateCollapsed: свёрнуто
+  spokenSeparator: ", "
+
+github.com/nsgo-dev/nsgo/updater/locales:
+  updateAvailable: "Доступна новая версия {app}"
+  updateAvailableMessage: "Доступна версия {app} {version}. У вас установлена {current}."
+  update: Обновить
+  later: Позже
+  upToDate: Установлена последняя версия
+  upToDateMessage: "{app} {version} — самая новая доступная версия."
+  updateError: Не удалось проверить обновления
+  updateErrorMessage: При проверке обновлений произошла ошибка. Попробуйте позже.
+  installError: Не удалось установить обновление
+  installErrorMessage: "Не удалось загрузить или установить {app} {version}. Вы можете скачать его со страницы приложения."
+  openPage: Открыть страницу
+  ok: ОК
+
+github.com/nsgo-dev/nsgo/base/locales:
+  sortBy: "Сортировать по: {column}"
+  diffUnchangedLines: "{n, plural, one {# неизменённая строка} few {# неизменённые строки} many {# неизменённых строк} other {# неизменённой строки}}"
+  diffExpandAll: Развернуть все
+  diffStage: Индексировать
+  diffDiscardChanges: Отменить изменения…
+  collapseMerge: Свернуть слияние
+  expandMerge: Развернуть слияние
+  colorHue: Оттенок
+  colorAlpha: Непрозрачность
+  colorSaturationBrightness: Насыщенность и яркость
+  colorHex: HEX-цвет
+  colorEyeDropper: Выбрать цвет с экрана
+  colorFormat: Формат цвета
+  colorCopy: Копировать цвет
+  colorRed: Красный
+  colorGreen: Зелёный
+  colorBlue: Синий
+  colorHueDegrees: Оттенок в градусах
+  colorSaturationPercent: Насыщенность в процентах
+  colorBrightnessPercent: Яркость в процентах
+  colorLightnessPercent: Светлота в процентах
+  colorOpacityPercent: Непрозрачность в процентах
+  calendarPrevious: Предыдущий месяц
+  calendarNext: Следующий месяц
+  listClear: Очистить
+  listNothingFound: Ничего не найдено
+  listSearch: Поиск
+  commandSearch: Поиск команд
+  commandSearchPlaceholder: Поиск команд…
+  commandNoMatches: Подходящих команд нет
+  commandLoading: Загрузка…
+  commandList: Команды
+  calendarMonth: "{d, date, ::yMMMM}"
+  calendarMonthName: "{d, date, ::MMM}"
+  calendarWeekday: "{d, date, ::EEEEE}"
+  breadcrumbsMore: Ещё
+  flowLabel: "{nodes, plural, one {# узел} few {# узла} many {# узлов} other {# узла}}, {edges, plural, one {# ребро} few {# ребра} many {# рёбер} other {# ребра}}"
+
+github.com/nsgo-dev/nsgo/base/textview/locales:
+  alertNote: Примечание
+  alertTip: Совет
+  alertImportant: Важно
+  alertWarning: Предупреждение
+  alertCaution: Внимание
