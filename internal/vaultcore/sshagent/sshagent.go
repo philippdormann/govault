@@ -18,6 +18,8 @@ import (
 
 	"golang.org/x/crypto/ssh"
 	"golang.org/x/crypto/ssh/agent"
+
+	"github.com/txchen/govault/internal/vaultcore/gen"
 )
 
 var (
@@ -99,6 +101,12 @@ func (s *Server) SetKeys(keys []Key, followVault bool) int {
 	for _, k := range keys {
 		raw, err := ssh.ParseRawPrivateKey([]byte(k.PrivateKey))
 		if err != nil {
+			// Post-quantum hybrid keys (ssh-mldsa44-ed25519,
+			// ssh-mldsa87-p384) are outside x/crypto's formats; the
+			// composite signer plugs into the same agent protocol.
+			if ck, cerr := gen.ParseOpenSSHPrivateKey(k.PrivateKey); cerr == nil {
+				loaded = append(loaded, loadedKey{raw: ck, signer: ck.Signer(), blob: ck.Marshal(), comment: k.Comment})
+			}
 			continue
 		}
 		signer, err := ssh.NewSignerFromKey(raw)
@@ -338,5 +346,7 @@ func zeroKey(raw any) {
 		}
 	case *ecdsa.PrivateKey:
 		clear(k.D.Bits())
+	case *gen.CompositeKey:
+		k.Wipe()
 	}
 }

@@ -1476,6 +1476,10 @@ gpgReasonExpiring: Expiring soon
 gpgReasonWeak: Weak key
 gpgReasonUnusable: The stored key cannot be read
 copyPrivateKey: Copy Private Key
+sshAlgoEd25519: Ed25519
+sshAlgoHybrid44: ML-DSA-44 + Ed25519 (post-quantum hybrid)
+sshAlgoHybrid87: ML-DSA-87 + P-384 (post-quantum hybrid)
+sshKeyHybridHint: Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them.
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.

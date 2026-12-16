@@ -291,6 +291,7 @@ type EditDraft struct {
 	SSHPrivate     string
 	SSHPublic      string
 	SSHFinger      string
+	SSHGenAlgo     string
 	// GPG key items are secure notes with govault.gpg.* fields (gpg.go).
 	GPG        bool
 	PGPPublic  string

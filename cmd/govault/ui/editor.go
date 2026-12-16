@@ -767,6 +767,32 @@ func editorSSHKeyFields(m *AppModel) core.Node {
 			func(d *EditDraft) string { return d.SSHPublic }, func(d *EditDraft, v string) { d.SSHPublic = v })),
 		formRow(locales.Fingerprint(cx), keyInput("editor-ssh-fingerprint", "SHA256:…", false,
 			func(d *EditDraft) string { return d.SSHFinger }, func(d *EditDraft, v string) { d.SSHFinger = v })),
+		formRow(locales.Type(cx), ui.Select[string]{
+			Disabled: m.EditBusy.Get,
+			TestID:   "editor-ssh-type",
+			Style:    core.Style{Width: core.Pt(220)},
+			Options: []ui.Option[string]{
+				{Value: "ed25519", Label: locales.SshAlgoEd25519(cx)},
+				{Value: "hybrid44", Label: locales.SshAlgoHybrid44(cx)},
+				{Value: "hybrid87", Label: locales.SshAlgoHybrid87(cx)},
+			},
+			Value: func() string {
+				if d := m.EditDraft.Get(); d != nil && d.SSHGenAlgo != "" {
+					return d.SSHGenAlgo
+				}
+				return "ed25519"
+			},
+			OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.SSHGenAlgo = v }) },
+		}),
+		core.Show{
+			When: func() bool {
+				d := m.EditDraft.Get()
+				return d != nil && d.SSHGenAlgo != "" && d.SSHGenAlgo != "ed25519"
+			},
+			Then: func(cx *core.Scope) core.Node {
+				return core.Text{TestID: "editor-ssh-hybrid-hint", Class: "px-4 pb-1 text-[11.5px] text-gv-fg2", Content: locales.SshKeyHybridHint(cx)}
+			},
+		},
 		core.View{
 			Class: "flex-row items-center justify-end px-4 py-2",
 			Children: []core.Node{
@@ -849,7 +875,16 @@ func (m *AppModel) GenerateDraftSSHKey() {
 	if d == nil {
 		return
 	}
-	k, err := gen.GenerateEd25519SSHKey(sshKeyComment(d))
+	var k gen.SSHKey
+	var err error
+	switch d.SSHGenAlgo {
+	case "hybrid44":
+		k, err = gen.GenerateCompositeSSHKey(gen.AlgoMLDSA44Ed25519, sshKeyComment(d))
+	case "hybrid87":
+		k, err = gen.GenerateCompositeSSHKey(gen.AlgoMLDSA87P384, sshKeyComment(d))
+	default:
+		k, err = gen.GenerateEd25519SSHKey(sshKeyComment(d))
+	}
 	if err != nil {
 		m.EditError.Set(locales.SshKeyGenerateFailed(m.Scope, m.errorText(err)))
 		return

@@ -45,6 +45,14 @@ func SSHKeyFromEd25519(priv ed25519.PrivateKey, comment string) (SSHKey, error) 
 func InspectSSHPrivateKey(privateKey, comment string) (SSHKey, error) {
 	signer, err := ssh.ParsePrivateKey([]byte(privateKey))
 	if err != nil {
+		if ck, cerr := ParseOpenSSHPrivateKey(privateKey); cerr == nil {
+			defer ck.Wipe()
+			return SSHKey{
+				PrivateKey:     privateKey,
+				PublicKey:      authorizedKey(ck, comment),
+				KeyFingerprint: ssh.FingerprintSHA256(ck),
+			}, nil
+		}
 		return SSHKey{}, err
 	}
 	pub := signer.PublicKey()

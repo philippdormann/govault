@@ -2591,6 +2591,10 @@ const (
 	textGpgReasonWeak
 	textGpgReasonUnusable
 	textCopyPrivateKey
+	textSshAlgoEd25519
+	textSshAlgoHybrid44
+	textSshAlgoHybrid87
+	textSshKeyHybridHint
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3392,6 +3396,10 @@ var keyOfText = [numTexts]string{
 	"gpgReasonWeak",
 	"gpgReasonUnusable",
 	"copyPrivateKey",
+	"sshAlgoEd25519",
+	"sshAlgoHybrid44",
+	"sshAlgoHybrid87",
+	"sshKeyHybridHint",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -4191,6 +4199,10 @@ var textsEn = i18n.NewTexts(""+
 	"Weak key"+
 	"The stored key cannot be read"+
 	"Copy Private Key"+
+	"Ed25519"+
+	"ML-DSA-44 + Ed25519 (post-quantum hybrid)"+
+	"ML-DSA-87 + P-384 (post-quantum hybrid)"+
+	"Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them."+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -4987,6 +4999,10 @@ var textsEn = i18n.NewTexts(""+
 		8,
 		29,
 		16,
+		7,
+		41,
+		39,
+		114,
 		11,
 		10,
 		23,
@@ -5786,6 +5802,10 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6509,6 +6529,10 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7381,6 +7405,10 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8104,6 +8132,10 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -8976,6 +9008,10 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9699,6 +9735,10 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10571,6 +10611,10 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11294,6 +11338,10 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -12166,6 +12214,10 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -12889,6 +12941,10 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13761,6 +13817,10 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14484,6 +14544,10 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -15356,6 +15420,10 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -16079,6 +16147,10 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -16951,6 +17023,10 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -17674,6 +17750,10 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -18546,6 +18626,10 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -19269,6 +19353,10 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -36456,6 +36544,34 @@ func CopyPrivateKey(cx *core.Scope) string { return For(cx).CopyPrivateKey() }
 
 // CopyPrivateKey is the package's CopyPrivateKey in the language of msgs.
 func (msgs Messages) CopyPrivateKey() string { return msgs.text(textCopyPrivateKey) }
+
+// SshAlgoEd25519 says "Ed25519"
+// in the language the app shows under cx.
+func SshAlgoEd25519(cx *core.Scope) string { return For(cx).SshAlgoEd25519() }
+
+// SshAlgoEd25519 is the package's SshAlgoEd25519 in the language of msgs.
+func (msgs Messages) SshAlgoEd25519() string { return msgs.text(textSshAlgoEd25519) }
+
+// SshAlgoHybrid44 says "ML-DSA-44 + Ed25519 (post-quantum hybrid)"
+// in the language the app shows under cx.
+func SshAlgoHybrid44(cx *core.Scope) string { return For(cx).SshAlgoHybrid44() }
+
+// SshAlgoHybrid44 is the package's SshAlgoHybrid44 in the language of msgs.
+func (msgs Messages) SshAlgoHybrid44() string { return msgs.text(textSshAlgoHybrid44) }
+
+// SshAlgoHybrid87 says "ML-DSA-87 + P-384 (post-quantum hybrid)"
+// in the language the app shows under cx.
+func SshAlgoHybrid87(cx *core.Scope) string { return For(cx).SshAlgoHybrid87() }
+
+// SshAlgoHybrid87 is the package's SshAlgoHybrid87 in the language of msgs.
+func (msgs Messages) SshAlgoHybrid87() string { return msgs.text(textSshAlgoHybrid87) }
+
+// SshKeyHybridHint says "Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them."
+// in the language the app shows under cx.
+func SshKeyHybridHint(cx *core.Scope) string { return For(cx).SshKeyHybridHint() }
+
+// SshKeyHybridHint is the package's SshKeyHybridHint in the language of msgs.
+func (msgs Messages) SshKeyHybridHint() string { return msgs.text(textSshKeyHybridHint) }
 
 // VaultItems says "Vault items"
 // in the language the app shows under cx.
