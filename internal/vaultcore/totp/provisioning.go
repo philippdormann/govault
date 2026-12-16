@@ -60,5 +60,10 @@ func ProvisioningURI(stored, issuer, account string) (string, error) {
 	if cfg.Period != defaultPeriod {
 		q.Set("period", fmt.Sprint(cfg.Period))
 	}
-	return "otpauth://totp/" + strings.Join(parts, ":") + "?" + q.Encode(), nil
+	kind := "totp"
+	if cfg.HOTP {
+		kind = "hotp"
+		q.Set("counter", fmt.Sprint(cfg.Counter))
+	}
+	return "otpauth://" + kind + "/" + strings.Join(parts, ":") + "?" + q.Encode(), nil
 }

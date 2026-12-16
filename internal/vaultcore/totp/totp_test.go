@@ -106,10 +106,9 @@ func TestParseTOTP_RejectsInvalidInput(t *testing.T) {
 	}{
 		{"empty", "   ", ErrInvalidTOTP},
 		{"bad base32", "!!!not-base32!!!", ErrInvalidSecret},
-		{"hotp rejected", "otpauth://hotp/Test?secret=JBSWY3DPEHPK3PXP", ErrUnsupportedParam},
 		{"missing secret", "otpauth://totp/Test?issuer=Example", ErrInvalidSecret},
 		{"unsupported algorithm", "otpauth://totp/Test?secret=JBSWY3DPEHPK3PXP&algorithm=MD5", ErrUnsupportedParam},
-		{"unsupported digits", "otpauth://totp/Test?secret=JBSWY3DPEHPK3PXP&digits=7", ErrUnsupportedParam},
+		{"unsupported digits", "otpauth://totp/Test?secret=JBSWY3DPEHPK3PXP&digits=11", ErrUnsupportedParam},
 		{"invalid period", "otpauth://totp/Test?secret=JBSWY3DPEHPK3PXP&period=0", ErrInvalidTOTP},
 	}
 
