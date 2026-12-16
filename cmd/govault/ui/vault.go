@@ -953,6 +953,9 @@ func rowMenu(cx *core.Scope, m *AppModel, id string, at core.Point) {
 			items = append(items, sub)
 		}
 		items = append(items,
+			desktop.MenuItem{Label: locales.CreateSend(cx), OnSelect: func() { m.OpenSendForItems(cx, []*state.Cipher{c}) }},
+		)
+		items = append(items,
 			desktop.MenuItem{Separator: true},
 		)
 		if c.ArchivedDate != nil {

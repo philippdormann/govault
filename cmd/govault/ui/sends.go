@@ -123,6 +123,77 @@ func (m *AppModel) deleteSendConfirmed() {
 	}()
 }
 
+// OpenSendForItems starts a send from the given items, prefilling the form
+// with each item's shareable text: a login's username and password, a
+// card's number details, a note's text, an SSH key's public key. A hidden
+// password is never prefilled, and a reprompt item's password asks for the
+// master password first, as copying it does. Nothing is sent until the
+// form is confirmed, and the text stays editable there.
+func (m *AppModel) OpenSendForItems(cx *core.Scope, items []*state.Cipher) {
+	var lines []string
+	var gate *state.Cipher
+	for _, c := range items {
+		if c == nil || c.DeletedDate != nil {
+			continue
+		}
+		hidden := m.PasswordHidden(c)
+		text := ""
+		switch {
+		case c.Login != nil:
+			parts := []string{}
+			if c.Login.Username != "" {
+				parts = append(parts, c.Login.Username)
+			}
+			if c.Login.Password != "" && !hidden {
+				parts = append(parts, c.Login.Password)
+				if c.Reprompt == 1 && gate == nil {
+					gate = c
+				}
+			}
+			text = strings.Join(parts, "\n")
+		case c.Card != nil:
+			parts := []string{c.Card.Number, c.Card.ExpMonth + "/" + c.Card.ExpYear, c.Card.Code}
+			text = strings.Join(nonEmptyStrings(parts), "\n")
+		case c.Identity != nil:
+			name := strings.TrimSpace(c.Identity.FirstName + " " + c.Identity.LastName)
+			parts := []string{name, c.Identity.Email, c.Identity.Phone}
+			text = strings.Join(nonEmptyStrings(parts), "\n")
+		case c.SSHKey != nil:
+			text = c.SSHKey.PublicKey
+		case c.Notes != "":
+			text = c.Notes
+		}
+		if text != "" {
+			lines = append(lines, text)
+		}
+	}
+	if len(lines) == 0 {
+		m.ShowToast(ui.ToastError, locales.SendTextRequired(m.Scope), "")
+		return
+	}
+	open := func() {
+		m.OpenSendCreate(strings.Join(lines, "\n\n"))
+		if len(items) == 1 && items[0] != nil {
+			m.SendName.Set(items[0].Name)
+		}
+	}
+	if gate != nil {
+		m.GateReprompt(cx, gate, RepromptCopyPassword, open)
+		return
+	}
+	open()
+}
+
+func nonEmptyStrings(parts []string) []string {
+	out := parts[:0]
+	for _, p := range parts {
+		if strings.TrimSpace(p) != "" {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
 // OpenSendCreate shows the create-send form, optionally prefilled with text.
 func (m *AppModel) OpenSendCreate(prefillText string) {
 	m.SendFormType.Set("text")

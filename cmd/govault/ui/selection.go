@@ -904,6 +904,9 @@ func selectionMenu(cx *core.Scope, m *AppModel, at core.Point) {
 			items = append(items, sub)
 		}
 		items = append(items,
+			desktop.MenuItem{Label: locales.CreateSend(cx), Disabled: len(b.all) == 0, OnSelect: func() { m.OpenSendForItems(cx, b.all) }},
+		)
+		items = append(items,
 			desktop.MenuItem{Separator: true},
 			desktop.MenuItem{Label: locales.MoveToTrashMenu(cx), Disabled: off || len(b.trashable) == 0, OnSelect: m.ConfirmTrashSelection},
 		)
