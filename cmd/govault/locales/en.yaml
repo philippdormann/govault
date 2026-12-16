@@ -1374,6 +1374,61 @@ bulkFavoritedCount:
 bulkUnfavoritedCount:
   message: "{count, plural, =0 {Nothing unmarked} one {# item unmarked as a favorite} other {# items unmarked as favorites}}"
   description: Result of removing the favorite mark from selected items.
+close: Close
+refresh: Refresh
+sends:
+  message: Sends
+  description: The Bitwarden Sends list title; a send is a share link that deletes itself.
+sendsEmpty: No sends yet. Create one to share text or a file through a link that deletes itself.
+sendsLoadFailed: Could not load sends
+newSend: New Send
+createSend: Create Send
+sendCreated: Send created
+sendCreatedCopied: Send created — link copied
+sendLinkCopied: Send link copied
+copySendLink: Copy Link
+sendTypeLabel: Type
+sendTextKind: Text
+sendFileKind: File
+sendTextLabel: Text
+sendFileLabel: File
+sendChooseFile: Choose the file to send
+sendChooseFileButton: Choose File…
+sendFileRequired: Choose a file to send.
+sendTextRequired: Enter the text to send.
+sendDefaultName:
+  message: Send
+  description: The default name of a new send when none is given.
+sendPasswordOptional: Optional password
+sendMaxAccess: Max access count
+sendMaxAccessPlaceholder: Unlimited
+sendMaxAccessInvalid: The max access count must be a whole number of at least 1.
+sendDeletionLabel: Delete after
+sendExpirationLabel: Expires after
+sendDuration1Hour: 1 hour
+sendDuration1Day: 1 day
+sendDurationDays:
+  message: "{count, plural, one {# day} other {# days}}"
+  description: A send deletion or expiration period in days. count is the number of days.
+sendHiddenLabel: Hide text by default
+sendHideEmailLabel: Hide my email address
+sendCreateFailed: Could not create the send
+sendUpdateFailed: Could not update the send
+sendDeleteFailed: Could not delete the send
+sendPasswordRemoved: Send password removed
+removeSendPassword: Remove Password
+deactivateSend: Deactivate
+activateSend: Activate
+deleteSend: Delete Send
+deleteSendTitle: Delete this send?
+deleteSendMessage: The link stops working at once and cannot be restored.
+sendDisabled: Deactivated
+sendAccesses:
+  message: "{accesses} accesses"
+  description: Access count of a send in the sends list. accesses is a count such as 3 or 3 / 10, already formatted.
+sendDeletesAt:
+  message: "deletes {date}"
+  description: Deletion date of a send in the sends list. date is a day such as 2026-01-02, already formatted.
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.

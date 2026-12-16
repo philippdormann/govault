@@ -128,6 +128,9 @@ type Server struct {
 	blobs         map[string][]byte
 	idSeq         int
 	kdfIterations int
+	sends         map[string]*fakeSend
+	sendAccess    map[string]string // accessId -> send id
+	sendTokens    map[string]string // send access token -> send id
 }
 
 // Option configures a server before it starts.
@@ -162,6 +165,9 @@ func start(useTLS bool, opts []Option) *Server {
 		refresh:       map[string]string{},
 		ssoCodes:      map[string]ssoCodeRecord{},
 		revision:      revised,
+		sends:         map[string]*fakeSend{},
+		sendAccess:    map[string]string{},
+		sendTokens:    map[string]string{},
 	}
 	for _, o := range opts {
 		o(s)
@@ -386,6 +392,8 @@ func (s *Server) api(w http.ResponseWriter, r *http.Request, path string) {
 		writeJSON(w, 200, obj{"data": s.orgCollections(), "object": "list", "continuationToken": nil})
 	case r.Method == http.MethodGet && len(parts) == 5 && parts[1] == "ciphers" && parts[3] == "attachment":
 		s.attachmentMeta(w, parts[2], parts[4])
+	case s.sendsAPI(w, r, parts):
+		// answered above
 	default:
 		if !s.write(w, r, parts) {
 			writeJSON(w, 404, obj{"message": "Not found"})
@@ -460,6 +468,9 @@ func (s *Server) authorize(w http.ResponseWriter, r *http.Request) {
 func (s *Server) token(w http.ResponseWriter, r *http.Request) {
 	f := r.PostForm
 	switch f.Get("grant_type") {
+	case "send_access":
+		s.sendAccessGrant(w, r)
+		return
 	case "password":
 		if cfg := s.config(); cfg.SSOEnabled && cfg.SSOOnly {
 			writeJSON(w, 400, obj{"error": "invalid_grant", "error_description": "SSO sign-in is required", "ErrorModel": obj{"Message": "SSO sign-in is required", "Object": "error"}})

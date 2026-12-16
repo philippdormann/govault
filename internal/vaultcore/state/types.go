@@ -464,4 +464,11 @@ type VaultService interface {
 	DeleteAttachment(ctx context.Context, cipherID, attachmentID string) (*Cipher, error)
 	Organizations() []Organization
 	Collections() []Collection
+	ListSends(ctx context.Context) ([]SendView, error)
+	CreateTextSend(ctx context.Context, req SendCreate) (SendView, error)
+	CreateFileSend(ctx context.Context, req SendCreate) (SendView, error)
+	DeleteSend(ctx context.Context, sendID string) error
+	RemoveSendPassword(ctx context.Context, sendID string) error
+	SetSendDisabled(ctx context.Context, sendID string, disabled bool) error
+	ReceiveSend(ctx context.Context, accessID, urlKey, password string) (ReceivedSend, error)
 }

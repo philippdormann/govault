@@ -84,6 +84,26 @@ func (s *Service) Collections() []state.Collection {
 	return append([]state.Collection(nil), demoCollections...)
 }
 
+func (s *Service) ListSends(_ context.Context) ([]state.SendView, error) { return nil, nil }
+
+func (s *Service) CreateTextSend(_ context.Context, req state.SendCreate) (state.SendView, error) {
+	return state.SendView{ID: "demo-send", Name: req.Name, Text: req.Text}, nil
+}
+
+func (s *Service) CreateFileSend(_ context.Context, req state.SendCreate) (state.SendView, error) {
+	return state.SendView{ID: "demo-send", Name: req.Name, FileName: req.FileName}, nil
+}
+
+func (s *Service) DeleteSend(_ context.Context, _ string) error { return nil }
+
+func (s *Service) RemoveSendPassword(_ context.Context, _ string) error { return nil }
+
+func (s *Service) SetSendDisabled(_ context.Context, _ string, _ bool) error { return nil }
+
+func (s *Service) ReceiveSend(_ context.Context, _, _, _ string) (state.ReceivedSend, error) {
+	return state.ReceivedSend{}, nil
+}
+
 type SecretStore struct {
 	mu     sync.Mutex
 	values map[string]string

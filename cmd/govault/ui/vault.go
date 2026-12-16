@@ -393,6 +393,11 @@ func sidebarView(cx *core.Scope, m *AppModel) core.Node {
 						press:  route(RouteHealth),
 					}),
 					sidebarRow(m, sidebarEntry{
+						testID: "sidebar-sends", label: locales.Sends(cx), glyph: lucide.Send, tint: 0x0a84ff,
+						active: func() bool { return false },
+						press:  func() { m.ResetIdleTimer(); m.OpenSends() },
+					}),
+					sidebarRow(m, sidebarEntry{
 						testID: "sidebar-archive", label: locales.Archive(cx), glyph: lucide.Archive, tint: 0x8e8e93,
 						count:  func() int { return m.AllCounts.Get().Archive },
 						active: vaultActive(func(f state.SearchFilter) bool { return f.Category == state.FilterArchive }),

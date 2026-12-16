@@ -628,7 +628,24 @@ type AppModel struct {
 	ImportRev           *core.Signal[int]
 	ImportShowIdentical *core.Signal[bool]
 	ImportBusy          *core.Signal[bool]
-	importPending       *importPending
+	// Sends are the Bitwarden Sends of the account (sends.go).
+	SendsOpen      *core.Signal[bool]
+	SendsList      *core.Signal[[]state.SendView]
+	SendsBusy      *core.Signal[bool]
+	SendDeleteID   *core.Signal[string]
+	SendCreateOpen *core.Signal[bool]
+	SendFormType   *core.Signal[string]
+	SendName       *core.Signal[string]
+	SendText       *core.Signal[string]
+	SendPassword   *core.Signal[string]
+	SendMaxAccess  *core.Signal[string]
+	SendDeletion   *core.Signal[string]
+	SendExpiration *core.Signal[string]
+	SendHidden     *core.Signal[bool]
+	SendHideEmail  *core.Signal[bool]
+	SendFileName   *core.Signal[string]
+	sendFileData   []byte
+	importPending  *importPending
 	// backupOp counts backup dialog operations, so a worker finishing after
 	// Cancel, lock or a newer attempt is ignored.
 	backupOp uint64
@@ -836,6 +853,21 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 	m.DraggingItems = core.NewSignal(app, false)
 	m.CancelItemDrag = core.NewSignal(app, false)
 	m.MergeDialog = core.NewSignal[*MergeDialogState](app, nil)
+	m.SendsOpen = core.NewSignal(app, false)
+	m.SendsList = core.NewSignalFunc(app, []state.SendView(nil), nil)
+	m.SendsBusy = core.NewSignal(app, false)
+	m.SendDeleteID = core.NewSignal(app, "")
+	m.SendCreateOpen = core.NewSignal(app, false)
+	m.SendFormType = core.NewSignal(app, "text")
+	m.SendName = core.NewSignal(app, "")
+	m.SendText = core.NewSignal(app, "")
+	m.SendPassword = core.NewSignal(app, "")
+	m.SendMaxAccess = core.NewSignal(app, "")
+	m.SendDeletion = core.NewSignal(app, "7d")
+	m.SendExpiration = core.NewSignal(app, "never")
+	m.SendHidden = core.NewSignal(app, false)
+	m.SendHideEmail = core.NewSignal(app, false)
+	m.SendFileName = core.NewSignal(app, "")
 	// The list shows the item SelectedID opens, however it was opened; a
 	// selection of several leaves SelectedID empty and stays.
 	app.Effect(func() {
@@ -875,6 +907,11 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 			m.RevokePending()
 			m.TOTPRevealedID.Set("")
 			m.TOTPQRID.Set("")
+			m.SendsOpen.Set(false)
+			m.SendCreateOpen.Set(false)
+			m.SendPassword.Set("")
+			crypto.ZeroBytes(m.sendFileData)
+			m.sendFileData = nil
 		}
 	})
 

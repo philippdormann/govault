@@ -689,6 +689,28 @@ func (m *mockVaultService) Collections() []state.Collection {
 	return append([]state.Collection(nil), m.collections...)
 }
 
+func (m *mockVaultService) ListSends(_ context.Context) ([]state.SendView, error) {
+	return nil, nil
+}
+
+func (m *mockVaultService) CreateTextSend(_ context.Context, _ state.SendCreate) (state.SendView, error) {
+	return state.SendView{}, nil
+}
+
+func (m *mockVaultService) CreateFileSend(_ context.Context, _ state.SendCreate) (state.SendView, error) {
+	return state.SendView{}, nil
+}
+
+func (m *mockVaultService) DeleteSend(_ context.Context, _ string) error { return nil }
+
+func (m *mockVaultService) RemoveSendPassword(_ context.Context, _ string) error { return nil }
+
+func (m *mockVaultService) SetSendDisabled(_ context.Context, _ string, _ bool) error { return nil }
+
+func (m *mockVaultService) ReceiveSend(_ context.Context, _, _, _ string) (state.ReceivedSend, error) {
+	return state.ReceivedSend{}, nil
+}
+
 func (m *mockVaultService) DeleteFolder(_ context.Context, id string) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()

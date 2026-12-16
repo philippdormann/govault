@@ -1665,6 +1665,9 @@ var Parameters = map[string][]string{
 	"BulkMovedCount":                      {"count"},
 	"BulkFavoritedCount":                  {"count"},
 	"BulkUnfavoritedCount":                {"count"},
+	"SendDurationDays":                    {"count"},
+	"SendAccesses":                        {"accesses"},
+	"SendDeletesAt":                       {"date"},
 	"BulkMoveMaybePartial":                {"reason"},
 	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesAttachmentsNotCopied": {"count"},
@@ -1805,6 +1808,9 @@ type Translation struct {
 	BulkMovedCount                      func(count int) string
 	BulkFavoritedCount                  func(count int) string
 	BulkUnfavoritedCount                func(count int) string
+	SendDurationDays                    func(count int) string
+	SendAccesses                        func(accesses string) string
+	SendDeletesAt                       func(date string) string
 	BulkMoveMaybePartial                func(reason string) string
 	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesAttachmentsNotCopied func(count int) string
@@ -2504,6 +2510,48 @@ const (
 	textBulkDeleteMessage
 	textMove
 	textSelectionOffline
+	textClose
+	textRefresh
+	textSends
+	textSendsEmpty
+	textSendsLoadFailed
+	textNewSend
+	textCreateSend
+	textSendCreated
+	textSendCreatedCopied
+	textSendLinkCopied
+	textCopySendLink
+	textSendTypeLabel
+	textSendTextKind
+	textSendFileKind
+	textSendTextLabel
+	textSendFileLabel
+	textSendChooseFile
+	textSendChooseFileButton
+	textSendFileRequired
+	textSendTextRequired
+	textSendDefaultName
+	textSendPasswordOptional
+	textSendMaxAccess
+	textSendMaxAccessPlaceholder
+	textSendMaxAccessInvalid
+	textSendDeletionLabel
+	textSendExpirationLabel
+	textSendDuration1Hour
+	textSendDuration1Day
+	textSendHiddenLabel
+	textSendHideEmailLabel
+	textSendCreateFailed
+	textSendUpdateFailed
+	textSendDeleteFailed
+	textSendPasswordRemoved
+	textRemoveSendPassword
+	textDeactivateSend
+	textActivateSend
+	textDeleteSend
+	textDeleteSendTitle
+	textDeleteSendMessage
+	textSendDisabled
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3232,6 +3280,48 @@ var keyOfText = [numTexts]string{
 	"bulkDeleteMessage",
 	"move",
 	"selectionOffline",
+	"close",
+	"refresh",
+	"sends",
+	"sendsEmpty",
+	"sendsLoadFailed",
+	"newSend",
+	"createSend",
+	"sendCreated",
+	"sendCreatedCopied",
+	"sendLinkCopied",
+	"copySendLink",
+	"sendTypeLabel",
+	"sendTextKind",
+	"sendFileKind",
+	"sendTextLabel",
+	"sendFileLabel",
+	"sendChooseFile",
+	"sendChooseFileButton",
+	"sendFileRequired",
+	"sendTextRequired",
+	"sendDefaultName",
+	"sendPasswordOptional",
+	"sendMaxAccess",
+	"sendMaxAccessPlaceholder",
+	"sendMaxAccessInvalid",
+	"sendDeletionLabel",
+	"sendExpirationLabel",
+	"sendDuration1Hour",
+	"sendDuration1Day",
+	"sendHiddenLabel",
+	"sendHideEmailLabel",
+	"sendCreateFailed",
+	"sendUpdateFailed",
+	"sendDeleteFailed",
+	"sendPasswordRemoved",
+	"removeSendPassword",
+	"deactivateSend",
+	"activateSend",
+	"deleteSend",
+	"deleteSendTitle",
+	"deleteSendMessage",
+	"sendDisabled",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -3958,6 +4048,48 @@ var textsEn = i18n.NewTexts(""+
 	"This cannot be undone. The items are removed from every device."+
 	"Move"+
 	"Offline. Reconnect to change these items."+
+	"Close"+
+	"Refresh"+
+	"Sends"+
+	"No sends yet. Create one to share text or a file through a link that deletes itself."+
+	"Could not load sends"+
+	"New Send"+
+	"Create Send"+
+	"Send created"+
+	"Send created — link copied"+
+	"Send link copied"+
+	"Copy Link"+
+	"Type"+
+	"Text"+
+	"File"+
+	"Text"+
+	"File"+
+	"Choose the file to send"+
+	"Choose File…"+
+	"Choose a file to send."+
+	"Enter the text to send."+
+	"Send"+
+	"Optional password"+
+	"Max access count"+
+	"Unlimited"+
+	"The max access count must be a whole number of at least 1."+
+	"Delete after"+
+	"Expires after"+
+	"1 hour"+
+	"1 day"+
+	"Hide text by default"+
+	"Hide my email address"+
+	"Could not create the send"+
+	"Could not update the send"+
+	"Could not delete the send"+
+	"Send password removed"+
+	"Remove Password"+
+	"Deactivate"+
+	"Activate"+
+	"Delete Send"+
+	"Delete this send?"+
+	"The link stops working at once and cannot be restored."+
+	"Deactivated"+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -4681,6 +4813,48 @@ var textsEn = i18n.NewTexts(""+
 		63,
 		4,
 		41,
+		5,
+		7,
+		5,
+		84,
+		20,
+		8,
+		11,
+		12,
+		28,
+		16,
+		9,
+		4,
+		4,
+		4,
+		4,
+		4,
+		23,
+		14,
+		22,
+		23,
+		4,
+		17,
+		16,
+		9,
+		58,
+		12,
+		13,
+		6,
+		5,
+		20,
+		21,
+		25,
+		25,
+		25,
+		21,
+		15,
+		10,
+		8,
+		11,
+		17,
+		54,
+		11,
 		11,
 		10,
 		23,
@@ -5407,6 +5581,48 @@ var textsDe = i18n.NewTexts(""+
 	"Dies kann nicht rückgängig gemacht werden. Die Einträge werden von allen Geräten entfernt."+
 	"Verschieben"+
 	"Offline. Verbinde dich erneut, um diese Einträge zu ändern."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6130,6 +6346,48 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		15,
 		9,
 		31,
@@ -6856,6 +7114,48 @@ var textsEs = i18n.NewTexts(""+
 	"Esto no se puede deshacer. Los elementos se eliminan de todos los dispositivos."+
 	"Mover"+
 	"Sin conexión. Vuelve a conectarte para cambiar estos elementos."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -7579,6 +7879,48 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		27,
 		10,
 		24,
@@ -8305,6 +8647,48 @@ var textsFr = i18n.NewTexts(""+
 	"Cette action est irréversible. Les éléments sont supprimés de tous vos appareils."+
 	"Déplacer"+
 	"Hors ligne. Reconnectez-vous pour modifier ces éléments."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9028,6 +9412,48 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		20,
 		8,
 		39,
@@ -9754,6 +10180,48 @@ var textsJa = i18n.NewTexts(""+
 	"この操作は取り消せません。すべてのデバイスからアイテムが削除されます。"+
 	"移動"+
 	"オフラインです。アイテムを変更するには再接続してください。"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -10477,6 +10945,48 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		24,
 		6,
 		36,
@@ -11203,6 +11713,48 @@ var textsKo = i18n.NewTexts(""+
 	"이 작업은 되돌릴 수 없으며 모든 기기에서 항목이 삭제됩니다."+
 	"이동"+
 	"오프라인 상태입니다. 항목을 변경하려면 다시 연결하세요."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -11926,6 +12478,48 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		16,
 		6,
 		29,
@@ -12652,6 +13246,48 @@ var textsPtBR = i18n.NewTexts(""+
 	"Isso não pode ser desfeito. Os itens serão removidos de todos os dispositivos."+
 	"Mover"+
 	"Offline. Reconecte-se para alterar estes itens."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -13375,6 +14011,48 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		14,
 		10,
 		30,
@@ -14101,6 +14779,48 @@ var textsRu = i18n.NewTexts(""+
 	"Это действие нельзя отменить. Элементы будут удалены со всех устройств."+
 	"Переместить"+
 	"Офлайн. Подключитесь снова, чтобы изменить эти элементы."+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -14824,6 +15544,48 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		35,
 		18,
 		46,
@@ -15550,6 +16312,48 @@ var textsZhHans = i18n.NewTexts(""+
 	"此操作无法撤销，这些项目将从所有设备上移除。"+
 	"移动"+
 	"离线。请重新连接以更改这些项目。"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -16273,6 +17077,48 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		15,
 		9,
 		15,
@@ -16999,6 +17845,48 @@ var textsZhHant = i18n.NewTexts(""+
 	"此動作無法復原，這些項目將從所有裝置上移除。"+
 	"移動"+
 	"離線。請重新連線以變更這些項目。"+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -17722,6 +18610,48 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		15,
 		12,
 		15,
@@ -18196,6 +19126,15 @@ func Supply(lang string, t Translation) {
 	}
 	if t.BulkUnfavoritedCount != nil {
 		s.BulkUnfavoritedCount = t.BulkUnfavoritedCount
+	}
+	if t.SendDurationDays != nil {
+		s.SendDurationDays = t.SendDurationDays
+	}
+	if t.SendAccesses != nil {
+		s.SendAccesses = t.SendAccesses
+	}
+	if t.SendDeletesAt != nil {
+		s.SendDeletesAt = t.SendDeletesAt
 	}
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
@@ -34099,6 +35038,381 @@ func (msgs Messages) BulkUnfavoritedCount(count int) string {
 				}
 			}
 			return b.String()
+		}
+	}
+}
+
+// Close says "Close"
+// in the language the app shows under cx.
+func Close(cx *core.Scope) string { return For(cx).Close() }
+
+// Close is the package's Close in the language of msgs.
+func (msgs Messages) Close() string { return msgs.text(textClose) }
+
+// Refresh says "Refresh"
+// in the language the app shows under cx.
+func Refresh(cx *core.Scope) string { return For(cx).Refresh() }
+
+// Refresh is the package's Refresh in the language of msgs.
+func (msgs Messages) Refresh() string { return msgs.text(textRefresh) }
+
+// Sends says "Sends"
+// in the language the app shows under cx.
+//
+// The Bitwarden Sends list title; a send is a share link that deletes itself.
+func Sends(cx *core.Scope) string { return For(cx).Sends() }
+
+// Sends is the package's Sends in the language of msgs.
+func (msgs Messages) Sends() string { return msgs.text(textSends) }
+
+// SendsEmpty says "No sends yet. Create one to share text or a file through a link that deletes itself."
+// in the language the app shows under cx.
+func SendsEmpty(cx *core.Scope) string { return For(cx).SendsEmpty() }
+
+// SendsEmpty is the package's SendsEmpty in the language of msgs.
+func (msgs Messages) SendsEmpty() string { return msgs.text(textSendsEmpty) }
+
+// SendsLoadFailed says "Could not load sends"
+// in the language the app shows under cx.
+func SendsLoadFailed(cx *core.Scope) string { return For(cx).SendsLoadFailed() }
+
+// SendsLoadFailed is the package's SendsLoadFailed in the language of msgs.
+func (msgs Messages) SendsLoadFailed() string { return msgs.text(textSendsLoadFailed) }
+
+// NewSend says "New Send"
+// in the language the app shows under cx.
+func NewSend(cx *core.Scope) string { return For(cx).NewSend() }
+
+// NewSend is the package's NewSend in the language of msgs.
+func (msgs Messages) NewSend() string { return msgs.text(textNewSend) }
+
+// CreateSend says "Create Send"
+// in the language the app shows under cx.
+func CreateSend(cx *core.Scope) string { return For(cx).CreateSend() }
+
+// CreateSend is the package's CreateSend in the language of msgs.
+func (msgs Messages) CreateSend() string { return msgs.text(textCreateSend) }
+
+// SendCreated says "Send created"
+// in the language the app shows under cx.
+func SendCreated(cx *core.Scope) string { return For(cx).SendCreated() }
+
+// SendCreated is the package's SendCreated in the language of msgs.
+func (msgs Messages) SendCreated() string { return msgs.text(textSendCreated) }
+
+// SendCreatedCopied says "Send created — link copied"
+// in the language the app shows under cx.
+func SendCreatedCopied(cx *core.Scope) string { return For(cx).SendCreatedCopied() }
+
+// SendCreatedCopied is the package's SendCreatedCopied in the language of msgs.
+func (msgs Messages) SendCreatedCopied() string { return msgs.text(textSendCreatedCopied) }
+
+// SendLinkCopied says "Send link copied"
+// in the language the app shows under cx.
+func SendLinkCopied(cx *core.Scope) string { return For(cx).SendLinkCopied() }
+
+// SendLinkCopied is the package's SendLinkCopied in the language of msgs.
+func (msgs Messages) SendLinkCopied() string { return msgs.text(textSendLinkCopied) }
+
+// CopySendLink says "Copy Link"
+// in the language the app shows under cx.
+func CopySendLink(cx *core.Scope) string { return For(cx).CopySendLink() }
+
+// CopySendLink is the package's CopySendLink in the language of msgs.
+func (msgs Messages) CopySendLink() string { return msgs.text(textCopySendLink) }
+
+// SendTypeLabel says "Type"
+// in the language the app shows under cx.
+func SendTypeLabel(cx *core.Scope) string { return For(cx).SendTypeLabel() }
+
+// SendTypeLabel is the package's SendTypeLabel in the language of msgs.
+func (msgs Messages) SendTypeLabel() string { return msgs.text(textSendTypeLabel) }
+
+// SendTextKind says "Text"
+// in the language the app shows under cx.
+func SendTextKind(cx *core.Scope) string { return For(cx).SendTextKind() }
+
+// SendTextKind is the package's SendTextKind in the language of msgs.
+func (msgs Messages) SendTextKind() string { return msgs.text(textSendTextKind) }
+
+// SendFileKind says "File"
+// in the language the app shows under cx.
+func SendFileKind(cx *core.Scope) string { return For(cx).SendFileKind() }
+
+// SendFileKind is the package's SendFileKind in the language of msgs.
+func (msgs Messages) SendFileKind() string { return msgs.text(textSendFileKind) }
+
+// SendTextLabel says "Text"
+// in the language the app shows under cx.
+func SendTextLabel(cx *core.Scope) string { return For(cx).SendTextLabel() }
+
+// SendTextLabel is the package's SendTextLabel in the language of msgs.
+func (msgs Messages) SendTextLabel() string { return msgs.text(textSendTextLabel) }
+
+// SendFileLabel says "File"
+// in the language the app shows under cx.
+func SendFileLabel(cx *core.Scope) string { return For(cx).SendFileLabel() }
+
+// SendFileLabel is the package's SendFileLabel in the language of msgs.
+func (msgs Messages) SendFileLabel() string { return msgs.text(textSendFileLabel) }
+
+// SendChooseFile says "Choose the file to send"
+// in the language the app shows under cx.
+func SendChooseFile(cx *core.Scope) string { return For(cx).SendChooseFile() }
+
+// SendChooseFile is the package's SendChooseFile in the language of msgs.
+func (msgs Messages) SendChooseFile() string { return msgs.text(textSendChooseFile) }
+
+// SendChooseFileButton says "Choose File…"
+// in the language the app shows under cx.
+func SendChooseFileButton(cx *core.Scope) string { return For(cx).SendChooseFileButton() }
+
+// SendChooseFileButton is the package's SendChooseFileButton in the language of msgs.
+func (msgs Messages) SendChooseFileButton() string { return msgs.text(textSendChooseFileButton) }
+
+// SendFileRequired says "Choose a file to send."
+// in the language the app shows under cx.
+func SendFileRequired(cx *core.Scope) string { return For(cx).SendFileRequired() }
+
+// SendFileRequired is the package's SendFileRequired in the language of msgs.
+func (msgs Messages) SendFileRequired() string { return msgs.text(textSendFileRequired) }
+
+// SendTextRequired says "Enter the text to send."
+// in the language the app shows under cx.
+func SendTextRequired(cx *core.Scope) string { return For(cx).SendTextRequired() }
+
+// SendTextRequired is the package's SendTextRequired in the language of msgs.
+func (msgs Messages) SendTextRequired() string { return msgs.text(textSendTextRequired) }
+
+// SendDefaultName says "Send"
+// in the language the app shows under cx.
+//
+// The default name of a new send when none is given.
+func SendDefaultName(cx *core.Scope) string { return For(cx).SendDefaultName() }
+
+// SendDefaultName is the package's SendDefaultName in the language of msgs.
+func (msgs Messages) SendDefaultName() string { return msgs.text(textSendDefaultName) }
+
+// SendPasswordOptional says "Optional password"
+// in the language the app shows under cx.
+func SendPasswordOptional(cx *core.Scope) string { return For(cx).SendPasswordOptional() }
+
+// SendPasswordOptional is the package's SendPasswordOptional in the language of msgs.
+func (msgs Messages) SendPasswordOptional() string { return msgs.text(textSendPasswordOptional) }
+
+// SendMaxAccess says "Max access count"
+// in the language the app shows under cx.
+func SendMaxAccess(cx *core.Scope) string { return For(cx).SendMaxAccess() }
+
+// SendMaxAccess is the package's SendMaxAccess in the language of msgs.
+func (msgs Messages) SendMaxAccess() string { return msgs.text(textSendMaxAccess) }
+
+// SendMaxAccessPlaceholder says "Unlimited"
+// in the language the app shows under cx.
+func SendMaxAccessPlaceholder(cx *core.Scope) string { return For(cx).SendMaxAccessPlaceholder() }
+
+// SendMaxAccessPlaceholder is the package's SendMaxAccessPlaceholder in the language of msgs.
+func (msgs Messages) SendMaxAccessPlaceholder() string {
+	return msgs.text(textSendMaxAccessPlaceholder)
+}
+
+// SendMaxAccessInvalid says "The max access count must be a whole number of at least 1."
+// in the language the app shows under cx.
+func SendMaxAccessInvalid(cx *core.Scope) string { return For(cx).SendMaxAccessInvalid() }
+
+// SendMaxAccessInvalid is the package's SendMaxAccessInvalid in the language of msgs.
+func (msgs Messages) SendMaxAccessInvalid() string { return msgs.text(textSendMaxAccessInvalid) }
+
+// SendDeletionLabel says "Delete after"
+// in the language the app shows under cx.
+func SendDeletionLabel(cx *core.Scope) string { return For(cx).SendDeletionLabel() }
+
+// SendDeletionLabel is the package's SendDeletionLabel in the language of msgs.
+func (msgs Messages) SendDeletionLabel() string { return msgs.text(textSendDeletionLabel) }
+
+// SendExpirationLabel says "Expires after"
+// in the language the app shows under cx.
+func SendExpirationLabel(cx *core.Scope) string { return For(cx).SendExpirationLabel() }
+
+// SendExpirationLabel is the package's SendExpirationLabel in the language of msgs.
+func (msgs Messages) SendExpirationLabel() string { return msgs.text(textSendExpirationLabel) }
+
+// SendDuration1Hour says "1 hour"
+// in the language the app shows under cx.
+func SendDuration1Hour(cx *core.Scope) string { return For(cx).SendDuration1Hour() }
+
+// SendDuration1Hour is the package's SendDuration1Hour in the language of msgs.
+func (msgs Messages) SendDuration1Hour() string { return msgs.text(textSendDuration1Hour) }
+
+// SendDuration1Day says "1 day"
+// in the language the app shows under cx.
+func SendDuration1Day(cx *core.Scope) string { return For(cx).SendDuration1Day() }
+
+// SendDuration1Day is the package's SendDuration1Day in the language of msgs.
+func (msgs Messages) SendDuration1Day() string { return msgs.text(textSendDuration1Day) }
+
+// SendDurationDays says "{count, plural, one {# day} other {# days}}"
+// in the language the app shows under cx.
+//
+// A send deletion or expiration period in days. count is the number of days.
+func SendDurationDays(cx *core.Scope, count int) string { return For(cx).SendDurationDays(count) }
+
+// SendDurationDays is the package's SendDurationDays in the language of msgs.
+func (msgs Messages) SendDurationDays(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SendDurationDays(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].SendDurationDays; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" day")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" days")
+			}
+			return b.String()
+		}
+	}
+}
+
+// SendHiddenLabel says "Hide text by default"
+// in the language the app shows under cx.
+func SendHiddenLabel(cx *core.Scope) string { return For(cx).SendHiddenLabel() }
+
+// SendHiddenLabel is the package's SendHiddenLabel in the language of msgs.
+func (msgs Messages) SendHiddenLabel() string { return msgs.text(textSendHiddenLabel) }
+
+// SendHideEmailLabel says "Hide my email address"
+// in the language the app shows under cx.
+func SendHideEmailLabel(cx *core.Scope) string { return For(cx).SendHideEmailLabel() }
+
+// SendHideEmailLabel is the package's SendHideEmailLabel in the language of msgs.
+func (msgs Messages) SendHideEmailLabel() string { return msgs.text(textSendHideEmailLabel) }
+
+// SendCreateFailed says "Could not create the send"
+// in the language the app shows under cx.
+func SendCreateFailed(cx *core.Scope) string { return For(cx).SendCreateFailed() }
+
+// SendCreateFailed is the package's SendCreateFailed in the language of msgs.
+func (msgs Messages) SendCreateFailed() string { return msgs.text(textSendCreateFailed) }
+
+// SendUpdateFailed says "Could not update the send"
+// in the language the app shows under cx.
+func SendUpdateFailed(cx *core.Scope) string { return For(cx).SendUpdateFailed() }
+
+// SendUpdateFailed is the package's SendUpdateFailed in the language of msgs.
+func (msgs Messages) SendUpdateFailed() string { return msgs.text(textSendUpdateFailed) }
+
+// SendDeleteFailed says "Could not delete the send"
+// in the language the app shows under cx.
+func SendDeleteFailed(cx *core.Scope) string { return For(cx).SendDeleteFailed() }
+
+// SendDeleteFailed is the package's SendDeleteFailed in the language of msgs.
+func (msgs Messages) SendDeleteFailed() string { return msgs.text(textSendDeleteFailed) }
+
+// SendPasswordRemoved says "Send password removed"
+// in the language the app shows under cx.
+func SendPasswordRemoved(cx *core.Scope) string { return For(cx).SendPasswordRemoved() }
+
+// SendPasswordRemoved is the package's SendPasswordRemoved in the language of msgs.
+func (msgs Messages) SendPasswordRemoved() string { return msgs.text(textSendPasswordRemoved) }
+
+// RemoveSendPassword says "Remove Password"
+// in the language the app shows under cx.
+func RemoveSendPassword(cx *core.Scope) string { return For(cx).RemoveSendPassword() }
+
+// RemoveSendPassword is the package's RemoveSendPassword in the language of msgs.
+func (msgs Messages) RemoveSendPassword() string { return msgs.text(textRemoveSendPassword) }
+
+// DeactivateSend says "Deactivate"
+// in the language the app shows under cx.
+func DeactivateSend(cx *core.Scope) string { return For(cx).DeactivateSend() }
+
+// DeactivateSend is the package's DeactivateSend in the language of msgs.
+func (msgs Messages) DeactivateSend() string { return msgs.text(textDeactivateSend) }
+
+// ActivateSend says "Activate"
+// in the language the app shows under cx.
+func ActivateSend(cx *core.Scope) string { return For(cx).ActivateSend() }
+
+// ActivateSend is the package's ActivateSend in the language of msgs.
+func (msgs Messages) ActivateSend() string { return msgs.text(textActivateSend) }
+
+// DeleteSend says "Delete Send"
+// in the language the app shows under cx.
+func DeleteSend(cx *core.Scope) string { return For(cx).DeleteSend() }
+
+// DeleteSend is the package's DeleteSend in the language of msgs.
+func (msgs Messages) DeleteSend() string { return msgs.text(textDeleteSend) }
+
+// DeleteSendTitle says "Delete this send?"
+// in the language the app shows under cx.
+func DeleteSendTitle(cx *core.Scope) string { return For(cx).DeleteSendTitle() }
+
+// DeleteSendTitle is the package's DeleteSendTitle in the language of msgs.
+func (msgs Messages) DeleteSendTitle() string { return msgs.text(textDeleteSendTitle) }
+
+// DeleteSendMessage says "The link stops working at once and cannot be restored."
+// in the language the app shows under cx.
+func DeleteSendMessage(cx *core.Scope) string { return For(cx).DeleteSendMessage() }
+
+// DeleteSendMessage is the package's DeleteSendMessage in the language of msgs.
+func (msgs Messages) DeleteSendMessage() string { return msgs.text(textDeleteSendMessage) }
+
+// SendDisabled says "Deactivated"
+// in the language the app shows under cx.
+func SendDisabled(cx *core.Scope) string { return For(cx).SendDisabled() }
+
+// SendDisabled is the package's SendDisabled in the language of msgs.
+func (msgs Messages) SendDisabled() string { return msgs.text(textSendDisabled) }
+
+// SendAccesses says "{accesses} accesses"
+// in the language the app shows under cx.
+//
+// Access count of a send in the sends list. accesses is a count such as 3 or 3 / 10, already formatted.
+func SendAccesses(cx *core.Scope, accesses string) string { return For(cx).SendAccesses(accesses) }
+
+// SendAccesses is the package's SendAccesses in the language of msgs.
+func (msgs Messages) SendAccesses(accesses string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SendAccesses(accesses))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].SendAccesses; f != nil {
+			return f(accesses)
+		}
+		switch lang {
+		case "", "en":
+			return msgs.arg(accesses) + " accesses"
+		}
+	}
+}
+
+// SendDeletesAt says "deletes {date}"
+// in the language the app shows under cx.
+//
+// Deletion date of a send in the sends list. date is a day such as 2026-01-02, already formatted.
+func SendDeletesAt(cx *core.Scope, date string) string { return For(cx).SendDeletesAt(date) }
+
+// SendDeletesAt is the package's SendDeletesAt in the language of msgs.
+func (msgs Messages) SendDeletesAt(date string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.SendDeletesAt(date))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].SendDeletesAt; f != nil {
+			return f(date)
+		}
+		switch lang {
+		case "", "en":
+			return "deletes " + msgs.arg(date)
 		}
 	}
 }

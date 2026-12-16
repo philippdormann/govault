@@ -15,6 +15,7 @@
 package profile
 
 import (
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
@@ -42,7 +43,7 @@ var (
 	// ErrUntrustedServer means an API key from the environment was not
 	// the one this account signed in to its server with, so it is not
 	// sent there.
-	ErrUntrustedServer = errors.New("profile: the API key was not used to sign in to this account's server; log in with it again")
+	ErrUntrustedServer             = errors.New("profile: the API key was not used to sign in to this account's server; log in with it again")
 	ErrStale                       = errors.New("profile: the profile changed while the request was running")
 	ErrLogoutRequired              = errors.New("profile: log out before changing the server")
 	ErrSSOMasterPasswordRequired   = errors.New("profile: this SSO account has no master password yet; set one in the web vault first")
@@ -373,6 +374,25 @@ func (p *Profile) newClient(e api.Endpoints, deviceID string) (*api.Client, erro
 		c.SetUserAgent(p.opts.UserAgent)
 	}
 	return c, nil
+}
+
+// ReceiveSend opens a send link as an anonymous recipient against the
+// profile's configured server. It needs no sign-in and no unlocked
+// session: the link key is the only secret.
+func (p *Profile) ReceiveSend(ctx context.Context, accessID, urlKey, password string) (api.ReceivedSend, error) {
+	ps, err := p.loadProfile()
+	if err != nil {
+		return api.ReceivedSend{}, err
+	}
+	e, err := p.endpoints(ps)
+	if err != nil {
+		return api.ReceivedSend{}, err
+	}
+	client, err := p.newClient(e, ps.DeviceID)
+	if err != nil {
+		return api.ReceivedSend{}, err
+	}
+	return client.ReceiveSend(ctx, accessID, urlKey, password)
 }
 
 // State is the account state Status reports.
