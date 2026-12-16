@@ -101,6 +101,9 @@ type CipherSummary struct {
 	// DocExpired reports whether the item is a passport or driver's
 	// license past its expiration date.
 	DocExpired bool
+	// KeyExpired reports whether the item is a GPG key past its expiry
+	// or revoked.
+	KeyExpired bool
 	Reprompt   int
 	URIs       []string
 

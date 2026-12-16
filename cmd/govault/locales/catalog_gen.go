@@ -2565,6 +2565,32 @@ const (
 	textTransferInProgress
 	textTransferFailed
 	textTransferNoneEligible
+	textTypeGpgKey
+	textNewGpgKey
+	textEditGpgKey
+	textGpgExpiry
+	textGpgExpiry1Year
+	textGpgExpiry2Years
+	textGpgExpiry5Years
+	textGenerateGpgKey
+	textGpgUserIds
+	textGpgCreated
+	textGpgExpires
+	textGpgNeverExpires
+	textGpgAlgorithm
+	textGpgSubkey
+	textGpgCanSign
+	textGpgCanEncrypt
+	textGpgKeyRequired
+	textGpgKeyInvalid
+	textExpiredGpgKey
+	textHealthGpgKeys
+	textGpgReasonRevoked
+	textGpgReasonExpired
+	textGpgReasonExpiring
+	textGpgReasonWeak
+	textGpgReasonUnusable
+	textCopyPrivateKey
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3340,6 +3366,32 @@ var keyOfText = [numTexts]string{
 	"transferInProgress",
 	"transferFailed",
 	"transferNoneEligible",
+	"typeGpgKey",
+	"newGpgKey",
+	"editGpgKey",
+	"gpgExpiry",
+	"gpgExpiry1Year",
+	"gpgExpiry2Years",
+	"gpgExpiry5Years",
+	"generateGpgKey",
+	"gpgUserIds",
+	"gpgCreated",
+	"gpgExpires",
+	"gpgNeverExpires",
+	"gpgAlgorithm",
+	"gpgSubkey",
+	"gpgCanSign",
+	"gpgCanEncrypt",
+	"gpgKeyRequired",
+	"gpgKeyInvalid",
+	"expiredGpgKey",
+	"healthGpgKeys",
+	"gpgReasonRevoked",
+	"gpgReasonExpired",
+	"gpgReasonExpiring",
+	"gpgReasonWeak",
+	"gpgReasonUnusable",
+	"copyPrivateKey",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -4113,6 +4165,32 @@ var textsEn = i18n.NewTexts(""+
 	"A transfer to another account is already waiting for an unlock."+
 	"Could not start the transfer"+
 	"None of these items can be copied to another account."+
+	"GPG Key"+
+	"New GPG Key"+
+	"Edit GPG Key"+
+	"Expiry"+
+	"1 year"+
+	"2 years"+
+	"5 years"+
+	"Generate Key"+
+	"User IDs"+
+	"Created"+
+	"Expires"+
+	"Never expires"+
+	"Algorithm"+
+	"Subkey"+
+	"Sign"+
+	"Encrypt"+
+	"Paste a public or private key, or generate one."+
+	"This is not a readable GPG key."+
+	"Expired GPG key"+
+	"GPG Keys"+
+	"Revoked"+
+	"Expired"+
+	"Expiring soon"+
+	"Weak key"+
+	"The stored key cannot be read"+
+	"Copy Private Key"+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -4883,6 +4961,32 @@ var textsEn = i18n.NewTexts(""+
 		63,
 		28,
 		53,
+		7,
+		11,
+		12,
+		6,
+		6,
+		7,
+		7,
+		12,
+		8,
+		7,
+		7,
+		13,
+		9,
+		6,
+		4,
+		7,
+		47,
+		31,
+		15,
+		8,
+		7,
+		7,
+		13,
+		8,
+		29,
+		16,
 		11,
 		10,
 		23,
@@ -5656,6 +5760,32 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6379,6 +6509,32 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7199,6 +7355,32 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -7922,6 +8104,32 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -8742,6 +8950,32 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9465,6 +9699,32 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10285,6 +10545,32 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11008,6 +11294,32 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -11828,6 +12140,32 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -12551,6 +12889,32 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13371,6 +13735,32 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14094,6 +14484,32 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -14914,6 +15330,32 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -15637,6 +16079,32 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -16457,6 +16925,32 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -17180,6 +17674,32 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -18000,6 +18520,32 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -18723,6 +19269,32 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -35698,6 +36270,192 @@ func (msgs Messages) TransferMovedCount(count int) string {
 		}
 	}
 }
+
+// TypeGpgKey says "GPG Key"
+// in the language the app shows under cx.
+//
+// The OpenPGP key item type name.
+func TypeGpgKey(cx *core.Scope) string { return For(cx).TypeGpgKey() }
+
+// TypeGpgKey is the package's TypeGpgKey in the language of msgs.
+func (msgs Messages) TypeGpgKey() string { return msgs.text(textTypeGpgKey) }
+
+// NewGpgKey says "New GPG Key"
+// in the language the app shows under cx.
+func NewGpgKey(cx *core.Scope) string { return For(cx).NewGpgKey() }
+
+// NewGpgKey is the package's NewGpgKey in the language of msgs.
+func (msgs Messages) NewGpgKey() string { return msgs.text(textNewGpgKey) }
+
+// EditGpgKey says "Edit GPG Key"
+// in the language the app shows under cx.
+func EditGpgKey(cx *core.Scope) string { return For(cx).EditGpgKey() }
+
+// EditGpgKey is the package's EditGpgKey in the language of msgs.
+func (msgs Messages) EditGpgKey() string { return msgs.text(textEditGpgKey) }
+
+// GpgExpiry says "Expiry"
+// in the language the app shows under cx.
+func GpgExpiry(cx *core.Scope) string { return For(cx).GpgExpiry() }
+
+// GpgExpiry is the package's GpgExpiry in the language of msgs.
+func (msgs Messages) GpgExpiry() string { return msgs.text(textGpgExpiry) }
+
+// GpgExpiry1Year says "1 year"
+// in the language the app shows under cx.
+func GpgExpiry1Year(cx *core.Scope) string { return For(cx).GpgExpiry1Year() }
+
+// GpgExpiry1Year is the package's GpgExpiry1Year in the language of msgs.
+func (msgs Messages) GpgExpiry1Year() string { return msgs.text(textGpgExpiry1Year) }
+
+// GpgExpiry2Years says "2 years"
+// in the language the app shows under cx.
+func GpgExpiry2Years(cx *core.Scope) string { return For(cx).GpgExpiry2Years() }
+
+// GpgExpiry2Years is the package's GpgExpiry2Years in the language of msgs.
+func (msgs Messages) GpgExpiry2Years() string { return msgs.text(textGpgExpiry2Years) }
+
+// GpgExpiry5Years says "5 years"
+// in the language the app shows under cx.
+func GpgExpiry5Years(cx *core.Scope) string { return For(cx).GpgExpiry5Years() }
+
+// GpgExpiry5Years is the package's GpgExpiry5Years in the language of msgs.
+func (msgs Messages) GpgExpiry5Years() string { return msgs.text(textGpgExpiry5Years) }
+
+// GenerateGpgKey says "Generate Key"
+// in the language the app shows under cx.
+func GenerateGpgKey(cx *core.Scope) string { return For(cx).GenerateGpgKey() }
+
+// GenerateGpgKey is the package's GenerateGpgKey in the language of msgs.
+func (msgs Messages) GenerateGpgKey() string { return msgs.text(textGenerateGpgKey) }
+
+// GpgUserIds says "User IDs"
+// in the language the app shows under cx.
+func GpgUserIds(cx *core.Scope) string { return For(cx).GpgUserIds() }
+
+// GpgUserIds is the package's GpgUserIds in the language of msgs.
+func (msgs Messages) GpgUserIds() string { return msgs.text(textGpgUserIds) }
+
+// GpgCreated says "Created"
+// in the language the app shows under cx.
+func GpgCreated(cx *core.Scope) string { return For(cx).GpgCreated() }
+
+// GpgCreated is the package's GpgCreated in the language of msgs.
+func (msgs Messages) GpgCreated() string { return msgs.text(textGpgCreated) }
+
+// GpgExpires says "Expires"
+// in the language the app shows under cx.
+func GpgExpires(cx *core.Scope) string { return For(cx).GpgExpires() }
+
+// GpgExpires is the package's GpgExpires in the language of msgs.
+func (msgs Messages) GpgExpires() string { return msgs.text(textGpgExpires) }
+
+// GpgNeverExpires says "Never expires"
+// in the language the app shows under cx.
+func GpgNeverExpires(cx *core.Scope) string { return For(cx).GpgNeverExpires() }
+
+// GpgNeverExpires is the package's GpgNeverExpires in the language of msgs.
+func (msgs Messages) GpgNeverExpires() string { return msgs.text(textGpgNeverExpires) }
+
+// GpgAlgorithm says "Algorithm"
+// in the language the app shows under cx.
+func GpgAlgorithm(cx *core.Scope) string { return For(cx).GpgAlgorithm() }
+
+// GpgAlgorithm is the package's GpgAlgorithm in the language of msgs.
+func (msgs Messages) GpgAlgorithm() string { return msgs.text(textGpgAlgorithm) }
+
+// GpgSubkey says "Subkey"
+// in the language the app shows under cx.
+func GpgSubkey(cx *core.Scope) string { return For(cx).GpgSubkey() }
+
+// GpgSubkey is the package's GpgSubkey in the language of msgs.
+func (msgs Messages) GpgSubkey() string { return msgs.text(textGpgSubkey) }
+
+// GpgCanSign says "Sign"
+// in the language the app shows under cx.
+func GpgCanSign(cx *core.Scope) string { return For(cx).GpgCanSign() }
+
+// GpgCanSign is the package's GpgCanSign in the language of msgs.
+func (msgs Messages) GpgCanSign() string { return msgs.text(textGpgCanSign) }
+
+// GpgCanEncrypt says "Encrypt"
+// in the language the app shows under cx.
+func GpgCanEncrypt(cx *core.Scope) string { return For(cx).GpgCanEncrypt() }
+
+// GpgCanEncrypt is the package's GpgCanEncrypt in the language of msgs.
+func (msgs Messages) GpgCanEncrypt() string { return msgs.text(textGpgCanEncrypt) }
+
+// GpgKeyRequired says "Paste a public or private key, or generate one."
+// in the language the app shows under cx.
+func GpgKeyRequired(cx *core.Scope) string { return For(cx).GpgKeyRequired() }
+
+// GpgKeyRequired is the package's GpgKeyRequired in the language of msgs.
+func (msgs Messages) GpgKeyRequired() string { return msgs.text(textGpgKeyRequired) }
+
+// GpgKeyInvalid says "This is not a readable GPG key."
+// in the language the app shows under cx.
+func GpgKeyInvalid(cx *core.Scope) string { return For(cx).GpgKeyInvalid() }
+
+// GpgKeyInvalid is the package's GpgKeyInvalid in the language of msgs.
+func (msgs Messages) GpgKeyInvalid() string { return msgs.text(textGpgKeyInvalid) }
+
+// ExpiredGpgKey says "Expired GPG key"
+// in the language the app shows under cx.
+func ExpiredGpgKey(cx *core.Scope) string { return For(cx).ExpiredGpgKey() }
+
+// ExpiredGpgKey is the package's ExpiredGpgKey in the language of msgs.
+func (msgs Messages) ExpiredGpgKey() string { return msgs.text(textExpiredGpgKey) }
+
+// HealthGpgKeys says "GPG Keys"
+// in the language the app shows under cx.
+//
+// Vault Health tile for GPG keys that are revoked, expired, expiring or weak; keep it short like the other tiles.
+func HealthGpgKeys(cx *core.Scope) string { return For(cx).HealthGpgKeys() }
+
+// HealthGpgKeys is the package's HealthGpgKeys in the language of msgs.
+func (msgs Messages) HealthGpgKeys() string { return msgs.text(textHealthGpgKeys) }
+
+// GpgReasonRevoked says "Revoked"
+// in the language the app shows under cx.
+func GpgReasonRevoked(cx *core.Scope) string { return For(cx).GpgReasonRevoked() }
+
+// GpgReasonRevoked is the package's GpgReasonRevoked in the language of msgs.
+func (msgs Messages) GpgReasonRevoked() string { return msgs.text(textGpgReasonRevoked) }
+
+// GpgReasonExpired says "Expired"
+// in the language the app shows under cx.
+func GpgReasonExpired(cx *core.Scope) string { return For(cx).GpgReasonExpired() }
+
+// GpgReasonExpired is the package's GpgReasonExpired in the language of msgs.
+func (msgs Messages) GpgReasonExpired() string { return msgs.text(textGpgReasonExpired) }
+
+// GpgReasonExpiring says "Expiring soon"
+// in the language the app shows under cx.
+func GpgReasonExpiring(cx *core.Scope) string { return For(cx).GpgReasonExpiring() }
+
+// GpgReasonExpiring is the package's GpgReasonExpiring in the language of msgs.
+func (msgs Messages) GpgReasonExpiring() string { return msgs.text(textGpgReasonExpiring) }
+
+// GpgReasonWeak says "Weak key"
+// in the language the app shows under cx.
+func GpgReasonWeak(cx *core.Scope) string { return For(cx).GpgReasonWeak() }
+
+// GpgReasonWeak is the package's GpgReasonWeak in the language of msgs.
+func (msgs Messages) GpgReasonWeak() string { return msgs.text(textGpgReasonWeak) }
+
+// GpgReasonUnusable says "The stored key cannot be read"
+// in the language the app shows under cx.
+func GpgReasonUnusable(cx *core.Scope) string { return For(cx).GpgReasonUnusable() }
+
+// GpgReasonUnusable is the package's GpgReasonUnusable in the language of msgs.
+func (msgs Messages) GpgReasonUnusable() string { return msgs.text(textGpgReasonUnusable) }
+
+// CopyPrivateKey says "Copy Private Key"
+// in the language the app shows under cx.
+func CopyPrivateKey(cx *core.Scope) string { return For(cx).CopyPrivateKey() }
+
+// CopyPrivateKey is the package's CopyPrivateKey in the language of msgs.
+func (msgs Messages) CopyPrivateKey() string { return msgs.text(textCopyPrivateKey) }
 
 // VaultItems says "Vault items"
 // in the language the app shows under cx.

@@ -48,6 +48,12 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 							tile(HealthDocuments, lucide.IdCard, 0x64748b, len(r.Documents), locales.HealthExpiringDocuments(cx)),
 						},
 					},
+					core.View{
+						Class: "flex-row gap-3",
+						Children: []core.Node{
+							tile(HealthGPGKeys, lucide.KeyRound, 0x6b7a90, len(r.GPGKeys), locales.HealthGpgKeys(cx)),
+						},
+					},
 				}
 				if filter != HealthAll && healthCount(r, filter) == 0 && r.TotalIssues() > 0 {
 					blocks = append(blocks, core.Text{
@@ -144,6 +150,11 @@ func HealthView(cx *core.Scope, m *AppModel) core.Node {
 						}
 						return archiveRowAction(cx, m, it)
 					})))
+				}
+				if len(r.GPGKeys) > 0 && show(HealthGPGKeys) {
+					blocks = append(blocks, section(locales.HealthGpgKeys(cx), healthList(cx, m, r.GPGKeys, func(_ int, it health.Issue) string {
+						return gpgReasonText(cx, it.Subtitle)
+					}, nil)))
 				}
 				if len(r.Unsecured) > 0 && show(HealthUnsecured) {
 					blocks = append(blocks, section(locales.UnsecuredWebsites(cx), healthList(cx, m, r.Unsecured, func(_ int, it health.Issue) string { return it.URI },
@@ -246,8 +257,26 @@ func healthCount(r health.Report, c HealthCategory) int {
 		return len(r.Incomplete)
 	case HealthStale:
 		return len(r.Stale)
+	case HealthGPGKeys:
+		return len(r.GPGKeys)
 	}
 	return r.TotalIssues()
+}
+
+func gpgReasonText(cx *core.Scope, reason string) string {
+	switch reason {
+	case "revoked":
+		return locales.GpgReasonRevoked(cx)
+	case "expired":
+		return locales.GpgReasonExpired(cx)
+	case "expiring":
+		return locales.GpgReasonExpiring(cx)
+	case "weak":
+		return locales.GpgReasonWeak(cx)
+	case "unusable":
+		return locales.GpgReasonUnusable(cx)
+	}
+	return reason
 }
 
 // SetHealthFilter shows only category c, or every category when c is the

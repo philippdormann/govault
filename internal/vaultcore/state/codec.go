@@ -977,7 +977,7 @@ func CardExpired(c *Cipher) bool {
 
 func summarizeCipher(c *Cipher) CipherSummary {
 	subtitle := ""
-	hasTOTP, hasPasskey, cardExpired, docExpired := false, false, false, false
+	hasTOTP, hasPasskey, cardExpired, docExpired, keyExpired := false, false, false, false, false
 	var uris []string
 	switch c.Type {
 	case api.CipherTypeLogin:
@@ -1035,6 +1035,13 @@ func summarizeCipher(c *Cipher) CipherSummary {
 				subtitle = name
 			}
 		}
+	case api.CipherTypeSecureNote:
+		if IsGPGItem(c) {
+			keyExpired = GPGExpired(c, time.Now())
+			if info, ok := GPGInfo(c); ok && len(info.Emails) > 0 {
+				subtitle = info.Emails[0]
+			}
+		}
 	}
 	return CipherSummary{
 		ID:       c.ID,
@@ -1050,6 +1057,7 @@ func summarizeCipher(c *Cipher) CipherSummary {
 		HasPasskey:  hasPasskey,
 		CardExpired: cardExpired,
 		DocExpired:  docExpired,
+		KeyExpired:  keyExpired,
 
 		RevisionDate: cloneTimePtr(c.RevisionDate),
 		Reprompt:     c.Reprompt,

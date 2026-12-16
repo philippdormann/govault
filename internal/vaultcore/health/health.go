@@ -111,6 +111,10 @@ type Report struct {
 	NoAuthenticator []Issue
 	Incomplete      []IncompleteIssue
 	Stale           []StaleIssue
+	// GPGKeys lists GPG key items that are revoked, expired, expiring
+	// soon or weak. Issue.Subtitle carries the reason code: revoked,
+	// expired, expiring or weak.
+	GPGKeys []Issue
 }
 
 func (r Report) ReusedItems() int {
@@ -123,7 +127,7 @@ func (r Report) ReusedItems() int {
 
 func (r Report) TotalIssues() int {
 	return r.ReusedItems() + len(r.Weak) + len(r.Cards) + len(r.Documents) + len(r.Unsecured) + len(r.Duplicates) +
-		len(r.NoAuthenticator) + len(r.Incomplete) + len(r.Stale)
+		len(r.NoAuthenticator) + len(r.Incomplete) + len(r.Stale) + len(r.GPGKeys)
 }
 
 // Analyze inspects active items. Items in Trash or the Archive are
@@ -140,6 +144,10 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 			continue
 		}
 		switch {
+		case state.IsGPGItem(c):
+			if it, ok := gpgIssue(c, now); ok {
+				r.GPGKeys = append(r.GPGKeys, it)
+			}
 		case c.Login != nil && c.Type == api.CipherTypeLogin:
 			user := strings.ToLower(strings.TrimSpace(c.Login.Username))
 			seen := map[string]bool{}
@@ -233,6 +241,7 @@ func Analyze(ciphers []*state.Cipher, now time.Time) Report {
 		return compareIssue(a.Items[0], b.Items[0])
 	})
 	sortIssues(r.Weak)
+	sortIssues(r.GPGKeys)
 	sortIssues(r.Unsecured)
 	sortIssues(r.NoAuthenticator)
 	slices.SortFunc(r.Incomplete, func(a, b IncompleteIssue) int { return compareIssue(a.Issue, b.Issue) })
@@ -521,6 +530,31 @@ func documentIssue(c *state.Cipher, now time.Time) (DocumentIssue, bool) {
 		return DocumentIssue{Issue: issue(c), Expires: expires}, true
 	}
 	return DocumentIssue{}, false
+}
+
+// gpgIssue flags a GPG key item that is revoked, expired, expiring
+// within the window, or weak. The reason travels in Issue.Subtitle.
+func gpgIssue(c *state.Cipher, now time.Time) (Issue, bool) {
+	info, ok := state.GPGInfo(c)
+	if !ok {
+		it := issue(c)
+		it.Subtitle = "unusable"
+		return it, true
+	}
+	it := issue(c)
+	switch {
+	case info.Revoked:
+		it.Subtitle = "revoked"
+	case info.Expires != nil && !now.Before(*info.Expires):
+		it.Subtitle = "expired"
+	case info.Expires != nil && info.Expires.Sub(now) <= ExpiringWindow:
+		it.Subtitle = "expiring"
+	case info.Weak:
+		it.Subtitle = "weak"
+	default:
+		return Issue{}, false
+	}
+	return it, true
 }
 
 func insecureURI(uris []state.LoginURI) (string, bool) {

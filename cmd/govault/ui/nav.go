@@ -19,6 +19,7 @@ const (
 	HealthNoAuthenticator HealthCategory = "no-authenticator"
 	HealthIncomplete      HealthCategory = "incomplete"
 	HealthStale           HealthCategory = "stale"
+	HealthGPGKeys         HealthCategory = "gpg-keys"
 )
 
 // NavState is one place the user visited, as Back and Forward restore it.

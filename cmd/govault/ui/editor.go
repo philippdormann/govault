@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -38,6 +39,14 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 		}
 		return api.CipherTypeLogin
 	})
+	// Like draftType, this memo keeps the type-fields section from
+	// rebuilding (and remounting its inputs) on every keystroke.
+	draftGPG := core.NewMemo(cx, func() bool {
+		if d := m.EditDraft.Get(); d != nil {
+			return d.GPG
+		}
+		return false
+	})
 
 	return core.View{
 		TestID: "editor-pane",
@@ -65,6 +74,12 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 									d := m.EditDraft.Get()
 									if d == nil {
 										return ""
+									}
+									if d.GPG {
+										if d.IsNew {
+											return locales.NewGpgKey(cx)
+										}
+										return locales.EditGpgKey(cx)
 									}
 									if d.IsNew {
 										return locales.NewItemOfType(cx, cipherTypeKey(d.Type))
@@ -112,22 +127,42 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 							section(locales.ItemSection(cx), core.Dynamic(func(cx *core.Scope) core.Node {
 								var rows []core.Node
 								if d := m.EditDraft.GetUntracked(); d != nil && d.IsNew {
-									rows = append(rows, formRow(locales.Type(cx), ui.Select[api.CipherType]{
+									rows = append(rows, formRow(locales.Type(cx), ui.Select[string]{
 										Disabled: m.EditBusy.Get,
 										TestID:   "editor-type",
 										Style:    core.Style{Width: core.Pt(180)},
-										Options: []ui.Option[api.CipherType]{
-											{Value: api.CipherTypeLogin, Label: locales.TypeLogin(cx)},
-											{Value: api.CipherTypeSecureNote, Label: locales.TypeSecureNote(cx)},
-											{Value: api.CipherTypeCard, Label: locales.TypeCard(cx)},
-											{Value: api.CipherTypeIdentity, Label: locales.TypeIdentity(cx)},
-											{Value: api.CipherTypeSSHKey, Label: locales.TypeSSHKey(cx)},
-											{Value: api.CipherTypeBankAccount, Label: locales.TypeBankAccount(cx)},
-											{Value: api.CipherTypeDriversLicense, Label: locales.TypeDriversLicense(cx)},
-											{Value: api.CipherTypePassport, Label: locales.TypePassport(cx)},
+										Options: []ui.Option[string]{
+											{Value: "1", Label: locales.TypeLogin(cx)},
+											{Value: "2", Label: locales.TypeSecureNote(cx)},
+											{Value: "gpg", Label: locales.TypeGpgKey(cx)},
+											{Value: "3", Label: locales.TypeCard(cx)},
+											{Value: "4", Label: locales.TypeIdentity(cx)},
+											{Value: "5", Label: locales.TypeSSHKey(cx)},
+											{Value: "6", Label: locales.TypeBankAccount(cx)},
+											{Value: "7", Label: locales.TypeDriversLicense(cx)},
+											{Value: "8", Label: locales.TypePassport(cx)},
 										},
-										Value:    draftType.Get,
-										OnChange: func(t api.CipherType) { m.MutateDraft(func(d *EditDraft) { d.Type = t }) },
+										Value: func() string {
+											if draftGPG.Get() {
+												return "gpg"
+											}
+											return fmt.Sprint(int(draftType.Get()))
+										},
+										OnChange: func(v string) {
+											m.MutateDraft(func(d *EditDraft) {
+												if v == "gpg" {
+													d.Type = api.CipherTypeSecureNote
+													d.GPG = true
+													if d.PGPExpiry == "" {
+														d.PGPExpiry = "5y"
+													}
+													return
+												}
+												n, _ := strconv.Atoi(v)
+												d.Type = api.CipherType(n)
+												d.GPG = false
+											})
+										},
 									}))
 								}
 								rows = append(rows,
@@ -160,6 +195,9 @@ func EditorPaneView(cx *core.Scope, m *AppModel) core.Node {
 								return card(rows...)
 							})),
 							core.Dynamic(func(cx *core.Scope) core.Node {
+								if draftGPG.Get() {
+									return gpgEditorFields(cx, m)
+								}
 								switch draftType.Get() {
 								case api.CipherTypeLogin:
 									return editorLoginFields(cx, m, showPW, showTOTPQR)

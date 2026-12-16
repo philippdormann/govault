@@ -255,7 +255,7 @@ func isQualifierWord(s string) bool {
 
 // searchField is one searchable value of an item. qual is its tag (see
 // knownQualifiers values, plus "subtitle"/"fieldname" which only plain
-// terms reach). fold requests accent-insensitive matching: Keyguard folds
+// terms reach). fold requests accent-insensitive matching: GoVault folds
 // text fields but keeps accents in usernames, emails and URLs.
 type searchField struct {
 	qual   string

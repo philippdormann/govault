@@ -1446,6 +1446,36 @@ transferCopiedCount:
 transferMovedCount:
   message: "{count, plural, one {# item moved to the other account} other {# items moved to the other account}}"
   description: Result of moving items to another account; the originals are in Trash.
+typeGpgKey:
+  message: GPG Key
+  description: The OpenPGP key item type name.
+newGpgKey: New GPG Key
+editGpgKey: Edit GPG Key
+gpgExpiry: Expiry
+gpgExpiry1Year: 1 year
+gpgExpiry2Years: 2 years
+gpgExpiry5Years: 5 years
+generateGpgKey: Generate Key
+gpgUserIds: User IDs
+gpgCreated: Created
+gpgExpires: Expires
+gpgNeverExpires: Never expires
+gpgAlgorithm: Algorithm
+gpgSubkey: Subkey
+gpgCanSign: Sign
+gpgCanEncrypt: Encrypt
+gpgKeyRequired: Paste a public or private key, or generate one.
+gpgKeyInvalid: This is not a readable GPG key.
+expiredGpgKey: Expired GPG key
+healthGpgKeys:
+  message: GPG Keys
+  description: Vault Health tile for GPG keys that are revoked, expired, expiring or weak; keep it short like the other tiles.
+gpgReasonRevoked: Revoked
+gpgReasonExpired: Expired
+gpgReasonExpiring: Expiring soon
+gpgReasonWeak: Weak key
+gpgReasonUnusable: The stored key cannot be read
+copyPrivateKey: Copy Private Key
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.

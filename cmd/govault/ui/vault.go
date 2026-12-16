@@ -14,6 +14,7 @@ import (
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/health"
+	"github.com/txchen/govault/internal/vaultcore/pgp"
 	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/totp"
 	qrcode "rsc.io/qr"
@@ -1075,6 +1076,22 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 							})
 						},
 					}
+					expiredKey := core.Show{
+						When: flag(func(s state.CipherSummary) bool { return s.KeyExpired }),
+						Then: func(cx *core.Scope) core.Node {
+							label := locales.ExpiredGpgKey(cx)
+							return core.Dynamic(func(cx *core.Scope) core.Node {
+								class := "text-gv-danger"
+								if selected() {
+									class = "text-white/90"
+								}
+								return core.Icon{
+									TestID: "vault-row-key-expired", SVG: lucide.CalendarX(), Label: label, Class: class,
+									Style: core.Style{Width: core.Pt(12), Height: core.Pt(12)},
+								}
+							})
+						},
+					}
 					passkey := core.Show{
 						When: flag(func(s state.CipherSummary) bool { return s.HasPasskey }),
 						Then: func(cx *core.Scope) core.Node {
@@ -1159,6 +1176,7 @@ func itemListPane(cx *core.Scope, m *AppModel) core.Node {
 								Children: []core.Node{
 									expiredCard,
 									expiredDoc,
+									expiredKey,
 									indicator(flag(func(s state.CipherSummary) bool { return s.Reprompt == 1 }), lucide.LockKeyhole, 12, "text-gv-fg3"),
 									indicator(flag(func(s state.CipherSummary) bool { return s.HasTOTP }), lucide.Timer, 12.5, "text-gv-fg3"),
 									passkey,
@@ -1833,9 +1851,18 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 		}
 	}
 
+	if state.IsGPGItem(c) {
+		if s := gpgDetailSection(cx, m, c); s != nil {
+			blocks = append(blocks, s)
+		}
+	}
+
 	if len(c.Fields) > 0 {
 		var rows []core.Node
 		for i, f := range c.Fields {
+			if state.IsGPGItem(c) && pgp.IsGPGFieldName(f.Name) {
+				continue
+			}
 			field := f
 			testID := fmt.Sprintf("detail-field-%d", i)
 			if field.Type == 1 && m.PasswordHidden(c) {
@@ -1853,7 +1880,9 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 				actions: []core.Node{actionIcon(cx, "", locales.CopyField(cx, field.Name), lucide.Copy, copyPlain(locales.Copied(cx, field.Name), field.Value))},
 			}))
 		}
-		blocks = append(blocks, section(locales.CustomFields(cx), card(rows...)))
+		if len(rows) > 0 {
+			blocks = append(blocks, section(locales.CustomFields(cx), card(rows...)))
+		}
 	}
 
 	if c.Login != nil && len(c.PasswordHistory) > 0 && !m.PasswordHidden(c) {

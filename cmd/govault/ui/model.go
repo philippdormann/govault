@@ -26,6 +26,7 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/crypto"
 	"github.com/txchen/govault/internal/vaultcore/gen"
 	"github.com/txchen/govault/internal/vaultcore/health"
+	"github.com/txchen/govault/internal/vaultcore/pgp"
 	"github.com/txchen/govault/internal/vaultcore/sshagent"
 	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
@@ -290,6 +291,13 @@ type EditDraft struct {
 	SSHPrivate     string
 	SSHPublic      string
 	SSHFinger      string
+	// GPG key items are secure notes with govault.gpg.* fields (gpg.go).
+	GPG        bool
+	PGPPublic  string
+	PGPPrivate string
+	PGPName    string
+	PGPEmail   string
+	PGPExpiry  string
 	// Bank account fields.
 	BankName      string
 	NameOnAccount string
@@ -3081,6 +3089,26 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 		m.EditError.Set(locales.SelectCollectionRequired(m.Scope))
 		return
 	}
+	if draft.GPG {
+		armor := strings.TrimSpace(draft.PGPPrivate)
+		if armor == "" {
+			armor = strings.TrimSpace(draft.PGPPublic)
+		}
+		if armor == "" {
+			m.EditError.Set(locales.GpgKeyRequired(m.Scope))
+			return
+		}
+		_, entity, err := pgp.ParseArmor(armor)
+		if err != nil {
+			m.EditError.Set(locales.GpgKeyInvalid(m.Scope))
+			return
+		}
+		if strings.TrimSpace(draft.PGPPrivate) != "" {
+			if pub, err := pgp.PublicArmor(entity); err == nil {
+				draft.PGPPublic = pub
+			}
+		}
+	}
 	if m.SyncState.Get() == SyncOffline {
 		m.EditError.Set(locales.CannotSaveOffline(m.Scope))
 		return
@@ -3723,7 +3751,24 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		d.PassIssueDate = p.IssueDate
 		d.PassExpirationDate = p.ExpirationDate
 	}
+	if state.IsGPGItem(c) {
+		d.GPG = true
+		d.PGPPublic, d.PGPPrivate, _ = state.StoredGPGKeys(c)
+		if info, ok := state.GPGInfo(c); ok && len(info.UserIDs) > 0 {
+			uid := info.UserIDs[0]
+			if i := strings.Index(uid, " <"); i > 0 {
+				d.PGPName = strings.TrimSpace(uid[:i])
+				d.PGPEmail = strings.TrimSuffix(strings.TrimSpace(uid[i+2:]), ">")
+			} else {
+				d.PGPName = uid
+			}
+		}
+		d.PGPExpiry = "never"
+	}
 	for _, f := range c.Fields {
+		if d.GPG && pgp.IsGPGFieldName(f.Name) {
+			continue
+		}
 		orig := f
 		d.Fields = append(d.Fields, EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
 	}
@@ -3960,6 +4005,38 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		}
 		nf.Name, nf.Value, nf.Type = f.Name, f.Value, f.Type
 		base.Fields = append(base.Fields, nf)
+	}
+	if d.GPG && d.Type == api.CipherTypeSecureNote {
+		// Key material is stored in the govault.gpg.* fields, chunked;
+		// the editor's generic fields never carry it.
+		kept := base.Fields[:0]
+		for _, f := range base.Fields {
+			if !pgp.IsGPGFieldName(f.Name) {
+				kept = append(kept, f)
+			}
+		}
+		base.Fields = kept
+		fingerprint := ""
+		armor := strings.TrimSpace(d.PGPPublic)
+		if armor == "" {
+			armor = strings.TrimSpace(d.PGPPrivate)
+		}
+		if info, _, err := pgp.ParseArmor(armor); err == nil {
+			fingerprint = info.Fingerprint
+		}
+		if pub := strings.TrimSpace(d.PGPPublic); pub != "" {
+			for _, f := range pgp.SplitChunked(pgp.FieldPublic, pub, 0) {
+				base.Fields = append(base.Fields, state.CustomField{Name: f.Name, Value: f.Value, Type: f.Type})
+			}
+		}
+		if priv := strings.TrimSpace(d.PGPPrivate); priv != "" {
+			for _, f := range pgp.SplitChunked(pgp.FieldPrivate, priv, 1) {
+				base.Fields = append(base.Fields, state.CustomField{Name: f.Name, Value: f.Value, Type: f.Type})
+			}
+		}
+		if fingerprint != "" {
+			base.Fields = append(base.Fields, state.CustomField{Name: pgp.FieldFingerprint, Value: fingerprint, Type: 0})
+		}
 	}
 	return &base
 }
