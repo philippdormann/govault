@@ -2595,6 +2595,13 @@ const (
 	textSshAlgoHybrid44
 	textSshAlgoHybrid87
 	textSshKeyHybridHint
+	textGpgExpiryCustom
+	textGpgExpiryDateLabel
+	textGpgExpiryInvalidDate
+	textGpgExpiryPast
+	textGpgSetExpiryLabel
+	textGpgSetExpiryButton
+	textGpgSetExpiryFailed
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3400,6 +3407,13 @@ var keyOfText = [numTexts]string{
 	"sshAlgoHybrid44",
 	"sshAlgoHybrid87",
 	"sshKeyHybridHint",
+	"gpgExpiryCustom",
+	"gpgExpiryDateLabel",
+	"gpgExpiryInvalidDate",
+	"gpgExpiryPast",
+	"gpgSetExpiryLabel",
+	"gpgSetExpiryButton",
+	"gpgSetExpiryFailed",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -4203,6 +4217,13 @@ var textsEn = i18n.NewTexts(""+
 	"ML-DSA-44 + Ed25519 (post-quantum hybrid)"+
 	"ML-DSA-87 + P-384 (post-quantum hybrid)"+
 	"Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them."+
+	"Custom date"+
+	"Expiry date"+
+	"Enter the expiry date as YYYY-MM-DD."+
+	"The expiry date must be in the future."+
+	"Change expiry to"+
+	"Set Expiry"+
+	"Could not set the expiry date"+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -5003,6 +5024,13 @@ var textsEn = i18n.NewTexts(""+
 		41,
 		39,
 		114,
+		11,
+		11,
+		36,
+		38,
+		16,
+		10,
+		29,
 		11,
 		10,
 		23,
@@ -5806,6 +5834,13 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6529,6 +6564,13 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7409,6 +7451,13 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8132,6 +8181,13 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -9012,6 +9068,13 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9735,6 +9798,13 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10615,6 +10685,13 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11338,6 +11415,13 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -12218,6 +12302,13 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -12941,6 +13032,13 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13821,6 +13919,13 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14544,6 +14649,13 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -15424,6 +15536,13 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -16147,6 +16266,13 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -17027,6 +17153,13 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -17750,6 +17883,13 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -18630,6 +18770,13 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -19353,6 +19500,13 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -36572,6 +36726,55 @@ func SshKeyHybridHint(cx *core.Scope) string { return For(cx).SshKeyHybridHint()
 
 // SshKeyHybridHint is the package's SshKeyHybridHint in the language of msgs.
 func (msgs Messages) SshKeyHybridHint() string { return msgs.text(textSshKeyHybridHint) }
+
+// GpgExpiryCustom says "Custom date"
+// in the language the app shows under cx.
+func GpgExpiryCustom(cx *core.Scope) string { return For(cx).GpgExpiryCustom() }
+
+// GpgExpiryCustom is the package's GpgExpiryCustom in the language of msgs.
+func (msgs Messages) GpgExpiryCustom() string { return msgs.text(textGpgExpiryCustom) }
+
+// GpgExpiryDateLabel says "Expiry date"
+// in the language the app shows under cx.
+func GpgExpiryDateLabel(cx *core.Scope) string { return For(cx).GpgExpiryDateLabel() }
+
+// GpgExpiryDateLabel is the package's GpgExpiryDateLabel in the language of msgs.
+func (msgs Messages) GpgExpiryDateLabel() string { return msgs.text(textGpgExpiryDateLabel) }
+
+// GpgExpiryInvalidDate says "Enter the expiry date as YYYY-MM-DD."
+// in the language the app shows under cx.
+func GpgExpiryInvalidDate(cx *core.Scope) string { return For(cx).GpgExpiryInvalidDate() }
+
+// GpgExpiryInvalidDate is the package's GpgExpiryInvalidDate in the language of msgs.
+func (msgs Messages) GpgExpiryInvalidDate() string { return msgs.text(textGpgExpiryInvalidDate) }
+
+// GpgExpiryPast says "The expiry date must be in the future."
+// in the language the app shows under cx.
+func GpgExpiryPast(cx *core.Scope) string { return For(cx).GpgExpiryPast() }
+
+// GpgExpiryPast is the package's GpgExpiryPast in the language of msgs.
+func (msgs Messages) GpgExpiryPast() string { return msgs.text(textGpgExpiryPast) }
+
+// GpgSetExpiryLabel says "Change expiry to"
+// in the language the app shows under cx.
+func GpgSetExpiryLabel(cx *core.Scope) string { return For(cx).GpgSetExpiryLabel() }
+
+// GpgSetExpiryLabel is the package's GpgSetExpiryLabel in the language of msgs.
+func (msgs Messages) GpgSetExpiryLabel() string { return msgs.text(textGpgSetExpiryLabel) }
+
+// GpgSetExpiryButton says "Set Expiry"
+// in the language the app shows under cx.
+func GpgSetExpiryButton(cx *core.Scope) string { return For(cx).GpgSetExpiryButton() }
+
+// GpgSetExpiryButton is the package's GpgSetExpiryButton in the language of msgs.
+func (msgs Messages) GpgSetExpiryButton() string { return msgs.text(textGpgSetExpiryButton) }
+
+// GpgSetExpiryFailed says "Could not set the expiry date"
+// in the language the app shows under cx.
+func GpgSetExpiryFailed(cx *core.Scope) string { return For(cx).GpgSetExpiryFailed() }
+
+// GpgSetExpiryFailed is the package's GpgSetExpiryFailed in the language of msgs.
+func (msgs Messages) GpgSetExpiryFailed() string { return msgs.text(textGpgSetExpiryFailed) }
 
 // VaultItems says "Vault items"
 // in the language the app shows under cx.

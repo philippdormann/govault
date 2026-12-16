@@ -299,6 +299,10 @@ type EditDraft struct {
 	PGPName    string
 	PGPEmail   string
 	PGPExpiry  string
+	// PGPExpiryDate is the custom generation expiry (YYYY-MM-DD);
+	// PGPNewExpiry is the change-expiry date for an existing key.
+	PGPExpiryDate string
+	PGPNewExpiry  string
 	// Bank account fields.
 	BankName      string
 	NameOnAccount string

@@ -45,6 +45,7 @@ func gpgEditorFields(cx *core.Scope, m *AppModel) core.Node {
 				{Value: "2y", Label: locales.GpgExpiry2Years(cx)},
 				{Value: "5y", Label: locales.GpgExpiry5Years(cx)},
 				{Value: "never", Label: locales.Never(cx)},
+				{Value: "custom", Label: locales.GpgExpiryCustom(cx)},
 			},
 			Value: func() string {
 				if d := m.EditDraft.Get(); d != nil && d.PGPExpiry != "" {
@@ -54,6 +55,47 @@ func gpgEditorFields(cx *core.Scope, m *AppModel) core.Node {
 			},
 			OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPExpiry = v }) },
 		}),
+		core.Show{
+			When: func() bool {
+				d := m.EditDraft.Get()
+				return d != nil && d.PGPExpiry == "custom"
+			},
+			Then: func(cx *core.Scope) core.Node {
+				return formRow(locales.GpgExpiryDateLabel(cx), draftInput(m, "editor-gpg-expiry-date", "2030-01-01",
+					func(d *EditDraft) string { return d.PGPExpiryDate },
+					func(d *EditDraft, v string) { d.PGPExpiryDate = v }))
+			},
+		},
+		core.Show{
+			When: func() bool {
+				d := m.EditDraft.Get()
+				return d != nil && strings.TrimSpace(d.PGPPrivate) != ""
+			},
+			Then: func(cx *core.Scope) core.Node {
+				return formRow(locales.GpgSetExpiryLabel(cx), core.View{Class: "flex-row items-center gap-2 flex-1", Children: []core.Node{
+					ui.Input{
+						Disabled:    m.EditBusy.Get,
+						TestID:      "editor-gpg-new-expiry",
+						Placeholder: "2030-01-01",
+						Style:       core.Style{Width: core.Pt(140)},
+						Value: func() string {
+							if d := m.EditDraft.Get(); d != nil {
+								return d.PGPNewExpiry
+							}
+							return ""
+						},
+						OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPNewExpiry = v }) },
+					},
+					ui.Button{
+						Disabled: m.EditBusy.Get,
+						TestID:   "editor-gpg-set-expiry",
+						Text:     locales.GpgSetExpiryButton(cx),
+						Variant:  ui.ButtonSecondary,
+						OnPress:  func() { m.setGPGExpiry() },
+					},
+				}})
+			},
+		},
 		core.View{
 			Class: "flex-row items-center justify-end px-4 py-2",
 			Children: []core.Node{
@@ -121,17 +163,36 @@ func gpgAlgorithmText(algorithm string, bits int) string {
 	return algorithm
 }
 
-func gpgExpiryDays(preset string) int {
-	switch preset {
-	case "1y":
-		return 365
-	case "2y":
-		return 730
+// pgpGenerateExpiry resolves the editor's expiry choice to an instant.
+// A non-empty second result is a localized error to show.
+func (m *AppModel) pgpGenerateExpiry(d *EditDraft) (*time.Time, string) {
+	switch d.PGPExpiry {
 	case "never":
-		return 0
+		return nil, ""
+	case "custom":
+		when, ok := parseGPGDate(d.PGPExpiryDate)
+		if !ok {
+			return nil, locales.GpgExpiryInvalidDate(m.Scope)
+		}
+		if !when.After(time.Now()) {
+			return nil, locales.GpgExpiryPast(m.Scope)
+		}
+		return &when, ""
+	case "1y":
+		when := time.Now().Add(365 * 24 * time.Hour)
+		return &when, ""
+	case "2y":
+		when := time.Now().Add(730 * 24 * time.Hour)
+		return &when, ""
 	default:
-		return 5 * 365
+		when := time.Now().Add(5 * 365 * 24 * time.Hour)
+		return &when, ""
 	}
+}
+
+func parseGPGDate(s string) (time.Time, bool) {
+	when, err := time.ParseInLocation("2006-01-02", strings.TrimSpace(s), time.UTC)
+	return when, err == nil
 }
 
 // generateGPGKey fills the editor's key fields with a fresh Ed25519 key.
@@ -140,7 +201,12 @@ func (m *AppModel) generateGPGKey() {
 	if d == nil || m.EditBusy.Get() {
 		return
 	}
-	pub, priv, info, err := pgp.Generate(strings.TrimSpace(d.PGPName), strings.TrimSpace(d.PGPEmail), gpgExpiryDays(d.PGPExpiry))
+	expiresAt, errText := m.pgpGenerateExpiry(d)
+	if errText != "" {
+		m.EditError.Set(errText)
+		return
+	}
+	pub, priv, info, err := pgp.Generate(strings.TrimSpace(d.PGPName), strings.TrimSpace(d.PGPEmail), expiresAt)
 	if err != nil {
 		m.EditError.Set(locales.GpgKeyInvalid(m.Scope) + " (" + err.Error() + ")")
 		return
@@ -156,6 +222,25 @@ func (m *AppModel) generateGPGKey() {
 			d.Name = strings.TrimSpace(name)
 		}
 	})
+}
+
+// setGPGExpiry re-signs the draft's private key with the chosen date.
+func (m *AppModel) setGPGExpiry() {
+	d := m.EditDraft.Get()
+	if d == nil || m.EditBusy.Get() || strings.TrimSpace(d.PGPPrivate) == "" {
+		return
+	}
+	when, ok := parseGPGDate(d.PGPNewExpiry)
+	if !ok {
+		m.EditError.Set(locales.GpgExpiryInvalidDate(m.Scope))
+		return
+	}
+	updated, err := pgp.SetExpiry(d.PGPPrivate, when)
+	if err != nil {
+		m.EditError.Set(locales.GpgSetExpiryFailed(m.Scope) + " (" + err.Error() + ")")
+		return
+	}
+	m.MutateDraft(func(d *EditDraft) { d.PGPPrivate = updated })
 }
 
 // gpgDetailSection is the detail view's key summary for a GPG item.

@@ -20,6 +20,7 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"regexp"
 	"sort"
@@ -348,12 +349,57 @@ func PrivateArmor(e *openpgp.Entity) (string, error) {
 	return buf.String(), nil
 }
 
+// SetExpiry re-signs a private key's self-signatures with a new expiry
+// date and returns the re-armored private key. The date must be after the
+// key's creation. Subkey expiries are unchanged.
+func SetExpiry(privateArmor string, expiresAt time.Time) (string, error) {
+	_, entity, err := ParseArmor(privateArmor)
+	if err != nil {
+		return "", err
+	}
+	if entity.PrivateKey == nil || entity.PrivateKey.Dummy() {
+		return "", errors.New("pgp: this key has no private key to sign with")
+	}
+	if entity.PrivateKey.Encrypted {
+		return "", errors.New("pgp: the private key is passphrase-protected")
+	}
+	lifetime := expiresAt.Sub(entity.PrimaryKey.CreationTime)
+	if lifetime <= 0 {
+		return "", errors.New("pgp: expiry date must be after the key was created")
+	}
+	secs := uint32(lifetime / time.Second)
+	set := func(sig *packet.Signature) {
+		if sig != nil {
+			s := secs
+			sig.KeyLifetimeSecs = &s
+		}
+	}
+	set(entity.SelfSignature)
+	seen := map[*packet.Signature]bool{}
+	for _, ident := range entity.Identities {
+		set(ident.SelfSignature)
+		if ident.SelfSignature != nil {
+			seen[ident.SelfSignature] = true
+		}
+	}
+	for _, sig := range entity.Signatures {
+		if !seen[sig] {
+			set(sig)
+		}
+	}
+	return PrivateArmor(entity)
+}
+
 // Generate creates an Ed25519 certification key with an X25519 encryption
-// subkey for name <email>. expiryDays 0 means the key never expires.
-func Generate(name, email string, expiryDays int) (publicArmor, privateArmor string, info *KeyInfo, err error) {
+// subkey for name <email>, expiring at expiresAt (nil means never).
+func Generate(name, email string, expiresAt *time.Time) (publicArmor, privateArmor string, info *KeyInfo, err error) {
 	cfg := &packet.Config{Algorithm: packet.PubKeyAlgoEd25519}
-	if expiryDays > 0 {
-		cfg.KeyLifetimeSecs = uint32(expiryDays) * 24 * 60 * 60
+	if expiresAt != nil {
+		lifetime := time.Until(*expiresAt)
+		if lifetime <= 0 {
+			return "", "", nil, errors.New("pgp: expiry date is not in the future")
+		}
+		cfg.KeyLifetimeSecs = uint32(lifetime / time.Second)
 	}
 	entity, err := openpgp.NewEntity(name, "", email, cfg)
 	if err != nil {

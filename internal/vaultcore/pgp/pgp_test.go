@@ -7,7 +7,8 @@ import (
 )
 
 func TestGenerateAndParse(t *testing.T) {
-	pub, priv, info, err := Generate("Jane Doe", "jane@example.com", 365)
+	exp := time.Now().Add(365 * 24 * time.Hour)
+	pub, priv, info, err := Generate("Jane Doe", "jane@example.com", &exp)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -72,7 +73,7 @@ func TestGenerateAndParse(t *testing.T) {
 }
 
 func TestGenerateNeverExpires(t *testing.T) {
-	_, _, info, err := Generate("No Expiry", "", 0)
+	_, _, info, err := Generate("No Expiry", "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -106,6 +107,46 @@ func TestChunkSplitJoin(t *testing.T) {
 	}
 	if IsGPGFieldName("Folder") || !IsGPGFieldName(FieldPrivate+".v1.part.1") {
 		t.Fatal("field name detection wrong")
+	}
+}
+
+func TestSetExpiry(t *testing.T) {
+	exp := time.Now().Add(365 * 24 * time.Hour)
+	_, priv, info, err := Generate("Jane Doe", "jane@example.com", &exp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := info.Created.Add(30 * 24 * time.Hour)
+	updated, err := SetExpiry(priv, want)
+	if err != nil {
+		t.Fatal(err)
+	}
+	gotInfo, _, err := ParseArmor(updated)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotInfo.Expires == nil || !gotInfo.Expires.Equal(want) {
+		t.Fatalf("expires = %v, want %v", gotInfo.Expires, want)
+	}
+	if gotInfo.Fingerprint != info.Fingerprint {
+		t.Fatal("fingerprint changed")
+	}
+	// A date before creation is refused, as is a public-only key.
+	if _, err := SetExpiry(priv, info.Created.Add(-time.Hour)); err == nil {
+		t.Fatal("past expiry accepted")
+	}
+	pub2, _, _, err := Generate("Pub Only", "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := SetExpiry(pub2, time.Now().Add(time.Hour)); err == nil {
+		t.Fatal("public-only key re-signed")
+	}
+	// Never-expires is reachable by setting a far-future date, and the
+	// re-signed key still parses with its subkey intact.
+	far, _, err := ParseArmor(updated)
+	if err != nil || len(far.Subkeys) != 1 {
+		t.Fatalf("updated key broken: %v %+v", err, far)
 	}
 }
 

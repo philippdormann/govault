@@ -12,7 +12,8 @@ import (
 
 func gpgCipher(t *testing.T, expiryDays int) *state.Cipher {
 	t.Helper()
-	pub, priv, info, err := pgp.Generate("Jane Doe", "jane@example.com", expiryDays)
+	exp := time.Now().Add(time.Duration(expiryDays) * 24 * time.Hour)
+	pub, priv, info, err := pgp.Generate("Jane Doe", "jane@example.com", &exp)
 	if err != nil {
 		t.Fatal(err)
 	}
