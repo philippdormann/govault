@@ -1156,7 +1156,23 @@ func (s *Service) Search(query string, filter SearchFilter) []CipherSummary {
 	if s.status != StatusUnlocked {
 		return nil
 	}
-	return searchCiphers(s.ciphers, query, filter, s.effectiveHidePasswordLocked)
+	names := searchNames{account: ""}
+	if s.snapshot != nil {
+		names.account = s.snapshot.Email
+	}
+	names.folders = make(map[string]string, len(s.folders))
+	for id, f := range s.folders {
+		names.folders[id] = f.Name
+	}
+	names.orgs = make(map[string]string, len(s.orgs))
+	for id, o := range s.orgs {
+		names.orgs[id] = o.Name
+	}
+	names.collections = make(map[string]string, len(s.collections))
+	for id, c := range s.collections {
+		names.collections[id] = c.Name
+	}
+	return searchCiphersNamed(s.ciphers, query, filter, s.effectiveHidePasswordLocked, names)
 }
 
 func (s *Service) GetCipher(id string) (*Cipher, error) {
