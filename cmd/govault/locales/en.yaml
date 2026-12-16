@@ -1429,6 +1429,23 @@ sendAccesses:
 sendDeletesAt:
   message: "deletes {date}"
   description: Deletion date of a send in the sends list. date is a day such as 2026-01-02, already formatted.
+copyToAccountMenu: Copy to Account
+moveToAccountMenu: Move to Account
+transferUnlockTarget:
+  message: "Unlock {account} to finish the transfer"
+  description: Shown while an item copy to another account waits for that account to unlock. account is the other account's name, such as an email address.
+transferInProgress: A transfer to another account is already waiting for an unlock.
+transferFailed: Could not start the transfer
+transferNoneEligible: None of these items can be copied to another account.
+transferSkipped:
+  message: "{count, plural, one {# item was skipped: its passwords are hidden or a passkey is unreadable.} other {# items were skipped: their passwords are hidden or a passkey is unreadable.}}"
+  description: Shown when some selected items cannot be copied to another account.
+transferCopiedCount:
+  message: "{count, plural, one {# item copied to the other account} other {# items copied to the other account}}"
+  description: Result of copying items to another account.
+transferMovedCount:
+  message: "{count, plural, one {# item moved to the other account} other {# items moved to the other account}}"
+  description: Result of moving items to another account; the originals are in Trash.
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.

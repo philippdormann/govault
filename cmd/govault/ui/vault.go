@@ -945,6 +945,12 @@ func rowMenu(cx *core.Scope, m *AppModel, id string, at core.Point) {
 		if sub, ok := m.assignToCollectionMenu(cx, []*state.Cipher{c}); ok {
 			items = append(items, sub)
 		}
+		if sub, ok := m.transferAccountMenu(cx, []*state.Cipher{c}, false); ok {
+			items = append(items, sub)
+		}
+		if sub, ok := m.transferAccountMenu(cx, []*state.Cipher{c}, true); ok {
+			items = append(items, sub)
+		}
 		items = append(items,
 			desktop.MenuItem{Separator: true},
 		)

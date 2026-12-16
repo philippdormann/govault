@@ -897,6 +897,12 @@ func selectionMenu(cx *core.Scope, m *AppModel, at core.Point) {
 		if sub, ok := m.assignToCollectionMenu(cx, b.all); ok {
 			items = append(items, sub)
 		}
+		if sub, ok := m.transferAccountMenu(cx, b.all, false); ok {
+			items = append(items, sub)
+		}
+		if sub, ok := m.transferAccountMenu(cx, b.all, true); ok {
+			items = append(items, sub)
+		}
 		items = append(items,
 			desktop.MenuItem{Separator: true},
 			desktop.MenuItem{Label: locales.MoveToTrashMenu(cx), Disabled: off || len(b.trashable) == 0, OnSelect: m.ConfirmTrashSelection},

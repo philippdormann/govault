@@ -1668,6 +1668,10 @@ var Parameters = map[string][]string{
 	"SendDurationDays":                    {"count"},
 	"SendAccesses":                        {"accesses"},
 	"SendDeletesAt":                       {"date"},
+	"TransferUnlockTarget":                {"account"},
+	"TransferSkipped":                     {"count"},
+	"TransferCopiedCount":                 {"count"},
+	"TransferMovedCount":                  {"count"},
 	"BulkMoveMaybePartial":                {"reason"},
 	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesAttachmentsNotCopied": {"count"},
@@ -1811,6 +1815,10 @@ type Translation struct {
 	SendDurationDays                    func(count int) string
 	SendAccesses                        func(accesses string) string
 	SendDeletesAt                       func(date string) string
+	TransferUnlockTarget                func(account string) string
+	TransferSkipped                     func(count int) string
+	TransferCopiedCount                 func(count int) string
+	TransferMovedCount                  func(count int) string
 	BulkMoveMaybePartial                func(reason string) string
 	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesAttachmentsNotCopied func(count int) string
@@ -2552,6 +2560,11 @@ const (
 	textDeleteSendTitle
 	textDeleteSendMessage
 	textSendDisabled
+	textCopyToAccountMenu
+	textMoveToAccountMenu
+	textTransferInProgress
+	textTransferFailed
+	textTransferNoneEligible
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3322,6 +3335,11 @@ var keyOfText = [numTexts]string{
 	"deleteSendTitle",
 	"deleteSendMessage",
 	"sendDisabled",
+	"copyToAccountMenu",
+	"moveToAccountMenu",
+	"transferInProgress",
+	"transferFailed",
+	"transferNoneEligible",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -4090,6 +4108,11 @@ var textsEn = i18n.NewTexts(""+
 	"Delete this send?"+
 	"The link stops working at once and cannot be restored."+
 	"Deactivated"+
+	"Copy to Account"+
+	"Move to Account"+
+	"A transfer to another account is already waiting for an unlock."+
+	"Could not start the transfer"+
+	"None of these items can be copied to another account."+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -4855,6 +4878,11 @@ var textsEn = i18n.NewTexts(""+
 		17,
 		54,
 		11,
+		15,
+		15,
+		63,
+		28,
+		53,
 		11,
 		10,
 		23,
@@ -5623,6 +5651,11 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6346,6 +6379,11 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7156,6 +7194,11 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -7879,6 +7922,11 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -8689,6 +8737,11 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9412,6 +9465,11 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10222,6 +10280,11 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -10945,6 +11008,11 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -11755,6 +11823,11 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -12478,6 +12551,11 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13288,6 +13366,11 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14011,6 +14094,11 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -14821,6 +14909,11 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -15544,6 +15637,11 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -16354,6 +16452,11 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -17077,6 +17180,11 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -17887,6 +17995,11 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -18652,6 +18765,11 @@ var textsZhHant = i18n.NewTexts(""+
 		0,
 		0,
 		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		15,
 		12,
 		15,
@@ -19135,6 +19253,18 @@ func Supply(lang string, t Translation) {
 	}
 	if t.SendDeletesAt != nil {
 		s.SendDeletesAt = t.SendDeletesAt
+	}
+	if t.TransferUnlockTarget != nil {
+		s.TransferUnlockTarget = t.TransferUnlockTarget
+	}
+	if t.TransferSkipped != nil {
+		s.TransferSkipped = t.TransferSkipped
+	}
+	if t.TransferCopiedCount != nil {
+		s.TransferCopiedCount = t.TransferCopiedCount
+	}
+	if t.TransferMovedCount != nil {
+		s.TransferMovedCount = t.TransferMovedCount
 	}
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
@@ -35413,6 +35543,158 @@ func (msgs Messages) SendDeletesAt(date string) string {
 		switch lang {
 		case "", "en":
 			return "deletes " + msgs.arg(date)
+		}
+	}
+}
+
+// CopyToAccountMenu says "Copy to Account"
+// in the language the app shows under cx.
+func CopyToAccountMenu(cx *core.Scope) string { return For(cx).CopyToAccountMenu() }
+
+// CopyToAccountMenu is the package's CopyToAccountMenu in the language of msgs.
+func (msgs Messages) CopyToAccountMenu() string { return msgs.text(textCopyToAccountMenu) }
+
+// MoveToAccountMenu says "Move to Account"
+// in the language the app shows under cx.
+func MoveToAccountMenu(cx *core.Scope) string { return For(cx).MoveToAccountMenu() }
+
+// MoveToAccountMenu is the package's MoveToAccountMenu in the language of msgs.
+func (msgs Messages) MoveToAccountMenu() string { return msgs.text(textMoveToAccountMenu) }
+
+// TransferUnlockTarget says "Unlock {account} to finish the transfer"
+// in the language the app shows under cx.
+//
+// Shown while an item copy to another account waits for that account to unlock. account is the other account's name, such as an email address.
+func TransferUnlockTarget(cx *core.Scope, account string) string {
+	return For(cx).TransferUnlockTarget(account)
+}
+
+// TransferUnlockTarget is the package's TransferUnlockTarget in the language of msgs.
+func (msgs Messages) TransferUnlockTarget(account string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TransferUnlockTarget(account))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].TransferUnlockTarget; f != nil {
+			return f(account)
+		}
+		switch lang {
+		case "", "en":
+			return "Unlock " + msgs.arg(account) + " to finish the transfer"
+		}
+	}
+}
+
+// TransferInProgress says "A transfer to another account is already waiting for an unlock."
+// in the language the app shows under cx.
+func TransferInProgress(cx *core.Scope) string { return For(cx).TransferInProgress() }
+
+// TransferInProgress is the package's TransferInProgress in the language of msgs.
+func (msgs Messages) TransferInProgress() string { return msgs.text(textTransferInProgress) }
+
+// TransferFailed says "Could not start the transfer"
+// in the language the app shows under cx.
+func TransferFailed(cx *core.Scope) string { return For(cx).TransferFailed() }
+
+// TransferFailed is the package's TransferFailed in the language of msgs.
+func (msgs Messages) TransferFailed() string { return msgs.text(textTransferFailed) }
+
+// TransferNoneEligible says "None of these items can be copied to another account."
+// in the language the app shows under cx.
+func TransferNoneEligible(cx *core.Scope) string { return For(cx).TransferNoneEligible() }
+
+// TransferNoneEligible is the package's TransferNoneEligible in the language of msgs.
+func (msgs Messages) TransferNoneEligible() string { return msgs.text(textTransferNoneEligible) }
+
+// TransferSkipped says "{count, plural, one {# item was skipped: its passwords are hidden or a passkey is unreadable.} other {# items were skipped: their passwords are hidden or a passkey is unreadable.}}"
+// in the language the app shows under cx.
+//
+// Shown when some selected items cannot be copied to another account.
+func TransferSkipped(cx *core.Scope, count int) string { return For(cx).TransferSkipped(count) }
+
+// TransferSkipped is the package's TransferSkipped in the language of msgs.
+func (msgs Messages) TransferSkipped(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TransferSkipped(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].TransferSkipped; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" item was skipped: its passwords are hidden or a passkey is unreadable.")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" items were skipped: their passwords are hidden or a passkey is unreadable.")
+			}
+			return b.String()
+		}
+	}
+}
+
+// TransferCopiedCount says "{count, plural, one {# item copied to the other account} other {# items copied to the other account}}"
+// in the language the app shows under cx.
+//
+// Result of copying items to another account.
+func TransferCopiedCount(cx *core.Scope, count int) string { return For(cx).TransferCopiedCount(count) }
+
+// TransferCopiedCount is the package's TransferCopiedCount in the language of msgs.
+func (msgs Messages) TransferCopiedCount(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TransferCopiedCount(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].TransferCopiedCount; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" item copied to the other account")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" items copied to the other account")
+			}
+			return b.String()
+		}
+	}
+}
+
+// TransferMovedCount says "{count, plural, one {# item moved to the other account} other {# items moved to the other account}}"
+// in the language the app shows under cx.
+//
+// Result of moving items to another account; the originals are in Trash.
+func TransferMovedCount(cx *core.Scope, count int) string { return For(cx).TransferMovedCount(count) }
+
+// TransferMovedCount is the package's TransferMovedCount in the language of msgs.
+func (msgs Messages) TransferMovedCount(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.TransferMovedCount(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].TransferMovedCount; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch i18n.Cardinal("en", float64(count)) {
+			case i18n.One:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" item moved to the other account")
+			default:
+				b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+				b.WriteString(" items moved to the other account")
+			}
+			return b.String()
 		}
 	}
 }

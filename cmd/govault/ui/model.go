@@ -649,7 +649,10 @@ type AppModel struct {
 	// backupOp counts backup dialog operations, so a worker finishing after
 	// Cancel, lock or a newer attempt is ignored.
 	backupOp uint64
-	draftSeq uint64
+	// pendingTransfer is a cross-account copy/move waiting for the target
+	// account to unlock (transfer.go).
+	pendingTransfer *pendingTransfer
+	draftSeq        uint64
 
 	SSHAgentError *core.Signal[string]
 	sshApproval   *core.Signal[*sshApproval]
@@ -912,6 +915,13 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 			m.SendPassword.Set("")
 			crypto.ZeroBytes(m.sendFileData)
 			m.sendFileData = nil
+		}
+	})
+	// A cross-account transfer resumes each time the vault unlocks in the
+	// account it waits for (transfer.go).
+	app.Effect(func() {
+		if m.LockState.Get() == state.StatusUnlocked {
+			app.Untrack(func() { m.resumePendingTransfer() })
 		}
 	})
 
