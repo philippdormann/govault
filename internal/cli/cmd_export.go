@@ -384,7 +384,7 @@ func safeComponent(s string) string {
 	return s
 }
 
-var importFormats = []string{"bitwardencsv", "bitwardenjson", "bitwardenpasswordprotected"}
+var importFormats = []string{"bitwardencsv", "bitwardenjson", "bitwardenpasswordprotected", "chromecsv", "firefoxcsv", "safaricsv", "lastpasscsv", "onepassword1pux"}
 
 func (a *app) importCmd(p *parsed) response {
 	if optValue(p, "organizationid", "vaultid") != "" {
@@ -423,8 +423,14 @@ func (a *app) importCmd(p *parsed) response {
 		return failure("Import file was empty.")
 	}
 	var plain *export.Vault
-	if format == "bitwardencsv" {
-		if plain, err = export.ReadCSV(data); err != nil {
+	if format == "onepassword1pux" {
+		if plain, err = export.Read1PUX(data); err != nil {
+			return failure(err.Error())
+		}
+	} else if format == "bitwardencsv" || format == "chromecsv" || format == "firefoxcsv" || format == "safaricsv" || format == "lastpasscsv" {
+		// CSV importers are chosen by the file's header, so a file given
+		// under any of these names is read as the format it declares.
+		if plain, err = export.ReadCSVImport(data); err != nil {
 			return failure(err.Error())
 		}
 	} else if !export.IsAccountExport(data) {

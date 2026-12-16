@@ -51,7 +51,7 @@ func TestImportRefusesAWrongPasswordAndForeignAccountKey(t *testing.T) {
 	if r := g.run("import", "keepass2xml", path); r.code != 1 || !strings.Contains(r.err, "gv cannot import keepass2xml") {
 		t.Fatalf("unsupported format = %+v", r)
 	}
-	if out := g.mustRun("import", "--formats"); out != "Supported input formats:\nbitwardencsv\nbitwardenjson\nbitwardenpasswordprotected" {
+	if out := g.mustRun("import", "--formats"); out != "Supported input formats:\nbitwardencsv\nbitwardenjson\nbitwardenpasswordprotected\nchromecsv\nfirefoxcsv\nsafaricsv\nlastpasscsv\nonepassword1pux" {
 		t.Fatalf("--formats = %q", out)
 	}
 }
