@@ -135,6 +135,7 @@ type bulkSet struct {
 	all                                       []*state.Cipher
 	movable, trashable, restorable, deletable []*state.Cipher
 	archivable, unarchivable                  []*state.Cipher
+	favoritable, unfavoritable                []*state.Cipher
 	inTrash                                   bool
 }
 
@@ -159,6 +160,13 @@ func (m *AppModel) bulkSelection() bulkSet {
 			b.movable = append(b.movable, c)
 			if !ro {
 				b.trashable = append(b.trashable, c)
+			}
+			if !ro {
+				if c.Favorite {
+					b.unfavoritable = append(b.unfavoritable, c)
+				} else {
+					b.favoritable = append(b.favoritable, c)
+				}
 			}
 			if c.ArchivedDate == nil && canArchive {
 				b.archivable = append(b.archivable, c)
@@ -290,6 +298,25 @@ func (m *AppModel) ArchiveSelection(cx *core.Scope, archive bool) {
 		}
 	}
 	run()
+}
+
+// FavoriteSelection marks the selected items as favorites, or clears the
+// mark with fav false. Read-only items are skipped, as in bulkSelection.
+func (m *AppModel) FavoriteSelection(fav bool) {
+	b := m.bulkSelection()
+	items, kind := b.favoritable, bulkFavorited
+	if !fav {
+		items, kind = b.unfavoritable, bulkUnfavorited
+	}
+	if len(items) == 0 || !m.writesAllowed() {
+		return
+	}
+	m.runBulk(items, kind, func(ctx context.Context, c *state.Cipher) error {
+		cp := *c
+		cp.Favorite = fav
+		_, err := m.Core.SaveCipher(ctx, &cp)
+		return err
+	})
 }
 
 // bulkOutcome is what an action did, for its one result message, which
@@ -779,6 +806,8 @@ const (
 	bulkDeleted
 	bulkMoved
 	bulkCollectionMoved
+	bulkFavorited
+	bulkUnfavorited
 )
 
 // dispatch runs work in the session, then clears the selection, refreshes
@@ -821,6 +850,10 @@ func (m *AppModel) showBulkResult(kind bulkResult, out bulkOutcome) {
 		done = locales.BulkDeletedCount(cx, out.done)
 	case bulkMoved, bulkCollectionMoved:
 		done = locales.BulkMovedCount(cx, out.done)
+	case bulkFavorited:
+		done = locales.BulkFavoritedCount(cx, out.done)
+	case bulkUnfavorited:
+		done = locales.BulkUnfavoritedCount(cx, out.done)
 	}
 	var notDone []string
 	for _, f := range out.failed {
@@ -855,6 +888,8 @@ func selectionMenu(cx *core.Scope, m *AppModel, at core.Point) {
 		)
 	} else {
 		items = append(items,
+			desktop.MenuItem{Label: locales.AddToFavorites(cx), Disabled: off || len(b.favoritable) == 0, OnSelect: func() { m.FavoriteSelection(true) }},
+			desktop.MenuItem{Label: locales.RemoveFromFavorites(cx), Disabled: off || len(b.unfavoritable) == 0, OnSelect: func() { m.FavoriteSelection(false) }},
 			desktop.MenuItem{Label: locales.MoveToFolderMenu(cx), Disabled: off || len(b.movable) == 0, OnSelect: m.ChooseFolderForSelection},
 			desktop.MenuItem{Label: locales.ArchiveAction(cx), Disabled: off || len(b.archivable) == 0, OnSelect: func() { m.ArchiveSelection(cx, true) }},
 			desktop.MenuItem{Label: locales.UnarchiveAction(cx), Disabled: off || len(b.unarchivable) == 0, OnSelect: func() { m.ArchiveSelection(cx, false) }},
@@ -894,6 +929,12 @@ func SelectionPaneView(cx *core.Scope, m *AppModel) core.Node {
 		} else {
 			actions = []core.Node{
 				button("selection-move", locales.MoveToFolderMenu(cx), lucide.FolderInput, ui.ButtonSecondary, len(b.movable), m.ChooseFolderForSelection),
+			}
+			if len(b.favoritable) > 0 || len(b.unfavoritable) > 0 {
+				actions = append(actions,
+					button("selection-favorite", locales.AddToFavorites(cx), lucide.Star, ui.ButtonSecondary, len(b.favoritable), func() { m.FavoriteSelection(true) }),
+					button("selection-unfavorite", locales.RemoveFromFavorites(cx), lucide.StarOff, ui.ButtonSecondary, len(b.unfavoritable), func() { m.FavoriteSelection(false) }),
+				)
 			}
 			if len(b.unarchivable) > 0 {
 				actions = append(actions, button("selection-unarchive", locales.UnarchiveAction(cx), lucide.ArchiveRestore, ui.ButtonSecondary, len(b.unarchivable), func() { m.ArchiveSelection(cx, false) }))

@@ -1663,6 +1663,8 @@ var Parameters = map[string][]string{
 	"BulkUnarchivedCount":                 {"count"},
 	"BulkDeletedCount":                    {"count"},
 	"BulkMovedCount":                      {"count"},
+	"BulkFavoritedCount":                  {"count"},
+	"BulkUnfavoritedCount":                {"count"},
 	"BulkMoveMaybePartial":                {"reason"},
 	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesAttachmentsNotCopied": {"count"},
@@ -1801,6 +1803,8 @@ type Translation struct {
 	BulkUnarchivedCount                 func(count int) string
 	BulkDeletedCount                    func(count int) string
 	BulkMovedCount                      func(count int) string
+	BulkFavoritedCount                  func(count int) string
+	BulkUnfavoritedCount                func(count int) string
 	BulkMoveMaybePartial                func(reason string) string
 	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesAttachmentsNotCopied func(count int) string
@@ -18187,6 +18191,12 @@ func Supply(lang string, t Translation) {
 	if t.BulkMovedCount != nil {
 		s.BulkMovedCount = t.BulkMovedCount
 	}
+	if t.BulkFavoritedCount != nil {
+		s.BulkFavoritedCount = t.BulkFavoritedCount
+	}
+	if t.BulkUnfavoritedCount != nil {
+		s.BulkUnfavoritedCount = t.BulkUnfavoritedCount
+	}
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
 	}
@@ -34012,6 +34022,80 @@ func (msgs Messages) BulkMovedCount(count int) string {
 					b.WriteString("已移動 ")
 					b.WriteString(i18n.FormatNumber("zh-Hant", float64(count)))
 					b.WriteString(" 個項目")
+				}
+			}
+			return b.String()
+		}
+	}
+}
+
+// BulkFavoritedCount says "{count, plural, =0 {Nothing marked as a favorite} one {# item marked as a favorite} other {# items marked as a favorite}}"
+// in the language the app shows under cx.
+//
+// Result of marking selected items as favorites.
+func BulkFavoritedCount(cx *core.Scope, count int) string { return For(cx).BulkFavoritedCount(count) }
+
+// BulkFavoritedCount is the package's BulkFavoritedCount in the language of msgs.
+func (msgs Messages) BulkFavoritedCount(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.BulkFavoritedCount(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].BulkFavoritedCount; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch {
+			case count == 0:
+				b.WriteString("Nothing marked as a favorite")
+			default:
+				switch i18n.Cardinal("en", float64(count)) {
+				case i18n.One:
+					b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+					b.WriteString(" item marked as a favorite")
+				default:
+					b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+					b.WriteString(" items marked as a favorite")
+				}
+			}
+			return b.String()
+		}
+	}
+}
+
+// BulkUnfavoritedCount says "{count, plural, =0 {Nothing unmarked} one {# item unmarked as a favorite} other {# items unmarked as favorites}}"
+// in the language the app shows under cx.
+//
+// Result of removing the favorite mark from selected items.
+func BulkUnfavoritedCount(cx *core.Scope, count int) string {
+	return For(cx).BulkUnfavoritedCount(count)
+}
+
+// BulkUnfavoritedCount is the package's BulkUnfavoritedCount in the language of msgs.
+func (msgs Messages) BulkUnfavoritedCount(count int) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.BulkUnfavoritedCount(count))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].BulkUnfavoritedCount; f != nil {
+			return f(count)
+		}
+		switch lang {
+		case "", "en":
+			var b strings.Builder
+			switch {
+			case count == 0:
+				b.WriteString("Nothing unmarked")
+			default:
+				switch i18n.Cardinal("en", float64(count)) {
+				case i18n.One:
+					b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+					b.WriteString(" item unmarked as a favorite")
+				default:
+					b.WriteString(msgs.arg(i18n.FormatNumber("en", float64(count))))
+					b.WriteString(" items unmarked as favorites")
 				}
 			}
 			return b.String()

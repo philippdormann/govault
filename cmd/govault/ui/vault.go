@@ -910,11 +910,7 @@ func rowMenu(cx *core.Scope, m *AppModel, id string, at core.Point) {
 		)
 		if strings.TrimSpace(c.Login.TOTP) != "" {
 			items = append(items, desktop.MenuItem{Label: locales.CopyVerificationCodeMenu(cx), OnSelect: func() {
-				m.GateReprompt(cx, c, RepromptCopyTOTP, func() {
-					if code := m.TOTPCode.Get(); code != "" {
-						m.CopySecretValue(locales.VerificationCodeCopied(cx), code)
-					}
-				})
+				m.GateReprompt(cx, c, RepromptCopyTOTP, func() { m.CopyTOTPCode(c) })
 			}})
 		}
 		items = append(items, desktop.MenuItem{Separator: true})
@@ -2379,11 +2375,7 @@ func totpRow(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 				},
 			},
 			actionIcon(cx, "detail-copy-totp", locales.CopyVerificationCode(cx), lucide.Copy, func() {
-				m.GateReprompt(cx, c, RepromptCopyTOTP, func() {
-					if code := m.TOTPCode.Get(); code != "" {
-						m.CopySecretValue(locales.VerificationCodeCopied(cx), code)
-					}
-				})
+				m.GateReprompt(cx, c, RepromptCopyTOTP, func() { m.CopyTOTPCode(c) })
 			}),
 		},
 	}

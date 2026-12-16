@@ -3940,11 +3940,49 @@ func newDeviceUUID() string {
 }
 
 func FormatTOTPCode(code string) string {
-	if len(code) == 6 {
-		return code[:3] + " " + code[3:]
-	}
-	if len(code) == 8 {
-		return code[:4] + " " + code[4:]
+	if len(code) > 4 && len(code)%2 == 0 {
+		return code[:len(code)/2] + " " + code[len(code)/2:]
 	}
 	return code
+}
+
+// CopyTOTPCode copies the item's current verification code. For an HOTP
+// item the stored counter is then advanced, so the next copy (or display,
+// after the save lands) shows the following code. Display alone, in the
+// detail ticker, never advances the counter.
+func (m *AppModel) CopyTOTPCode(c *state.Cipher) {
+	if c == nil || c.Login == nil {
+		return
+	}
+	code := m.TOTPCode.Get()
+	if code == "" {
+		return
+	}
+	m.CopySecretValue(locales.VerificationCodeCopied(m.Scope), code)
+	cfg, err := totp.ParseTOTP(c.Login.TOTP)
+	if err != nil || !cfg.HOTP || m.CipherReadOnly(c) || m.SyncState.Get() == SyncOffline {
+		return
+	}
+	next, err := totp.AdvanceCounter(c.Login.TOTP)
+	if err != nil {
+		return
+	}
+	cp := *c
+	login := *c.Login
+	login.TOTP = next
+	cp.Login = &login
+	gen := m.LockGeneration()
+	go func() {
+		saved, err := m.Core.SaveCipher(context.Background(), &cp)
+		m.Scope.Post(func() {
+			if !m.StillUnlocked(gen) {
+				return
+			}
+			var lc *state.LocalCopyError
+			if err != nil && !errors.As(err, &lc) {
+				return
+			}
+			m.applyCipherUpdate(saved)
+		})
+	}()
 }

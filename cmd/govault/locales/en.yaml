@@ -1368,6 +1368,12 @@ bulkDeletedCount:
 bulkMovedCount:
   message: "{count, plural, =0 {Nothing moved} one {# item moved} other {# items moved}}"
   description: Result of moving selected items to a folder.
+bulkFavoritedCount:
+  message: "{count, plural, =0 {Nothing marked as a favorite} one {# item marked as a favorite} other {# items marked as a favorite}}"
+  description: Result of marking selected items as favorites.
+bulkUnfavoritedCount:
+  message: "{count, plural, =0 {Nothing unmarked} one {# item unmarked as a favorite} other {# items unmarked as favorites}}"
+  description: Result of removing the favorite mark from selected items.
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.
