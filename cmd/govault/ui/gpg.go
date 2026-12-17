@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 	"time"
 
@@ -36,6 +37,41 @@ func gpgEditorFields(cx *core.Scope, m *AppModel) core.Node {
 	return section(locales.TypeGpgKey(cx), card(
 		formRow(locales.Name(cx), draftInput(m, "editor-gpg-uid-name", "", func(d *EditDraft) string { return d.PGPName }, func(d *EditDraft, v string) { d.PGPName = v })),
 		formRow(locales.Email(cx), draftInput(m, "editor-gpg-uid-email", "", func(d *EditDraft) string { return d.PGPEmail }, func(d *EditDraft, v string) { d.PGPEmail = v })),
+		formRow(locales.GpgAlgorithm(cx), ui.Select[string]{
+			Disabled: m.EditBusy.Get,
+			TestID:   "editor-gpg-algorithm",
+			Style:    core.Style{Width: core.Pt(180)},
+			Options: []ui.Option[string]{
+				{Value: "ed25519", Label: locales.GpgAlgoEd25519(cx)},
+				{Value: "rsa2048", Label: locales.GpgAlgoRsa2048(cx)},
+				{Value: "rsa3072", Label: locales.GpgAlgoRsa3072(cx)},
+				{Value: "rsa4096", Label: locales.GpgAlgoRsa4096(cx)},
+				{Value: "ecdsa256", Label: locales.GpgAlgoEcdsa256(cx)},
+				{Value: "ecdsa384", Label: locales.GpgAlgoEcdsa384(cx)},
+				{Value: "ecdsa521", Label: locales.GpgAlgoEcdsa521(cx)},
+			},
+			Value: func() string {
+				if d := m.EditDraft.Get(); d != nil && d.PGPAlgo != "" {
+					return d.PGPAlgo
+				}
+				return "ed25519"
+			},
+			OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPAlgo = v }) },
+		}),
+		formRow(locales.SshKeyPassphrase(cx), flexed(ui.Input{
+			Disabled:    m.EditBusy.Get,
+			TestID:      "editor-gpg-passphrase",
+			Placeholder: locales.SshKeyPassphrasePlaceholder(cx),
+			Masked:      true,
+			OnBlur:      settleSecureInput,
+			Value: func() string {
+				if d := m.EditDraft.Get(); d != nil {
+					return d.PGPPassphrase
+				}
+				return ""
+			},
+			OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPPassphrase = v }) },
+		})),
 		formRow(locales.GpgExpiry(cx), ui.Select[string]{
 			Disabled: m.EditBusy.Get,
 			TestID:   "editor-gpg-expiry",
@@ -72,28 +108,159 @@ func gpgEditorFields(cx *core.Scope, m *AppModel) core.Node {
 				return d != nil && strings.TrimSpace(d.PGPPrivate) != ""
 			},
 			Then: func(cx *core.Scope) core.Node {
-				return formRow(locales.GpgSetExpiryLabel(cx), core.View{Class: "flex-row items-center gap-2 flex-1", Children: []core.Node{
-					ui.Input{
+				dateInput := func(testID string, get func(*EditDraft) string, set func(*EditDraft, string)) core.Node {
+					return ui.Input{
 						Disabled:    m.EditBusy.Get,
-						TestID:      "editor-gpg-new-expiry",
+						TestID:      testID,
 						Placeholder: "2030-01-01",
-						Style:       core.Style{Width: core.Pt(140)},
+						Style:       core.Style{Width: core.Pt(120)},
 						Value: func() string {
 							if d := m.EditDraft.Get(); d != nil {
-								return d.PGPNewExpiry
+								return get(d)
 							}
 							return ""
 						},
-						OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPNewExpiry = v }) },
+						OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { set(d, v) }) },
+					}
+				}
+				buttons := func(nodes ...core.Node) core.Node {
+					children := []core.Node{}
+					children = append(children, nodes...)
+					return core.View{Class: "flex-row items-center gap-2 flex-1", Children: children}
+				}
+				return core.View{Children: []core.Node{
+					formRow(locales.GpgSetExpiryLabel(cx), buttons(
+						dateInput("editor-gpg-new-expiry",
+							func(d *EditDraft) string { return d.PGPNewExpiry },
+							func(d *EditDraft, v string) { d.PGPNewExpiry = v }),
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-set-expiry",
+							Text:     locales.GpgSetExpiryButton(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.setGPGExpiry() },
+						},
+					)),
+					formRow(locales.GpgSetPassphraseLabel(cx), buttons(
+						flexed(ui.Input{
+							Disabled:    m.EditBusy.Get,
+							TestID:      "editor-gpg-new-passphrase",
+							Placeholder: locales.SshKeyPassphrasePlaceholder(cx),
+							Masked:      true,
+							OnBlur:      settleSecureInput,
+							Value: func() string {
+								if d := m.EditDraft.Get(); d != nil {
+									return d.PGPNewPassphrase
+								}
+								return ""
+							},
+							OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPNewPassphrase = v }) },
+						}),
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-set-passphrase",
+							Text:     locales.GpgSetPassphraseButton(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.setGPGPassphrase() },
+						},
+					)),
+					formRow(locales.GpgAddSubkey(cx), buttons(
+						ui.Select[string]{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-subkey-kind",
+							Style:    core.Style{Width: core.Pt(150)},
+							Options: []ui.Option[string]{
+								{Value: "sign", Label: locales.GpgSubkeyKindSign(cx)},
+								{Value: "encrypt", Label: locales.GpgSubkeyKindEncrypt(cx)},
+								{Value: "auth", Label: locales.GpgSubkeyKindAuth(cx)},
+							},
+							Value: func() string {
+								if d := m.EditDraft.Get(); d != nil && d.PGPSubkeyKind != "" {
+									return d.PGPSubkeyKind
+								}
+								return "encrypt"
+							},
+							OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPSubkeyKind = v }) },
+						},
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-add-subkey",
+							Text:     locales.GpgAddSubkey(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.addGPGSubkey() },
+						},
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-add-uid",
+							Text:     locales.GpgAddUserId(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.addGPGUserID() },
+						},
+					)),
+					formRow(locales.GpgSubkeyIndexLabel(cx), buttons(
+						ui.Input{
+							Disabled:    m.EditBusy.Get,
+							TestID:      "editor-gpg-subkey-index",
+							Placeholder: "1",
+							Style:       core.Style{Width: core.Pt(56)},
+							Value: func() string {
+								if d := m.EditDraft.Get(); d != nil {
+									return d.PGPSubkeyIndex
+								}
+								return ""
+							},
+							OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPSubkeyIndex = v }) },
+						},
+						dateInput("editor-gpg-subkey-expiry",
+							func(d *EditDraft) string { return d.PGPSubkeyExpiryDate },
+							func(d *EditDraft, v string) { d.PGPSubkeyExpiryDate = v }),
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-set-subkey-expiry",
+							Text:     locales.GpgSubkeyExpiryButton(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.setGPGSubkeyExpiry() },
+						},
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-rotate-subkey",
+							Text:     locales.GpgRotateSubkeyButton(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.rotateGPGSubkey() },
+						},
+					)),
+					formRow(locales.GpgRevokedCertLabel(cx), buttons(
+						ui.Button{
+							Disabled: m.EditBusy.Get,
+							TestID:   "editor-gpg-revoke",
+							Text:     locales.GpgRevokeButton(cx),
+							Variant:  ui.ButtonSecondary,
+							OnPress:  func() { m.revokeGPGKey() },
+						},
+					)),
+					core.Show{
+						When: func() bool {
+							d := m.EditDraft.Get()
+							return d != nil && strings.TrimSpace(d.PGPRevCert) != ""
+						},
+						Then: func(cx *core.Scope) core.Node {
+							return formRow(locales.GpgRevokedCertLabel(cx), flexed(ui.Input{
+								Disabled:  m.EditBusy.Get,
+								TestID:    "editor-gpg-revcert",
+								Multiline: true,
+								Class:     "font-mono",
+								Style:     core.Style{MinHeight: core.Pt(100)},
+								Value: func() string {
+									if d := m.EditDraft.Get(); d != nil {
+										return d.PGPRevCert
+									}
+									return ""
+								},
+								OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.PGPRevCert = v }) },
+							}))
+						},
 					},
-					ui.Button{
-						Disabled: m.EditBusy.Get,
-						TestID:   "editor-gpg-set-expiry",
-						Text:     locales.GpgSetExpiryButton(cx),
-						Variant:  ui.ButtonSecondary,
-						OnPress:  func() { m.setGPGExpiry() },
-					},
-				}})
+				}}
 			},
 		},
 		core.View{
@@ -195,7 +362,8 @@ func parseGPGDate(s string) (time.Time, bool) {
 	return when, err == nil
 }
 
-// generateGPGKey fills the editor's key fields with a fresh Ed25519 key.
+// generateGPGKey fills the editor's key fields with a fresh key of the
+// chosen algorithm, passphrase-protected when one is typed.
 func (m *AppModel) generateGPGKey() {
 	d := m.EditDraft.Get()
 	if d == nil || m.EditBusy.Get() {
@@ -206,7 +374,10 @@ func (m *AppModel) generateGPGKey() {
 		m.EditError.Set(errText)
 		return
 	}
-	pub, priv, info, err := pgp.Generate(strings.TrimSpace(d.PGPName), strings.TrimSpace(d.PGPEmail), expiresAt)
+	pub, priv, info, err := pgp.GenerateWithOptions(pgp.GenerateOptions{
+		Name: strings.TrimSpace(d.PGPName), Email: strings.TrimSpace(d.PGPEmail),
+		ExpiresAt: expiresAt, Passphrase: d.PGPPassphrase, Algorithm: d.PGPAlgo,
+	})
 	if err != nil {
 		m.EditError.Set(locales.GpgKeyInvalid(m.Scope) + " (" + err.Error() + ")")
 		return
@@ -224,23 +395,154 @@ func (m *AppModel) generateGPGKey() {
 	})
 }
 
-// setGPGExpiry re-signs the draft's private key with the chosen date.
-func (m *AppModel) setGPGExpiry() {
+// gpgManagementDraft returns the draft and its trimmed private key
+// when a management action can run.
+func (m *AppModel) gpgManagementDraft() (*EditDraft, string, bool) {
 	d := m.EditDraft.Get()
 	if d == nil || m.EditBusy.Get() || strings.TrimSpace(d.PGPPrivate) == "" {
+		return nil, "", false
+	}
+	return d, strings.TrimSpace(d.PGPPrivate), true
+}
+
+// applyGPGResult stores a management operation's outcome in the draft,
+// or shows its error.
+func (m *AppModel) applyGPGResult(pub, priv string, err error, mutate func(*EditDraft)) {
+	if err != nil {
+		m.EditError.Set(locales.GpgChangeFailed(m.Scope) + " (" + err.Error() + ")")
 		return
 	}
-	when, ok := parseGPGDate(d.PGPNewExpiry)
+	m.MutateDraft(func(d *EditDraft) {
+		d.PGPPublic = pub
+		d.PGPPrivate = priv
+		if mutate != nil {
+			mutate(d)
+		}
+	})
+}
+
+// setGPGExpiry re-signs the draft's private key with the chosen date.
+func (m *AppModel) setGPGExpiry() {
+	d, priv, ok := m.gpgManagementDraft()
 	if !ok {
+		return
+	}
+	when, valid := parseGPGDate(d.PGPNewExpiry)
+	if !valid {
 		m.EditError.Set(locales.GpgExpiryInvalidDate(m.Scope))
 		return
 	}
-	updated, err := pgp.SetExpiry(d.PGPPrivate, when)
+	pub, updated, err := pgp.SetExpiryWithPassphrase(priv, d.PGPPassphrase, &when)
 	if err != nil {
 		m.EditError.Set(locales.GpgSetExpiryFailed(m.Scope) + " (" + err.Error() + ")")
 		return
 	}
-	m.MutateDraft(func(d *EditDraft) { d.PGPPrivate = updated })
+	m.applyGPGResult(pub, updated, nil, nil)
+}
+
+// setGPGPassphrase replaces the draft key's passphrase with the typed
+// new one (empty removes protection).
+func (m *AppModel) setGPGPassphrase() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	newPass := d.PGPNewPassphrase
+	pub, updated, err := pgp.SetPassphrase(priv, d.PGPPassphrase, newPass)
+	m.applyGPGResult(pub, updated, err, func(d *EditDraft) {
+		d.PGPPassphrase = newPass
+		d.PGPNewPassphrase = ""
+	})
+}
+
+// addGPGSubkey adds a subkey of the chosen kind with the editor's
+// generation expiry choice.
+func (m *AppModel) addGPGSubkey() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	expiresAt, errText := m.pgpGenerateExpiry(d)
+	if errText != "" {
+		m.EditError.Set(errText)
+		return
+	}
+	kind := d.PGPSubkeyKind
+	if kind == "" {
+		kind = "encrypt"
+	}
+	pub, updated, err := pgp.AddSubkey(priv, d.PGPPassphrase, kind, expiresAt, "")
+	m.applyGPGResult(pub, updated, err, nil)
+}
+
+// addGPGUserID adds the typed name/email as a new user ID.
+func (m *AppModel) addGPGUserID() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	pub, updated, err := pgp.AddUserID(priv, d.PGPPassphrase, d.PGPName, d.PGPEmail)
+	m.applyGPGResult(pub, updated, err, nil)
+}
+
+// pgpSubkeyIndex parses the editor's 1-based subkey number.
+func (m *AppModel) pgpSubkeyIndex(d *EditDraft) (int, bool) {
+	n, err := strconv.Atoi(strings.TrimSpace(d.PGPSubkeyIndex))
+	if err != nil || n < 1 {
+		m.EditError.Set(locales.GpgSubkeyIndexInvalid(m.Scope))
+		return 0, false
+	}
+	return n - 1, true
+}
+
+// setGPGSubkeyExpiry re-signs one subkey's binding signature.
+func (m *AppModel) setGPGSubkeyExpiry() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	index, valid := m.pgpSubkeyIndex(d)
+	if !valid {
+		return
+	}
+	when, valid := parseGPGDate(d.PGPSubkeyExpiryDate)
+	if !valid {
+		m.EditError.Set(locales.GpgExpiryInvalidDate(m.Scope))
+		return
+	}
+	pub, updated, err := pgp.SetSubkeyExpiry(priv, d.PGPPassphrase, index, &when)
+	m.applyGPGResult(pub, updated, err, nil)
+}
+
+// rotateGPGSubkey revokes the chosen subkey and adds a fresh one of the
+// same kind with the editor's generation expiry choice.
+func (m *AppModel) rotateGPGSubkey() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	index, valid := m.pgpSubkeyIndex(d)
+	if !valid {
+		return
+	}
+	expiresAt, errText := m.pgpGenerateExpiry(d)
+	if errText != "" {
+		m.EditError.Set(errText)
+		return
+	}
+	pub, updated, err := pgp.RotateSubkey(priv, d.PGPPassphrase, index, expiresAt, "")
+	m.applyGPGResult(pub, updated, err, nil)
+}
+
+// revokeGPGKey revokes the primary key and keeps the revocation
+// certificate in the draft for publishing with the public key.
+func (m *AppModel) revokeGPGKey() {
+	d, priv, ok := m.gpgManagementDraft()
+	if !ok {
+		return
+	}
+	pub, updated, cert, err := pgp.RevokeKey(priv, d.PGPPassphrase, 1, "")
+	m.applyGPGResult(pub, updated, err, func(d *EditDraft) { d.PGPRevCert = cert })
 }
 
 // gpgDetailSection is the detail view's key summary for a GPG item.
@@ -281,6 +583,50 @@ func gpgDetailSection(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 			mono:  true,
 			value: staticValue(text),
 		}))
+	}
+	var opButtons []core.Node
+	if pub != "" {
+		opButtons = append(opButtons,
+			ui.Button{
+				TestID:  "detail-gpg-verify",
+				Text:    locales.GpgVerifyAction(cx),
+				Variant: ui.ButtonSecondary,
+				Size:    ui.SizeSmall,
+				OnPress: func() { m.openGPGOp(c, "verify") },
+			},
+			ui.Button{
+				TestID:  "detail-gpg-encrypt",
+				Text:    locales.GpgEncryptAction(cx),
+				Variant: ui.ButtonSecondary,
+				Size:    ui.SizeSmall,
+				OnPress: func() { m.openGPGOp(c, "encrypt") },
+			},
+		)
+	}
+	if priv != "" {
+		opButtons = append(opButtons,
+			ui.Button{
+				TestID:  "detail-gpg-sign",
+				Text:    locales.GpgSignAction(cx),
+				Variant: ui.ButtonSecondary,
+				Size:    ui.SizeSmall,
+				OnPress: func() {
+					m.GateReprompt(cx, c, RepromptCopyPrivateKey, func() { m.openGPGOp(c, "sign") })
+				},
+			},
+			ui.Button{
+				TestID:  "detail-gpg-decrypt",
+				Text:    locales.GpgDecryptAction(cx),
+				Variant: ui.ButtonSecondary,
+				Size:    ui.SizeSmall,
+				OnPress: func() {
+					m.GateReprompt(cx, c, RepromptCopyPrivateKey, func() { m.openGPGOp(c, "decrypt") })
+				},
+			},
+		)
+	}
+	if len(opButtons) > 0 {
+		rows = append(rows, formRow("", core.View{Class: "flex-row gap-2 flex-1", Children: opButtons}))
 	}
 	if pub != "" {
 		rows = append(rows, fieldRow(locales.PublicKey(cx), fieldOpts{

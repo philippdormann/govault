@@ -2637,6 +2637,8 @@ const (
 	textGpgRevokedCertLabel
 	textGpgChangeFailed
 	textGpgWrongPassphrase
+	textGpgAddUserId
+	textGpgSubkeyIndexInvalid
 	textGpgSignAction
 	textGpgVerifyAction
 	textGpgEncryptAction
@@ -3509,6 +3511,8 @@ var keyOfText = [numTexts]string{
 	"gpgRevokedCertLabel",
 	"gpgChangeFailed",
 	"gpgWrongPassphrase",
+	"gpgAddUserId",
+	"gpgSubkeyIndexInvalid",
 	"gpgSignAction",
 	"gpgVerifyAction",
 	"gpgEncryptAction",
@@ -4379,6 +4383,8 @@ var textsEn = i18n.NewTexts(""+
 	"Revocation certificate (publish it with the public key)"+
 	"Could not update the key"+
 	"The passphrase does not unlock this key."+
+	"Add User ID"+
+	"Enter a subkey number (1, 2, …)."+
 	"Sign…"+
 	"Verify…"+
 	"Encrypt…"+
@@ -5246,6 +5252,8 @@ var textsEn = i18n.NewTexts(""+
 		55,
 		24,
 		40,
+		11,
+		34,
 		7,
 		9,
 		10,
@@ -6143,6 +6151,8 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6866,6 +6876,8 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7880,6 +7892,8 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8603,6 +8617,8 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -9617,6 +9633,8 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -10340,6 +10358,8 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -11354,6 +11374,8 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -12077,6 +12099,8 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13091,6 +13115,8 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -13814,6 +13840,8 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -14828,6 +14856,8 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -15551,6 +15581,8 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -16565,6 +16597,8 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -17288,6 +17322,8 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -18302,6 +18338,8 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -19025,6 +19063,8 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -20039,6 +20079,8 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -20762,6 +20804,8 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -38359,6 +38403,20 @@ func GpgWrongPassphrase(cx *core.Scope) string { return For(cx).GpgWrongPassphra
 
 // GpgWrongPassphrase is the package's GpgWrongPassphrase in the language of msgs.
 func (msgs Messages) GpgWrongPassphrase() string { return msgs.text(textGpgWrongPassphrase) }
+
+// GpgAddUserId says "Add User ID"
+// in the language the app shows under cx.
+func GpgAddUserId(cx *core.Scope) string { return For(cx).GpgAddUserId() }
+
+// GpgAddUserId is the package's GpgAddUserId in the language of msgs.
+func (msgs Messages) GpgAddUserId() string { return msgs.text(textGpgAddUserId) }
+
+// GpgSubkeyIndexInvalid says "Enter a subkey number (1, 2, …)."
+// in the language the app shows under cx.
+func GpgSubkeyIndexInvalid(cx *core.Scope) string { return For(cx).GpgSubkeyIndexInvalid() }
+
+// GpgSubkeyIndexInvalid is the package's GpgSubkeyIndexInvalid in the language of msgs.
+func (msgs Messages) GpgSubkeyIndexInvalid() string { return msgs.text(textGpgSubkeyIndexInvalid) }
 
 // GpgSignAction says "Sign…"
 // in the language the app shows under cx.

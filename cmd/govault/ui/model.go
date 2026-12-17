@@ -323,6 +323,16 @@ type EditDraft struct {
 	// PGPNewExpiry is the change-expiry date for an existing key.
 	PGPExpiryDate string
 	PGPNewExpiry  string
+	// PGPPassphrase unlocks (and, on generation, protects) the private
+	// key; PGPAlgo selects the generation algorithm.
+	PGPPassphrase string
+	PGPAlgo       string
+	// Management actions on an existing key (gpg.go).
+	PGPNewPassphrase    string
+	PGPSubkeyKind       string
+	PGPSubkeyIndex      string
+	PGPSubkeyExpiryDate string
+	PGPRevCert          string
 	// Bank account fields.
 	BankName      string
 	NameOnAccount string
@@ -691,6 +701,7 @@ type AppModel struct {
 	sshApproval   *core.Signal[*sshApproval]
 	GPGAgentError *core.Signal[string]
 	gpgApproval   *core.Signal[*gpgApproval]
+	gpgOp         *core.Signal[*gpgOpState]
 	vaultRev      *core.Signal[int]
 
 	Toaster *ui.Toaster
@@ -878,6 +889,7 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		sshApproval:         core.NewSignal[*sshApproval](app, nil),
 		GPGAgentError:       core.NewSignal(app, ""),
 		gpgApproval:         core.NewSignal[*gpgApproval](app, nil),
+		gpgOp:               core.NewSignal[*gpgOpState](app, nil),
 		vaultRev:            core.NewSignal(app, 0),
 		Toaster:             ui.NewToaster(app),
 	}
@@ -3258,10 +3270,16 @@ func (m *AppModel) SaveDraft(cx *core.Scope) {
 			m.EditError.Set(locales.GpgKeyRequired(m.Scope))
 			return
 		}
-		_, entity, err := pgp.ParseArmor(armor)
+		info, entity, err := pgp.ParseArmor(armor)
 		if err != nil {
 			m.EditError.Set(locales.GpgKeyInvalid(m.Scope))
 			return
+		}
+		if info.PrivateEncrypted && draft.PGPPassphrase != "" {
+			if _, err := pgp.UnlockEntity(armor, draft.PGPPassphrase); err != nil {
+				m.EditError.Set(locales.GpgWrongPassphrase(m.Scope))
+				return
+			}
 		}
 		if strings.TrimSpace(draft.PGPPrivate) != "" {
 			if pub, err := pgp.PublicArmor(entity); err == nil {
@@ -3916,6 +3934,7 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 	if state.IsGPGItem(c) {
 		d.GPG = true
 		d.PGPPublic, d.PGPPrivate, _ = state.StoredGPGKeys(c)
+		d.PGPPassphrase = state.StoredGPGPassphrase(c)
 		if info, ok := state.GPGInfo(c); ok && len(info.UserIDs) > 0 {
 			uid := info.UserIDs[0]
 			if i := strings.Index(uid, " <"); i > 0 {
@@ -4205,6 +4224,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		}
 		if fingerprint != "" {
 			base.Fields = append(base.Fields, state.CustomField{Name: pgp.FieldFingerprint, Value: fingerprint, Type: 0})
+		}
+		if pass := strings.TrimSpace(d.PGPPassphrase); pass != "" {
+			base.Fields = append(base.Fields, state.CustomField{Name: pgp.FieldPassphrase, Value: pass, Type: 1})
 		}
 	}
 	if d.Type == api.CipherTypeSSHKey {
