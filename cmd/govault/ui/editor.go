@@ -791,7 +791,7 @@ func editorSSHKeyFields(m *AppModel) core.Node {
 		formRow(locales.Type(cx), ui.Select[string]{
 			Disabled: m.EditBusy.Get,
 			TestID:   "editor-ssh-type",
-			Style:    core.Style{Width: core.Pt(220)},
+			Style:    core.Style{FlexGrow: 1},
 			Options: []ui.Option[string]{
 				{Value: "ed25519", Label: locales.SshAlgoEd25519(cx)},
 				{Value: "hybrid44", Label: locales.SshAlgoHybrid44(cx)},
@@ -817,14 +817,20 @@ func editorSSHKeyFields(m *AppModel) core.Node {
 		core.View{
 			Class: "flex-row items-center justify-end px-4 py-2",
 			Children: []core.Node{
-				ui.Button{
-					Disabled: m.EditBusy.Get,
-					TestID:   "editor-ssh-generate",
-					Text:     locales.GenerateSSHKey(cx),
-					Icon:     lucide.WandSparkles,
-					Variant:  ui.ButtonSecondary,
-					OnPress:  m.GenerateDraftSSHKey,
-				},
+				core.Dynamic(func(cx *core.Scope) core.Node {
+					label := locales.GenerateSSHKey(cx)
+					if d := m.EditDraft.Get(); d != nil && (d.SSHGenAlgo == "hybrid44" || d.SSHGenAlgo == "hybrid87") {
+						label = locales.GenerateHybridKey(cx)
+					}
+					return ui.Button{
+						Disabled: m.EditBusy.Get,
+						TestID:   "editor-ssh-generate",
+						Text:     label,
+						Icon:     lucide.WandSparkles,
+						Variant:  ui.ButtonSecondary,
+						OnPress:  m.GenerateDraftSSHKey,
+					}
+				}),
 			},
 		},
 	))
