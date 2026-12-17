@@ -1480,6 +1480,7 @@ sshAlgoEd25519: Ed25519
 sshAlgoHybrid44: ML-DSA-44 + Ed25519 (post-quantum hybrid)
 sshAlgoHybrid87: ML-DSA-87 + P-384 (post-quantum hybrid)
 sshKeyHybridHint: Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them.
+sshHybridPassphraseUnsupported: Hybrid keys cannot be passphrase-protected yet. Clear the passphrase to generate one.
 gpgExpiryCustom: Custom date
 gpgExpiryDateLabel: Expiry date
 gpgExpiryInvalidDate: Enter the expiry date as YYYY-MM-DD.

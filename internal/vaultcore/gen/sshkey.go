@@ -17,16 +17,32 @@ type SSHKey struct {
 }
 
 func GenerateEd25519SSHKey(comment string) (SSHKey, error) {
+	return GenerateEd25519SSHKeyWithPassphrase(comment, "")
+}
+
+// GenerateEd25519SSHKeyWithPassphrase generates an Ed25519 key, encrypted
+// with passphrase when one is given.
+func GenerateEd25519SSHKeyWithPassphrase(comment, passphrase string) (SSHKey, error) {
 	_, priv, err := ed25519.GenerateKey(rand.Reader)
 	if err != nil {
 		return SSHKey{}, err
 	}
 	defer clear(priv)
-	return SSHKeyFromEd25519(priv, comment)
+	return sshKeyFromEd25519(priv, comment, passphrase)
 }
 
 func SSHKeyFromEd25519(priv ed25519.PrivateKey, comment string) (SSHKey, error) {
-	block, err := ssh.MarshalPrivateKey(priv, comment)
+	return sshKeyFromEd25519(priv, comment, "")
+}
+
+func sshKeyFromEd25519(priv ed25519.PrivateKey, comment, passphrase string) (SSHKey, error) {
+	var block *pem.Block
+	var err error
+	if passphrase != "" {
+		block, err = ssh.MarshalPrivateKeyWithPassphrase(priv, comment, []byte(passphrase))
+	} else {
+		block, err = ssh.MarshalPrivateKey(priv, comment)
+	}
 	if err != nil {
 		return SSHKey{}, err
 	}

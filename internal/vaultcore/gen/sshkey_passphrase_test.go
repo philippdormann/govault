@@ -55,3 +55,31 @@ func TestUnlockEncryptedEd25519(t *testing.T) {
 	}
 	_ = os.Args
 }
+
+func TestGenerateEncryptedEd25519(t *testing.T) {
+	k, err := GenerateEd25519SSHKeyWithPassphrase("enc@example", encPassphrase)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !IsEncryptedSSHPrivateKey(k.PrivateKey) {
+		t.Fatal("generated key is not encrypted")
+	}
+	if _, ok := UnlockSSHPrivateKey(k.PrivateKey, []string{"wrong"}); ok {
+		t.Fatal("wrong passphrase unlocked generated key")
+	}
+	unlocked, ok := UnlockSSHPrivateKey(k.PrivateKey, []string{encPassphrase})
+	if !ok {
+		t.Fatal("generated key does not unlock")
+	}
+	insp, err := InspectSSHPrivateKey(unlocked, "enc@example")
+	if err != nil || insp.PublicKey != k.PublicKey || insp.KeyFingerprint != k.KeyFingerprint {
+		t.Fatalf("inspect = %+v, %v", insp, err)
+	}
+	plain, err := GenerateEd25519SSHKey("plain@example")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if IsEncryptedSSHPrivateKey(plain.PrivateKey) {
+		t.Fatal("plain generation became encrypted")
+	}
+}

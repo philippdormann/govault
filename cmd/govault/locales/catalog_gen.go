@@ -2595,6 +2595,7 @@ const (
 	textSshAlgoHybrid44
 	textSshAlgoHybrid87
 	textSshKeyHybridHint
+	textSshHybridPassphraseUnsupported
 	textGpgExpiryCustom
 	textGpgExpiryDateLabel
 	textGpgExpiryInvalidDate
@@ -3420,6 +3421,7 @@ var keyOfText = [numTexts]string{
 	"sshAlgoHybrid44",
 	"sshAlgoHybrid87",
 	"sshKeyHybridHint",
+	"sshHybridPassphraseUnsupported",
 	"gpgExpiryCustom",
 	"gpgExpiryDateLabel",
 	"gpgExpiryInvalidDate",
@@ -4243,6 +4245,7 @@ var textsEn = i18n.NewTexts(""+
 	"ML-DSA-44 + Ed25519 (post-quantum hybrid)"+
 	"ML-DSA-87 + P-384 (post-quantum hybrid)"+
 	"Hybrid keys need OpenSSH 10.6 or later at both ends, and GitHub does not accept them yet. Older clients skip them."+
+	"Hybrid keys cannot be passphrase-protected yet. Clear the passphrase to generate one."+
 	"Custom date"+
 	"Expiry date"+
 	"Enter the expiry date as YYYY-MM-DD."+
@@ -5063,6 +5066,7 @@ var textsEn = i18n.NewTexts(""+
 		41,
 		39,
 		114,
+		85,
 		11,
 		11,
 		36,
@@ -5906,6 +5910,7 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6629,6 +6634,7 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
 		0,
 		0,
 		0,
@@ -7549,6 +7555,7 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8272,6 +8279,7 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
 		0,
 		0,
 		0,
@@ -9192,6 +9200,7 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9915,6 +9924,7 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
 		0,
 		0,
 		0,
@@ -10835,6 +10845,7 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11558,6 +11569,7 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
 		0,
 		0,
 		0,
@@ -12478,6 +12490,7 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -13201,6 +13214,7 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
 		0,
 		0,
 		0,
@@ -14121,6 +14135,7 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14844,6 +14859,7 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
 		0,
 		0,
 		0,
@@ -15764,6 +15780,7 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -16487,6 +16504,7 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
 		0,
 		0,
 		0,
@@ -17407,6 +17425,7 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -18130,6 +18149,7 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
 		0,
 		0,
 		0,
@@ -19050,6 +19070,7 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -19773,6 +19794,7 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
 		0,
 		0,
 		0,
@@ -37012,6 +37034,17 @@ func SshKeyHybridHint(cx *core.Scope) string { return For(cx).SshKeyHybridHint()
 
 // SshKeyHybridHint is the package's SshKeyHybridHint in the language of msgs.
 func (msgs Messages) SshKeyHybridHint() string { return msgs.text(textSshKeyHybridHint) }
+
+// SshHybridPassphraseUnsupported says "Hybrid keys cannot be passphrase-protected yet. Clear the passphrase to generate one."
+// in the language the app shows under cx.
+func SshHybridPassphraseUnsupported(cx *core.Scope) string {
+	return For(cx).SshHybridPassphraseUnsupported()
+}
+
+// SshHybridPassphraseUnsupported is the package's SshHybridPassphraseUnsupported in the language of msgs.
+func (msgs Messages) SshHybridPassphraseUnsupported() string {
+	return msgs.text(textSshHybridPassphraseUnsupported)
+}
 
 // GpgExpiryCustom says "Custom date"
 // in the language the app shows under cx.

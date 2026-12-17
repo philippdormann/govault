@@ -83,6 +83,51 @@ func TestAccountDepartureClearsParkedSSH(t *testing.T) {
 	}
 }
 
+// Generating with a passphrase typed produces an encrypted key that the
+// agent can still serve (unlocked by the stored passphrase); a hybrid
+// type with a passphrase refuses instead of generating unprotected.
+func TestGenerateSSHKeyHonoursPassphrase(t *testing.T) {
+	svc := newMockVaultService(state.StatusUnlocked)
+	host := &fakeAgentHost{}
+	app, m, _ := startSecurityApp(t, svc, PlatformHooks{SSHAgent: host})
+	app.Post(func() {
+		m.openDraft(&EditDraft{IsNew: true, Type: api.CipherTypeSSHKey, Name: "Enc", SSHPassphrase: "pw-12345"})
+		m.GenerateDraftSSHKey()
+		d := m.EditDraft.Get()
+		if d == nil || !gen.IsEncryptedSSHPrivateKey(d.SSHPrivate) {
+			t.Fatalf("generated key is not encrypted: %+v", d)
+		}
+		if d.SSHPublic == "" || d.SSHFinger == "" {
+			t.Fatalf("public key/fingerprint not derived: %+v", d)
+		}
+		saved, err := svc.SaveCipher(context.Background(), cipherFromDraft(d))
+		if err != nil {
+			t.Fatal(err)
+		}
+		keys := m.agentKeys()
+		found := false
+		for _, k := range keys {
+			if _, err := gen.InspectSSHPrivateKey(k.PrivateKey, ""); err == nil {
+				found = true
+			}
+		}
+		if !found {
+			t.Fatalf("agent did not serve the unlocked key (saved %s)", saved.ID)
+		}
+		// Hybrid with a passphrase: refused, previous key untouched.
+		before := m.EditDraft.Get().SSHPrivate
+		m.MutateDraft(func(d *EditDraft) { d.SSHGenAlgo = "hybrid44" })
+		m.GenerateDraftSSHKey()
+		if m.EditDraft.Get().SSHPrivate != before {
+			t.Fatal("hybrid generation proceeded despite passphrase")
+		}
+		if m.EditError.Get() == "" {
+			t.Fatal("hybrid+passphrase gave no error")
+		}
+	})
+	app.Settle()
+}
+
 func TestSSHAgentServesEligibleKeysWhileUnlocked(t *testing.T) {
 	svc := newMockVaultService(state.StatusUnlocked)
 	key, err := gen.GenerateEd25519SSHKey("deploy")

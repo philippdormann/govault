@@ -1041,15 +1041,38 @@ func (m *AppModel) GenerateDraftSSHKey() {
 	if d == nil {
 		return
 	}
+	// A passphrase typed for this key, or the first linked login's
+	// password, protects a classically generated key. Hybrid keys
+	// cannot be encrypted yet, so they refuse instead of silently
+	// generating an unprotected key.
+	passphrase := strings.TrimSpace(d.SSHPassphrase)
+	if passphrase == "" {
+		for _, id := range d.SSHLinks {
+			c, cerr := m.Core.GetCipher(id)
+			if cerr != nil || c == nil || c.Login == nil || m.PasswordHidden(c) {
+				continue
+			}
+			if c.Login.Password != "" {
+				passphrase = c.Login.Password
+				break
+			}
+		}
+	}
 	var k gen.SSHKey
 	var err error
 	switch d.SSHGenAlgo {
-	case "hybrid44":
-		k, err = gen.GenerateCompositeSSHKey(gen.AlgoMLDSA44Ed25519, sshKeyComment(d))
-	case "hybrid87":
-		k, err = gen.GenerateCompositeSSHKey(gen.AlgoMLDSA87P384, sshKeyComment(d))
+	case "hybrid44", "hybrid87":
+		if passphrase != "" {
+			m.EditError.Set(locales.SshHybridPassphraseUnsupported(m.Scope))
+			return
+		}
+		algo := gen.AlgoMLDSA44Ed25519
+		if d.SSHGenAlgo == "hybrid87" {
+			algo = gen.AlgoMLDSA87P384
+		}
+		k, err = gen.GenerateCompositeSSHKey(algo, sshKeyComment(d))
 	default:
-		k, err = gen.GenerateEd25519SSHKey(sshKeyComment(d))
+		k, err = gen.GenerateEd25519SSHKeyWithPassphrase(sshKeyComment(d), passphrase)
 	}
 	if err != nil {
 		m.EditError.Set(locales.SshKeyGenerateFailed(m.Scope, m.errorText(err)))
