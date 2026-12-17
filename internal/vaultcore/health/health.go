@@ -542,12 +542,14 @@ func gpgIssue(c *state.Cipher, now time.Time) (Issue, bool) {
 		return it, true
 	}
 	it := issue(c)
+	signDead, encryptDead := info.CapabilityExpired(now)
 	switch {
 	case info.Revoked:
 		it.Subtitle = "revoked"
-	case info.Expires != nil && !now.Before(*info.Expires):
+	case (info.Expires != nil && !now.Before(*info.Expires)) || signDead || encryptDead:
 		it.Subtitle = "expired"
-	case info.Expires != nil && info.Expires.Sub(now) <= ExpiringWindow:
+	case (info.Expires != nil && info.Expires.Sub(now) <= ExpiringWindow) ||
+		info.SubkeyExpiringSoon(now, ExpiringWindow):
 		it.Subtitle = "expiring"
 	case info.Weak:
 		it.Subtitle = "weak"

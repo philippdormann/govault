@@ -7,6 +7,7 @@
 //	govault.gpg.public_key.armored    the public key, armored
 //	govault.gpg.private_key.armored   the private key, armored, hidden
 //	govault.gpg.fingerprint           the primary fingerprint, hex
+//	govault.gpg.passphrase            the private key's own passphrase, hidden
 //
 // A value longer than ChunkLimit bytes is split into numbered part fields
 // (…​.v1.part.1, …​.v1.part.2, …) plus a …​.v1.sha256 checksum field.
@@ -38,6 +39,7 @@ const (
 	FieldPublic      = "govault.gpg.public_key.armored"
 	FieldPrivate     = "govault.gpg.private_key.armored"
 	FieldFingerprint = "govault.gpg.fingerprint"
+	FieldPassphrase  = "govault.gpg.passphrase"
 	prefix           = "govault.gpg."
 	chunkLimit       = 3000
 )
@@ -136,6 +138,65 @@ type KeyInfo struct {
 	HasPrivate       bool
 	PrivateEncrypted bool
 	Weak             bool
+}
+
+// CapabilityExpired reports whether every signing subkey, or every
+// encryption subkey, is expired or revoked at now. A capability with no
+// subkeys is never reported expired here: signing falls back to the
+// primary key, and a key without encryption subkeys simply cannot
+// encrypt.
+func (info *KeyInfo) CapabilityExpired(now time.Time) (sign, encrypt bool) {
+	var signSubs, encSubs []SubkeyInfo
+	for _, s := range info.Subkeys {
+		if s.CanSign {
+			signSubs = append(signSubs, s)
+		}
+		if s.CanEncrypt {
+			encSubs = append(encSubs, s)
+		}
+	}
+	expired := func(subs []SubkeyInfo) bool {
+		if len(subs) == 0 {
+			return false
+		}
+		for _, s := range subs {
+			if !s.Revoked && (s.Expires == nil || now.Before(*s.Expires)) {
+				return false
+			}
+		}
+		return true
+	}
+	return expired(signSubs), expired(encSubs)
+}
+
+// SubkeyExpiringSoon reports whether the last usable subkey of some
+// capability expires within window from now (but is not yet expired).
+func (info *KeyInfo) SubkeyExpiringSoon(now time.Time, window time.Duration) bool {
+	for _, kind := range []func(SubkeyInfo) bool{
+		func(s SubkeyInfo) bool { return s.CanSign },
+		func(s SubkeyInfo) bool { return s.CanEncrypt },
+	} {
+		var last *time.Time
+		usable := false
+		for _, s := range info.Subkeys {
+			if !kind(s) || s.Revoked || (s.Expires != nil && !now.Before(*s.Expires)) {
+				continue
+			}
+			usable = true
+			if s.Expires == nil {
+				last = nil
+				break
+			}
+			if last == nil || s.Expires.After(*last) {
+				t := *s.Expires
+				last = &t
+			}
+		}
+		if usable && last != nil && last.Sub(now) <= window {
+			return true
+		}
+	}
+	return false
 }
 
 var emailRe = regexp.MustCompile(`[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}`)

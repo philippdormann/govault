@@ -61,7 +61,9 @@ func GPGInfo(c *Cipher) (*pgp.KeyInfo, bool) {
 	return nil, false
 }
 
-// GPGExpired reports whether a GPG item's key is expired or revoked at now.
+// GPGExpired reports whether a GPG item's key is expired or revoked at
+// now: the primary key past its expiry, or every subkey of a capability
+// (signing or encryption) expired or revoked.
 func GPGExpired(c *Cipher, now time.Time) bool {
 	info, ok := GPGInfo(c)
 	if !ok {
@@ -70,5 +72,9 @@ func GPGExpired(c *Cipher, now time.Time) bool {
 	if info.Revoked {
 		return true
 	}
-	return info.Expires != nil && !now.Before(*info.Expires)
+	if info.Expires != nil && !now.Before(*info.Expires) {
+		return true
+	}
+	sign, encrypt := info.CapabilityExpired(now)
+	return sign || encrypt
 }

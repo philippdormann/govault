@@ -6,6 +6,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
+	"github.com/txchen/govault/internal/vaultcore/pgp"
 	"github.com/txchen/govault/internal/vaultcore/uri"
 )
 
@@ -303,13 +304,18 @@ func buildSearchFields(c *Cipher, summary CipherSummary, hidesPasswords bool, na
 	for _, f := range c.Fields {
 		add("fieldname", f.Name, true, 3)
 		hiddenField := f.Type == fieldHidden && hidesPasswords
+		// A GPG key's own passphrase is a search oracle for the key
+		// password; never index its value.
+		if f.Name == pgp.FieldPassphrase {
+			continue
+		}
 		if !hiddenField {
 			add("fieldvalue", f.Value, true, 3)
 		}
 		if strings.EqualFold(f.Name, "Tag") && !hiddenField {
 			add("tag", f.Value, true, 4)
 		}
-		if strings.HasPrefix(strings.ToLower(f.Name), "pgp.") && !hiddenField {
+		if pgp.IsGPGFieldName(f.Name) && !hiddenField {
 			add("gpg", f.Value, false, 3)
 		}
 	}
@@ -330,6 +336,24 @@ func buildSearchFields(c *Cipher, summary CipherSummary, hidesPasswords bool, na
 		add("ssh", k.KeyFingerprint, false, 4)
 		add("plain", k.KeyFingerprint, false, 4)
 		add("ssh", k.PublicKey, false, 3)
+	}
+	if IsGPGItem(c) {
+		if info, ok := GPGInfo(c); ok {
+			add("gpg", info.Fingerprint, false, 4)
+			add("plain", info.Fingerprint, false, 4)
+			add("gpg", info.KeyID, false, 3)
+			for _, em := range info.Emails {
+				add("gpg", em, false, 4)
+				add("email", em, false, 4)
+			}
+			for _, uid := range info.UserIDs {
+				add("gpg", uid, true, 3)
+			}
+			for _, sub := range info.Subkeys {
+				add("gpg", sub.Fingerprint, false, 3)
+				add("gpg", sub.KeyID, false, 3)
+			}
+		}
 	}
 	if i := c.Identity; i != nil {
 		plain := func(v string, w int) { add("plain", v, true, w) }
