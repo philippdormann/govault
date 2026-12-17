@@ -275,7 +275,7 @@ func InfoFromEntity(e *openpgp.Entity) *KeyInfo {
 			Algorithm:   algorithmName(sub.PublicKey.PubKeyAlgo),
 			Bits:        keyBits(sub.PublicKey.PublicKey),
 			Created:     sub.PublicKey.CreationTime,
-			Revoked:     sub.Sig != nil && sub.Sig.RevocationReason != nil,
+			Revoked:     len(sub.Revocations) > 0,
 		}
 		if sub.Sig != nil {
 			si.CanSign = sub.Sig.FlagSign || sub.Sig.FlagAuthenticate

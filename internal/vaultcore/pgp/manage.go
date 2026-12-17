@@ -24,12 +24,11 @@ type GenerateOptions struct {
 	Algorithm  string
 }
 
-// GenerateWithOptions creates a new key per opts: a certification/signing
-// primary key with an encryption subkey, expiring at ExpiresAt (nil
-// means never), the private key encrypted with Passphrase when set.
-func GenerateWithOptions(opts GenerateOptions) (publicArmor, privateArmor string, info *KeyInfo, err error) {
+// algorithmConfig maps an algorithm name ("ed25519", "rsa2048", …) to a
+// packet.Config for key generation. Empty means Ed25519.
+func algorithmConfig(algorithm string) (*packet.Config, error) {
 	cfg := &packet.Config{}
-	switch strings.ToLower(strings.TrimSpace(opts.Algorithm)) {
+	switch strings.ToLower(strings.TrimSpace(algorithm)) {
 	case "", "ed25519":
 		cfg.Algorithm = packet.PubKeyAlgoEd25519
 	case "rsa2048":
@@ -51,7 +50,18 @@ func GenerateWithOptions(opts GenerateOptions) (publicArmor, privateArmor string
 		cfg.Algorithm = packet.PubKeyAlgoECDSA
 		cfg.Curve = packet.CurveNistP521
 	default:
-		return "", "", nil, fmt.Errorf("pgp: unknown algorithm %q", opts.Algorithm)
+		return nil, fmt.Errorf("pgp: unknown algorithm %q", algorithm)
+	}
+	return cfg, nil
+}
+
+// GenerateWithOptions creates a new key per opts: a certification/signing
+// primary key with an encryption subkey, expiring at ExpiresAt (nil
+// means never), the private key encrypted with Passphrase when set.
+func GenerateWithOptions(opts GenerateOptions) (publicArmor, privateArmor string, info *KeyInfo, err error) {
+	cfg, err := algorithmConfig(opts.Algorithm)
+	if err != nil {
+		return "", "", nil, err
 	}
 	if opts.ExpiresAt != nil {
 		lifetime := time.Until(*opts.ExpiresAt)
@@ -278,6 +288,220 @@ func SetSubkeyExpiry(privateArmor, passphrase string, index int, expiresAt *time
 		sub.Sig.KeyLifetimeSecs = &secs
 	} else {
 		sub.Sig.KeyLifetimeSecs = nil
+	}
+	return finishModify(entity, wasEncrypted, passphrase, "")
+}
+
+// subkeyConfig derives a generation config for a new subkey of entity:
+// the primary key's algorithm family and size, unless algorithm (see
+// GenerateOptions) overrides it.
+func subkeyConfig(entity *openpgp.Entity, algorithm string, expiresAt *time.Time) (*packet.Config, error) {
+	var cfg *packet.Config
+	var err error
+	if strings.TrimSpace(algorithm) != "" {
+		cfg, err = algorithmConfig(algorithm)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		cfg = &packet.Config{Algorithm: entity.PrimaryKey.PubKeyAlgo}
+		switch entity.PrimaryKey.PubKeyAlgo {
+		case packet.PubKeyAlgoRSA:
+			cfg.RSABits = keyBits(entity.PrimaryKey.PublicKey)
+		case packet.PubKeyAlgoECDSA:
+			// Match the primary's curve.
+			switch curveBitsFromPub(entity.PrimaryKey.PublicKey) {
+			case 256:
+				cfg.Curve = packet.CurveNistP256
+			case 384:
+				cfg.Curve = packet.CurveNistP384
+			case 521:
+				cfg.Curve = packet.CurveNistP521
+			}
+		}
+	}
+	if expiresAt != nil {
+		lifetime := time.Until(*expiresAt)
+		if lifetime <= 0 {
+			return nil, errors.New("pgp: expiry date is not in the future")
+		}
+		cfg.KeyLifetimeSecs = uint32(lifetime / time.Second)
+	}
+	return cfg, nil
+}
+
+func curveBitsFromPub(pub any) int {
+	return keyBits(pub)
+}
+
+// AddSubkey adds a subkey of kind "sign", "encrypt" or "auth" to a
+// private key and returns the new public and private armor. algorithm
+// follows GenerateOptions; empty matches the primary key.
+func AddSubkey(privateArmor, passphrase, kind string, expiresAt *time.Time, algorithm string) (string, string, error) {
+	entity, wasEncrypted, err := loadForModify(privateArmor, passphrase)
+	if err != nil {
+		return "", "", err
+	}
+	cfg, err := subkeyConfig(entity, algorithm, expiresAt)
+	if err != nil {
+		return "", "", err
+	}
+	switch strings.ToLower(strings.TrimSpace(kind)) {
+	case "sign":
+		err = entity.AddSigningSubkey(cfg)
+	case "encrypt":
+		err = entity.AddEncryptionSubkey(cfg)
+	case "auth":
+		err = entity.AddSigningSubkey(cfg)
+		if err == nil {
+			sub := entity.Subkeys[len(entity.Subkeys)-1]
+			sub.Sig.FlagSign = false
+			sub.Sig.FlagAuthenticate = true
+		}
+	default:
+		err = fmt.Errorf("pgp: unknown subkey kind %q", kind)
+	}
+	if err != nil {
+		return "", "", err
+	}
+	return finishModify(entity, wasEncrypted, passphrase, "")
+}
+
+// AddUserID adds a user ID (name <email>) to a private key, self-signed
+// with the primary key, and returns the new public and private armor.
+func AddUserID(privateArmor, passphrase, name, email string) (string, string, error) {
+	entity, wasEncrypted, err := loadForModify(privateArmor, passphrase)
+	if err != nil {
+		return "", "", err
+	}
+	if err := entity.AddUserId(strings.TrimSpace(name), "", strings.TrimSpace(email), &packet.Config{}); err != nil {
+		return "", "", err
+	}
+	return finishModify(entity, wasEncrypted, passphrase, "")
+}
+
+// revokeKeySignature creates and attaches a primary-key revocation
+// signature via the library helper (which signs with the correct
+// revocation hash) and returns it for the certificate.
+func revokeKeySignature(entity *openpgp.Entity, reasonCode byte, reasonText string) (*packet.Signature, error) {
+	reason := packet.ReasonForRevocation(reasonCode)
+	if err := entity.RevokeKey(reason, reasonText, nil); err != nil {
+		return nil, err
+	}
+	return entity.Revocations[len(entity.Revocations)-1], nil
+}
+
+// revokeSubkeySignature creates and attaches a subkey revocation
+// signature via the library helper and returns it.
+func revokeSubkeySignature(entity *openpgp.Entity, index int, reasonCode byte, reasonText string) (*packet.Signature, error) {
+	reason := packet.ReasonForRevocation(reasonCode)
+	sub := &entity.Subkeys[index]
+	if err := entity.RevokeSubkey(sub, reason, reasonText, nil); err != nil {
+		return nil, err
+	}
+	return sub.Revocations[len(sub.Revocations)-1], nil
+}
+
+func signatureArmor(sig *packet.Signature) (string, error) {
+	var buf bytes.Buffer
+	w, err := armor.Encode(&buf, openpgp.SignatureType, nil)
+	if err != nil {
+		return "", err
+	}
+	if err := sig.Serialize(w); err != nil {
+		return "", err
+	}
+	if err := w.Close(); err != nil {
+		return "", err
+	}
+	return buf.String(), nil
+}
+
+// RevokeKey revokes the primary key itself (reasonCode follows RFC 4880:
+// 0 no reason, 1 superseded, 2 compromised, 3 retired) and returns the
+// new public and private armor plus the armored revocation certificate
+// to publish alongside the public key.
+func RevokeKey(privateArmor, passphrase string, reasonCode byte, reasonText string) (string, string, string, error) {
+	entity, wasEncrypted, err := loadForModify(privateArmor, passphrase)
+	if err != nil {
+		return "", "", "", err
+	}
+	if len(entity.Revocations) > 0 {
+		return "", "", "", errors.New("pgp: this key is already revoked")
+	}
+	sig, err := revokeKeySignature(entity, reasonCode, reasonText)
+	if err != nil {
+		return "", "", "", err
+	}
+	pub, priv, err := finishModify(entity, wasEncrypted, passphrase, "")
+	if err != nil {
+		return "", "", "", err
+	}
+	cert, err := signatureArmor(sig)
+	return pub, priv, cert, err
+}
+
+// RevokeSubkey revokes one subkey and returns the new public and private
+// armor plus the armored revocation certificate.
+func RevokeSubkey(privateArmor, passphrase string, index int, reasonCode byte, reasonText string) (string, string, string, error) {
+	entity, wasEncrypted, err := loadForModify(privateArmor, passphrase)
+	if err != nil {
+		return "", "", "", err
+	}
+	if index < 0 || index >= len(entity.Subkeys) {
+		return "", "", "", errors.New("pgp: no such subkey")
+	}
+	sig, err := revokeSubkeySignature(entity, index, reasonCode, reasonText)
+	if err != nil {
+		return "", "", "", err
+	}
+	pub, priv, err := finishModify(entity, wasEncrypted, passphrase, "")
+	if err != nil {
+		return "", "", "", err
+	}
+	cert, err := signatureArmor(sig)
+	return pub, priv, cert, err
+}
+
+// RotateSubkey revokes one subkey and adds a fresh subkey of the same
+// kind (sign, encrypt or auth) in its place.
+func RotateSubkey(privateArmor, passphrase string, index int, expiresAt *time.Time, algorithm string) (string, string, error) {
+	entity, wasEncrypted, err := loadForModify(privateArmor, passphrase)
+	if err != nil {
+		return "", "", err
+	}
+	if index < 0 || index >= len(entity.Subkeys) {
+		return "", "", errors.New("pgp: no such subkey")
+	}
+	sub := entity.Subkeys[index]
+	kind := "sign"
+	if sub.Sig != nil && (sub.Sig.FlagEncryptCommunications || sub.Sig.FlagEncryptStorage) {
+		kind = "encrypt"
+	} else if sub.Sig != nil && sub.Sig.FlagAuthenticate {
+		kind = "auth"
+	}
+	if _, err := revokeSubkeySignature(entity, index, byte(packet.KeySuperseded), ""); err != nil {
+		return "", "", err
+	}
+	cfg, err := subkeyConfig(entity, algorithm, expiresAt)
+	if err != nil {
+		return "", "", err
+	}
+	switch kind {
+	case "encrypt":
+		err = entity.AddEncryptionSubkey(cfg)
+	case "auth":
+		err = entity.AddSigningSubkey(cfg)
+		if err == nil {
+			added := entity.Subkeys[len(entity.Subkeys)-1]
+			added.Sig.FlagSign = false
+			added.Sig.FlagAuthenticate = true
+		}
+	default:
+		err = entity.AddSigningSubkey(cfg)
+	}
+	if err != nil {
+		return "", "", err
 	}
 	return finishModify(entity, wasEncrypted, passphrase, "")
 }
