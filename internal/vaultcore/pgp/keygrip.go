@@ -16,8 +16,10 @@ import (
 	"reflect"
 	"strings"
 
+	ped25519 "github.com/ProtonMail/go-crypto/openpgp/ed25519"
 	"github.com/ProtonMail/go-crypto/openpgp/elgamal"
 	"github.com/ProtonMail/go-crypto/openpgp/packet"
+	px25519 "github.com/ProtonMail/go-crypto/openpgp/x25519"
 )
 
 // Keygrip returns the GnuPG keygrip of a public key: the SHA-1 hash of
@@ -231,6 +233,10 @@ func eccPointBytes(pub *packet.PublicKey) ([]byte, error) {
 		return elliptic.Marshal(k.Curve, k.X, k.Y), nil
 	case *ecdh.PublicKey:
 		return k.Bytes(), nil
+	case *ped25519.PublicKey:
+		return k.Point, nil
+	case *px25519.PublicKey:
+		return k.Point, nil
 	}
 	if m, ok := pub.PublicKey.(interface{ MarshalPoint() []byte }); ok {
 		return m.MarshalPoint(), nil
