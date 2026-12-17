@@ -38,6 +38,7 @@ type DesktopShell struct {
 	clipboard *ClipboardAdapter
 	favicons  *govaultui.FaviconStore
 	sshAgent  *sshAgentHost
+	gpgAgent  *gpgAgentHost
 	service   *state.Service
 	model     *govaultui.AppModel
 
@@ -73,6 +74,7 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 		dataDir:   dataDir,
 		clipboard: clip,
 		sshAgent:  newSSHAgentHost(runtime.GOOS, dataDir),
+		gpgAgent:  newGPGAgentHost(runtime.GOOS, dataDir),
 	}
 	if cacheDir := app.CacheDir(); cacheDir != "" {
 		shell.favicons = govaultui.NewFaviconStore(govaultui.FaviconStoreConfig{CacheDir: filepath.Join(cacheDir, "icons")})
@@ -105,8 +107,10 @@ func NewDesktopShell(app *core.Scope, demoMode bool) *DesktopShell {
 				}
 				if st == state.StatusLocked {
 					shell.sshAgent.Lock()
+					shell.gpgAgent.Lock()
 				} else {
 					shell.sshAgent.Clear()
+					shell.gpgAgent.Clear()
 				}
 			}
 			app.Post(func() {
@@ -203,6 +207,10 @@ func (s *DesktopShell) platformHooks(secrets store.SecretStore) govaultui.Platfo
 	if s.sshAgent != nil {
 		hooks.SSHAgent = s.sshAgent
 		hooks.ShowSSHApproval = s.OpenMainWindow
+	}
+	if s.gpgAgent != nil {
+		hooks.GPGAgent = s.gpgAgent
+		hooks.ShowGPGApproval = s.OpenMainWindow
 	}
 	if runtime.GOOS == "darwin" {
 		if tool, err := clitool.New(); err == nil {

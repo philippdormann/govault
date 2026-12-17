@@ -27,6 +27,7 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/gen"
 	"github.com/txchen/govault/internal/vaultcore/health"
 	"github.com/txchen/govault/internal/vaultcore/pgp"
+	"github.com/txchen/govault/internal/vaultcore/pgpagent"
 	"github.com/txchen/govault/internal/vaultcore/sshagent"
 	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
@@ -99,6 +100,8 @@ type AccountPrefs struct {
 	AutoLockMinutes     int  `json:"autoLockMinutes"`
 	SSHAgentEnabled     bool `json:"sshAgentEnabled"`
 	SSHAgentFollowVault bool `json:"sshAgentFollowVault,omitempty"`
+	GPGAgentEnabled     bool `json:"gpgAgentEnabled"`
+	GPGAgentFollowVault bool `json:"gpgAgentFollowVault,omitempty"`
 }
 
 func DefaultUserPrefs() UserPrefs {
@@ -180,6 +183,8 @@ type PlatformHooks struct {
 	PrefsKey             string
 	SSHAgent             SSHAgentHost
 	ShowSSHApproval      func()
+	GPGAgent             PGPAgentHost
+	ShowGPGApproval      func()
 	// BiometricHardwareBound reports whether the biometric key of an account is
 	// in a keychain that macOS releases only after its own Touch ID check.
 	BiometricHardwareBound func(accountID string) bool
@@ -211,6 +216,16 @@ type SSHAgentHost interface {
 	Start(confirm sshagent.ConfirmSign) error
 	Stop()
 	SetKeys(keys []sshagent.Key, followVault bool)
+	Lock()
+	Clear()
+}
+
+// PGPAgentHost runs the local GPG agent socket that serves vault GPG keys.
+type PGPAgentHost interface {
+	SocketPath() string
+	Start(confirm pgpagent.ConfirmUse) error
+	Stop()
+	SetKeys(keys []pgpagent.Key, followVault bool)
 	Lock()
 	Clear()
 }
@@ -674,6 +689,8 @@ type AppModel struct {
 
 	SSHAgentError *core.Signal[string]
 	sshApproval   *core.Signal[*sshApproval]
+	GPGAgentError *core.Signal[string]
+	gpgApproval   *core.Signal[*gpgApproval]
 	vaultRev      *core.Signal[int]
 
 	Toaster *ui.Toaster
@@ -859,6 +876,8 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		ImportBusy:          core.NewSignal(app, false),
 		SSHAgentError:       core.NewSignal(app, ""),
 		sshApproval:         core.NewSignal[*sshApproval](app, nil),
+		GPGAgentError:       core.NewSignal(app, ""),
+		gpgApproval:         core.NewSignal[*gpgApproval](app, nil),
 		vaultRev:            core.NewSignal(app, 0),
 		Toaster:             ui.NewToaster(app),
 	}
@@ -953,15 +972,16 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		}
 	})
 
-	agentOn := core.NewMemo(app, func() [2]bool {
+	agentOn := core.NewMemo(app, func() [4]bool {
 		p := m.Prefs.Get()
-		return [2]bool{p.SSHAgentEnabled, p.SSHAgentFollowVault}
+		return [4]bool{p.SSHAgentEnabled, p.SSHAgentFollowVault, p.GPGAgentEnabled, p.GPGAgentFollowVault}
 	})
 	app.Effect(func() {
 		agentOn.Get()
 		m.LockState.Get()
 		m.vaultRev.Get()
 		app.Untrack(m.syncSSHAgent)
+		app.Untrack(m.syncPGPAgent)
 	})
 
 	app.Cleanup(func() {
@@ -969,6 +989,9 @@ func NewAppModel(app *core.Scope, coreSvc state.VaultService, hooks PlatformHook
 		m.idleTimer.Stop()
 		if m.Hooks.SSHAgent != nil {
 			m.Hooks.SSHAgent.Stop()
+		}
+		if m.Hooks.GPGAgent != nil {
+			m.Hooks.GPGAgent.Stop()
 		}
 	})
 
@@ -2064,6 +2087,11 @@ func (m *AppModel) finishUnlock() {
 		prefs := m.Prefs.Get()
 		m.finishSSHApproval(prefs.SSHAgentEnabled && prefs.SSHAgentFollowVault && m.Core.Status() == state.StatusUnlocked)
 	}
+	if prompt := m.gpgApproval.Get(); prompt != nil && prompt.request.Locked {
+		m.syncPGPAgent()
+		prefs := m.Prefs.Get()
+		m.finishGPGApproval(prefs.GPGAgentEnabled && prefs.GPGAgentFollowVault && m.Core.Status() == state.StatusUnlocked)
+	}
 	m.ResetIdleTimer()
 	m.ReleaseSecureInput()
 	m.SyncNow(true)
@@ -2436,11 +2464,19 @@ func (m *AppModel) clearUnlockedUI() {
 	m.EditBusy.Set(false)
 	m.RepromptBusy.Set(false)
 	m.finishSSHApproval(false)
+	m.finishGPGApproval(false)
 	if m.Hooks.SSHAgent != nil {
 		if m.Core.Status() == state.StatusLocked {
 			m.Hooks.SSHAgent.Lock()
 		} else {
 			m.Hooks.SSHAgent.Clear()
+		}
+	}
+	if m.Hooks.GPGAgent != nil {
+		if m.Core.Status() == state.StatusLocked {
+			m.Hooks.GPGAgent.Lock()
+		} else {
+			m.Hooks.GPGAgent.Clear()
 		}
 	}
 	m.Reprompt.Set(RepromptModal{})
@@ -2539,6 +2575,9 @@ func (m *AppModel) Logout(cx *core.Scope) {
 		m.RevokePending()
 		if m.Hooks.SSHAgent != nil {
 			m.Hooks.SSHAgent.Clear()
+		}
+		if m.Hooks.GPGAgent != nil {
+			m.Hooks.GPGAgent.Clear()
 		}
 		secrets := m.Hooks.Secrets
 		ctx := state.WithAuthAttempt(context.Background(), attempt)
@@ -2874,6 +2913,106 @@ func (m *AppModel) agentKeys() []sshagent.Key {
 			continue
 		}
 		keys = append(keys, sshagent.Key{PrivateKey: resolved, Comment: c.Name})
+	}
+	return keys
+}
+
+func (m *AppModel) GPGAgentSocketPath() string {
+	if m.Hooks.GPGAgent == nil {
+		return ""
+	}
+	return m.Hooks.GPGAgent.SocketPath()
+}
+
+func (m *AppModel) SetGPGAgentEnabled(on bool) {
+	m.UpdatePrefs(func(p UserPrefs) UserPrefs {
+		p.GPGAgentEnabled = on
+		return p
+	})
+}
+
+func (m *AppModel) SetGPGAgentFollowVault(on bool) {
+	m.UpdatePrefs(func(p UserPrefs) UserPrefs {
+		p.GPGAgentFollowVault = on
+		return p
+	})
+}
+
+// CopyGPGAgentSetup copies the shell setup that points GnuPG at the
+// agent socket: a GNUPGHOME directory whose S.gpg-agent is a symlink
+// to GoVault's socket (the public key still needs importing there).
+func (m *AppModel) CopyGPGAgentSetup() {
+	path := m.GPGAgentSocketPath()
+	if path == "" {
+		return
+	}
+	setup := fmt.Sprintf("mkdir -p ~/.gnupg-govault && chmod 700 ~/.gnupg-govault && ln -sf %q ~/.gnupg-govault/S.gpg-agent && export GNUPGHOME=\"$HOME/.gnupg-govault\"", path)
+	m.CopyPlainValue(locales.Copied(m.Scope, "GNUPGHOME"), setup)
+}
+
+func (m *AppModel) syncPGPAgent() {
+	host := m.Hooks.GPGAgent
+	if host == nil {
+		return
+	}
+	if !m.Prefs.Get().GPGAgentEnabled {
+		host.Stop()
+		m.GPGAgentError.Set("")
+		return
+	}
+	if err := host.Start(m.confirmGPGUse); err != nil {
+		m.GPGAgentError.Set(m.errorText(err))
+		return
+	}
+	m.GPGAgentError.Set("")
+	prefs := m.Prefs.Get()
+	gen := m.LockGeneration()
+	switch m.Core.Status() {
+	case state.StatusUnlocked:
+		if m.LockState.Get() != state.StatusUnlocked {
+			return
+		}
+		keys := m.agentGPGKeys()
+		_, _ = m.publishIfUnlocked(gen, func() error {
+			if m.Core.Status() == state.StatusUnlocked {
+				host.SetKeys(keys, prefs.GPGAgentFollowVault)
+			}
+			return nil
+		})
+	case state.StatusLocked:
+		if prefs.GPGAgentFollowVault {
+			host.Lock()
+		} else {
+			host.Clear()
+		}
+	default:
+		host.Clear()
+	}
+}
+
+// agentGPGKeys lists the GPG keys the agent may serve: active,
+// viewable, not behind a master password reprompt, not expired or
+// revoked, and resolvable to unlocked private key material (stored
+// passphrase or linked login, via state.ResolveGPGPrivateKey).
+func (m *AppModel) agentGPGKeys() []pgpagent.Key {
+	byID := map[string]*state.Cipher{}
+	for _, c := range m.Core.AllCiphers() {
+		byID[c.ID] = c
+	}
+	var keys []pgpagent.Key
+	for _, item := range m.Core.Search("", state.SearchFilter{Category: state.FilterAll}) {
+		c, err := m.Core.GetCipher(item.ID)
+		if err != nil || c == nil || !state.IsGPGItem(c) || c.DeletedDate != nil || c.Reprompt == 1 || m.PasswordHidden(c) {
+			continue
+		}
+		if state.GPGExpired(c, time.Now()) {
+			continue
+		}
+		resolved, ok := state.ResolveGPGPrivateKey(c, byID)
+		if !ok {
+			continue
+		}
+		keys = append(keys, pgpagent.Key{PrivateArmor: resolved, Comment: c.Name})
 	}
 	return keys
 }

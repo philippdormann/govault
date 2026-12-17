@@ -153,6 +153,10 @@ func SettingsView(cx *core.Scope, m *AppModel) core.Node {
 						Then: func(cx *core.Scope) core.Node { return sshAgentSection(m) },
 					},
 					core.Show{
+						When: func() bool { return m.Hooks.GPGAgent != nil },
+						Then: func(cx *core.Scope) core.Node { return gpgAgentSection(m) },
+					},
+					core.Show{
 						When: func() bool { return m.Hooks.CommandLineTool != nil },
 						Then: func(cx *core.Scope) core.Node { return commandLineSection(m) },
 					},
@@ -379,6 +383,74 @@ func sshAgentSection(m *AppModel) core.Node {
 				Children: []core.Node{
 					icon(lucide.TriangleAlert(), 13, "text-gv-warn"),
 					core.Text{TestID: "settings-ssh-agent-error", Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.SshAgentUnavailable(cx, msg)},
+				},
+			})
+		}
+		return card(rows...)
+	}))
+}
+
+func gpgAgentSection(m *AppModel) core.Node {
+	return section(locales.GpgAgent(m.Scope), core.Dynamic(func(cx *core.Scope) core.Node {
+		rows := []core.Node{settingsRow(
+			locales.EnableGpgAgent(cx),
+			locales.EnableGpgAgentDetail(cx),
+			ui.Switch{
+				TestID:   "settings-gpg-agent",
+				Label:    locales.EnableGpgAgent(cx),
+				Checked:  func() bool { return m.Prefs.Get().GPGAgentEnabled },
+				OnChange: m.SetGPGAgentEnabled,
+			},
+		)}
+		if !m.Prefs.Get().GPGAgentEnabled {
+			return card(rows...)
+		}
+		rows = append(rows, settingsRow(
+			locales.GpgFollowVault(cx),
+			locales.GpgFollowVaultDetail(cx),
+			ui.Switch{
+				TestID:   "settings-gpg-follow-vault",
+				Label:    locales.GpgFollowVault(cx),
+				Checked:  func() bool { return m.Prefs.Get().GPGAgentFollowVault },
+				OnChange: m.SetGPGAgentFollowVault,
+			},
+		))
+		rows = append(rows, core.View{
+			Class: "flex-row items-center gap-3 pl-4 pr-2.5 py-2.5",
+			Children: []core.Node{
+				core.View{
+					Class: "flex-1 gap-[3px] overflow-hidden",
+					Children: []core.Node{
+						core.Text{Class: "text-[13px] text-gv-fg", Content: locales.Socket(cx)},
+						core.Text{
+							TestID:     "settings-gpg-agent-socket",
+							Class:      "text-[12px] font-mono text-gv-fg2",
+							Selectable: core.SelectableOn,
+							Content:    m.GPGAgentSocketPath(),
+						},
+					},
+				},
+				ui.Button{
+					TestID:  "settings-gpg-agent-copy",
+					Text:    locales.CopyGpgSetup(cx),
+					Icon:    lucide.Copy,
+					Variant: ui.ButtonSecondary,
+					OnPress: m.CopyGPGAgentSetup,
+				},
+			},
+		})
+		rows = append(rows, core.View{
+			Class: "px-4 pb-2.5",
+			Children: []core.Node{
+				core.Text{Class: "text-[12px] text-gv-fg2", Content: locales.GpgAgentSetupDetail(cx)},
+			},
+		})
+		if msg := m.GPGAgentError.Get(); msg != "" {
+			rows = append(rows, core.View{
+				Class: "flex-row items-center gap-2 px-4 py-2.5",
+				Children: []core.Node{
+					icon(lucide.TriangleAlert(), 13, "text-gv-warn"),
+					core.Text{TestID: "settings-gpg-agent-error", Class: "flex-1 text-[12px] text-gv-fg2", Content: locales.GpgAgentUnavailable(cx, msg)},
 				},
 			})
 		}

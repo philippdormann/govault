@@ -15,6 +15,7 @@ import (
 func LockView(cx *core.Scope, m *AppModel) core.Node {
 	cx.Effect(func() {
 		_ = m.sshApproval.Get()
+		_ = m.gpgApproval.Get()
 		if m.MainWinVisible.Get() && !m.LockAutoFired && m.biometricUnlockReady() && m.Prefs.Get().AutoPromptBiometric {
 			m.LockAutoFired = true
 			m.UnlockWithBiometric(cx)
@@ -65,6 +66,7 @@ func LockView(cx *core.Scope, m *AppModel) core.Node {
 			},
 		},
 		sshUnlockNotice(m),
+		gpgUnlockNotice(m),
 		core.Dynamic(func(cx *core.Scope) core.Node { return lockCredentialForm(cx, m) }),
 		core.Show{
 			When: func() bool { return m.LockError.Get() != "" },

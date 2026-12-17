@@ -1489,6 +1489,54 @@ gpgExpiryPast: The expiry date must be in the future.
 gpgSetExpiryLabel: Change expiry to
 gpgSetExpiryButton: Set Expiry
 gpgSetExpiryFailed: Could not set the expiry date
+gpgAgent: GPG Agent
+enableGpgAgent: Enable GPG agent
+enableGpgAgentDetail: Serve GPG keys from the unlocked vault to GnuPG clients such as git and mail apps. Keys with master password reprompt are not served.
+gpgFollowVault: Follow vault lock
+gpgFollowVaultDetail: Ask before every signature and decryption when off. When on, use keys while unlocked and ask you to unlock for a matching request after lock. Public key grips stay available to local clients while locked.
+copyGpgSetup: Copy GNUPGHOME setup
+gpgAgentSetupDetail: "Copy the setup and run it, then import the item's public key once (gpg --import, after copying it from the item). Git and other GnuPG clients then sign and decrypt through GoVault while it is unlocked."
+gpgAgentUnavailable:
+  message: "Agent unavailable: {reason}"
+  description: reason says what went wrong.
+gpgSignTitle: "Allow GPG signing?"
+gpgDecryptTitle: "Allow GPG decryption?"
+gpgAgentDescription: "A GnuPG client is asking to use this vault key. Allow only if you expected this request."
+gpgUnlockTitle: "Unlock to approve this GPG request"
+gpgAlgoEd25519: Ed25519
+gpgAlgoRsa2048: RSA 2048
+gpgAlgoRsa3072: RSA 3072
+gpgAlgoRsa4096: RSA 4096
+gpgAlgoEcdsa256: ECDSA P-256
+gpgAlgoEcdsa384: ECDSA P-384
+gpgAlgoEcdsa521: ECDSA P-521
+gpgSetPassphraseLabel: New passphrase
+gpgSetPassphraseButton: Set Passphrase
+gpgAddSubkey: Add subkey
+gpgSubkeyKindSign: Signing
+gpgSubkeyKindEncrypt: Encryption
+gpgSubkeyKindAuth: Authentication
+gpgSubkeyIndexLabel: Subkey number
+gpgSubkeyExpiryButton: Set Subkey Expiry
+gpgRotateSubkeyButton: Rotate Subkey
+gpgRevokeButton: Revoke Key
+gpgRevokedCertLabel: Revocation certificate (publish it with the public key)
+gpgChangeFailed: Could not update the key
+gpgWrongPassphrase: The passphrase does not unlock this key.
+gpgSignAction: Sign…
+gpgVerifyAction: Verify…
+gpgEncryptAction: Encrypt…
+gpgDecryptAction: Decrypt…
+gpgOpTextMode: Text mode
+gpgOpMessageLabel: Message
+gpgOpSignatureLabel: Signature
+gpgOpOutputLabel: Result
+gpgOpRunSign: Sign
+gpgOpRunVerify: Verify
+gpgOpRunEncrypt: Encrypt
+gpgOpRunDecrypt: Decrypt
+gpgOpSigner: Signer fingerprint
+gpgOpValid: Signature is valid.
 sshKeyPassphrase: Key Passphrase
 sshKeyPassphrasePlaceholder: Passphrase for an encrypted key (optional)
 linkedCredentials: Linked logins

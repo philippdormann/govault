@@ -1672,6 +1672,7 @@ var Parameters = map[string][]string{
 	"TransferSkipped":                     {"count"},
 	"TransferCopiedCount":                 {"count"},
 	"TransferMovedCount":                  {"count"},
+	"GpgAgentUnavailable":                 {"reason"},
 	"BulkMoveMaybePartial":                {"reason"},
 	"MergeDuplicatesMessage":              {"name", "count"},
 	"MergeDuplicatesAttachmentsNotCopied": {"count"},
@@ -1819,6 +1820,7 @@ type Translation struct {
 	TransferSkipped                     func(count int) string
 	TransferCopiedCount                 func(count int) string
 	TransferMovedCount                  func(count int) string
+	GpgAgentUnavailable                 func(reason string) string
 	BulkMoveMaybePartial                func(reason string) string
 	MergeDuplicatesMessage              func(name string, count int) string
 	MergeDuplicatesAttachmentsNotCopied func(count int) string
@@ -2604,6 +2606,51 @@ const (
 	textGpgSetExpiryLabel
 	textGpgSetExpiryButton
 	textGpgSetExpiryFailed
+	textGpgAgent
+	textEnableGpgAgent
+	textEnableGpgAgentDetail
+	textGpgFollowVault
+	textGpgFollowVaultDetail
+	textCopyGpgSetup
+	textGpgAgentSetupDetail
+	textGpgSignTitle
+	textGpgDecryptTitle
+	textGpgAgentDescription
+	textGpgUnlockTitle
+	textGpgAlgoEd25519
+	textGpgAlgoRsa2048
+	textGpgAlgoRsa3072
+	textGpgAlgoRsa4096
+	textGpgAlgoEcdsa256
+	textGpgAlgoEcdsa384
+	textGpgAlgoEcdsa521
+	textGpgSetPassphraseLabel
+	textGpgSetPassphraseButton
+	textGpgAddSubkey
+	textGpgSubkeyKindSign
+	textGpgSubkeyKindEncrypt
+	textGpgSubkeyKindAuth
+	textGpgSubkeyIndexLabel
+	textGpgSubkeyExpiryButton
+	textGpgRotateSubkeyButton
+	textGpgRevokeButton
+	textGpgRevokedCertLabel
+	textGpgChangeFailed
+	textGpgWrongPassphrase
+	textGpgSignAction
+	textGpgVerifyAction
+	textGpgEncryptAction
+	textGpgDecryptAction
+	textGpgOpTextMode
+	textGpgOpMessageLabel
+	textGpgOpSignatureLabel
+	textGpgOpOutputLabel
+	textGpgOpRunSign
+	textGpgOpRunVerify
+	textGpgOpRunEncrypt
+	textGpgOpRunDecrypt
+	textGpgOpSigner
+	textGpgOpValid
 	textSshKeyPassphrase
 	textSshKeyPassphrasePlaceholder
 	textLinkedCredentials
@@ -3431,6 +3478,51 @@ var keyOfText = [numTexts]string{
 	"gpgSetExpiryLabel",
 	"gpgSetExpiryButton",
 	"gpgSetExpiryFailed",
+	"gpgAgent",
+	"enableGpgAgent",
+	"enableGpgAgentDetail",
+	"gpgFollowVault",
+	"gpgFollowVaultDetail",
+	"copyGpgSetup",
+	"gpgAgentSetupDetail",
+	"gpgSignTitle",
+	"gpgDecryptTitle",
+	"gpgAgentDescription",
+	"gpgUnlockTitle",
+	"gpgAlgoEd25519",
+	"gpgAlgoRsa2048",
+	"gpgAlgoRsa3072",
+	"gpgAlgoRsa4096",
+	"gpgAlgoEcdsa256",
+	"gpgAlgoEcdsa384",
+	"gpgAlgoEcdsa521",
+	"gpgSetPassphraseLabel",
+	"gpgSetPassphraseButton",
+	"gpgAddSubkey",
+	"gpgSubkeyKindSign",
+	"gpgSubkeyKindEncrypt",
+	"gpgSubkeyKindAuth",
+	"gpgSubkeyIndexLabel",
+	"gpgSubkeyExpiryButton",
+	"gpgRotateSubkeyButton",
+	"gpgRevokeButton",
+	"gpgRevokedCertLabel",
+	"gpgChangeFailed",
+	"gpgWrongPassphrase",
+	"gpgSignAction",
+	"gpgVerifyAction",
+	"gpgEncryptAction",
+	"gpgDecryptAction",
+	"gpgOpTextMode",
+	"gpgOpMessageLabel",
+	"gpgOpSignatureLabel",
+	"gpgOpOutputLabel",
+	"gpgOpRunSign",
+	"gpgOpRunVerify",
+	"gpgOpRunEncrypt",
+	"gpgOpRunDecrypt",
+	"gpgOpSigner",
+	"gpgOpValid",
 	"sshKeyPassphrase",
 	"sshKeyPassphrasePlaceholder",
 	"linkedCredentials",
@@ -4256,6 +4348,51 @@ var textsEn = i18n.NewTexts(""+
 	"Change expiry to"+
 	"Set Expiry"+
 	"Could not set the expiry date"+
+	"GPG Agent"+
+	"Enable GPG agent"+
+	"Serve GPG keys from the unlocked vault to GnuPG clients such as git and mail apps. Keys with master password reprompt are not served."+
+	"Follow vault lock"+
+	"Ask before every signature and decryption when off. When on, use keys while unlocked and ask you to unlock for a matching request after lock. Public key grips stay available to local clients while locked."+
+	"Copy GNUPGHOME setup"+
+	"Copy the setup and run it, then import the item's public key once (gpg --import, after copying it from the item). Git and other GnuPG clients then sign and decrypt through GoVault while it is unlocked."+
+	"Allow GPG signing?"+
+	"Allow GPG decryption?"+
+	"A GnuPG client is asking to use this vault key. Allow only if you expected this request."+
+	"Unlock to approve this GPG request"+
+	"Ed25519"+
+	"RSA 2048"+
+	"RSA 3072"+
+	"RSA 4096"+
+	"ECDSA P-256"+
+	"ECDSA P-384"+
+	"ECDSA P-521"+
+	"New passphrase"+
+	"Set Passphrase"+
+	"Add subkey"+
+	"Signing"+
+	"Encryption"+
+	"Authentication"+
+	"Subkey number"+
+	"Set Subkey Expiry"+
+	"Rotate Subkey"+
+	"Revoke Key"+
+	"Revocation certificate (publish it with the public key)"+
+	"Could not update the key"+
+	"The passphrase does not unlock this key."+
+	"Sign…"+
+	"Verify…"+
+	"Encrypt…"+
+	"Decrypt…"+
+	"Text mode"+
+	"Message"+
+	"Signature"+
+	"Result"+
+	"Sign"+
+	"Verify"+
+	"Encrypt"+
+	"Decrypt"+
+	"Signer fingerprint"+
+	"Signature is valid."+
 	"Key Passphrase"+
 	"Passphrase for an encrypted key (optional)"+
 	"Linked logins"+
@@ -5078,6 +5215,51 @@ var textsEn = i18n.NewTexts(""+
 		16,
 		10,
 		29,
+		9,
+		16,
+		133,
+		17,
+		204,
+		20,
+		201,
+		18,
+		21,
+		88,
+		34,
+		7,
+		8,
+		8,
+		8,
+		11,
+		11,
+		11,
+		14,
+		14,
+		10,
+		7,
+		10,
+		14,
+		13,
+		17,
+		13,
+		10,
+		55,
+		24,
+		40,
+		7,
+		9,
+		10,
+		10,
+		9,
+		7,
+		9,
+		6,
+		4,
+		6,
+		7,
+		7,
+		18,
+		19,
 		14,
 		42,
 		13,
@@ -5916,6 +6098,51 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6639,6 +6866,51 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7563,6 +7835,51 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8286,6 +8603,51 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -9210,6 +9572,51 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9933,6 +10340,51 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10857,6 +11309,51 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11580,6 +12077,51 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -12504,6 +13046,51 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -13227,6 +13814,51 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -14151,6 +14783,51 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14874,6 +15551,51 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -15798,6 +16520,51 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -16521,6 +17288,51 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -17445,6 +18257,51 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -18168,6 +19025,51 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -19092,6 +19994,51 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -19914,6 +20861,51 @@ var textsZhHant = i18n.NewTexts(""+
 		0,
 		0,
 		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		15,
 		12,
 		15,
@@ -20409,6 +21401,9 @@ func Supply(lang string, t Translation) {
 	}
 	if t.TransferMovedCount != nil {
 		s.TransferMovedCount = t.TransferMovedCount
+	}
+	if t.GpgAgentUnavailable != nil {
+		s.GpgAgentUnavailable = t.GpgAgentUnavailable
 	}
 	if t.BulkMoveMaybePartial != nil {
 		s.BulkMoveMaybePartial = t.BulkMoveMaybePartial
@@ -37123,6 +38118,345 @@ func GpgSetExpiryFailed(cx *core.Scope) string { return For(cx).GpgSetExpiryFail
 
 // GpgSetExpiryFailed is the package's GpgSetExpiryFailed in the language of msgs.
 func (msgs Messages) GpgSetExpiryFailed() string { return msgs.text(textGpgSetExpiryFailed) }
+
+// GpgAgent says "GPG Agent"
+// in the language the app shows under cx.
+func GpgAgent(cx *core.Scope) string { return For(cx).GpgAgent() }
+
+// GpgAgent is the package's GpgAgent in the language of msgs.
+func (msgs Messages) GpgAgent() string { return msgs.text(textGpgAgent) }
+
+// EnableGpgAgent says "Enable GPG agent"
+// in the language the app shows under cx.
+func EnableGpgAgent(cx *core.Scope) string { return For(cx).EnableGpgAgent() }
+
+// EnableGpgAgent is the package's EnableGpgAgent in the language of msgs.
+func (msgs Messages) EnableGpgAgent() string { return msgs.text(textEnableGpgAgent) }
+
+// EnableGpgAgentDetail says "Serve GPG keys from the unlocked vault to GnuPG clients such as git and mail apps. Keys with master password reprompt are not served."
+// in the language the app shows under cx.
+func EnableGpgAgentDetail(cx *core.Scope) string { return For(cx).EnableGpgAgentDetail() }
+
+// EnableGpgAgentDetail is the package's EnableGpgAgentDetail in the language of msgs.
+func (msgs Messages) EnableGpgAgentDetail() string { return msgs.text(textEnableGpgAgentDetail) }
+
+// GpgFollowVault says "Follow vault lock"
+// in the language the app shows under cx.
+func GpgFollowVault(cx *core.Scope) string { return For(cx).GpgFollowVault() }
+
+// GpgFollowVault is the package's GpgFollowVault in the language of msgs.
+func (msgs Messages) GpgFollowVault() string { return msgs.text(textGpgFollowVault) }
+
+// GpgFollowVaultDetail says "Ask before every signature and decryption when off. When on, use keys while unlocked and ask you to unlock for a matching request after lock. Public key grips stay available to local clients while locked."
+// in the language the app shows under cx.
+func GpgFollowVaultDetail(cx *core.Scope) string { return For(cx).GpgFollowVaultDetail() }
+
+// GpgFollowVaultDetail is the package's GpgFollowVaultDetail in the language of msgs.
+func (msgs Messages) GpgFollowVaultDetail() string { return msgs.text(textGpgFollowVaultDetail) }
+
+// CopyGpgSetup says "Copy GNUPGHOME setup"
+// in the language the app shows under cx.
+func CopyGpgSetup(cx *core.Scope) string { return For(cx).CopyGpgSetup() }
+
+// CopyGpgSetup is the package's CopyGpgSetup in the language of msgs.
+func (msgs Messages) CopyGpgSetup() string { return msgs.text(textCopyGpgSetup) }
+
+// GpgAgentSetupDetail says "Copy the setup and run it, then import the item's public key once (gpg --import, after copying it from the item). Git and other GnuPG clients then sign and decrypt through GoVault while it is unlocked."
+// in the language the app shows under cx.
+func GpgAgentSetupDetail(cx *core.Scope) string { return For(cx).GpgAgentSetupDetail() }
+
+// GpgAgentSetupDetail is the package's GpgAgentSetupDetail in the language of msgs.
+func (msgs Messages) GpgAgentSetupDetail() string { return msgs.text(textGpgAgentSetupDetail) }
+
+// GpgAgentUnavailable says "Agent unavailable: {reason}"
+// in the language the app shows under cx.
+//
+// reason says what went wrong.
+func GpgAgentUnavailable(cx *core.Scope, reason string) string {
+	return For(cx).GpgAgentUnavailable(reason)
+}
+
+// GpgAgentUnavailable is the package's GpgAgentUnavailable in the language of msgs.
+func (msgs Messages) GpgAgentUnavailable(reason string) string {
+	if i18n.IsPseudo(msgs.lang) {
+		return i18n.Pseudo(msgs.lang, Messages{lang: Source, mark: true}.GpgAgentUnavailable(reason))
+	}
+	for lang := msgs.lang; ; lang = i18n.Parent(lang) {
+		if f := supplied[lang].GpgAgentUnavailable; f != nil {
+			return f(reason)
+		}
+		switch lang {
+		case "", "en":
+			return "Agent unavailable: " + msgs.arg(reason)
+		}
+	}
+}
+
+// GpgSignTitle says "Allow GPG signing?"
+// in the language the app shows under cx.
+func GpgSignTitle(cx *core.Scope) string { return For(cx).GpgSignTitle() }
+
+// GpgSignTitle is the package's GpgSignTitle in the language of msgs.
+func (msgs Messages) GpgSignTitle() string { return msgs.text(textGpgSignTitle) }
+
+// GpgDecryptTitle says "Allow GPG decryption?"
+// in the language the app shows under cx.
+func GpgDecryptTitle(cx *core.Scope) string { return For(cx).GpgDecryptTitle() }
+
+// GpgDecryptTitle is the package's GpgDecryptTitle in the language of msgs.
+func (msgs Messages) GpgDecryptTitle() string { return msgs.text(textGpgDecryptTitle) }
+
+// GpgAgentDescription says "A GnuPG client is asking to use this vault key. Allow only if you expected this request."
+// in the language the app shows under cx.
+func GpgAgentDescription(cx *core.Scope) string { return For(cx).GpgAgentDescription() }
+
+// GpgAgentDescription is the package's GpgAgentDescription in the language of msgs.
+func (msgs Messages) GpgAgentDescription() string { return msgs.text(textGpgAgentDescription) }
+
+// GpgUnlockTitle says "Unlock to approve this GPG request"
+// in the language the app shows under cx.
+func GpgUnlockTitle(cx *core.Scope) string { return For(cx).GpgUnlockTitle() }
+
+// GpgUnlockTitle is the package's GpgUnlockTitle in the language of msgs.
+func (msgs Messages) GpgUnlockTitle() string { return msgs.text(textGpgUnlockTitle) }
+
+// GpgAlgoEd25519 says "Ed25519"
+// in the language the app shows under cx.
+func GpgAlgoEd25519(cx *core.Scope) string { return For(cx).GpgAlgoEd25519() }
+
+// GpgAlgoEd25519 is the package's GpgAlgoEd25519 in the language of msgs.
+func (msgs Messages) GpgAlgoEd25519() string { return msgs.text(textGpgAlgoEd25519) }
+
+// GpgAlgoRsa2048 says "RSA 2048"
+// in the language the app shows under cx.
+func GpgAlgoRsa2048(cx *core.Scope) string { return For(cx).GpgAlgoRsa2048() }
+
+// GpgAlgoRsa2048 is the package's GpgAlgoRsa2048 in the language of msgs.
+func (msgs Messages) GpgAlgoRsa2048() string { return msgs.text(textGpgAlgoRsa2048) }
+
+// GpgAlgoRsa3072 says "RSA 3072"
+// in the language the app shows under cx.
+func GpgAlgoRsa3072(cx *core.Scope) string { return For(cx).GpgAlgoRsa3072() }
+
+// GpgAlgoRsa3072 is the package's GpgAlgoRsa3072 in the language of msgs.
+func (msgs Messages) GpgAlgoRsa3072() string { return msgs.text(textGpgAlgoRsa3072) }
+
+// GpgAlgoRsa4096 says "RSA 4096"
+// in the language the app shows under cx.
+func GpgAlgoRsa4096(cx *core.Scope) string { return For(cx).GpgAlgoRsa4096() }
+
+// GpgAlgoRsa4096 is the package's GpgAlgoRsa4096 in the language of msgs.
+func (msgs Messages) GpgAlgoRsa4096() string { return msgs.text(textGpgAlgoRsa4096) }
+
+// GpgAlgoEcdsa256 says "ECDSA P-256"
+// in the language the app shows under cx.
+func GpgAlgoEcdsa256(cx *core.Scope) string { return For(cx).GpgAlgoEcdsa256() }
+
+// GpgAlgoEcdsa256 is the package's GpgAlgoEcdsa256 in the language of msgs.
+func (msgs Messages) GpgAlgoEcdsa256() string { return msgs.text(textGpgAlgoEcdsa256) }
+
+// GpgAlgoEcdsa384 says "ECDSA P-384"
+// in the language the app shows under cx.
+func GpgAlgoEcdsa384(cx *core.Scope) string { return For(cx).GpgAlgoEcdsa384() }
+
+// GpgAlgoEcdsa384 is the package's GpgAlgoEcdsa384 in the language of msgs.
+func (msgs Messages) GpgAlgoEcdsa384() string { return msgs.text(textGpgAlgoEcdsa384) }
+
+// GpgAlgoEcdsa521 says "ECDSA P-521"
+// in the language the app shows under cx.
+func GpgAlgoEcdsa521(cx *core.Scope) string { return For(cx).GpgAlgoEcdsa521() }
+
+// GpgAlgoEcdsa521 is the package's GpgAlgoEcdsa521 in the language of msgs.
+func (msgs Messages) GpgAlgoEcdsa521() string { return msgs.text(textGpgAlgoEcdsa521) }
+
+// GpgSetPassphraseLabel says "New passphrase"
+// in the language the app shows under cx.
+func GpgSetPassphraseLabel(cx *core.Scope) string { return For(cx).GpgSetPassphraseLabel() }
+
+// GpgSetPassphraseLabel is the package's GpgSetPassphraseLabel in the language of msgs.
+func (msgs Messages) GpgSetPassphraseLabel() string { return msgs.text(textGpgSetPassphraseLabel) }
+
+// GpgSetPassphraseButton says "Set Passphrase"
+// in the language the app shows under cx.
+func GpgSetPassphraseButton(cx *core.Scope) string { return For(cx).GpgSetPassphraseButton() }
+
+// GpgSetPassphraseButton is the package's GpgSetPassphraseButton in the language of msgs.
+func (msgs Messages) GpgSetPassphraseButton() string { return msgs.text(textGpgSetPassphraseButton) }
+
+// GpgAddSubkey says "Add subkey"
+// in the language the app shows under cx.
+func GpgAddSubkey(cx *core.Scope) string { return For(cx).GpgAddSubkey() }
+
+// GpgAddSubkey is the package's GpgAddSubkey in the language of msgs.
+func (msgs Messages) GpgAddSubkey() string { return msgs.text(textGpgAddSubkey) }
+
+// GpgSubkeyKindSign says "Signing"
+// in the language the app shows under cx.
+func GpgSubkeyKindSign(cx *core.Scope) string { return For(cx).GpgSubkeyKindSign() }
+
+// GpgSubkeyKindSign is the package's GpgSubkeyKindSign in the language of msgs.
+func (msgs Messages) GpgSubkeyKindSign() string { return msgs.text(textGpgSubkeyKindSign) }
+
+// GpgSubkeyKindEncrypt says "Encryption"
+// in the language the app shows under cx.
+func GpgSubkeyKindEncrypt(cx *core.Scope) string { return For(cx).GpgSubkeyKindEncrypt() }
+
+// GpgSubkeyKindEncrypt is the package's GpgSubkeyKindEncrypt in the language of msgs.
+func (msgs Messages) GpgSubkeyKindEncrypt() string { return msgs.text(textGpgSubkeyKindEncrypt) }
+
+// GpgSubkeyKindAuth says "Authentication"
+// in the language the app shows under cx.
+func GpgSubkeyKindAuth(cx *core.Scope) string { return For(cx).GpgSubkeyKindAuth() }
+
+// GpgSubkeyKindAuth is the package's GpgSubkeyKindAuth in the language of msgs.
+func (msgs Messages) GpgSubkeyKindAuth() string { return msgs.text(textGpgSubkeyKindAuth) }
+
+// GpgSubkeyIndexLabel says "Subkey number"
+// in the language the app shows under cx.
+func GpgSubkeyIndexLabel(cx *core.Scope) string { return For(cx).GpgSubkeyIndexLabel() }
+
+// GpgSubkeyIndexLabel is the package's GpgSubkeyIndexLabel in the language of msgs.
+func (msgs Messages) GpgSubkeyIndexLabel() string { return msgs.text(textGpgSubkeyIndexLabel) }
+
+// GpgSubkeyExpiryButton says "Set Subkey Expiry"
+// in the language the app shows under cx.
+func GpgSubkeyExpiryButton(cx *core.Scope) string { return For(cx).GpgSubkeyExpiryButton() }
+
+// GpgSubkeyExpiryButton is the package's GpgSubkeyExpiryButton in the language of msgs.
+func (msgs Messages) GpgSubkeyExpiryButton() string { return msgs.text(textGpgSubkeyExpiryButton) }
+
+// GpgRotateSubkeyButton says "Rotate Subkey"
+// in the language the app shows under cx.
+func GpgRotateSubkeyButton(cx *core.Scope) string { return For(cx).GpgRotateSubkeyButton() }
+
+// GpgRotateSubkeyButton is the package's GpgRotateSubkeyButton in the language of msgs.
+func (msgs Messages) GpgRotateSubkeyButton() string { return msgs.text(textGpgRotateSubkeyButton) }
+
+// GpgRevokeButton says "Revoke Key"
+// in the language the app shows under cx.
+func GpgRevokeButton(cx *core.Scope) string { return For(cx).GpgRevokeButton() }
+
+// GpgRevokeButton is the package's GpgRevokeButton in the language of msgs.
+func (msgs Messages) GpgRevokeButton() string { return msgs.text(textGpgRevokeButton) }
+
+// GpgRevokedCertLabel says "Revocation certificate (publish it with the public key)"
+// in the language the app shows under cx.
+func GpgRevokedCertLabel(cx *core.Scope) string { return For(cx).GpgRevokedCertLabel() }
+
+// GpgRevokedCertLabel is the package's GpgRevokedCertLabel in the language of msgs.
+func (msgs Messages) GpgRevokedCertLabel() string { return msgs.text(textGpgRevokedCertLabel) }
+
+// GpgChangeFailed says "Could not update the key"
+// in the language the app shows under cx.
+func GpgChangeFailed(cx *core.Scope) string { return For(cx).GpgChangeFailed() }
+
+// GpgChangeFailed is the package's GpgChangeFailed in the language of msgs.
+func (msgs Messages) GpgChangeFailed() string { return msgs.text(textGpgChangeFailed) }
+
+// GpgWrongPassphrase says "The passphrase does not unlock this key."
+// in the language the app shows under cx.
+func GpgWrongPassphrase(cx *core.Scope) string { return For(cx).GpgWrongPassphrase() }
+
+// GpgWrongPassphrase is the package's GpgWrongPassphrase in the language of msgs.
+func (msgs Messages) GpgWrongPassphrase() string { return msgs.text(textGpgWrongPassphrase) }
+
+// GpgSignAction says "Sign…"
+// in the language the app shows under cx.
+func GpgSignAction(cx *core.Scope) string { return For(cx).GpgSignAction() }
+
+// GpgSignAction is the package's GpgSignAction in the language of msgs.
+func (msgs Messages) GpgSignAction() string { return msgs.text(textGpgSignAction) }
+
+// GpgVerifyAction says "Verify…"
+// in the language the app shows under cx.
+func GpgVerifyAction(cx *core.Scope) string { return For(cx).GpgVerifyAction() }
+
+// GpgVerifyAction is the package's GpgVerifyAction in the language of msgs.
+func (msgs Messages) GpgVerifyAction() string { return msgs.text(textGpgVerifyAction) }
+
+// GpgEncryptAction says "Encrypt…"
+// in the language the app shows under cx.
+func GpgEncryptAction(cx *core.Scope) string { return For(cx).GpgEncryptAction() }
+
+// GpgEncryptAction is the package's GpgEncryptAction in the language of msgs.
+func (msgs Messages) GpgEncryptAction() string { return msgs.text(textGpgEncryptAction) }
+
+// GpgDecryptAction says "Decrypt…"
+// in the language the app shows under cx.
+func GpgDecryptAction(cx *core.Scope) string { return For(cx).GpgDecryptAction() }
+
+// GpgDecryptAction is the package's GpgDecryptAction in the language of msgs.
+func (msgs Messages) GpgDecryptAction() string { return msgs.text(textGpgDecryptAction) }
+
+// GpgOpTextMode says "Text mode"
+// in the language the app shows under cx.
+func GpgOpTextMode(cx *core.Scope) string { return For(cx).GpgOpTextMode() }
+
+// GpgOpTextMode is the package's GpgOpTextMode in the language of msgs.
+func (msgs Messages) GpgOpTextMode() string { return msgs.text(textGpgOpTextMode) }
+
+// GpgOpMessageLabel says "Message"
+// in the language the app shows under cx.
+func GpgOpMessageLabel(cx *core.Scope) string { return For(cx).GpgOpMessageLabel() }
+
+// GpgOpMessageLabel is the package's GpgOpMessageLabel in the language of msgs.
+func (msgs Messages) GpgOpMessageLabel() string { return msgs.text(textGpgOpMessageLabel) }
+
+// GpgOpSignatureLabel says "Signature"
+// in the language the app shows under cx.
+func GpgOpSignatureLabel(cx *core.Scope) string { return For(cx).GpgOpSignatureLabel() }
+
+// GpgOpSignatureLabel is the package's GpgOpSignatureLabel in the language of msgs.
+func (msgs Messages) GpgOpSignatureLabel() string { return msgs.text(textGpgOpSignatureLabel) }
+
+// GpgOpOutputLabel says "Result"
+// in the language the app shows under cx.
+func GpgOpOutputLabel(cx *core.Scope) string { return For(cx).GpgOpOutputLabel() }
+
+// GpgOpOutputLabel is the package's GpgOpOutputLabel in the language of msgs.
+func (msgs Messages) GpgOpOutputLabel() string { return msgs.text(textGpgOpOutputLabel) }
+
+// GpgOpRunSign says "Sign"
+// in the language the app shows under cx.
+func GpgOpRunSign(cx *core.Scope) string { return For(cx).GpgOpRunSign() }
+
+// GpgOpRunSign is the package's GpgOpRunSign in the language of msgs.
+func (msgs Messages) GpgOpRunSign() string { return msgs.text(textGpgOpRunSign) }
+
+// GpgOpRunVerify says "Verify"
+// in the language the app shows under cx.
+func GpgOpRunVerify(cx *core.Scope) string { return For(cx).GpgOpRunVerify() }
+
+// GpgOpRunVerify is the package's GpgOpRunVerify in the language of msgs.
+func (msgs Messages) GpgOpRunVerify() string { return msgs.text(textGpgOpRunVerify) }
+
+// GpgOpRunEncrypt says "Encrypt"
+// in the language the app shows under cx.
+func GpgOpRunEncrypt(cx *core.Scope) string { return For(cx).GpgOpRunEncrypt() }
+
+// GpgOpRunEncrypt is the package's GpgOpRunEncrypt in the language of msgs.
+func (msgs Messages) GpgOpRunEncrypt() string { return msgs.text(textGpgOpRunEncrypt) }
+
+// GpgOpRunDecrypt says "Decrypt"
+// in the language the app shows under cx.
+func GpgOpRunDecrypt(cx *core.Scope) string { return For(cx).GpgOpRunDecrypt() }
+
+// GpgOpRunDecrypt is the package's GpgOpRunDecrypt in the language of msgs.
+func (msgs Messages) GpgOpRunDecrypt() string { return msgs.text(textGpgOpRunDecrypt) }
+
+// GpgOpSigner says "Signer fingerprint"
+// in the language the app shows under cx.
+func GpgOpSigner(cx *core.Scope) string { return For(cx).GpgOpSigner() }
+
+// GpgOpSigner is the package's GpgOpSigner in the language of msgs.
+func (msgs Messages) GpgOpSigner() string { return msgs.text(textGpgOpSigner) }
+
+// GpgOpValid says "Signature is valid."
+// in the language the app shows under cx.
+func GpgOpValid(cx *core.Scope) string { return For(cx).GpgOpValid() }
+
+// GpgOpValid is the package's GpgOpValid in the language of msgs.
+func (msgs Messages) GpgOpValid() string { return msgs.text(textGpgOpValid) }
 
 // SshKeyPassphrase says "Key Passphrase"
 // in the language the app shows under cx.

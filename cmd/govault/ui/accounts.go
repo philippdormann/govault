@@ -180,8 +180,12 @@ func (m *AppModel) resetAccountUI() {
 	m.CredentialsNotSaved.Set(false)
 	m.resetFaviconMemory()
 	m.finishSSHApproval(false)
+	m.finishGPGApproval(false)
 	if m.Hooks.SSHAgent != nil {
 		m.Hooks.SSHAgent.Clear()
+	}
+	if m.Hooks.GPGAgent != nil {
+		m.Hooks.GPGAgent.Clear()
 	}
 }
 
