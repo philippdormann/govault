@@ -292,6 +292,11 @@ type EditDraft struct {
 	SSHPublic      string
 	SSHFinger      string
 	SSHGenAlgo     string
+	// SSHPassphrase is the editor's passphrase for an encrypted key;
+	// SSHLinks are the login items the key links to for its passphrase.
+	SSHPassphrase string
+	SSHLinks      []string
+	SSHLinkPick   string
 	// GPG key items are secure notes with govault.gpg.* fields (gpg.go).
 	GPG        bool
 	PGPPublic  string
@@ -2849,15 +2854,26 @@ func (m *AppModel) syncSSHAgent() {
 }
 
 // agentKeys lists the SSH keys the agent may serve: active, viewable and not behind a master password reprompt.
+// Passphrase-protected keys are unlocked with the passphrase stored on
+// the key or with a linked login's password (state.ResolveSSHPrivateKey);
+// keys that stay locked are skipped.
 func (m *AppModel) agentKeys() []sshagent.Key {
 	t := api.CipherTypeSSHKey
+	byID := map[string]*state.Cipher{}
+	for _, c := range m.Core.AllCiphers() {
+		byID[c.ID] = c
+	}
 	var keys []sshagent.Key
 	for _, item := range m.Core.Search("", state.SearchFilter{Category: state.FilterAll, Type: &t}) {
 		c, err := m.Core.GetCipher(item.ID)
 		if err != nil || c.SSHKey == nil || c.SSHKey.PrivateKey == "" || c.DeletedDate != nil || c.Reprompt == 1 || m.PasswordHidden(c) {
 			continue
 		}
-		keys = append(keys, sshagent.Key{PrivateKey: c.SSHKey.PrivateKey, Comment: c.Name})
+		resolved, ok := state.ResolveSSHPrivateKey(c, byID)
+		if !ok {
+			continue
+		}
+		keys = append(keys, sshagent.Key{PrivateKey: resolved, Comment: c.Name})
 	}
 	return keys
 }
@@ -3712,6 +3728,8 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		d.SSHPrivate = c.SSHKey.PrivateKey
 		d.SSHPublic = c.SSHKey.PublicKey
 		d.SSHFinger = c.SSHKey.KeyFingerprint
+		d.SSHPassphrase = state.SSHStoredPassphrase(c)
+		d.SSHLinks = state.LinkedIDs(c)
 	}
 	if c.BankAccount != nil {
 		b := c.BankAccount
@@ -3774,6 +3792,9 @@ func draftFromCipher(c *state.Cipher) *EditDraft {
 		if d.GPG && pgp.IsGPGFieldName(f.Name) {
 			continue
 		}
+		if c.Type == api.CipherTypeSSHKey && (state.IsLinkFieldName(f.Name) || f.Name == state.SSHKeyPassphraseField) {
+			continue
+		}
 		orig := f
 		d.Fields = append(d.Fields, EditFieldDraft{Name: f.Name, Value: f.Value, Type: f.Type, orig: &orig})
 	}
@@ -3784,6 +3805,7 @@ func cloneDraft(d *EditDraft) *EditDraft {
 	cp := *d
 	cp.URIs = append([]EditURIDraft(nil), d.URIs...)
 	cp.CollectionIDs = append([]string(nil), d.CollectionIDs...)
+	cp.SSHLinks = append([]string(nil), d.SSHLinks...)
 	cp.Fields = append([]EditFieldDraft(nil), d.Fields...)
 	cp.RemovedPasskeys = slices.Clone(d.RemovedPasskeys)
 	return &cp
@@ -3997,6 +4019,9 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 
 	base.Fields = nil
 	for _, f := range d.Fields {
+		if d.Type == api.CipherTypeSSHKey && (state.IsLinkFieldName(f.Name) || f.Name == state.SSHKeyPassphraseField) {
+			continue
+		}
 		unchanged := f.orig != nil && f.Name == f.orig.Name && f.Value == f.orig.Value && f.Type == f.orig.Type
 		if !unchanged && strings.TrimSpace(f.Name) == "" && strings.TrimSpace(f.Value) == "" {
 			continue
@@ -4041,6 +4066,18 @@ func cipherFromDraft(d *EditDraft) *state.Cipher {
 		}
 		if fingerprint != "" {
 			base.Fields = append(base.Fields, state.CustomField{Name: pgp.FieldFingerprint, Value: fingerprint, Type: 0})
+		}
+	}
+	if d.Type == api.CipherTypeSSHKey {
+		if pass := strings.TrimSpace(d.SSHPassphrase); pass != "" {
+			base.Fields = append(base.Fields, state.CustomField{Name: state.SSHKeyPassphraseField, Value: pass, Type: 1})
+		}
+		for i, id := range d.SSHLinks {
+			base.Fields = append(base.Fields, state.CustomField{
+				Name:  fmt.Sprintf("govault.link.%d", i+1),
+				Value: "govault://cipher/" + id,
+				Type:  0,
+			})
 		}
 	}
 	return &base

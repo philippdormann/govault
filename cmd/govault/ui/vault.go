@@ -2,6 +2,7 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -1885,6 +1886,52 @@ func detailContent(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 		}
 		if len(rows) > 0 {
 			blocks = append(blocks, section(locales.CustomFields(cx), card(rows...)))
+		}
+	}
+
+	if linked := state.LinkedIDs(c); len(linked) > 0 {
+		var rows []core.Node
+		for _, id := range linked {
+			target, err := m.Core.GetCipher(id)
+			if err != nil || target == nil || target.DeletedDate != nil {
+				continue
+			}
+			id := id
+			sub := ""
+			if target.Login != nil {
+				sub = target.Login.Username
+			}
+			rows = append(rows, fieldRow(target.Name, fieldOpts{
+				value: staticValue(sub),
+				actions: []core.Node{actionIcon(cx, "", locales.OpenLinkedItem(cx), lucide.ExternalLink, func() {
+					m.SelectCipher(cx, id)
+				})},
+			}))
+		}
+		if len(rows) > 0 {
+			blocks = append(blocks, section(locales.LinkedItems(cx), card(rows...)))
+		}
+	}
+	{
+		var rows []core.Node
+		for _, other := range m.Core.AllCiphers() {
+			if other.ID == c.ID || other.DeletedDate != nil || !slices.Contains(state.LinkedIDs(other), c.ID) {
+				continue
+			}
+			id := other.ID
+			sub := ""
+			if other.Login != nil {
+				sub = other.Login.Username
+			}
+			rows = append(rows, fieldRow(other.Name, fieldOpts{
+				value: staticValue(sub),
+				actions: []core.Node{actionIcon(cx, "", locales.OpenLinkedItem(cx), lucide.ExternalLink, func() {
+					m.SelectCipher(cx, id)
+				})},
+			}))
+		}
+		if len(rows) > 0 {
+			blocks = append(blocks, section(locales.ReferencedBy(cx), card(rows...)))
 		}
 	}
 

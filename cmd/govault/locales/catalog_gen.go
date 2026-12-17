@@ -2602,6 +2602,19 @@ const (
 	textGpgSetExpiryLabel
 	textGpgSetExpiryButton
 	textGpgSetExpiryFailed
+	textSshKeyPassphrase
+	textSshKeyPassphrasePlaceholder
+	textLinkedCredentials
+	textLinkLogin
+	textLinkLoginButton
+	textRemoveLink
+	textCreateLinkedLogin
+	textSshLinkNeedsPassphrase
+	textSshLinkCreateFailed
+	textSshCredentialDefaultName
+	textLinkedItems
+	textReferencedBy
+	textOpenLinkedItem
 	textVaultItems
 	textHealthDuplicates
 	textBulkMoveStopped
@@ -3414,6 +3427,19 @@ var keyOfText = [numTexts]string{
 	"gpgSetExpiryLabel",
 	"gpgSetExpiryButton",
 	"gpgSetExpiryFailed",
+	"sshKeyPassphrase",
+	"sshKeyPassphrasePlaceholder",
+	"linkedCredentials",
+	"linkLogin",
+	"linkLoginButton",
+	"removeLink",
+	"createLinkedLogin",
+	"sshLinkNeedsPassphrase",
+	"sshLinkCreateFailed",
+	"sshCredentialDefaultName",
+	"linkedItems",
+	"referencedBy",
+	"openLinkedItem",
 	"vaultItems",
 	"healthDuplicates",
 	"bulkMoveStopped",
@@ -4224,6 +4250,19 @@ var textsEn = i18n.NewTexts(""+
 	"Change expiry to"+
 	"Set Expiry"+
 	"Could not set the expiry date"+
+	"Key Passphrase"+
+	"Passphrase for an encrypted key (optional)"+
+	"Linked logins"+
+	"Link a login…"+
+	"Link"+
+	"Remove link"+
+	"Create linked login"+
+	"Enter the key passphrase first; it becomes the linked login's password."+
+	"Could not create the linked login"+
+	"SSH credential"+
+	"Linked Items"+
+	"Referenced By"+
+	"Open item"+
 	"Vault items"+
 	"Duplicates"+
 	"The move did not finish"+
@@ -5031,6 +5070,19 @@ var textsEn = i18n.NewTexts(""+
 		16,
 		10,
 		29,
+		14,
+		42,
+		13,
+		15,
+		4,
+		11,
+		19,
+		71,
+		33,
+		14,
+		12,
+		13,
+		9,
 		11,
 		10,
 		23,
@@ -5841,6 +5893,19 @@ var textsDe = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Tresoreinträge"+
 	"Duplikate"+
 	"Verschieben nicht abgeschlossen"+
@@ -6564,6 +6629,19 @@ var textsDe = i18n.NewTexts(""+
 		94,
 		11,
 		61,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -7458,6 +7536,19 @@ var textsEs = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Elementos de la caja fuerte"+
 	"Duplicados"+
 	"El traslado no finalizó"+
@@ -8181,6 +8272,19 @@ var textsEs = i18n.NewTexts(""+
 		79,
 		5,
 		64,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -9075,6 +9179,19 @@ var textsFr = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Éléments du coffre"+
 	"Doublons"+
 	"Le déplacement ne s’est pas terminé"+
@@ -9798,6 +9915,19 @@ var textsFr = i18n.NewTexts(""+
 		85,
 		9,
 		58,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -10692,6 +10822,19 @@ var textsJa = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"保管庫のアイテム"+
 	"重複"+
 	"移動が完了しませんでした"+
@@ -11415,6 +11558,19 @@ var textsJa = i18n.NewTexts(""+
 		105,
 		6,
 		87,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -12309,6 +12465,19 @@ var textsKo = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"보관함 항목"+
 	"중복"+
 	"이동이 완료되지 않음"+
@@ -13032,6 +13201,19 @@ var textsKo = i18n.NewTexts(""+
 		84,
 		6,
 		79,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -13926,6 +14108,19 @@ var textsPtBR = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Itens do cofre"+
 	"Duplicados"+
 	"A movimentação não terminou"+
@@ -14649,6 +14844,19 @@ var textsPtBR = i18n.NewTexts(""+
 		80,
 		5,
 		47,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -15543,6 +15751,19 @@ var textsRu = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"Элементы хранилища"+
 	"Дубликаты"+
 	"Перемещение не завершено"+
@@ -16266,6 +16487,19 @@ var textsRu = i18n.NewTexts(""+
 		131,
 		22,
 		103,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -17160,6 +17394,19 @@ var textsZhHans = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密码库项目"+
 	"重复项"+
 	"移动未完成"+
@@ -17883,6 +18130,19 @@ var textsZhHans = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -18777,6 +19037,19 @@ var textsZhHant = i18n.NewTexts(""+
 	""+
 	""+
 	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
+	""+
 	"密碼庫項目"+
 	"重複項目"+
 	"移動未完成"+
@@ -19500,6 +19773,19 @@ var textsZhHant = i18n.NewTexts(""+
 		66,
 		6,
 		48,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
+		0,
 		0,
 		0,
 		0,
@@ -36775,6 +37061,101 @@ func GpgSetExpiryFailed(cx *core.Scope) string { return For(cx).GpgSetExpiryFail
 
 // GpgSetExpiryFailed is the package's GpgSetExpiryFailed in the language of msgs.
 func (msgs Messages) GpgSetExpiryFailed() string { return msgs.text(textGpgSetExpiryFailed) }
+
+// SshKeyPassphrase says "Key Passphrase"
+// in the language the app shows under cx.
+func SshKeyPassphrase(cx *core.Scope) string { return For(cx).SshKeyPassphrase() }
+
+// SshKeyPassphrase is the package's SshKeyPassphrase in the language of msgs.
+func (msgs Messages) SshKeyPassphrase() string { return msgs.text(textSshKeyPassphrase) }
+
+// SshKeyPassphrasePlaceholder says "Passphrase for an encrypted key (optional)"
+// in the language the app shows under cx.
+func SshKeyPassphrasePlaceholder(cx *core.Scope) string { return For(cx).SshKeyPassphrasePlaceholder() }
+
+// SshKeyPassphrasePlaceholder is the package's SshKeyPassphrasePlaceholder in the language of msgs.
+func (msgs Messages) SshKeyPassphrasePlaceholder() string {
+	return msgs.text(textSshKeyPassphrasePlaceholder)
+}
+
+// LinkedCredentials says "Linked logins"
+// in the language the app shows under cx.
+func LinkedCredentials(cx *core.Scope) string { return For(cx).LinkedCredentials() }
+
+// LinkedCredentials is the package's LinkedCredentials in the language of msgs.
+func (msgs Messages) LinkedCredentials() string { return msgs.text(textLinkedCredentials) }
+
+// LinkLogin says "Link a login…"
+// in the language the app shows under cx.
+func LinkLogin(cx *core.Scope) string { return For(cx).LinkLogin() }
+
+// LinkLogin is the package's LinkLogin in the language of msgs.
+func (msgs Messages) LinkLogin() string { return msgs.text(textLinkLogin) }
+
+// LinkLoginButton says "Link"
+// in the language the app shows under cx.
+func LinkLoginButton(cx *core.Scope) string { return For(cx).LinkLoginButton() }
+
+// LinkLoginButton is the package's LinkLoginButton in the language of msgs.
+func (msgs Messages) LinkLoginButton() string { return msgs.text(textLinkLoginButton) }
+
+// RemoveLink says "Remove link"
+// in the language the app shows under cx.
+func RemoveLink(cx *core.Scope) string { return For(cx).RemoveLink() }
+
+// RemoveLink is the package's RemoveLink in the language of msgs.
+func (msgs Messages) RemoveLink() string { return msgs.text(textRemoveLink) }
+
+// CreateLinkedLogin says "Create linked login"
+// in the language the app shows under cx.
+func CreateLinkedLogin(cx *core.Scope) string { return For(cx).CreateLinkedLogin() }
+
+// CreateLinkedLogin is the package's CreateLinkedLogin in the language of msgs.
+func (msgs Messages) CreateLinkedLogin() string { return msgs.text(textCreateLinkedLogin) }
+
+// SshLinkNeedsPassphrase says "Enter the key passphrase first; it becomes the linked login's password."
+// in the language the app shows under cx.
+func SshLinkNeedsPassphrase(cx *core.Scope) string { return For(cx).SshLinkNeedsPassphrase() }
+
+// SshLinkNeedsPassphrase is the package's SshLinkNeedsPassphrase in the language of msgs.
+func (msgs Messages) SshLinkNeedsPassphrase() string { return msgs.text(textSshLinkNeedsPassphrase) }
+
+// SshLinkCreateFailed says "Could not create the linked login"
+// in the language the app shows under cx.
+func SshLinkCreateFailed(cx *core.Scope) string { return For(cx).SshLinkCreateFailed() }
+
+// SshLinkCreateFailed is the package's SshLinkCreateFailed in the language of msgs.
+func (msgs Messages) SshLinkCreateFailed() string { return msgs.text(textSshLinkCreateFailed) }
+
+// SshCredentialDefaultName says "SSH credential"
+// in the language the app shows under cx.
+func SshCredentialDefaultName(cx *core.Scope) string { return For(cx).SshCredentialDefaultName() }
+
+// SshCredentialDefaultName is the package's SshCredentialDefaultName in the language of msgs.
+func (msgs Messages) SshCredentialDefaultName() string {
+	return msgs.text(textSshCredentialDefaultName)
+}
+
+// LinkedItems says "Linked Items"
+// in the language the app shows under cx.
+func LinkedItems(cx *core.Scope) string { return For(cx).LinkedItems() }
+
+// LinkedItems is the package's LinkedItems in the language of msgs.
+func (msgs Messages) LinkedItems() string { return msgs.text(textLinkedItems) }
+
+// ReferencedBy says "Referenced By"
+// in the language the app shows under cx.
+func ReferencedBy(cx *core.Scope) string { return For(cx).ReferencedBy() }
+
+// ReferencedBy is the package's ReferencedBy in the language of msgs.
+func (msgs Messages) ReferencedBy() string { return msgs.text(textReferencedBy) }
+
+// OpenLinkedItem says "Open item"
+// in the language the app shows under cx.
+func OpenLinkedItem(cx *core.Scope) string { return For(cx).OpenLinkedItem() }
+
+// OpenLinkedItem is the package's OpenLinkedItem in the language of msgs.
+func (msgs Messages) OpenLinkedItem() string { return msgs.text(textOpenLinkedItem) }
 
 // VaultItems says "Vault items"
 // in the language the app shows under cx.

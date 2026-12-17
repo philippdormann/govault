@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"context"
 	"fmt"
 	"slices"
 	"strconv"
@@ -13,7 +14,9 @@ import (
 	"github.com/nsgo-dev/nsgo/ui"
 	"github.com/txchen/govault/cmd/govault/locales"
 	"github.com/txchen/govault/internal/vaultcore/api"
+	"github.com/txchen/govault/internal/vaultcore/crypto"
 	"github.com/txchen/govault/internal/vaultcore/gen"
+	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/totp"
 )
 
@@ -759,14 +762,32 @@ func editorSSHKeyFields(m *AppModel) core.Node {
 			func(d *EditDraft) string { return d.SSHPrivate },
 			func(d *EditDraft, v string) {
 				d.SSHPrivate = v
-				if k, err := gen.InspectSSHPrivateKey(v, sshKeyComment(d)); err == nil {
-					d.SSHPublic, d.SSHFinger = k.PublicKey, k.KeyFingerprint
-				}
+				deriveSSHFromDraft(d)
 			})),
+		formRow(locales.SshKeyPassphrase(cx), flexed(ui.Input{
+			Disabled:    m.EditBusy.Get,
+			TestID:      "editor-ssh-passphrase",
+			Placeholder: locales.SshKeyPassphrasePlaceholder(cx),
+			Masked:      true,
+			OnBlur:      settleSecureInput,
+			Value: func() string {
+				if d := m.EditDraft.Get(); d != nil {
+					return d.SSHPassphrase
+				}
+				return ""
+			},
+			OnChange: func(v string) {
+				m.MutateDraft(func(d *EditDraft) {
+					d.SSHPassphrase = v
+					deriveSSHFromDraft(d)
+				})
+			},
+		})),
 		formRow(locales.PublicKey(cx), keyInput("editor-ssh-public", "ssh-ed25519 AAAA…", false,
 			func(d *EditDraft) string { return d.SSHPublic }, func(d *EditDraft, v string) { d.SSHPublic = v })),
 		formRow(locales.Fingerprint(cx), keyInput("editor-ssh-fingerprint", "SHA256:…", false,
 			func(d *EditDraft) string { return d.SSHFinger }, func(d *EditDraft, v string) { d.SSHFinger = v })),
+		core.Dynamic(func(cx *core.Scope) core.Node { return sshLinkRows(cx, m) }),
 		formRow(locales.Type(cx), ui.Select[string]{
 			Disabled: m.EditBusy.Get,
 			TestID:   "editor-ssh-type",
@@ -868,6 +889,151 @@ func editorPassportFields(m *AppModel) core.Node {
 
 func sshKeyComment(d *EditDraft) string {
 	return strings.TrimSpace(d.Name)
+}
+
+// deriveSSHFromDraft fills the public key and fingerprint from the draft's
+// private key, using its passphrase when the key is protected.
+func deriveSSHFromDraft(d *EditDraft) {
+	if k, err := gen.InspectSSHPrivateKey(d.SSHPrivate, sshKeyComment(d)); err == nil {
+		d.SSHPublic, d.SSHFinger = k.PublicKey, k.KeyFingerprint
+		return
+	}
+	if d.SSHPassphrase != "" {
+		if k, err := gen.InspectSSHPrivateKeyWithPassphrase(d.SSHPrivate, d.SSHPassphrase, sshKeyComment(d)); err == nil {
+			d.SSHPublic, d.SSHFinger = k.PublicKey, k.KeyFingerprint
+		}
+	}
+}
+
+// sshLinkRows is the editor's linked-logins list and picker: the agent
+// unlocks a passphrase-protected key with a linked login's password.
+func sshLinkRows(cx *core.Scope, m *AppModel) core.Node {
+	d := m.EditDraft.Get()
+	if d == nil {
+		return nil
+	}
+	var children []core.Node
+	for _, id := range d.SSHLinks {
+		id := id
+		label := id
+		if c, err := m.Core.GetCipher(id); err == nil && c != nil {
+			label = c.Name
+			if c.Login != nil && c.Login.Username != "" {
+				label += " · " + c.Login.Username
+			}
+		}
+		children = append(children, formRow(locales.LinkedCredentials(cx), core.View{Class: "flex-row items-center gap-2 flex-1", Children: []core.Node{
+			core.Text{Class: "text-[12.5px] text-gv-fg flex-1 truncate", Content: label},
+			ui.Button{
+				TestID: "editor-ssh-link-remove", Icon: lucide.X, Label: locales.RemoveLink(cx),
+				Variant: ui.ButtonGhost, Side: 24, IconSize: 13,
+				Disabled: m.EditBusy.Get,
+				OnPress: func() {
+					m.MutateDraft(func(d *EditDraft) {
+						d.SSHLinks = slices.DeleteFunc(d.SSHLinks, func(x string) bool { return x == id })
+					})
+				},
+			},
+		}}))
+	}
+	loginType := api.CipherTypeLogin
+	var opts []ui.Option[string]
+	for _, s := range m.Core.Search("", state.SearchFilter{Category: state.FilterAll, Type: &loginType}) {
+		if s.ID == d.ID || slices.Contains(d.SSHLinks, s.ID) {
+			continue
+		}
+		label := s.Name
+		if s.Subtitle != "" {
+			label += " · " + s.Subtitle
+		}
+		opts = append(opts, ui.Option[string]{Value: s.ID, Label: label})
+	}
+	if len(opts) > 0 {
+		children = append(children, formRow(locales.LinkLogin(cx), core.View{Class: "flex-row items-center gap-2 flex-1", Children: []core.Node{
+			ui.Select[string]{
+				Disabled: m.EditBusy.Get,
+				TestID:   "editor-ssh-link-select",
+				Style:    core.Style{FlexGrow: 1},
+				Options:  opts,
+				Value: func() string {
+					if d := m.EditDraft.Get(); d != nil {
+						return d.SSHLinkPick
+					}
+					return ""
+				},
+				OnChange: func(v string) { m.MutateDraft(func(d *EditDraft) { d.SSHLinkPick = v }) },
+			},
+			ui.Button{
+				TestID: "editor-ssh-link-add", Text: locales.LinkLoginButton(cx),
+				Variant: ui.ButtonSecondary, Disabled: m.EditBusy.Get,
+				OnPress: func() {
+					m.MutateDraft(func(d *EditDraft) {
+						if d.SSHLinkPick != "" && !slices.Contains(d.SSHLinks, d.SSHLinkPick) {
+							d.SSHLinks = append(d.SSHLinks, d.SSHLinkPick)
+						}
+						d.SSHLinkPick = ""
+					})
+				},
+			},
+		}}))
+	}
+	children = append(children, core.View{
+		Class: "flex-row items-center justify-end px-4 py-2",
+		Children: []core.Node{
+			ui.Button{
+				TestID: "editor-ssh-link-create", Text: locales.CreateLinkedLogin(cx),
+				Variant: ui.ButtonSecondary, Disabled: m.EditBusy.Get,
+				OnPress: func() { m.createLinkedSSHLogin() },
+			},
+		},
+	})
+	return core.View{Children: children}
+}
+
+// createLinkedSSHLogin saves a new login holding the passphrase typed for
+// this key, links it, and clears the inline passphrase: the login becomes
+// the credential the agent unlocks the key with.
+func (m *AppModel) createLinkedSSHLogin() {
+	d := m.EditDraft.Get()
+	if d == nil || m.EditBusy.Get() || strings.TrimSpace(d.SSHPassphrase) == "" {
+		m.EditError.Set(locales.SshLinkNeedsPassphrase(m.Scope))
+		return
+	}
+	name := strings.TrimSpace(d.Name)
+	if name == "" {
+		name = locales.SshCredentialDefaultName(m.Scope)
+	}
+	passphrase := d.SSHPassphrase
+	session := d.session
+	gen := m.LockGeneration()
+	login := &state.Cipher{
+		Type:  api.CipherTypeLogin,
+		Name:  name,
+		Login: &state.Login{Password: passphrase},
+	}
+	go func() {
+		saved, err := m.Core.SaveCipher(context.Background(), login)
+		crypto.ZeroBytes([]byte(passphrase))
+		m.Scope.Post(func() {
+			if !m.StillUnlocked(gen) {
+				return
+			}
+			if err != nil {
+				m.EditError.Set(locales.SshLinkCreateFailed(m.Scope) + " (" + m.errorText(err) + ")")
+				return
+			}
+			if cur := m.EditDraft.Get(); cur == nil || cur.session != session {
+				return
+			}
+			m.MutateDraft(func(d *EditDraft) {
+				if !slices.Contains(d.SSHLinks, saved.ID) {
+					d.SSHLinks = append(d.SSHLinks, saved.ID)
+				}
+				d.SSHPassphrase = ""
+			})
+			m.RefreshVaultData()
+		})
+	}()
 }
 
 func (m *AppModel) GenerateDraftSSHKey() {

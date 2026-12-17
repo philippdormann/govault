@@ -1487,6 +1487,19 @@ gpgExpiryPast: The expiry date must be in the future.
 gpgSetExpiryLabel: Change expiry to
 gpgSetExpiryButton: Set Expiry
 gpgSetExpiryFailed: Could not set the expiry date
+sshKeyPassphrase: Key Passphrase
+sshKeyPassphrasePlaceholder: Passphrase for an encrypted key (optional)
+linkedCredentials: Linked logins
+linkLogin: Link a login…
+linkLoginButton: Link
+removeLink: Remove link
+createLinkedLogin: Create linked login
+sshLinkNeedsPassphrase: Enter the key passphrase first; it becomes the linked login's password.
+sshLinkCreateFailed: Could not create the linked login
+sshCredentialDefaultName: SSH credential
+linkedItems: Linked Items
+referencedBy: Referenced By
+openLinkedItem: Open item
 vaultItems:
   message: Vault items
   description: Accessibility name of the list of vault items in the middle pane.
