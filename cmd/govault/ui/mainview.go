@@ -60,6 +60,7 @@ func mainWindowContent(m *AppModel) core.Node {
 			whenUnlocked(m, func(*core.Scope) core.Node { return repromptDialog(m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return sshApprovalDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return gpgApprovalDialog(cx, m) }),
+			whenUnlocked(m, func(cx *core.Scope) core.Node { return gpgOpsDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return backupDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return bulkDialog(cx, m) }),
 			whenUnlocked(m, func(cx *core.Scope) core.Node { return mergeDialog(cx, m) }),
