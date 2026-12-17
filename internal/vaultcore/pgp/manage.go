@@ -30,7 +30,10 @@ func algorithmConfig(algorithm string) (*packet.Config, error) {
 	cfg := &packet.Config{}
 	switch strings.ToLower(strings.TrimSpace(algorithm)) {
 	case "", "ed25519":
-		cfg.Algorithm = packet.PubKeyAlgoEd25519
+		// Legacy EdDSA (algorithm 22) in a v4 key: the form GnuPG
+		// generates and accepts. The native Ed25519 algorithm (27)
+		// is v6-only and GnuPG rejects it in v4 keys.
+		cfg.Algorithm = packet.PubKeyAlgoEdDSA
 	case "rsa2048":
 		cfg.Algorithm = packet.PubKeyAlgoRSA
 		cfg.RSABits = 2048

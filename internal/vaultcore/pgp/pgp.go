@@ -347,7 +347,7 @@ func algorithmName(algo packet.PublicKeyAlgorithm) string {
 		return "ECDSA"
 	case packet.PubKeyAlgoECDH:
 		return "ECDH"
-	case packet.PubKeyAlgoEd25519:
+	case packet.PubKeyAlgoEd25519, packet.PubKeyAlgoEdDSA:
 		return "Ed25519"
 	case packet.PubKeyAlgoX25519:
 		return "X25519"
