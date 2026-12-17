@@ -61,6 +61,49 @@ func GPGInfo(c *Cipher) (*pgp.KeyInfo, bool) {
 	return nil, false
 }
 
+// StoredGPGPassphrase returns the passphrase stored on the GPG key item
+// itself, or "".
+func StoredGPGPassphrase(c *Cipher) string {
+	if c == nil {
+		return ""
+	}
+	for _, f := range c.Fields {
+		if f.Name == pgp.FieldPassphrase {
+			return f.Value
+		}
+	}
+	return ""
+}
+
+// ResolveGPGPrivateKey returns the item's private key armor unlocked:
+// unchanged when unprotected, or decrypted with a candidate passphrase
+// (the passphrase stored on the item, then linked logins' passwords in
+// link order, mirroring SSH keys). byID must hold clones whose hidden
+// passwords are blanked, so a hidden login's password can never be used
+// here. The second result is false when no candidate unlocks the key.
+func ResolveGPGPrivateKey(c *Cipher, byID map[string]*Cipher) (string, bool) {
+	_, priv, _ := StoredGPGKeys(c)
+	if priv == "" {
+		return "", false
+	}
+	var candidates []string
+	if pass := StoredGPGPassphrase(c); pass != "" {
+		candidates = append(candidates, pass)
+	}
+	for _, id := range LinkedIDs(c) {
+		linked := byID[id]
+		if linked == nil || linked.Login == nil || linked.HidePassword || linked.Login.Password == "" {
+			continue
+		}
+		candidates = append(candidates, linked.Login.Password)
+	}
+	unlocked, err := pgp.UnlockArmor(priv, candidates)
+	if err != nil {
+		return "", false
+	}
+	return unlocked, true
+}
+
 // GPGExpired reports whether a GPG item's key is expired or revoked at
 // now: the primary key past its expiry, or every subkey of a capability
 // (signing or encryption) expired or revoked.

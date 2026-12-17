@@ -21,8 +21,8 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
+	"reflect"
 	"regexp"
 	"sort"
 	"strconv"
@@ -374,7 +374,46 @@ func keyBits(pub any) int {
 	case ed25519.PublicKey:
 		return 256
 	}
+	// ProtonMail's own ECDSA/ECDH public keys expose their curve only
+	// through GetCurve().GetCurveName() ("P-256", "brainpoolP384r1", …).
+	v := reflect.ValueOf(pub)
+	if m := v.MethodByName("GetCurve"); m.IsValid() {
+		results := m.Call(nil)
+		if len(results) == 1 {
+			if nm := results[0].MethodByName("GetCurveName"); nm.IsValid() {
+				nameResults := nm.Call(nil)
+				if len(nameResults) == 1 {
+					return curveBitsFromName(nameResults[0].String())
+				}
+			}
+		}
+	}
 	return 0
+}
+
+// curveBitsFromName extracts the bit size from an elliptic curve name
+// like "P-256" or "brainpoolP384r1". Names without a plausible curve
+// size (X25519's "25519" is not a bit size) report 0.
+func curveBitsFromName(name string) int {
+	start := -1
+	for i, r := range name {
+		if r >= '0' && r <= '9' {
+			start = i
+			break
+		}
+	}
+	if start < 0 {
+		return 0
+	}
+	end := start
+	for end < len(name) && name[end] >= '0' && name[end] <= '9' {
+		end++
+	}
+	bits, err := strconv.Atoi(name[start:end])
+	if err != nil || bits == 0 || bits > 521 {
+		return 0
+	}
+	return bits
 }
 
 // PublicArmor renders an entity's public key, armored.
@@ -412,67 +451,16 @@ func PrivateArmor(e *openpgp.Entity) (string, error) {
 
 // SetExpiry re-signs a private key's self-signatures with a new expiry
 // date and returns the re-armored private key. The date must be after the
-// key's creation. Subkey expiries are unchanged.
+// key's creation. Subkey expiries are unchanged. Passphrase-protected
+// keys need SetExpiryWithPassphrase.
 func SetExpiry(privateArmor string, expiresAt time.Time) (string, error) {
-	_, entity, err := ParseArmor(privateArmor)
-	if err != nil {
-		return "", err
-	}
-	if entity.PrivateKey == nil || entity.PrivateKey.Dummy() {
-		return "", errors.New("pgp: this key has no private key to sign with")
-	}
-	if entity.PrivateKey.Encrypted {
-		return "", errors.New("pgp: the private key is passphrase-protected")
-	}
-	lifetime := expiresAt.Sub(entity.PrimaryKey.CreationTime)
-	if lifetime <= 0 {
-		return "", errors.New("pgp: expiry date must be after the key was created")
-	}
-	secs := uint32(lifetime / time.Second)
-	set := func(sig *packet.Signature) {
-		if sig != nil {
-			s := secs
-			sig.KeyLifetimeSecs = &s
-		}
-	}
-	set(entity.SelfSignature)
-	seen := map[*packet.Signature]bool{}
-	for _, ident := range entity.Identities {
-		set(ident.SelfSignature)
-		if ident.SelfSignature != nil {
-			seen[ident.SelfSignature] = true
-		}
-	}
-	for _, sig := range entity.Signatures {
-		if !seen[sig] {
-			set(sig)
-		}
-	}
-	return PrivateArmor(entity)
+	_, priv, err := SetExpiryWithPassphrase(privateArmor, "", &expiresAt)
+	return priv, err
 }
 
 // Generate creates an Ed25519 certification key with an X25519 encryption
-// subkey for name <email>, expiring at expiresAt (nil means never).
+// subkey for name <email>, expiring at expiresAt (nil means never). See
+// GenerateWithOptions for algorithm choice and passphrase protection.
 func Generate(name, email string, expiresAt *time.Time) (publicArmor, privateArmor string, info *KeyInfo, err error) {
-	cfg := &packet.Config{Algorithm: packet.PubKeyAlgoEd25519}
-	if expiresAt != nil {
-		lifetime := time.Until(*expiresAt)
-		if lifetime <= 0 {
-			return "", "", nil, errors.New("pgp: expiry date is not in the future")
-		}
-		cfg.KeyLifetimeSecs = uint32(lifetime / time.Second)
-	}
-	entity, err := openpgp.NewEntity(name, "", email, cfg)
-	if err != nil {
-		return "", "", nil, err
-	}
-	publicArmor, err = PublicArmor(entity)
-	if err != nil {
-		return "", "", nil, err
-	}
-	privateArmor, err = PrivateArmor(entity)
-	if err != nil {
-		return "", "", nil, err
-	}
-	return publicArmor, privateArmor, InfoFromEntity(entity), nil
+	return GenerateWithOptions(GenerateOptions{Name: name, Email: email, ExpiresAt: expiresAt})
 }

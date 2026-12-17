@@ -43,9 +43,6 @@ func TestGPGSearchQualifier(t *testing.T) {
 		"jane@example.com",
 		info.Fingerprint,
 	} {
-		if subFPR != "" {
-			q = q // subkey checked below separately
-		}
 		if len(searchCiphers(ciphers, q, SearchFilter{}, hidden)) == 0 {
 			t.Errorf("query %q: no hits", q)
 		}
