@@ -51,6 +51,31 @@ func dataWords(svc *demo.Service) map[string]bool {
 			words[w] = true
 		}
 	}
+	// GPG detail lines are derived from the key packets, so their
+	// words (grouped fingerprint chunks, algorithm names) are data
+	// even though no stored field says them that way.
+	for _, c := range svc.AllCiphers() {
+		info, ok := state.GPGInfo(c)
+		if !ok {
+			continue
+		}
+		for _, w := range wordsOf(info.Algorithm) {
+			words[w] = true
+		}
+		fp := info.Fingerprint
+		for len(fp) > 4 {
+			words[strings.ToLower(fp[:4])] = true
+			fp = fp[4:]
+		}
+		if fp != "" {
+			words[strings.ToLower(fp)] = true
+		}
+		for _, sub := range info.Subkeys {
+			for _, w := range wordsOf(sub.Algorithm) {
+				words[w] = true
+			}
+		}
+	}
 	return words
 }
 

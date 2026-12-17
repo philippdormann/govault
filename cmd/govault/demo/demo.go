@@ -14,6 +14,7 @@ import (
 	"github.com/txchen/govault/internal/vaultcore/api"
 	"github.com/txchen/govault/internal/vaultcore/crypto"
 	"github.com/txchen/govault/internal/vaultcore/gen"
+	"github.com/txchen/govault/internal/vaultcore/pgp"
 	"github.com/txchen/govault/internal/vaultcore/state"
 	"github.com/txchen/govault/internal/vaultcore/store"
 )
@@ -781,6 +782,14 @@ func seedCiphers() []*state.Cipher {
 			CreationDate: ago(90 * day), RevisionDate: ago(12 * day),
 		},
 		{
+			ID: "c-gpg", Type: api.CipherTypeSecureNote, Name: "Alex Morgan GPG",
+			FolderID:     folder("f-work"),
+			SecureNote:   &state.SecureNote{},
+			Fields:       demoGPGFields(),
+			Notes:        "Personal GPG key for signed commits and encrypted mail. The public key is on keyservers under this fingerprint.",
+			CreationDate: ago(400 * day), RevisionDate: ago(20 * day),
+		},
+		{
 			ID: "c-bank", Type: api.CipherTypeBankAccount, Name: "Checking Account",
 			FolderID: folder("f-finance"),
 			BankAccount: &state.BankAccount{
@@ -864,6 +873,25 @@ func demoSSHKey(comment string) *state.SSHKey {
 		return &state.SSHKey{}
 	}
 	return &state.SSHKey{PrivateKey: k.PrivateKey, PublicKey: k.PublicKey, KeyFingerprint: k.KeyFingerprint}
+}
+
+// demoGPGFields generates a fresh demo GPG key (the demo vault is
+// rebuilt per run, so the fingerprint changes; nothing depends on it).
+func demoGPGFields() []state.CustomField {
+	expires := time.Now().Add(2 * 365 * 24 * time.Hour)
+	pub, priv, info, err := pgp.Generate("Alex Morgan", Email, &expires)
+	if err != nil {
+		return nil
+	}
+	var fields []state.CustomField
+	for _, f := range pgp.SplitChunked(pgp.FieldPublic, pub, 0) {
+		fields = append(fields, state.CustomField{Name: f.Name, Value: f.Value, Type: f.Type})
+	}
+	for _, f := range pgp.SplitChunked(pgp.FieldPrivate, priv, 1) {
+		fields = append(fields, state.CustomField{Name: f.Name, Value: f.Value, Type: f.Type})
+	}
+	fields = append(fields, state.CustomField{Name: pgp.FieldFingerprint, Value: info.Fingerprint})
+	return fields
 }
 
 func loginURIs(c *state.Cipher) []string {

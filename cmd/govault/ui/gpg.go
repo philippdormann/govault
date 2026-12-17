@@ -567,21 +567,24 @@ func gpgDetailSection(cx *core.Scope, m *AppModel, c *state.Cipher) core.Node {
 	rows = append(rows, plainFieldRow(cx, m, locales.GpgExpires(cx), gpgExpiryText(cx, info.Expires), false, false))
 	rows = append(rows, plainFieldRow(cx, m, locales.GpgAlgorithm(cx), gpgAlgorithmText(info.Algorithm, info.Bits), false, false))
 	for i, sub := range info.Subkeys {
-		caps := []string{}
+		rows = append(rows, fieldRow(fmt.Sprintf("%s %d", locales.GpgSubkey(cx), i+1), fieldOpts{
+			mono:  true,
+			value: staticValue(gpgAlgorithmText(sub.Algorithm, sub.Bits)),
+		}))
+		var caps []string
 		if sub.CanSign {
 			caps = append(caps, locales.GpgCanSign(cx))
 		}
 		if sub.CanEncrypt {
 			caps = append(caps, locales.GpgCanEncrypt(cx))
 		}
-		text := gpgAlgorithmText(sub.Algorithm, sub.Bits)
 		if len(caps) > 0 {
-			text += " · " + strings.Join(caps, ", ")
+			rows = append(rows, fieldRow("", fieldOpts{
+				value: staticValue(strings.Join(caps, ", ")),
+			}))
 		}
-		text += " · " + gpgExpiryText(cx, sub.Expires)
-		rows = append(rows, fieldRow(fmt.Sprintf("%s %d", locales.GpgSubkey(cx), i+1), fieldOpts{
-			mono:  true,
-			value: staticValue(text),
+		rows = append(rows, fieldRow("", fieldOpts{
+			value: staticValue(gpgExpiryText(cx, sub.Expires)),
 		}))
 	}
 	var opButtons []core.Node

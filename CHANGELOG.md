@@ -8,7 +8,8 @@
 - Bulk Add to Favorites and Remove from Favorites.
 - Bitwarden Sends end to end: text and file sends with optional password, access limit and expiration, in the app and with `gv send` / `gv receive`.
 - Copy or move items to another account on this device from the item and selection menus.
-- GPG Key items: secure notes with standard `govault.gpg.*` fields, parsed fingerprint, user IDs and per-subkey expiry, an Ed25519 key generator, expired or revoked keys flagged in the list and in Vault Health.
+- GPG Key items: secure notes with `govault.gpg.*` fields, parsed fingerprint, user IDs and per-subkey expiry, an Ed25519/RSA/ECDSA key generator, expired or revoked keys flagged in the list and in Vault Health.
+- GPG keys end to end: passphrase-protected keys (stored passphrase or linked login), expiry re-signing per key and subkey, added subkeys and user IDs, subkey rotation, key and subkey revocation with certificates, in-app sign/verify/encrypt/decrypt, `gv gpg` commands, and an optional GPG agent (Assuan socket with approval prompts and follow-vault-lock) so git and mail clients can sign and decrypt through GoVault.
 
 ## 0.9.7 — 2026-12-09
 

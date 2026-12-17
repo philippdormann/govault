@@ -348,6 +348,56 @@ func GeneratePassphrase(opts PassphraseOptions) (string, error)
 
 ---
 
+#### 1.6 `internal/vaultcore/pgp` and `internal/vaultcore/pgpagent` (GPG key items)
+
+A GPG key item is a secure note (`type` 2) carrying OpenPGP material in
+custom fields, so other Bitwarden clients see ordinary fields:
+
+| Field | Meaning |
+| --- | --- |
+| `govault.gpg.public_key.armored` (type 0) | Armored public key block |
+| `govault.gpg.private_key.armored` (type 1, hidden) | Armored private key block, optionally passphrase-protected |
+| `govault.gpg.fingerprint` (type 0) | Primary fingerprint, hex (re-derived from the packets on save; display always parses the key) |
+| `govault.gpg.passphrase` (type 1, hidden) | The private key's own passphrase, when the user stores it on the item |
+
+Values over 3000 bytes are split into numbered part fields
+(`<name>.v1.part.1`, …) plus a `<name>.v1.sha256` checksum field, and
+reassembled with checksum verification. SSH-key passphrase linking
+reuses the same `govault.link.N` → `govault://cipher/<id>` fields as
+SSH items: resolution tries the stored passphrase first, then linked
+logins' passwords in link order, and never a hidden login's (blanked)
+password.
+
+`pgp` (pure Go, ProtonMail go-crypto) parses keys (fingerprint, user
+IDs, per-subkey expiry/capabilities, revoked, weak), generates keys
+(Ed25519 legacy EdDSA by default — the form GnuPG accepts in v4
+packets — plus RSA-2048/3072/4096 and ECDSA P-256/384/521, with
+optional passphrase encryption), and manages them: primary and
+per-subkey expiry re-signing (nil = never), passphrase change, adding
+signing/encryption/authentication subkeys and user IDs, subkey
+rotation (revoke + replace), and key/subkey revocation with the
+armored revocation certificate returned for publication. Message
+operations are detached sign/verify (binary and canonical-text) and
+encrypt/decrypt with optional signing. Vault Health and the item list
+flag revoked, expired (primary, or every subkey of a capability),
+expiring and weak keys.
+
+`pgpagent` serves unlocked vault keys to GnuPG clients over an Assuan
+Unix socket (point `GNUPGHOME` at a directory whose `S.gpg-agent`
+symlinks to it, then import the public key there): `GETINFO`,
+`HAVEKEY`, `KEYINFO`, `SIGKEY`/`SETKEY`, `SETHASH`/`PKSIGN` signing,
+and `PKDECRYPT` session-key recovery (raw RSA MPI; ECDH/X25519 via the
+library's RFC 6637 decrypt). Keys are addressed by libgcrypt keygrips
+(`pgp.Keygrip`: MPI S-expression hashing per algorithm, curve
+parameters for ECC). Every private-key operation requires the UI
+confirm callback; in follow-vault-lock mode a locked request parks
+only public grips and reports `Locked`, like the SSH agent.
+Passphrase-protected keys are served only after the caller resolved
+them (stored passphrase or linked login); reprompt, hidden, expired
+and revoked items are never served.
+
+---
+
 ### 2. macOS Concealed Clipboard Helper (`cmd/govault/clipboard_darwin.go`)
 
 Verified from `nsgo-dev/nsgo` (`internal/platform/macos/services.go` @ `1099393de136`): NSGo's built-in `SetClipboard` writes standard `public.utf8-plain-text` without concealed pasteboard markers. Because NSGo already links `github.com/ebitengine/purego/objc`, GoVault will include a small zero-CGO `clipboard_darwin.go` helper:

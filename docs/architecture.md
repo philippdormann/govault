@@ -138,6 +138,7 @@ See [`ui-and-state-machine.md`](ui-and-state-machine.md) for complete wireframes
 - **In-app updates**: NSGo's Sparkle-style updater reads a signed (Ed25519) appcast from the GitHub release and installs updates automatically.
 - **macOS Concealed Clipboard**: Dedicated zero-CGO `clipboard_darwin.go` helper via `purego/objc` setting `org.nspasteboard.ConcealedType` and `org.nspasteboard.TransientType` and checking `NSPasteboard.changeCount` before auto-clearing.
 - **CPU & Memory Safeguards**: Visibility-gated 1s TOTP ticker (stopped when hidden/locked/non-TOTP), single `time.AfterFunc` idle lock timer, and `debug.FreeOSMemory()` post-Argon2id.
+- **Local agents**: optional read-only `ssh-agent` (`internal/vaultcore/sshagent`) and GPG agent (`internal/vaultcore/pgpagent`, the Assuan subset GnuPG clients use) sockets serve keys from the unlocked vault with per-use approval; both can follow the vault lock, parking only public identities while locked. Neither exposes key material: clients get signatures and decrypted session keys only.
 
 ### 6. Phased Roadmap
 
@@ -182,6 +183,9 @@ govault/
 │       ├── state/              # Vault state machine, in-memory index, fuzzy search
 │       ├── totp/               # RFC 6238 TOTP
 │       ├── gen/                # Password & passphrase generator, fingerprint phrases
+│       ├── pgp/                # OpenPGP key items: parse, generate, manage, sign/verify/encrypt/decrypt, keygrips
+│       ├── sshagent/           # Read-only ssh-agent socket over vault SSH keys
+│       ├── pgpagent/           # Assuan GPG agent socket over vault GPG keys
 │       ├── profile/            # gv's multi-process sign-in, sessions and cache
 │       ├── keyring/            # OS credential stores for gv
 │       └── privatefile/        # user-only files and atomic writes
